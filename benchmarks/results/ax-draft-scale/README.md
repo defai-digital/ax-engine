@@ -367,6 +367,53 @@ also selected the soft candidate in replay. The exact specialist
 remains the preferred chat checkpoint for this cohort.
 [Training, replay and native serving receipts](shortlist-distillation-runs.json).
 
+### Distilling from the exact chat checkpoint
+
+Warm-start directly from the prior 6/6 chat specialist. Use the 36
+chat requests from the native score recording and exclude its
+other 108 inputs. Match seed 0, 120 updates, the hardest-rival
+objective, the shortlist and the score data. At each of two learning
+rates, 0.000015 and 0.00005, compare hard labels with a 0.25 weight
+on temperature-2 distillation. Use the six established chat requests
+to select the better soft checkpoint by fixed-margin replay. For the
+separate margin arm, sweep the same replay, freeze the best soft gate
+at 2.0, and keep the weights unchanged.
+
+On the six-request development screen, the selected soft arm reaches
+35.26 tok/s and its learning-rate-matched hard control reaches 35.31.
+Both match 4/6 native direct streams. The specialist repeats 6/6
+at 35.55 tok/s. The selected soft arm's increase in accepted
+proposals in replay does not predict exactness.
+Raising the soft proposal gate to 2.0 moves this screen to
+36.15 tok/s and 5/6. The remaining difference starts at token 23
+of `chat-reading-zh`.
+
+The [eight-prompt native holdout](mlx-chat-distillation-holdout.jsonl)
+contains two-turn requests in English, Traditional Chinese, Spanish
+and Japanese. It shares neither prompt IDs nor tokenized inputs with
+the training and development subsets. All lanes use the same server
+binary, target pack, 128-token output budget and zero memory
+prefix-cache budget. Each rate covers all eight completed requests.
+Each lane runs once in a separate process after the harness warmup.
+
+| Native holdout route | Decode tok/s | Exact vs direct | Accepted drafts |
+| --- | ---: | ---: | ---: |
+| Direct | 35.94 | 8/8 | 0 |
+| Existing specialist | 34.92 | 6/8 | 146 |
+| Matched hard labels | 35.19 | 6/8 | 153 |
+| Distilled, margin 1.0 | 34.40 | 5/8 | 149 |
+| Distilled, margin 2.0 | 35.29 | 6/8 | 141 |
+| DFlash2 | 36.30 | 7/8 | 594 |
+
+Each route gives the same exactness count when comparison ends at
+the first recorded EOS. The specialist's six-request parity thus
+does not extend to this holdout. The higher gate improves the soft
+arm's speed and parity on both sets. It still falls short of direct
+decode on the holdout, and its throughput lead over the hard control
+is a single-pass observation. The specialist remains the exact arm
+for the original six requests.
+[Training settings, per-prompt timings and parity](chat-specialist-distillation-runs.json).
+
 ### NVFP4-trained checkpoints on MLX
 
 The B200 fixed-shortlist checkpoints load unchanged in the native MLX
