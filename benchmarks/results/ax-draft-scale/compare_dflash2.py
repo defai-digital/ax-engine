@@ -33,12 +33,18 @@ parser.add_argument(
     "--ax-draft-singleton-submit", action="store_true",
     help="apply the layer scheduling policy to AX Draft singleton forwards as well",
 )
+parser.add_argument(
+    "--ax-draft-tail-recheck", action="store_true",
+    help="retain the confident first row before rechecking an accepted pair's tail",
+)
 args = parser.parse_args()
 lane = args.lane
 if args.direct_default_memory_prefix_budget and lane != "direct":
     parser.error("--direct-default-memory-prefix-budget requires the direct lane")
 if args.ax_draft_singleton_submit and lane != "ax-draft":
     parser.error("--ax-draft-singleton-submit requires the ax-draft lane")
+if args.ax_draft_tail_recheck and lane != "ax-draft":
+    parser.error("--ax-draft-tail-recheck requires the ax-draft lane")
 if args.ax_draft_pipeline is not None:
     if lane != "ax-draft":
         parser.error("--ax-draft-pipeline requires the ax-draft lane")
@@ -93,6 +99,8 @@ if lane == "ax-draft":
         env["AX_MLX_PIPELINE_GRANULARITY"] = args.ax_draft_pipeline
     if args.ax_draft_singleton_submit:
         env["AX_DRAFT_EXPERIMENT_SINGLETON_SUBMIT"] = "1"
+    if args.ax_draft_tail_recheck:
+        env["AX_DRAFT_EXPERIMENT_PAIR_TAIL_RECHECK"] = "1"
 elif lane == "direct":
     env.update(
         AX_NO_SPEC="1",

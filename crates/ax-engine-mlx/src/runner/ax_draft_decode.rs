@@ -33,6 +33,8 @@ pub(super) fn load_ax_draft(
         return Ok(None);
     };
     let _scope = crate::fastpath::scoped_qwen_linear_mtp_exact(true);
+    let pair_tail_recheck =
+        std::env::var_os("AX_DRAFT_EXPERIMENT_PAIR_TAIL_RECHECK").is_some_and(|value| value == "1");
     let draft = AxDraft::load(Path::new(&directory), config)
         .and_then(|draft| draft.with_verify_margin(TARGET_MARGIN))
         .and_then(|draft| {
@@ -41,8 +43,15 @@ pub(super) fn load_ax_draft(
                 AxDraftMxfp4Projection::BatchedAttentionOutput,
             )
         })
+        .and_then(|draft| {
+            if pair_tail_recheck {
+                draft.with_pair_tail_recheck()
+            } else {
+                Ok(draft)
+            }
+        })
         .map_err(MlxRunnerError::UnsupportedFeature)?;
-    tracing::info!(target: "ax_engine_mlx::runner", "Experimental AX Draft loaded");
+    tracing::info!(target: "ax_engine_mlx::runner", pair_tail_recheck, "Experimental AX Draft loaded");
     Ok(Some(draft))
 }
 

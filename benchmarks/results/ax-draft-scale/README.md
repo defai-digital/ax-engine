@@ -458,6 +458,46 @@ timing check. On both chat sets, retaining the pair's first row
 adds a divergence. The serving policy retains the original recheck.
 [Round costs, acceptance and first differences](round-recheck-runs.json).
 
+#### Native coding follow-up
+
+The serving harness exposes the same opt-in via
+`--ax-draft-tail-recheck`. The runner reads
+`AX_DRAFT_EXPERIMENT_PAIR_TAIL_RECHECK=1` when loading the draft.
+Pair and singleton layer submission both stay enabled. A clean
+worktree build isolates the experiment from other in-progress
+verifier changes. Each arm starts a fresh server and receives a
+32-token warmup before the timed 256-token requests.
+
+The four-prompt screen uses a fresh zero-cache direct reference,
+then runs off, on, on, off. The earlier probe recorded tail rechecks
+on heap, log and projection-6, with zero on code-break. The gate
+requires every stream to match direct, both paired improvements to
+reach 0.20 tok/s, and the median improvement of the three trigger
+cases to exceed the absolute movement of the control in each pair.
+
+The four-prompt off/on/on/off passes reach 37.73, 38.24, 38.28 and
+37.69 tok/s. All four passes match direct on all four inputs.
+The paired gains are 0.51 and 0.59 tok/s. Code-break varies by
+0.02% and 0.12%, below the 1.68% and 1.81% median gains on
+the three prompts selected for observed probe rechecks. The native
+logs confirm the effective setting in each fresh process.
+
+| Full native coding lane | Decode tok/s | Exact vs direct | Accepted drafts |
+| --- | ---: | ---: | ---: |
+| Direct | 35.88 | 14/14 | 0 |
+| AX Draft, existing recheck | 38.48 | 14/14 | 842 |
+| AX Draft, tail recheck | 38.85 | 14/14 | 859 |
+| DFlash2 | 45.98 | 14/14 | 2,450 |
+
+The full comparison runs each lane once, in direct, on, off,
+DFlash2 order. The tail option preserves every AX Draft output
+and improves the rate on 11 of 14 prompts versus off. Its pooled
+gain is 0.38 tok/s, or 0.98%. It remains 7.13 tok/s behind
+DFlash2, corresponding to 14.24 extra decode seconds across
+3,570 tokens. The option stays explicitly experimental because
+the prior chat probes lose parity.
+[Same-build native timings and token checks](native-tail-recheck-runs.json).
+
 ### NVFP4-trained checkpoints on MLX
 
 The B200 fixed-shortlist checkpoints load unchanged in the native MLX
