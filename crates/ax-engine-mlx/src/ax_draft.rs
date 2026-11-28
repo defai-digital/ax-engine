@@ -215,6 +215,7 @@ pub struct AxDraft {
     recheck_pair_tail: bool,
     pub(crate) suffix_table: Option<suffix::SuffixTable>,
     pub(crate) resident: Option<resident::ResidentDraft>,
+    pub(crate) resident_copy: bool,
     pub(crate) resident_gate: Option<resident_gate::ResidentGate>,
     selective_pair_config: Option<(u64, ModelConfig, AxDraftMxfp4Projection)>,
     vocabulary: MlxArray,
@@ -559,6 +560,7 @@ impl AxDraft {
             recheck_pair_tail: false,
             suffix_table: None,
             resident: None,
+            resident_copy: false,
             resident_gate: None,
             selective_pair_config: None,
         };

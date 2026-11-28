@@ -351,6 +351,19 @@ pub(crate) struct ResidentState {
     origin: usize,
 }
 
+impl ResidentState {
+    // Limit the next backbone catch-up batch during a long run of copies.
+    pub(crate) fn can_defer(&self, offset: usize) -> bool {
+        self.pending.len() < 32 && self.cache.seq_len() + self.pending.len() == offset
+    }
+
+    // The correction or bonus is the next round's anchor.
+    pub(crate) fn defer_verified(&mut self, anchor: u32, accepted: &[u32]) {
+        self.pending.push(anchor);
+        self.pending.extend_from_slice(accepted);
+    }
+}
+
 pub(crate) struct ResidentRound {
     pub(crate) proposals: Vec<u32>,
     snapshots: Vec<DraftSnapshot>,
@@ -562,6 +575,26 @@ impl ResidentRound {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn deferred_copy_queues_anchors_and_only_verified_tokens() {
+        let mut state = ResidentState {
+            cache: MlxKVCache::new(1),
+            mtp: None,
+            pending: vec![8, 9],
+            origin: 0,
+        };
+        assert!(state.can_defer(2));
+        assert!(!state.can_defer(3));
+        state.defer_verified(10, &[]);
+        state.defer_verified(11, &[12, 13]);
+        assert_eq!(state.pending, [8, 9, 10, 11, 12, 13]);
+        assert!(state.can_defer(6));
+        for _ in 0..4 {
+            state.defer_verified(14, &[15, 16, 17, 18, 19, 20, 21]);
+        }
+        assert!(!state.can_defer(38));
+    }
 
     #[test]
     fn mtp_tail_commit_retains_backbone_history_and_queues_unconsumed_tokens() {

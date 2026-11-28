@@ -126,6 +126,34 @@ impl SuffixHistory {
         self.0.extend(tokens);
     }
 
+    /// Match only committed tokens, including the current verifier anchor.
+    pub(crate) fn copied_continuation(&mut self, remaining: usize, eos: &[u32]) -> Option<&[u32]> {
+        const MIN_MATCH: usize = 6;
+        const MIN_COPY: usize = 4;
+        const MAX_COPY: usize = 7;
+        let width = remaining.saturating_sub(1).min(MAX_COPY);
+        if width < MIN_COPY {
+            return None;
+        }
+        let history = self.tokens();
+        for n in (MIN_MATCH..=history.len().saturating_sub(MIN_COPY).min(16)).rev() {
+            let suffix = &history[history.len() - n..];
+            if let Some(start) = history[..history.len() - MIN_COPY]
+                .windows(n)
+                .rposition(|w| w == suffix)
+            {
+                let next = start + n;
+                let candidate = &history[next..history.len().min(next + width)];
+                let end = candidate
+                    .iter()
+                    .position(|t| eos.contains(t))
+                    .unwrap_or(candidate.len());
+                return (end >= MIN_COPY).then_some(&candidate[..end]);
+            }
+        }
+        None
+    }
+
     pub(crate) fn tokens(&mut self) -> &[u32] {
         self.0.make_contiguous()
     }
@@ -134,6 +162,29 @@ impl SuffixHistory {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn resident_copy_is_bounded_by_committed_history_budget_and_eos() {
+        let mut history = SuffixHistory::default();
+        history.feed(&[1, 2, 3, 4, 5, 6, 10, 11, 12, 13, 14, 15, 16, 17]);
+        history.feed(&[1, 2, 3, 4, 5, 6]);
+        assert_eq!(
+            history.copied_continuation(10, &[]),
+            Some(&[10, 11, 12, 13, 14, 15, 16][..])
+        );
+        assert_eq!(
+            history.copied_continuation(5, &[]),
+            Some(&[10, 11, 12, 13][..])
+        );
+        assert_eq!(
+            history.copied_continuation(10, &[14]),
+            Some(&[10, 11, 12, 13][..])
+        );
+        assert!(history.copied_continuation(4, &[]).is_none());
+        assert!(history.copied_continuation(10, &[12]).is_none());
+        history.feed(&[99]);
+        assert!(history.copied_continuation(20, &[]).is_none());
+    }
 
     #[test]
     fn copies_only_complete_continuations_and_agrees_with_first_proposal() {

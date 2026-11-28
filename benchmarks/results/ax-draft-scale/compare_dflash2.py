@@ -47,6 +47,7 @@ parser.add_argument("--ax-draft-resident", type=Path, help="use a resident Qwen 
 parser.add_argument("--ax-draft-resident-width", type=int, choices=range(1, 9))
 parser.add_argument("--ax-draft-resident-policy", type=Path)
 parser.add_argument("--ax-draft-resident-readout-bits", type=int, choices=(4, 6))
+parser.add_argument("--ax-draft-resident-copy", action="store_true", help="verify long copies from request history")
 parser.add_argument("--ax-draft-resident-mtp-tail", action="store_true")
 parser.add_argument("--ax-draft-resident-adapter", type=Path)
 parser.add_argument(
@@ -77,6 +78,7 @@ if not args.ax_draft_resident and (
     or args.ax_draft_resident_mtp_tail
     or args.ax_draft_resident_adapter
     or args.ax_draft_resident_gate
+    or args.ax_draft_resident_copy
 ):
     parser.error("resident options require --ax-draft-resident")
 if args.ax_draft_resident_readout_bits and args.ax_draft_resident_shortlist:
@@ -173,6 +175,8 @@ if lane == "ax-draft":
             env["AX_DRAFT_EXPERIMENT_RESIDENT_READOUT_BITS"] = str(bits)
         if args.ax_draft_resident_mtp_tail:
             env["AX_DRAFT_EXPERIMENT_RESIDENT_MTP_TAIL"] = "1"
+        if args.ax_draft_resident_copy:
+            env["AX_DRAFT_EXPERIMENT_RESIDENT_COPY"] = "1"
         if args.ax_draft_resident_gate:
             env["AX_DRAFT_EXPERIMENT_RESIDENT_GATE"] = str(args.ax_draft_resident_gate.resolve())
         if args.ax_draft_resident_adapter:
@@ -273,6 +277,10 @@ def run(prompt, budget):
         decision, score = decisions[0]
         expected_active = decision == b"true"
         route = {"resident_selected": expected_active, "resident_score": float(score)}
+    if args.ax_draft_resident_copy:
+        decisions = result["route"].get("crossover_decisions", {})
+        route["history_copy_proposed_tokens"] = decisions.get("ax_mtp_draft_source_ngram_tokens", 0)
+        route["history_copy_accepted_tokens"] = decisions.get("ax_mtp_accepted_source_ngram_tokens", 0)
     if bool(performance["mtp"]["active"]) != expected_active:
         raise RuntimeError(f"unexpected speculation route for {prompt['id']}")
     return {

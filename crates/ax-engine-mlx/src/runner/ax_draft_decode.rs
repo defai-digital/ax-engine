@@ -75,6 +75,8 @@ pub(super) fn load_ax_draft(
             "resident adapter requires the target's final hidden row without layer taps".into(),
         ));
     }
+    draft.resident_copy =
+        std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_COPY").is_some_and(|value| value == "1");
     if let Some(path) = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_DIR") {
         if draft.suffix_table.is_some() {
             return Err(MlxRunnerError::UnsupportedFeature(
@@ -121,9 +123,10 @@ pub(super) fn load_ax_draft(
         || mtp_tail
         || adapter.is_some()
         || gate.is_some()
+        || draft.resident_copy
     {
         return Err(MlxRunnerError::UnsupportedFeature(
-            "AX Draft resident policy, readout, MTP tail, adapter and gate require a resident model"
+            "AX Draft resident policy, readout, MTP tail, adapter, gate and copy options require a resident model"
                 .into(),
         ));
     }
@@ -174,7 +177,7 @@ impl MlxRunner {
         let mut ngram = NgramTable::new();
         ngram.feed(prompt);
         ngram.feed(&[anchor]);
-        let suffix_history = draft.suffix_table.as_ref().map(|_| {
+        let suffix_history = (draft.suffix_table.is_some() || draft.resident_copy).then(|| {
             let mut history = SuffixHistory::default();
             history.feed(prompt);
             history.feed(&[anchor]);
@@ -248,26 +251,42 @@ impl MlxRunner {
             }
         });
         let mut proposed_block = 0;
+        let mut copied = false;
         let round =
             if let (Some(small), Some(small_state)) = (&draft.resident, &mut request.resident) {
-                let candidate = small.propose(
-                    small_state,
-                    anchor,
-                    expected_offset,
-                    remaining,
-                    terminal_ids,
-                    &request.hidden,
-                )?;
                 let mut staged = state.cache.clone();
-                proposed_block = candidate.proposals.len();
-                let round = match candidate.proposals.as_slice() {
-                    [] => draft.singleton(target, &mut staged, anchor, false),
-                    [proposal] => {
-                        draft.verify_proposed_pair(target, &mut staged, anchor, *proposal, None)
-                    }
-                    block => draft.verify_relaxed_resident(target, &mut staged, anchor, block),
-                }?;
-                candidate.commit(small_state, round.accepted)?;
+                let copy = request
+                    .suffix_history
+                    .as_mut()
+                    .filter(|_| draft.resident_copy && small_state.can_defer(expected_offset))
+                    .and_then(|history| history.copied_continuation(remaining, terminal_ids));
+                let round = if let Some(proposals) = copy {
+                    let verified =
+                        draft.verify_relaxed_resident(target, &mut staged, anchor, proposals)?;
+                    small_state.defer_verified(anchor, &proposals[..verified.accepted]);
+                    proposed_block = proposals.len();
+                    copied = true;
+                    verified
+                } else {
+                    let candidate = small.propose(
+                        small_state,
+                        anchor,
+                        expected_offset,
+                        remaining,
+                        terminal_ids,
+                        &request.hidden,
+                    )?;
+                    proposed_block = candidate.proposals.len();
+                    let round = match candidate.proposals.as_slice() {
+                        [] => draft.singleton(target, &mut staged, anchor, false),
+                        [proposal] => {
+                            draft.verify_proposed_pair(target, &mut staged, anchor, *proposal, None)
+                        }
+                        block => draft.verify_relaxed_resident(target, &mut staged, anchor, block),
+                    }?;
+                    candidate.commit(small_state, round.accepted)?;
+                    round
+                };
                 state.cache = staged;
                 round
             } else if let Some((round, width)) = wide {
@@ -293,11 +312,12 @@ impl MlxRunner {
         let output = apply_decode_result(state, &round.tokens, terminal_ids);
         let accepted = round.accepted.min(output.len());
         let proposed = proposed_block.max(usize::from(round.rows > 1));
-        let source = if ngram.is_some() || (proposed_block > 0 && draft.resident.is_none()) {
-            MtpDraftSource::Ngram
-        } else {
-            MtpDraftSource::Mtp
-        };
+        let source =
+            if copied || ngram.is_some() || (proposed_block > 0 && draft.resident.is_none()) {
+                MtpDraftSource::Ngram
+            } else {
+                MtpDraftSource::Mtp
+            };
         state.mtp_telemetry.record_step(
             proposed,
             accepted,
