@@ -7,14 +7,18 @@ from pathlib import Path
 
 import mlx.core as mx
 import numpy as np
-
 from finetune_pair_ranker import pair_features, teacher_recording
-from finetune_second_token import depth_logits, second_logits, second_parameters
-from replay_pair_routing import DIRECT_MS, PAIR_MS, load_draft
+from finetune_second_token import (
+    depth_logits,
+    load_second_token_replay,
+    second_logits,
+    second_parameters,
+)
+from replay_pair_routing import DIRECT_MS, PAIR_MS
 
 
 def predictions(checkpoint, recording):
-    config, stored = load_draft(checkpoint)
+    config, stored = load_second_token_replay(checkpoint)
     weights = {name: mx.array(value) for name, value in stored.items()}
     parameters = second_parameters(weights)
     rank_scale = config["rank"] ** -0.5
@@ -45,8 +49,9 @@ def predictions(checkpoint, recording):
         yield tokens, predicted, *margins
 
 
-def replay(rows, second_margin):
+def replay(rows, second_margin, timing=None):
     schedule = [0, 0, 0]
+    elapsed = 0.0
     for tokens, predicted, first_gap, second_gap in rows:
         position = 0
         while position < len(predicted):
@@ -61,16 +66,19 @@ def replay(rows, second_margin):
                     break
                 accepted += 1
             schedule[drafts] += 1
+            if timing is not None:
+                outcome = "known" if accepted == drafts else f"alter-{accepted}"
+                elapsed += timing[f"{drafts + 1}-{outcome}"]["mean_ms"]
             position += accepted + 1
-    return schedule
+    return schedule, elapsed
 
 
-def summarize(rows):
+def summarize(rows, timing=None):
     positions = sum(len(tokens) - 1 for tokens, *_ in rows)
     first_hits = sum(
         np.count_nonzero(predicted[:, 0] == tokens[1:]) for tokens, predicted, *_ in rows
     )
-    singles, pairs, _ = replay(rows, float("inf"))
+    (singles, pairs, _), measured_pair_elapsed = replay(rows, float("inf"), timing)
     pair_elapsed = singles * DIRECT_MS + pairs * PAIR_MS
     routes = {}
     for margin in (0.0, 0.5, 1.0, 1.5, 2.0, 3.0):
@@ -82,7 +90,7 @@ def summarize(rows):
             attempted += np.count_nonzero(selection)
             both += np.count_nonzero(selection & first & second)
             first_only += np.count_nonzero(selection & first & ~second)
-        singles, pairs, triples = replay(rows, margin)
+        (singles, pairs, triples), measured_elapsed = replay(rows, margin, timing)
         fixed_elapsed = singles * DIRECT_MS + pairs * PAIR_MS
         routes[str(margin)] = {
             "eligible_positions": int(attempted),
@@ -92,17 +100,27 @@ def summarize(rows):
             "tokens_per_round": positions / (singles + pairs + triples),
             "break_even_triple_ms": (pair_elapsed - fixed_elapsed) / triples if triples else None,
         }
-    return {"first_hits": int(first_hits), "positions": positions, "routes": routes}
+        if timing is not None:
+            routes[str(margin)]["estimated_tok_s"] = 1000 * positions / measured_elapsed
+    report = {"first_hits": int(first_hits), "positions": positions, "routes": routes}
+    if timing is not None:
+        report["pair_only_estimated_tok_s"] = 1000 * positions / measured_pair_elapsed
+    return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("recording", type=Path)
     parser.add_argument("checkpoints", type=Path, nargs="+")
+    parser.add_argument("--measured-cohort", choices=("code", "chat"))
     args = parser.parse_args()
+    timing = None
+    if args.measured_cohort:
+        receipt = Path(__file__).with_name("oracle-verifier-width-runs.json")
+        timing = json.loads(receipt.read_text())["baseline"][args.measured_cohort]
     result = {}
     for checkpoint in args.checkpoints:
-        result[checkpoint.name] = summarize(list(predictions(checkpoint, args.recording)))
+        result[checkpoint.name] = summarize(list(predictions(checkpoint, args.recording)), timing)
     print(json.dumps(result, indent=2))
 
 

@@ -1,0 +1,1088 @@
+{
+  "training": {
+    "control": {
+      "seed": 0,
+      "steps": 600,
+      "batch_size": 128,
+      "learning_rate": 0.0003,
+      "conditional_width": 0,
+      "in_shortlist_samples": 19473,
+      "reachable_samples": 17077,
+      "first_batch_loss": 1.6165575981140137,
+      "mean_last_50_loss": 1.6617897295951842,
+      "sha256": "3acb7fb2f07bab7355692035ca4462773969d3e35d5e30f38397175de9e01a9b"
+    },
+    "conditional32": {
+      "seed": 0,
+      "steps": 600,
+      "batch_size": 128,
+      "learning_rate": 0.0003,
+      "conditional_width": 32,
+      "in_shortlist_samples": 19473,
+      "reachable_samples": 17077,
+      "first_batch_loss": 1.6165575981140137,
+      "mean_last_50_loss": 1.229121708869934,
+      "sha256": "2721dd4d585c8577de1ff9bcc1947e11fe1757bb417bc9085e5ed22a6e397f85"
+    },
+    "conditional64": {
+      "seed": 0,
+      "steps": 600,
+      "batch_size": 128,
+      "learning_rate": 0.0003,
+      "conditional_width": 64,
+      "in_shortlist_samples": 19473,
+      "reachable_samples": 17077,
+      "first_batch_loss": 1.6165575981140137,
+      "mean_last_50_loss": 1.0503952407836914,
+      "sha256": "5115b5d8fe5d23c6a0bb287b14c65b81b59aa5640a3318484b0ac5da8df9c60c"
+    },
+    "conditional64-long": {
+      "seed": 0,
+      "steps": 2000,
+      "batch_size": 128,
+      "learning_rate": 0.0003,
+      "conditional_width": 64,
+      "in_shortlist_samples": 19473,
+      "reachable_samples": 17077,
+      "first_batch_loss": 1.6165575981140137,
+      "mean_last_50_loss": 0.7145601695775986,
+      "sha256": "7b79fdac88340f6efaab4608c3b38988f30027489aa212a7075265c9ec3cbad0"
+    },
+    "repeat32": {
+      "seed": 0,
+      "steps": 600,
+      "batch_size": 128,
+      "learning_rate": 0.0003,
+      "conditional_width": 32,
+      "in_shortlist_samples": 19473,
+      "reachable_samples": 17077,
+      "first_batch_loss": 1.6165575981140137,
+      "mean_last_50_loss": 1.2291217064857483,
+      "sha256": "8120d9f691670650fb3c35cf930ddbbe616a048bf1bedd2543e6c03af3a7bcc9"
+    }
+  },
+  "code": {
+    "mlx-pair-finetune-5e-5-0": {
+      "first_hits": 1194,
+      "positions": 3570,
+      "routes": {
+        "0.0": {
+          "eligible_positions": 1949,
+          "two_hits": 297,
+          "first_only": 699,
+          "replay_rounds": [
+            1306,
+            8,
+            1409
+          ],
+          "tokens_per_round": 1.3110539845758356,
+          "break_even_triple_ms": 41.11568488289567,
+          "estimated_tok_s": 31.342132833686797
+        },
+        "0.5": {
+          "eligible_positions": 1241,
+          "two_hits": 254,
+          "first_only": 428,
+          "replay_rounds": [
+            1314,
+            544,
+            889
+          ],
+          "tokens_per_round": 1.2995995631598107,
+          "break_even_triple_ms": 41.97525309336333,
+          "estimated_tok_s": 33.37458284114975
+        },
+        "1.0": {
+          "eligible_positions": 828,
+          "two_hits": 225,
+          "first_only": 275,
+          "replay_rounds": [
+            1316,
+            863,
+            578
+          ],
+          "tokens_per_round": 1.2948857453754081,
+          "break_even_triple_ms": 43.48096885813149,
+          "estimated_tok_s": 34.767878916699026
+        },
+        "1.5": {
+          "eligible_positions": 538,
+          "two_hits": 203,
+          "first_only": 158,
+          "replay_rounds": [
+            1321,
+            1080,
+            363
+          ],
+          "tokens_per_round": 1.2916063675832128,
+          "break_even_triple_ms": 46.09090909090909,
+          "estimated_tok_s": 35.80972806854811
+        },
+        "2.0": {
+          "eligible_positions": 395,
+          "two_hits": 169,
+          "first_only": 104,
+          "replay_rounds": [
+            1333,
+            1203,
+            251
+          ],
+          "tokens_per_round": 1.2809472551130248,
+          "break_even_triple_ms": 46.55378486055777,
+          "estimated_tok_s": 36.13898675552185
+        },
+        "3.0": {
+          "eligible_positions": 224,
+          "two_hits": 134,
+          "first_only": 38,
+          "replay_rounds": [
+            1340,
+            1335,
+            128
+          ],
+          "tokens_per_round": 1.273635390652872,
+          "break_even_triple_ms": 50.40625,
+          "estimated_tok_s": 36.6182040981737
+        }
+      },
+      "pair_only_estimated_tok_s": 36.7480055657012
+    },
+    "control": {
+      "first_hits": 1194,
+      "positions": 3570,
+      "routes": {
+        "0.0": {
+          "eligible_positions": 1949,
+          "two_hits": 291,
+          "first_only": 705,
+          "replay_rounds": [
+            1307,
+            8,
+            1413
+          ],
+          "tokens_per_round": 1.3086510263929618,
+          "break_even_triple_ms": 40.97735314932767,
+          "estimated_tok_s": 31.27720545853449
+        },
+        "0.5": {
+          "eligible_positions": 1237,
+          "two_hits": 265,
+          "first_only": 432,
+          "replay_rounds": [
+            1312,
+            553,
+            876
+          ],
+          "tokens_per_round": 1.3024443633710325,
+          "break_even_triple_ms": 42.278538812785385,
+          "estimated_tok_s": 33.499303114865135
+        },
+        "1.0": {
+          "eligible_positions": 803,
+          "two_hits": 226,
+          "first_only": 263,
+          "replay_rounds": [
+            1319,
+            891,
+            547
+          ],
+          "tokens_per_round": 1.2948857453754081,
+          "break_even_triple_ms": 43.82998171846435,
+          "estimated_tok_s": 34.93252958279753
+        },
+        "1.5": {
+          "eligible_positions": 544,
+          "two_hits": 204,
+          "first_only": 159,
+          "replay_rounds": [
+            1325,
+            1090,
+            354
+          ],
+          "tokens_per_round": 1.2892741061755146,
+          "break_even_triple_ms": 45.83898305084746,
+          "estimated_tok_s": 35.80125589733425
+        },
+        "2.0": {
+          "eligible_positions": 386,
+          "two_hits": 180,
+          "first_only": 93,
+          "replay_rounds": [
+            1327,
+            1209,
+            242
+          ],
+          "tokens_per_round": 1.285097192224622,
+          "break_even_triple_ms": 48.111570247933884,
+          "estimated_tok_s": 36.29629154353208
+        },
+        "3.0": {
+          "eligible_positions": 209,
+          "two_hits": 128,
+          "first_only": 35,
+          "replay_rounds": [
+            1340,
+            1342,
+            120
+          ],
+          "tokens_per_round": 1.2740899357601714,
+          "break_even_triple_ms": 51.55,
+          "estimated_tok_s": 36.67721424173709
+        }
+      },
+      "pair_only_estimated_tok_s": 36.7480055657012
+    },
+    "conditional32": {
+      "first_hits": 1194,
+      "positions": 3570,
+      "routes": {
+        "0.0": {
+          "eligible_positions": 1949,
+          "two_hits": 299,
+          "first_only": 697,
+          "replay_rounds": [
+            1300,
+            8,
+            1413
+          ],
+          "tokens_per_round": 1.3120176405733186,
+          "break_even_triple_ms": 41.1309271054494,
+          "estimated_tok_s": 31.33607317647336
+        },
+        "0.5": {
+          "eligible_positions": 1316,
+          "two_hits": 268,
+          "first_only": 450,
+          "replay_rounds": [
+            1304,
+            474,
+            957
+          ],
+          "tokens_per_round": 1.3053016453382085,
+          "break_even_triple_ms": 42.09613375130616,
+          "estimated_tok_s": 33.179020419765955
+        },
+        "1.0": {
+          "eligible_positions": 834,
+          "two_hits": 241,
+          "first_only": 259,
+          "replay_rounds": [
+            1316,
+            844,
+            590
+          ],
+          "tokens_per_round": 1.298181818181818,
+          "break_even_triple_ms": 43.820338983050846,
+          "estimated_tok_s": 34.796356593478286
+        },
+        "1.5": {
+          "eligible_positions": 585,
+          "two_hits": 213,
+          "first_only": 165,
+          "replay_rounds": [
+            1322,
+            1046,
+            394
+          ],
+          "tokens_per_round": 1.2925416364952933,
+          "break_even_triple_ms": 45.66497461928934,
+          "estimated_tok_s": 35.67436219947346
+        },
+        "2.0": {
+          "eligible_positions": 417,
+          "two_hits": 183,
+          "first_only": 104,
+          "replay_rounds": [
+            1333,
+            1176,
+            271
+          ],
+          "tokens_per_round": 1.2841726618705036,
+          "break_even_triple_ms": 46.904059040590404,
+          "estimated_tok_s": 36.12362214262924
+        },
+        "3.0": {
+          "eligible_positions": 235,
+          "two_hits": 143,
+          "first_only": 39,
+          "replay_rounds": [
+            1338,
+            1322,
+            137
+          ],
+          "tokens_per_round": 1.276367536646407,
+          "break_even_triple_ms": 51.153284671532845,
+          "estimated_tok_s": 36.64586495574099
+        }
+      },
+      "pair_only_estimated_tok_s": 36.7480055657012
+    },
+    "conditional64": {
+      "first_hits": 1194,
+      "positions": 3570,
+      "routes": {
+        "0.0": {
+          "eligible_positions": 1949,
+          "two_hits": 291,
+          "first_only": 705,
+          "replay_rounds": [
+            1310,
+            8,
+            1407
+          ],
+          "tokens_per_round": 1.310091743119266,
+          "break_even_triple_ms": 41.08599857853589,
+          "estimated_tok_s": 31.33613945967344
+        },
+        "0.5": {
+          "eligible_positions": 1334,
+          "two_hits": 271,
+          "first_only": 457,
+          "replay_rounds": [
+            1319,
+            484,
+            937
+          ],
+          "tokens_per_round": 1.302919708029197,
+          "break_even_triple_ms": 42.092849519743865,
+          "estimated_tok_s": 33.241593843064635
+        },
+        "1.0": {
+          "eligible_positions": 916,
+          "two_hits": 243,
+          "first_only": 285,
+          "replay_rounds": [
+            1329,
+            783,
+            645
+          ],
+          "tokens_per_round": 1.2948857453754081,
+          "break_even_triple_ms": 43.052713178294574,
+          "estimated_tok_s": 34.46645057792559
+        },
+        "1.5": {
+          "eligible_positions": 661,
+          "two_hits": 220,
+          "first_only": 186,
+          "replay_rounds": [
+            1330,
+            985,
+            453
+          ],
+          "tokens_per_round": 1.2897398843930636,
+          "break_even_triple_ms": 44.28697571743929,
+          "estimated_tok_s": 35.30804276428319
+        },
+        "2.0": {
+          "eligible_positions": 465,
+          "two_hits": 193,
+          "first_only": 125,
+          "replay_rounds": [
+            1330,
+            1141,
+            307
+          ],
+          "tokens_per_round": 1.285097192224622,
+          "break_even_triple_ms": 46.039087947882734,
+          "estimated_tok_s": 35.94817809116501
+        },
+        "3.0": {
+          "eligible_positions": 254,
+          "two_hits": 150,
+          "first_only": 47,
+          "replay_rounds": [
+            1337,
+            1304,
+            154
+          ],
+          "tokens_per_round": 1.2772808586762074,
+          "break_even_triple_ms": 50.14935064935065,
+          "estimated_tok_s": 36.57492105884778
+        }
+      },
+      "pair_only_estimated_tok_s": 36.7480055657012
+    },
+    "conditional64-long": {
+      "first_hits": 1194,
+      "positions": 3570,
+      "routes": {
+        "0.0": {
+          "eligible_positions": 1949,
+          "two_hits": 297,
+          "first_only": 699,
+          "replay_rounds": [
+            1310,
+            8,
+            1406
+          ],
+          "tokens_per_round": 1.3105726872246697,
+          "break_even_triple_ms": 41.11522048364154,
+          "estimated_tok_s": 31.351952765308756
+        },
+        "0.5": {
+          "eligible_positions": 1374,
+          "two_hits": 268,
+          "first_only": 469,
+          "replay_rounds": [
+            1319,
+            439,
+            982
+          ],
+          "tokens_per_round": 1.302919708029197,
+          "break_even_triple_ms": 41.90529531568228,
+          "estimated_tok_s": 33.039229561931805
+        },
+        "1.0": {
+          "eligible_positions": 985,
+          "two_hits": 243,
+          "first_only": 325,
+          "replay_rounds": [
+            1324,
+            741,
+            691
+          ],
+          "tokens_per_round": 1.295355587808418,
+          "break_even_triple_ms": 42.72069464544139,
+          "estimated_tok_s": 34.23852074592872
+        },
+        "1.5": {
+          "eligible_positions": 697,
+          "two_hits": 217,
+          "first_only": 214,
+          "replay_rounds": [
+            1329,
+            954,
+            483
+          ],
+          "tokens_per_round": 1.2906724511930585,
+          "break_even_triple_ms": 44.03933747412008,
+          "estimated_tok_s": 35.1728067974896
+        },
+        "2.0": {
+          "eligible_positions": 506,
+          "two_hits": 187,
+          "first_only": 136,
+          "replay_rounds": [
+            1336,
+            1115,
+            333
+          ],
+          "tokens_per_round": 1.2823275862068966,
+          "break_even_triple_ms": 44.852852852852855,
+          "estimated_tok_s": 35.746326269964655
+        },
+        "3.0": {
+          "eligible_positions": 275,
+          "two_hits": 150,
+          "first_only": 50,
+          "replay_rounds": [
+            1343,
+            1283,
+            171
+          ],
+          "tokens_per_round": 1.276367536646407,
+          "break_even_triple_ms": 48.74269005847953,
+          "estimated_tok_s": 36.469679002135244
+        }
+      },
+      "pair_only_estimated_tok_s": 36.7480055657012
+    },
+    "repeat32": {
+      "first_hits": 1194,
+      "positions": 3570,
+      "routes": {
+        "0.0": {
+          "eligible_positions": 1949,
+          "two_hits": 299,
+          "first_only": 697,
+          "replay_rounds": [
+            1300,
+            8,
+            1413
+          ],
+          "tokens_per_round": 1.3120176405733186,
+          "break_even_triple_ms": 41.1309271054494,
+          "estimated_tok_s": 31.33607317647336
+        },
+        "0.5": {
+          "eligible_positions": 1316,
+          "two_hits": 268,
+          "first_only": 450,
+          "replay_rounds": [
+            1304,
+            474,
+            957
+          ],
+          "tokens_per_round": 1.3053016453382085,
+          "break_even_triple_ms": 42.09613375130616,
+          "estimated_tok_s": 33.179020419765955
+        },
+        "1.0": {
+          "eligible_positions": 834,
+          "two_hits": 241,
+          "first_only": 259,
+          "replay_rounds": [
+            1316,
+            844,
+            590
+          ],
+          "tokens_per_round": 1.298181818181818,
+          "break_even_triple_ms": 43.820338983050846,
+          "estimated_tok_s": 34.796356593478286
+        },
+        "1.5": {
+          "eligible_positions": 585,
+          "two_hits": 213,
+          "first_only": 165,
+          "replay_rounds": [
+            1322,
+            1046,
+            394
+          ],
+          "tokens_per_round": 1.2925416364952933,
+          "break_even_triple_ms": 45.66497461928934,
+          "estimated_tok_s": 35.67436219947346
+        },
+        "2.0": {
+          "eligible_positions": 417,
+          "two_hits": 183,
+          "first_only": 104,
+          "replay_rounds": [
+            1333,
+            1176,
+            271
+          ],
+          "tokens_per_round": 1.2841726618705036,
+          "break_even_triple_ms": 46.904059040590404,
+          "estimated_tok_s": 36.12362214262924
+        },
+        "3.0": {
+          "eligible_positions": 235,
+          "two_hits": 143,
+          "first_only": 39,
+          "replay_rounds": [
+            1338,
+            1322,
+            137
+          ],
+          "tokens_per_round": 1.276367536646407,
+          "break_even_triple_ms": 51.153284671532845,
+          "estimated_tok_s": 36.64586495574099
+        }
+      },
+      "pair_only_estimated_tok_s": 36.7480055657012
+    }
+  },
+  "chat": {
+    "mlx-pair-finetune-5e-5-0": {
+      "first_hits": 178,
+      "positions": 762,
+      "routes": {
+        "0.0": {
+          "eligible_positions": 371,
+          "two_hits": 34,
+          "first_only": 101,
+          "replay_rounds": [
+            338,
+            4,
+            301
+          ],
+          "tokens_per_round": 1.1850699844479005,
+          "break_even_triple_ms": 39.91362126245847,
+          "estimated_tok_s": 28.859193786587067
+        },
+        "0.5": {
+          "eligible_positions": 227,
+          "two_hits": 28,
+          "first_only": 65,
+          "replay_rounds": [
+            341,
+            128,
+            178
+          ],
+          "tokens_per_round": 1.17774343122102,
+          "break_even_triple_ms": 40.5,
+          "estimated_tok_s": 30.82710592413766
+        },
+        "1.0": {
+          "eligible_positions": 142,
+          "two_hits": 25,
+          "first_only": 37,
+          "replay_rounds": [
+            343,
+            202,
+            104
+          ],
+          "tokens_per_round": 1.1741140215716488,
+          "break_even_triple_ms": 41.68269230769231,
+          "estimated_tok_s": 32.17164163314143
+        },
+        "1.5": {
+          "eligible_positions": 93,
+          "two_hits": 20,
+          "first_only": 25,
+          "replay_rounds": [
+            346,
+            244,
+            62
+          ],
+          "tokens_per_round": 1.1687116564417177,
+          "break_even_triple_ms": 42.67741935483871,
+          "estimated_tok_s": 32.898055092997176
+        },
+        "2.0": {
+          "eligible_positions": 55,
+          "two_hits": 16,
+          "first_only": 9,
+          "replay_rounds": [
+            347,
+            270,
+            36
+          ],
+          "tokens_per_round": 1.1669218989280246,
+          "break_even_triple_ms": 45.19444444444444,
+          "estimated_tok_s": 33.41730747267754
+        },
+        "3.0": {
+          "eligible_positions": 22,
+          "two_hits": 9,
+          "first_only": 1,
+          "replay_rounds": [
+            347,
+            294,
+            15
+          ],
+          "tokens_per_round": 1.1615853658536586,
+          "break_even_triple_ms": 47.666666666666664,
+          "estimated_tok_s": 33.70359241135006
+        }
+      },
+      "pair_only_estimated_tok_s": 33.81331542754296
+    },
+    "control": {
+      "first_hits": 178,
+      "positions": 762,
+      "routes": {
+        "0.0": {
+          "eligible_positions": 371,
+          "two_hits": 38,
+          "first_only": 97,
+          "replay_rounds": [
+            335,
+            4,
+            301
+          ],
+          "tokens_per_round": 1.190625,
+          "break_even_triple_ms": 40.222591362126245,
+          "estimated_tok_s": 28.965349753555227
+        },
+        "0.5": {
+          "eligible_positions": 228,
+          "two_hits": 31,
+          "first_only": 62,
+          "replay_rounds": [
+            340,
+            132,
+            173
+          ],
+          "tokens_per_round": 1.1813953488372093,
+          "break_even_triple_ms": 40.971098265895954,
+          "estimated_tok_s": 31.01095645609122
+        },
+        "1.0": {
+          "eligible_positions": 145,
+          "two_hits": 28,
+          "first_only": 44,
+          "replay_rounds": [
+            343,
+            203,
+            102
+          ],
+          "tokens_per_round": 1.1759259259259258,
+          "break_even_triple_ms": 42.127450980392155,
+          "estimated_tok_s": 32.2587127879561
+        },
+        "1.5": {
+          "eligible_positions": 89,
+          "two_hits": 19,
+          "first_only": 26,
+          "replay_rounds": [
+            347,
+            245,
+            61
+          ],
+          "tokens_per_round": 1.1669218989280246,
+          "break_even_triple_ms": 42.24590163934426,
+          "estimated_tok_s": 32.87678210628868
+        },
+        "2.0": {
+          "eligible_positions": 57,
+          "two_hits": 15,
+          "first_only": 11,
+          "replay_rounds": [
+            347,
+            266,
+            40
+          ],
+          "tokens_per_round": 1.1669218989280246,
+          "break_even_triple_ms": 44.475,
+          "estimated_tok_s": 33.32557819002217
+        },
+        "3.0": {
+          "eligible_positions": 21,
+          "two_hits": 8,
+          "first_only": 2,
+          "replay_rounds": [
+            347,
+            293,
+            16
+          ],
+          "tokens_per_round": 1.1615853658536586,
+          "break_even_triple_ms": 47.0625,
+          "estimated_tok_s": 33.68021750176066
+        }
+      },
+      "pair_only_estimated_tok_s": 33.81331542754296
+    },
+    "conditional32": {
+      "first_hits": 178,
+      "positions": 762,
+      "routes": {
+        "0.0": {
+          "eligible_positions": 371,
+          "two_hits": 36,
+          "first_only": 99,
+          "replay_rounds": [
+            339,
+            4,
+            300
+          ],
+          "tokens_per_round": 1.1850699844479005,
+          "break_even_triple_ms": 39.943333333333335,
+          "estimated_tok_s": 28.881599712040597
+        },
+        "0.5": {
+          "eligible_positions": 232,
+          "two_hits": 32,
+          "first_only": 64,
+          "replay_rounds": [
+            341,
+            120,
+            184
+          ],
+          "tokens_per_round": 1.1813953488372093,
+          "break_even_triple_ms": 40.83152173913044,
+          "estimated_tok_s": 30.806665011549835
+        },
+        "1.0": {
+          "eligible_positions": 149,
+          "two_hits": 24,
+          "first_only": 36,
+          "replay_rounds": [
+            345,
+            193,
+            113
+          ],
+          "tokens_per_round": 1.1705069124423964,
+          "break_even_triple_ms": 40.84070796460177,
+          "estimated_tok_s": 31.902237183819576
+        },
+        "1.5": {
+          "eligible_positions": 101,
+          "two_hits": 23,
+          "first_only": 22,
+          "replay_rounds": [
+            345,
+            237,
+            69
+          ],
+          "tokens_per_round": 1.1705069124423964,
+          "break_even_triple_ms": 42.65217391304348,
+          "estimated_tok_s": 32.80024345994934
+        },
+        "2.0": {
+          "eligible_positions": 58,
+          "two_hits": 18,
+          "first_only": 11,
+          "replay_rounds": [
+            345,
+            269,
+            38
+          ],
+          "tokens_per_round": 1.1687116564417177,
+          "break_even_triple_ms": 45.44736842105263,
+          "estimated_tok_s": 33.4003525442205
+        },
+        "3.0": {
+          "eligible_positions": 28,
+          "two_hits": 12,
+          "first_only": 2,
+          "replay_rounds": [
+            345,
+            286,
+            21
+          ],
+          "tokens_per_round": 1.1687116564417177,
+          "break_even_triple_ms": 51.476190476190474,
+          "estimated_tok_s": 33.77546621639983
+        }
+      },
+      "pair_only_estimated_tok_s": 33.81331542754296
+    },
+    "conditional64": {
+      "first_hits": 178,
+      "positions": 762,
+      "routes": {
+        "0.0": {
+          "eligible_positions": 371,
+          "two_hits": 32,
+          "first_only": 103,
+          "replay_rounds": [
+            344,
+            4,
+            299
+          ],
+          "tokens_per_round": 1.17774343122102,
+          "break_even_triple_ms": 39.558528428093645,
+          "estimated_tok_s": 28.774618770978535
+        },
+        "0.5": {
+          "eligible_positions": 240,
+          "two_hits": 29,
+          "first_only": 61,
+          "replay_rounds": [
+            343,
+            117,
+            187
+          ],
+          "tokens_per_round": 1.17774343122102,
+          "break_even_triple_ms": 40.45454545454545,
+          "estimated_tok_s": 30.68783174167294
+        },
+        "1.0": {
+          "eligible_positions": 151,
+          "two_hits": 23,
+          "first_only": 40,
+          "replay_rounds": [
+            345,
+            192,
+            113
+          ],
+          "tokens_per_round": 1.1723076923076923,
+          "break_even_triple_ms": 41.176991150442475,
+          "estimated_tok_s": 31.960429748392027
+        },
+        "1.5": {
+          "eligible_positions": 107,
+          "two_hits": 21,
+          "first_only": 22,
+          "replay_rounds": [
+            345,
+            220,
+            85
+          ],
+          "tokens_per_round": 1.1723076923076923,
+          "break_even_triple_ms": 42.22352941176471,
+          "estimated_tok_s": 32.53002375081931
+        },
+        "2.0": {
+          "eligible_positions": 73,
+          "two_hits": 20,
+          "first_only": 16,
+          "replay_rounds": [
+            344,
+            250,
+            56
+          ],
+          "tokens_per_round": 1.1723076923076923,
+          "break_even_triple_ms": 44.285714285714285,
+          "estimated_tok_s": 33.11970503348384
+        },
+        "3.0": {
+          "eligible_positions": 34,
+          "two_hits": 14,
+          "first_only": 4,
+          "replay_rounds": [
+            346,
+            283,
+            24
+          ],
+          "tokens_per_round": 1.1669218989280246,
+          "break_even_triple_ms": 48.5,
+          "estimated_tok_s": 33.66073373894777
+        }
+      },
+      "pair_only_estimated_tok_s": 33.81331542754296
+    },
+    "conditional64-long": {
+      "first_hits": 178,
+      "positions": 762,
+      "routes": {
+        "0.0": {
+          "eligible_positions": 371,
+          "two_hits": 33,
+          "first_only": 102,
+          "replay_rounds": [
+            340,
+            4,
+            299
+          ],
+          "tokens_per_round": 1.1850699844479005,
+          "break_even_triple_ms": 39.97324414715719,
+          "estimated_tok_s": 28.89831289618024
+        },
+        "0.5": {
+          "eligible_positions": 241,
+          "two_hits": 31,
+          "first_only": 65,
+          "replay_rounds": [
+            340,
+            118,
+            186
+          ],
+          "tokens_per_round": 1.1832298136645962,
+          "break_even_triple_ms": 40.96774193548387,
+          "estimated_tok_s": 30.80230966575701
+        },
+        "1.0": {
+          "eligible_positions": 177,
+          "two_hits": 28,
+          "first_only": 51,
+          "replay_rounds": [
+            341,
+            169,
+            136
+          ],
+          "tokens_per_round": 1.1795665634674923,
+          "break_even_triple_ms": 41.5514705882353,
+          "estimated_tok_s": 31.658517623231802
+        },
+        "1.5": {
+          "eligible_positions": 120,
+          "two_hits": 24,
+          "first_only": 33,
+          "replay_rounds": [
+            343,
+            217,
+            88
+          ],
+          "tokens_per_round": 1.1759259259259258,
+          "break_even_triple_ms": 42.78409090909091,
+          "estimated_tok_s": 32.54361497511152
+        },
+        "2.0": {
+          "eligible_positions": 78,
+          "two_hits": 22,
+          "first_only": 18,
+          "replay_rounds": [
+            343,
+            249,
+            57
+          ],
+          "tokens_per_round": 1.1741140215716488,
+          "break_even_triple_ms": 44.719298245614034,
+          "estimated_tok_s": 33.14181571504212
+        },
+        "3.0": {
+          "eligible_positions": 53,
+          "two_hits": 18,
+          "first_only": 8,
+          "replay_rounds": [
+            344,
+            264,
+            43
+          ],
+          "tokens_per_round": 1.1705069124423964,
+          "break_even_triple_ms": 45.30232558139535,
+          "estimated_tok_s": 33.345794361163605
+        }
+      },
+      "pair_only_estimated_tok_s": 33.81331542754296
+    },
+    "repeat32": {
+      "first_hits": 178,
+      "positions": 762,
+      "routes": {
+        "0.0": {
+          "eligible_positions": 371,
+          "two_hits": 36,
+          "first_only": 99,
+          "replay_rounds": [
+            339,
+            4,
+            300
+          ],
+          "tokens_per_round": 1.1850699844479005,
+          "break_even_triple_ms": 39.943333333333335,
+          "estimated_tok_s": 28.881599712040597
+        },
+        "0.5": {
+          "eligible_positions": 232,
+          "two_hits": 32,
+          "first_only": 64,
+          "replay_rounds": [
+            341,
+            120,
+            184
+          ],
+          "tokens_per_round": 1.1813953488372093,
+          "break_even_triple_ms": 40.83152173913044,
+          "estimated_tok_s": 30.806665011549835
+        },
+        "1.0": {
+          "eligible_positions": 149,
+          "two_hits": 24,
+          "first_only": 36,
+          "replay_rounds": [
+            345,
+            193,
+            113
+          ],
+          "tokens_per_round": 1.1705069124423964,
+          "break_even_triple_ms": 40.84070796460177,
+          "estimated_tok_s": 31.902237183819576
+        },
+        "1.5": {
+          "eligible_positions": 101,
+          "two_hits": 23,
+          "first_only": 22,
+          "replay_rounds": [
+            345,
+            237,
+            69
+          ],
+          "tokens_per_round": 1.1705069124423964,
+          "break_even_triple_ms": 42.65217391304348,
+          "estimated_tok_s": 32.80024345994934
+        },
+        "2.0": {
+          "eligible_positions": 58,
+          "two_hits": 18,
+          "first_only": 11,
+          "replay_rounds": [
+            345,
+            269,
+            38
+          ],
+          "tokens_per_round": 1.1687116564417177,
+          "break_even_triple_ms": 45.44736842105263,
+          "estimated_tok_s": 33.4003525442205
+        },
+        "3.0": {
+          "eligible_positions": 28,
+          "two_hits": 12,
+          "first_only": 2,
+          "replay_rounds": [
+            345,
+            286,
+            21
+          ],
+          "tokens_per_round": 1.1687116564417177,
+          "break_even_triple_ms": 51.476190476190474,
+          "estimated_tok_s": 33.77546621639983
+        }
+      },
+      "pair_only_estimated_tok_s": 33.81331542754296
+    }
+  }
+}
