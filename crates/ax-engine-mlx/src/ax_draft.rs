@@ -27,6 +27,8 @@ pub use crate::model::shared::AxDraftMxfp4Projection;
 #[cfg(target_os = "macos")]
 mod cpu_proposal;
 
+pub(crate) mod suffix;
+
 const TOP_K: i32 = 8;
 pub const AX_DRAFT_MAX_NGRAM_DEPTH: usize = 4;
 
@@ -193,6 +195,7 @@ pub struct AxDraft {
     class_ids: HashMap<u32, u32>,
     verify_margin: Option<f32>,
     recheck_pair_tail: bool,
+    pub(crate) suffix_table: Option<suffix::SuffixTable>,
     selective_pair_config: Option<(u64, ModelConfig, AxDraftMxfp4Projection)>,
     vocabulary: MlxArray,
     context: MlxArray,
@@ -213,6 +216,7 @@ struct CausalVerifyOptions<'a> {
     minimum_margin: Option<f32>,
     started: Option<Instant>,
     timing: Option<&'a mut AxDraftTiming>,
+    relaxed_suffix: bool,
 }
 
 struct DepthAdapter {
@@ -533,6 +537,7 @@ impl AxDraft {
             class_ids,
             verify_margin: None,
             recheck_pair_tail: false,
+            suffix_table: None,
             selective_pair_config: None,
         };
         try_eval(&[
@@ -839,6 +844,7 @@ impl AxDraft {
                         minimum_margin: self.verify_margin,
                         started,
                         timing,
+                        relaxed_suffix: false,
                     },
                 );
             }
@@ -873,6 +879,7 @@ impl AxDraft {
                 minimum_margin: self.verify_margin,
                 started,
                 timing,
+                relaxed_suffix: false,
             },
         )
     }
@@ -961,6 +968,31 @@ impl AxDraft {
                 minimum_margin,
                 started,
                 timing,
+                relaxed_suffix: false,
+            },
+        )
+    }
+
+    pub(crate) fn verify_relaxed_suffix(
+        &self,
+        target: (&ModelConfig, &ModelWeights),
+        cache: &mut MlxKVCache,
+        anchor: u32,
+        proposals: &[u32],
+    ) -> Result<AxDraftRound, String> {
+        if !(2..=suffix::MAX_SUFFIX_DEPTH).contains(&proposals.len()) {
+            return Err("AX Draft received an unsupported suffix width".into());
+        }
+        self.verify_causal_block(
+            target,
+            cache,
+            anchor,
+            &ids(proposals),
+            CausalVerifyOptions {
+                minimum_margin: self.verify_margin,
+                started: None,
+                timing: None,
+                relaxed_suffix: true,
             },
         )
     }
@@ -975,6 +1007,7 @@ impl AxDraft {
             minimum_margin,
             started,
             timing,
+            relaxed_suffix,
         }: CausalVerifyOptions<'_>,
     ) -> Result<AxDraftRound, String> {
         let (cfg, weights) = target;
@@ -990,6 +1023,8 @@ impl AxDraft {
         let offset = cache.seq_len();
         let mut verified = cache.clone();
         verified.begin_linear_prefix_capture(1);
+        let suffix_scope =
+            relaxed_suffix.then(|| crate::fastpath::scoped_qwen_linear_mtp_exact(false));
         let relaxed = !crate::fastpath::qwen_linear_mtp_exact_enabled();
         let verify_guard = crate::fastpath::scoped_qwen_linear_mtp_target_verify(relaxed);
         let qmm_guard = crate::model::shared::verify_qmm::QwenMtpVerifyQmmGuard::arm(relaxed);
@@ -1005,7 +1040,9 @@ impl AxDraft {
                     true,
                 )
             };
-            if let Some((identity, variant, profile)) = &self.selective_pair_config {
+            if relaxed_suffix {
+                Ok(forward(cfg))
+            } else if let Some((identity, variant, profile)) = &self.selective_pair_config {
                 if *identity != cfg.compile_cache_identity || relaxed {
                     return Err(
                         "selective MXFP4 requires its configured target and exact profile".into(),
@@ -1065,6 +1102,7 @@ impl AxDraft {
                 drop(verified);
                 drop(qmm_guard);
                 drop(verify_guard);
+                drop(suffix_scope);
                 let direct_start = timing.as_ref().map(|_| Instant::now());
                 let mut round = self.singleton(target, cache, anchor, true)?;
                 round.rows = rows + 1;

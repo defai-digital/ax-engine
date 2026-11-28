@@ -42,6 +42,7 @@ parser.add_argument(
     "--ax-draft-cpu-proposal", action="store_true",
     help="use the experimental Accelerate scorer for the v3 AX Draft lane",
 )
+parser.add_argument("--ax-draft-suffix-table", type=Path, help="load frozen AX Draft suffix counts")
 args = parser.parse_args()
 lane = args.lane
 if args.direct_default_memory_prefix_budget and lane != "direct":
@@ -52,6 +53,8 @@ if args.ax_draft_tail_recheck and lane != "ax-draft":
     parser.error("--ax-draft-tail-recheck requires the ax-draft lane")
 if args.ax_draft_cpu_proposal and lane != "ax-draft":
     parser.error("--ax-draft-cpu-proposal requires the ax-draft lane")
+if args.ax_draft_suffix_table is not None and lane != "ax-draft":
+    parser.error("--ax-draft-suffix-table requires the ax-draft lane")
 if args.ax_draft_pipeline is not None:
     if lane != "ax-draft":
         parser.error("--ax-draft-pipeline requires the ax-draft lane")
@@ -111,6 +114,9 @@ if lane == "ax-draft":
     if args.ax_draft_cpu_proposal:
         env["AX_DRAFT_EXPERIMENT_CPU_PROPOSAL"] = "1"
         env["VECLIB_MAXIMUM_THREADS"] = "1"
+    if args.ax_draft_suffix_table is not None:
+        env["AX_DRAFT_EXPERIMENT_SUFFIX_TABLE"] = str(args.ax_draft_suffix_table.resolve())
+        env["AX_MLX_MTP_VERIFY_QMM_MXFP4"] = "1"
 elif lane == "direct":
     env.update(
         AX_NO_SPEC="1",

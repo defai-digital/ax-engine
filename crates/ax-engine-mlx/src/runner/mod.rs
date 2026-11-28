@@ -9052,7 +9052,7 @@ impl MlxRunner {
                         token_ids,
                         // The scheduler counts the anchor, which is still outside KV.
                         item.position_range.start.saturating_sub(1) as usize,
-                        final_by_max_output,
+                        max_output.saturating_sub(generated_len) as usize,
                         terminal_token_ids,
                     ) {
                         Ok(tokens) => tokens,
