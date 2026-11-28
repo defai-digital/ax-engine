@@ -46,7 +46,8 @@ def teacher_recording(recording, config):
 
 
 def training_rows(
-    recording, config, excluded, depth=1, *, outside_shortlist=False, ngram_prompts=None
+    recording, config, excluded, depth=1, *, outside_shortlist=False, ngram_prompts=None,
+    return_indices=False,
 ):
     if outside_shortlist and depth != 1:
         raise ValueError("outside-shortlist training requires one-token targets")
@@ -77,12 +78,29 @@ def training_rows(
     if not labels:
         raise ValueError("empty training split")
     labels = np.asarray(labels, dtype=np.int32)
-    return (
+    batch = (
         mx.array(states[indexes]),
         mx.array(np.asarray(anchors, dtype=np.int32)),
         mx.array(labels[:, 0] if depth == 1 else labels),
         sorted(trained),
     )
+    return (*batch, indexes) if return_indices else batch
+
+
+def shortlist_teacher_scores(recording, vocabulary, indices, labels):
+    metadata = json.loads((recording / "metadata.json").read_text())
+    path = recording / "shortlist-next.f32"
+    shape = (metadata["rows"], len(vocabulary))
+    if (
+        metadata.get("shortlist_next_vocabulary") != vocabulary
+        or path.stat().st_size != shape[0] * shape[1] * 4
+    ):
+        raise ValueError("teacher score size or ordered shortlist does not match")
+    scores = np.memmap(path, dtype="<f4", mode="r", shape=shape)[indices]
+    gold = scores[np.arange(len(indices)), np.asarray(labels)]
+    if not np.isfinite(scores).all() or np.any(gold != np.max(scores, axis=-1)):
+        raise ValueError("invalid teacher scores or mismatch with the recorded greedy labels")
+    return mx.array(scores)
 
 
 def pair_features(parameters, hidden, anchor, *, feature_blocks=1):
@@ -172,6 +190,11 @@ def main():
     parser.add_argument("--rival-weight", type=float, default=0.0)
     parser.add_argument("--rival-margin", type=float, default=1.0)
     parser.add_argument(
+        "--distillation-weight", type=float, default=0.0,
+        help="mix the existing objective with the recorded shortlist logit distribution",
+    )
+    parser.add_argument("--distillation-temperature", type=float, default=2.0)
+    parser.add_argument(
         "--tap-warm-start", action="store_true",
         help="initialize context columns for the intermediate layers in the teacher recording",
     )
@@ -196,6 +219,10 @@ def main():
         parser.error("rival weight must be in [0, 1]")
     if not np.isfinite(args.rival_margin) or args.rival_margin < 0:
         parser.error("rival margin must be finite and nonnegative")
+    if not 0.0 <= args.distillation_weight <= 1.0:
+        parser.error("distillation weight must be in [0, 1]")
+    if not np.isfinite(args.distillation_temperature) or args.distillation_temperature <= 0:
+        parser.error("distillation temperature must be positive and finite")
     if not np.isfinite(args.abstention_weight) or args.abstention_weight < 0:
         parser.error("abstention weight must be finite and nonnegative")
     config, weights = load_draft(args.checkpoint, allow_taps=True)
@@ -220,9 +247,17 @@ def main():
                 if request_id in ngram_prompts:
                     parser.error(f"duplicate n-gram training prompt ID {request_id}")
                 ngram_prompts[request_id] = tokens
-    hidden, anchors, labels, trained_ids = training_rows(
-        args.recording, config, excluded, ngram_prompts=ngram_prompts
+    training = training_rows(
+        args.recording, config, excluded, ngram_prompts=ngram_prompts,
+        return_indices=bool(args.distillation_weight),
     )
+    hidden, anchors, labels, trained_ids = training[:4]
+    teacher = mx.zeros((0, len(config["vocabulary"])))
+    temperature = args.distillation_temperature
+    if args.distillation_weight:
+        scores = shortlist_teacher_scores(args.recording, config["vocabulary"], training[4], labels)
+        teacher = mx.softmax(scores / temperature, axis=-1)
+        mx.eval(teacher)
     if args.abstention_weight:
         proposal_margin = config.get("proposal_margin", 1.0)
         if not np.isfinite(proposal_margin) or proposal_margin <= 0:
@@ -240,7 +275,7 @@ def main():
     optimizer = optim.AdamW(learning_rate=args.learning_rate, weight_decay=0.0)
     optimizer.init(parameters)
 
-    def loss(parameters, original, hidden, anchors, labels, outside_hidden, outside_anchors):
+    def loss(parameters, original, hidden, anchors, labels, soft, outside_hidden, outside_anchors):
         logits = pair_logits(parameters, hidden, anchors, feature_blocks=feature_blocks)
         # Keep the same penalty per context coefficient when adding input columns.
         penalty = sum(
@@ -255,6 +290,12 @@ def main():
             ) * objective + args.rival_weight * hardest_rival_loss(
                 logits, labels, args.rival_margin
             )
+        if args.distillation_weight:
+            soft_loss = -mx.mean(mx.sum(soft * nn.log_softmax(logits / temperature, axis=-1), axis=-1))
+            objective = (
+                (1.0 - args.distillation_weight) * objective
+                + args.distillation_weight * temperature**2 * soft_loss
+            )
         if args.abstention_weight:
             outside_logits = pair_logits(
                 parameters, outside_hidden, outside_anchors, feature_blocks=feature_blocks
@@ -266,9 +307,9 @@ def main():
 
     value_and_grad = mx.value_and_grad(loss)
 
-    def train_step(parameters, original, hidden, anchors, labels, outside_hidden, outside_anchors):
+    def train_step(parameters, original, hidden, anchors, labels, soft, outside_hidden, outside_anchors):
         objective, gradient = value_and_grad(
-            parameters, original, hidden, anchors, labels, outside_hidden, outside_anchors
+            parameters, original, hidden, anchors, labels, soft, outside_hidden, outside_anchors
         )
         gradient, _ = optim.clip_grad_norm(gradient, max_norm=1.0)
         return objective, optimizer.apply_gradients(gradient, parameters)
@@ -287,7 +328,8 @@ def main():
             )
             outside_batch = (outside_hidden[outside_rows], outside_anchors[outside_rows])
         value, parameters = compiled_step(
-            parameters, prior, hidden[rows], anchors[rows], labels[rows], *outside_batch
+            parameters, prior, hidden[rows], anchors[rows], labels[rows],
+            teacher[rows] if args.distillation_weight else teacher, *outside_batch,
         )
         mx.eval(value, parameters, optimizer.state)
         losses.append(float(value.item()))
@@ -321,6 +363,11 @@ def main():
             abstention_weight=args.abstention_weight,
             abstention_maximum_margin=proposal_margin / 2,
             abstention_samples=outside_labels.size,
+        )
+    if args.distillation_weight:
+        report.update(
+            distillation_weight=args.distillation_weight,
+            distillation_temperature=temperature,
         )
     if ngram_prompts is not None:
         report["ngram_miss_only"] = True

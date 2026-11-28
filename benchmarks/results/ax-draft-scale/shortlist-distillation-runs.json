@@ -1,0 +1,614 @@
+{
+  "host": "Apple M2 Ultra",
+  "target": "Qwen 3.8 27B AXQ MXFP4 b2c5354f",
+  "capture_probe_sha256": "b81e7984232ac68f332c69f57371d10ea071e97e4864b536083327b97e72deac",
+  "combined_capture_probe_sha256": "a49492b8767da8b628718bf86efc1196bf8c41ef7bd950787301d88ed26473b6",
+  "source_checkpoint_sha256": "15fa34fedb543fd298afb859de535867e8a3572a8853e7ff7270b8b27580f48c",
+  "training_prompts": 144,
+  "training_prompts_sha256": "f7a6c7e5da1691d2d970fbbc47ab8458f9f1db078c8d74e71a17570af50dbfe0",
+  "teacher_tokens_per_prompt": 48,
+  "in_shortlist_successors": 4921,
+  "in_shortlist_top_logit_ties": 7,
+  "earlier_capture_overlap": {
+    "shared_prompts": 48,
+    "matched_shared_prefix": 48
+  },
+  "training_arms": {
+    "hard": {
+      "seed": 0,
+      "steps": 240,
+      "batch_size": 128,
+      "learning_rate": 0.0001,
+      "rival_weight": 1.0,
+      "rival_margin": 1.0,
+      "samples": 4921,
+      "first_batch_loss": 1.6852469444274902,
+      "mean_last_50_loss": 0.14702621191740037,
+      "checkpoint_sha256": "0dbd18b626380061b25731fecaef537c5277a4e2fbadf7c3a4855737a5883517"
+    },
+    "soft-0.25-1": {
+      "seed": 0,
+      "steps": 240,
+      "batch_size": 128,
+      "learning_rate": 0.0001,
+      "rival_weight": 1.0,
+      "rival_margin": 1.0,
+      "samples": 4921,
+      "first_batch_loss": 1.849168062210083,
+      "mean_last_50_loss": 0.29498149901628495,
+      "distillation_weight": 0.25,
+      "distillation_temperature": 1.0,
+      "checkpoint_sha256": "2d45226e10e63f04009657d3803adea2b0817196cfd2ac77ae2e701e02f64ab3"
+    },
+    "soft-0.25-2": {
+      "seed": 0,
+      "steps": 240,
+      "batch_size": 128,
+      "learning_rate": 0.0001,
+      "rival_weight": 1.0,
+      "rival_margin": 1.0,
+      "samples": 4921,
+      "first_batch_loss": 4.406487941741943,
+      "mean_last_50_loss": 1.871061065196991,
+      "distillation_weight": 0.25,
+      "distillation_temperature": 2.0,
+      "checkpoint_sha256": "da189ab74c3ffb72447877d78975830ce128adf2b04fda4c020110115701b76a"
+    },
+    "soft-0.50-2": {
+      "seed": 0,
+      "steps": 240,
+      "batch_size": 128,
+      "learning_rate": 0.0001,
+      "rival_weight": 1.0,
+      "rival_margin": 1.0,
+      "samples": 4921,
+      "first_batch_loss": 7.127728462219238,
+      "mean_last_50_loss": 3.445839319229126,
+      "distillation_weight": 0.5,
+      "distillation_temperature": 2.0,
+      "checkpoint_sha256": "41f756fb1b2f2b4a7ea6d750eb1a82efb91ee8a230f2e665c6ab941f8f386601"
+    }
+  },
+  "replay": {
+    "source": {
+      "dev": {
+        "top1": 0.28627450980392155,
+        "positions": 2040,
+        "correct_above_margin": 503,
+        "outside_shortlist": 658,
+        "outside_shortlist_above_margin": 222,
+        "ngram_miss_positions": 1451,
+        "ngram_miss_above_margin": 763,
+        "ngram_miss_correct_above_margin": 381,
+        "fixed": {
+          "estimated_tps": 38.667399527703886,
+          "learned": 615,
+          "learned_accepted": 286,
+          "ngram": 352,
+          "ngram_accepted": 197,
+          "direct": 590
+        }
+      },
+      "followup": {
+        "top1": 0.3718954248366013,
+        "positions": 1530,
+        "correct_above_margin": 495,
+        "outside_shortlist": 356,
+        "outside_shortlist_above_margin": 141,
+        "ngram_miss_positions": 1150,
+        "ngram_miss_above_margin": 654,
+        "ngram_miss_correct_above_margin": 368,
+        "fixed": {
+          "estimated_tps": 39.321344262478014,
+          "learned": 497,
+          "learned_accepted": 264,
+          "ngram": 218,
+          "ngram_accepted": 120,
+          "direct": 431
+        }
+      },
+      "chat": {
+        "top1": 0.2152230971128609,
+        "positions": 762,
+        "correct_above_margin": 134,
+        "outside_shortlist": 343,
+        "outside_shortlist_above_margin": 126,
+        "ngram_miss_positions": 648,
+        "ngram_miss_above_margin": 294,
+        "ngram_miss_correct_above_margin": 105,
+        "fixed": {
+          "estimated_tps": 34.91476138244657,
+          "learned": 250,
+          "learned_accepted": 81,
+          "direct": 327,
+          "ngram": 68,
+          "ngram_accepted": 36
+        }
+      }
+    },
+    "hard": {
+      "dev": {
+        "top1": 0.2931372549019608,
+        "positions": 2040,
+        "correct_above_margin": 496,
+        "outside_shortlist": 658,
+        "outside_shortlist_above_margin": 210,
+        "ngram_miss_positions": 1451,
+        "ngram_miss_above_margin": 746,
+        "ngram_miss_correct_above_margin": 373,
+        "fixed": {
+          "estimated_tps": 38.57604847336073,
+          "learned": 595,
+          "learned_accepted": 280,
+          "direct": 618,
+          "ngram": 351,
+          "ngram_accepted": 196
+        }
+      },
+      "followup": {
+        "top1": 0.37516339869281046,
+        "positions": 1530,
+        "correct_above_margin": 505,
+        "outside_shortlist": 356,
+        "outside_shortlist_above_margin": 140,
+        "ngram_miss_positions": 1150,
+        "ngram_miss_above_margin": 665,
+        "ngram_miss_correct_above_margin": 379,
+        "fixed": {
+          "estimated_tps": 39.52056524940797,
+          "learned": 516,
+          "learned_accepted": 273,
+          "direct": 404,
+          "ngram": 217,
+          "ngram_accepted": 120
+        }
+      },
+      "chat": {
+        "top1": 0.21391076115485563,
+        "positions": 762,
+        "correct_above_margin": 126,
+        "outside_shortlist": 343,
+        "outside_shortlist_above_margin": 103,
+        "ngram_miss_positions": 648,
+        "ngram_miss_above_margin": 248,
+        "ngram_miss_correct_above_margin": 100,
+        "fixed": {
+          "estimated_tps": 35.08836162352812,
+          "learned": 212,
+          "learned_accepted": 78,
+          "direct": 368,
+          "ngram": 67,
+          "ngram_accepted": 37
+        }
+      }
+    },
+    "soft-0.25-1": {
+      "dev": {
+        "top1": 0.29068627450980394,
+        "positions": 2040,
+        "correct_above_margin": 486,
+        "outside_shortlist": 658,
+        "outside_shortlist_above_margin": 200,
+        "ngram_miss_positions": 1451,
+        "ngram_miss_above_margin": 741,
+        "ngram_miss_correct_above_margin": 365,
+        "fixed": {
+          "estimated_tps": 38.41210790012142,
+          "learned": 596,
+          "learned_accepted": 275,
+          "direct": 621,
+          "ngram": 354,
+          "ngram_accepted": 194
+        }
+      },
+      "followup": {
+        "top1": 0.373202614379085,
+        "positions": 1530,
+        "correct_above_margin": 478,
+        "outside_shortlist": 356,
+        "outside_shortlist_above_margin": 132,
+        "ngram_miss_positions": 1150,
+        "ngram_miss_above_margin": 639,
+        "ngram_miss_correct_above_margin": 357,
+        "fixed": {
+          "estimated_tps": 39.202761763394044,
+          "learned": 497,
+          "learned_accepted": 260,
+          "ngram": 217,
+          "ngram_accepted": 120,
+          "direct": 436
+        }
+      },
+      "chat": {
+        "top1": 0.2073490813648294,
+        "positions": 762,
+        "correct_above_margin": 130,
+        "outside_shortlist": 343,
+        "outside_shortlist_above_margin": 113,
+        "ngram_miss_positions": 648,
+        "ngram_miss_above_margin": 243,
+        "ngram_miss_correct_above_margin": 103,
+        "fixed": {
+          "estimated_tps": 35.301172829256586,
+          "direct": 368,
+          "learned": 208,
+          "learned_accepted": 82,
+          "ngram": 67,
+          "ngram_accepted": 37
+        }
+      }
+    },
+    "soft-0.25-2": {
+      "dev": {
+        "top1": 0.2946078431372549,
+        "positions": 2040,
+        "correct_above_margin": 501,
+        "outside_shortlist": 658,
+        "outside_shortlist_above_margin": 283,
+        "ngram_miss_positions": 1451,
+        "ngram_miss_above_margin": 871,
+        "ngram_miss_correct_above_margin": 382,
+        "fixed": {
+          "estimated_tps": 38.46062955379906,
+          "learned": 699,
+          "learned_accepted": 290,
+          "ngram": 350,
+          "ngram_accepted": 195,
+          "direct": 506
+        }
+      },
+      "followup": {
+        "top1": 0.3764705882352941,
+        "positions": 1530,
+        "correct_above_margin": 500,
+        "outside_shortlist": 356,
+        "outside_shortlist_above_margin": 174,
+        "ngram_miss_positions": 1150,
+        "ngram_miss_above_margin": 740,
+        "ngram_miss_correct_above_margin": 375,
+        "fixed": {
+          "estimated_tps": 39.39486235409765,
+          "learned": 573,
+          "learned_accepted": 277,
+          "ngram": 219,
+          "ngram_accepted": 120,
+          "direct": 341
+        }
+      },
+      "chat": {
+        "top1": 0.23622047244094488,
+        "positions": 762,
+        "correct_above_margin": 149,
+        "outside_shortlist": 343,
+        "outside_shortlist_above_margin": 158,
+        "ngram_miss_positions": 648,
+        "ngram_miss_above_margin": 334,
+        "ngram_miss_correct_above_margin": 123,
+        "fixed": {
+          "estimated_tps": 35.60860611366855,
+          "direct": 273,
+          "learned": 285,
+          "learned_accepted": 100,
+          "ngram": 67,
+          "ngram_accepted": 37
+        }
+      }
+    },
+    "soft-0.50-2": {
+      "dev": {
+        "top1": 0.29215686274509806,
+        "positions": 2040,
+        "correct_above_margin": 512,
+        "outside_shortlist": 658,
+        "outside_shortlist_above_margin": 300,
+        "ngram_miss_positions": 1451,
+        "ngram_miss_above_margin": 886,
+        "ngram_miss_correct_above_margin": 386,
+        "fixed": {
+          "estimated_tps": 38.474310335049836,
+          "learned": 717,
+          "learned_accepted": 293,
+          "ngram": 349,
+          "ngram_accepted": 195,
+          "direct": 486
+        }
+      },
+      "followup": {
+        "top1": 0.37973856209150325,
+        "positions": 1530,
+        "correct_above_margin": 500,
+        "outside_shortlist": 356,
+        "outside_shortlist_above_margin": 183,
+        "ngram_miss_positions": 1150,
+        "ngram_miss_above_margin": 748,
+        "ngram_miss_correct_above_margin": 372,
+        "fixed": {
+          "estimated_tps": 39.30932269427672,
+          "learned": 586,
+          "learned_accepted": 276,
+          "ngram": 219,
+          "ngram_accepted": 120,
+          "direct": 329
+        }
+      },
+      "chat": {
+        "top1": 0.24015748031496062,
+        "positions": 762,
+        "correct_above_margin": 151,
+        "outside_shortlist": 343,
+        "outside_shortlist_above_margin": 167,
+        "ngram_miss_positions": 648,
+        "ngram_miss_above_margin": 362,
+        "ngram_miss_correct_above_margin": 123,
+        "fixed": {
+          "estimated_tps": 35.378172686872674,
+          "direct": 248,
+          "learned": 312,
+          "learned_accepted": 99,
+          "ngram": 66,
+          "ngram_accepted": 37
+        }
+      }
+    }
+  },
+  "math_replay": {
+    "source": {
+      "top1": 0.38976377952755903,
+      "positions": 508,
+      "correct_above_margin": 164,
+      "outside_shortlist": 121,
+      "outside_shortlist_above_margin": 50,
+      "ngram_miss_positions": 356,
+      "ngram_miss_above_margin": 205,
+      "ngram_miss_correct_above_margin": 113
+    },
+    "hard": {
+      "top1": 0.38976377952755903,
+      "positions": 508,
+      "correct_above_margin": 173,
+      "outside_shortlist": 121,
+      "outside_shortlist_above_margin": 55,
+      "ngram_miss_positions": 356,
+      "ngram_miss_above_margin": 215,
+      "ngram_miss_correct_above_margin": 122
+    },
+    "soft-0.25-1": {
+      "top1": 0.3937007874015748,
+      "positions": 508,
+      "correct_above_margin": 174,
+      "outside_shortlist": 121,
+      "outside_shortlist_above_margin": 50,
+      "ngram_miss_positions": 356,
+      "ngram_miss_above_margin": 214,
+      "ngram_miss_correct_above_margin": 124
+    },
+    "soft-0.25-2": {
+      "top1": 0.3858267716535433,
+      "positions": 508,
+      "correct_above_margin": 178,
+      "outside_shortlist": 121,
+      "outside_shortlist_above_margin": 64,
+      "ngram_miss_positions": 356,
+      "ngram_miss_above_margin": 242,
+      "ngram_miss_correct_above_margin": 128
+    },
+    "soft-0.50-2": {
+      "top1": 0.38779527559055116,
+      "positions": 508,
+      "correct_above_margin": 179,
+      "outside_shortlist": 121,
+      "outside_shortlist_above_margin": 61,
+      "ngram_miss_positions": 356,
+      "ngram_miss_above_margin": 237,
+      "ngram_miss_correct_above_margin": 127
+    }
+  },
+  "code_native_screening_gate": {
+    "candidate": "soft-0.50-2",
+    "code_development_delta_vs_source": -0.19308919265404967,
+    "code_development_delta_vs_matched_hard": -0.10173813831089262,
+    "advance": false
+  },
+  "native_chat": {
+    "server_sha256": "6391635e47a2a1afac9c5708fcd40add5df60437cd79dd1d9879e930ddbf26a2",
+    "arms": {
+      "soft-0.25-2": {
+        "exact": 4,
+        "tok_s": 35.721732764685854,
+        "accepted": 133,
+        "prompts": {
+          "chat-shift": {
+            "first_difference_vs_native_zero_budget": 115,
+            "generation_time_us": 3394130,
+            "generation_tokens": 127,
+            "accepted": 23,
+            "tokens_sha256": "75b03f4467060221fcd6b2fc081f02cdbe3c13e200c22aa782aa049973f2368b"
+          },
+          "chat-coffee": {
+            "first_difference_vs_native_zero_budget": null,
+            "generation_time_us": 3602728,
+            "generation_tokens": 127,
+            "accepted": 18,
+            "tokens_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f"
+          },
+          "chat-draft": {
+            "first_difference_vs_native_zero_budget": null,
+            "generation_time_us": 3138132,
+            "generation_tokens": 127,
+            "accepted": 35,
+            "tokens_sha256": "0f81c6318cd95c329184b0e07252f459e1317a056e57a359cf49feb6667240de"
+          },
+          "chat-budget": {
+            "first_difference_vs_native_zero_budget": null,
+            "generation_time_us": 3519368,
+            "generation_tokens": 127,
+            "accepted": 27,
+            "tokens_sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d"
+          },
+          "chat-bus-zh": {
+            "first_difference_vs_native_zero_budget": null,
+            "generation_time_us": 3913021,
+            "generation_tokens": 127,
+            "accepted": 15,
+            "tokens_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7"
+          },
+          "chat-reading-zh": {
+            "first_difference_vs_native_zero_budget": 23,
+            "generation_time_us": 3764173,
+            "generation_tokens": 127,
+            "accepted": 15,
+            "tokens_sha256": "5455802c609f003d0deba8575bae99dd03a8c29ea74f64490862d924de4850a5"
+          }
+        }
+      },
+      "hard": {
+        "exact": 4,
+        "tok_s": 35.47729650895487,
+        "accepted": 113,
+        "prompts": {
+          "chat-shift": {
+            "first_difference_vs_native_zero_budget": 115,
+            "generation_time_us": 3402322,
+            "generation_tokens": 127,
+            "accepted": 19,
+            "tokens_sha256": "75b03f4467060221fcd6b2fc081f02cdbe3c13e200c22aa782aa049973f2368b"
+          },
+          "chat-coffee": {
+            "first_difference_vs_native_zero_budget": null,
+            "generation_time_us": 3543462,
+            "generation_tokens": 127,
+            "accepted": 14,
+            "tokens_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f"
+          },
+          "chat-draft": {
+            "first_difference_vs_native_zero_budget": null,
+            "generation_time_us": 3232124,
+            "generation_tokens": 127,
+            "accepted": 32,
+            "tokens_sha256": "0f81c6318cd95c329184b0e07252f459e1317a056e57a359cf49feb6667240de"
+          },
+          "chat-budget": {
+            "first_difference_vs_native_zero_budget": null,
+            "generation_time_us": 3615006,
+            "generation_tokens": 127,
+            "accepted": 21,
+            "tokens_sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d"
+          },
+          "chat-bus-zh": {
+            "first_difference_vs_native_zero_budget": null,
+            "generation_time_us": 3910789,
+            "generation_tokens": 127,
+            "accepted": 14,
+            "tokens_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7"
+          },
+          "chat-reading-zh": {
+            "first_difference_vs_native_zero_budget": 23,
+            "generation_time_us": 3774822,
+            "generation_tokens": 127,
+            "accepted": 13,
+            "tokens_sha256": "5455802c609f003d0deba8575bae99dd03a8c29ea74f64490862d924de4850a5"
+          }
+        }
+      },
+      "chat-specialist": {
+        "exact": 6,
+        "tok_s": 35.55801278119237,
+        "accepted": 116,
+        "prompts": {
+          "chat-shift": {
+            "first_difference_vs_native_zero_budget": null,
+            "generation_time_us": 3431978,
+            "generation_tokens": 127,
+            "accepted": 21,
+            "tokens_sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c"
+          },
+          "chat-coffee": {
+            "first_difference_vs_native_zero_budget": null,
+            "generation_time_us": 3623063,
+            "generation_tokens": 127,
+            "accepted": 12,
+            "tokens_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f"
+          },
+          "chat-draft": {
+            "first_difference_vs_native_zero_budget": null,
+            "generation_time_us": 3193371,
+            "generation_tokens": 127,
+            "accepted": 33,
+            "tokens_sha256": "0f81c6318cd95c329184b0e07252f459e1317a056e57a359cf49feb6667240de"
+          },
+          "chat-budget": {
+            "first_difference_vs_native_zero_budget": null,
+            "generation_time_us": 3554258,
+            "generation_tokens": 127,
+            "accepted": 22,
+            "tokens_sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d"
+          },
+          "chat-bus-zh": {
+            "first_difference_vs_native_zero_budget": null,
+            "generation_time_us": 3865603,
+            "generation_tokens": 127,
+            "accepted": 14,
+            "tokens_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7"
+          },
+          "chat-reading-zh": {
+            "first_difference_vs_native_zero_budget": null,
+            "generation_time_us": 3761496,
+            "generation_tokens": 127,
+            "accepted": 14,
+            "tokens_sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c"
+          }
+        }
+      }
+    }
+  },
+  "matched_no_ngram_coverage": {
+    "code_dev": {
+      "eligible_positions": 1451,
+      "matched_coverage": 746,
+      "hard": {
+        "hits_at_matched_coverage": 373,
+        "hits_at_fixed_margin": 373,
+        "proposals_at_fixed_margin": 746
+      },
+      "soft-0.25-2": {
+        "hits_at_matched_coverage": 361,
+        "hits_at_fixed_margin": 382,
+        "proposals_at_fixed_margin": 871
+      }
+    },
+    "code_followup": {
+      "eligible_positions": 1150,
+      "matched_coverage": 665,
+      "hard": {
+        "hits_at_matched_coverage": 379,
+        "hits_at_fixed_margin": 379,
+        "proposals_at_fixed_margin": 665
+      },
+      "soft-0.25-2": {
+        "hits_at_matched_coverage": 363,
+        "hits_at_fixed_margin": 375,
+        "proposals_at_fixed_margin": 740
+      }
+    },
+    "chat": {
+      "eligible_positions": 648,
+      "matched_coverage": 248,
+      "hard": {
+        "hits_at_matched_coverage": 100,
+        "hits_at_fixed_margin": 100,
+        "proposals_at_fixed_margin": 248
+      },
+      "soft-0.25-2": {
+        "hits_at_matched_coverage": 106,
+        "hits_at_fixed_margin": 123,
+        "proposals_at_fixed_margin": 334
+      }
+    }
+  },
+  "qa": {
+    "claude_opus_5_5_xhigh": "Follow-up completed. Reviewed the fixed-margin calibration confound.",
+    "antigravity": "Completed. Reviewed capture alignment and conditional shortlist targets. Added simultaneous tap and score capture.",
+    "ax_code_qwen4_max": "HTTP 403 on both QA requests. No review returned.",
+    "grok_build": "HTTP 402. No review returned."
+  }
+}

@@ -317,6 +317,56 @@ Reproduce the isolated comparison using
 Repeat with the reported layer, dtype and seed combinations.
 [Projection timings and decode checks](fused-gdn-tiling-runs.json).
 
+### Native shortlist score distillation
+
+`ax_draft_teacher ... --shortlist-logits CONFIG.json` records the
+native singleton scores on the draft's ordered shortlist. Each
+score row predicts the token following the anchor for the
+corresponding hidden row. The last row of each request contains
+NaNs because that anchor has no recorded successor. The trainer
+validates the ordered shortlist and checks that every selected
+greedy label attains the maximum score. The capture also supports
+`--taps`.
+
+Train from the rival-loss checkpoint using 48 recorded tokens on
+144 prompts, 36 evenly spaced inputs each from the scale code,
+math, prose and chat training groups. Evaluation IDs and exact
+tokenized inputs are excluded. Warm-start all four arms with
+240 steps, seed 0, a 0.0001 learning rate and `--rival-weight 1`.
+The control uses the existing hard-label objective. The other
+arms mix in temperature-scaled cross-entropy using
+`--distillation-weight` and `--distillation-temperature`.
+The teacher distribution is conditional on the shortlist and
+the soft term is scaled by the square of the temperature. Loss
+values across temperatures include different teacher entropy
+constants. First-token acceptance and frozen replay are the
+evaluation metrics.
+
+All four arms train on the same 4,921 eligible successors. The 48
+inputs shared with an earlier recording reproduce their shorter
+greedy traces. Separate smoke captures with and without the layer-55
+tap give identical score files. Their final hidden blocks also match.
+
+The temperature-2, weight-0.25 arm raises chat replay from 35.09 to
+35.61 estimated tok/s versus its hard-label control, accepting 100
+learned proposals instead of 78. At the same number of scored
+positions on the fixed no-n-gram subset, it improves from 100 to
+106 correct proposals. At margin 1 it also proposes more often,
+crossing the gate at 334 positions compared with 248 for the control.
+Coding development replay falls below the source checkpoint for all
+three soft arms. The math top-1 score for the chat-selected arm is
+38.58%, compared with 38.98% for the hard-label control.
+
+In a single native serving pass on the same six chat inputs and
+matched server binary, the selected arm reaches 35.72 tok/s and
+accepts 133 proposals. Its hard-label control reaches 35.48 tok/s
+and accepts 113. The two runs match 4/6 zero-budget direct outputs
+and differ on the same requests at tokens 115 and 23. The prior
+chat specialist repeats 6/6 at 35.56 tok/s. These chat inputs
+also selected the soft candidate in replay. The exact specialist
+remains the preferred chat checkpoint for this cohort.
+[Training, replay and native serving receipts](shortlist-distillation-runs.json).
+
 ### NVFP4-trained checkpoints on MLX
 
 The B200 fixed-shortlist checkpoints load unchanged in the native MLX

@@ -19,13 +19,19 @@ use ax_engine_mlx::{
     sampling::{MlxSamplingParams, MlxSamplingRequest, Xorshift64},
     weights::{ModelWeights, load_weights},
 };
-use mlx_sys::{MlxArray, MlxDtype, argmax, astype, contiguous, topk_axis, try_eval};
+use mlx_sys::{MlxArray, MlxDtype, argmax, astype, contiguous, take, topk_axis, try_eval};
 use serde::Deserialize;
 
 #[derive(Deserialize)]
 struct Prompt {
     id: String,
     input_ids: Vec<u32>,
+}
+
+#[derive(Deserialize)]
+struct TeacherShortlist {
+    target_vocab_size: usize,
+    vocabulary: Vec<u32>,
 }
 
 enum Mode<'a> {
@@ -514,17 +520,29 @@ fn probe(
 
 fn run() -> Result<(), Box<dyn std::error::Error>> {
     let mut args: Vec<_> = std::env::args_os().skip(1).collect();
-    let tap_layers = if args.len() == 6 && args[4] == "--taps" {
-        let layers = args[5]
-            .to_string_lossy()
-            .split(',')
-            .map(str::parse)
-            .collect::<Result<Vec<usize>, _>>()?;
-        args.truncate(4);
-        layers
-    } else {
-        Vec::new()
-    };
+    let mut shortlist_config = None;
+    let mut tap_layers = Vec::new();
+    while args.len() >= 6 {
+        let index = args.len() - 2;
+        match args[index].to_str() {
+            Some("--shortlist-logits") if shortlist_config.is_none() => {
+                let file = File::open(&args[index + 1])?;
+                shortlist_config = Some(serde_json::from_reader::<_, TeacherShortlist>(file)?);
+            }
+            Some("--taps") if tap_layers.is_empty() => {
+                tap_layers = args[index + 1]
+                    .to_string_lossy()
+                    .split(',')
+                    .map(str::parse)
+                    .collect::<Result<Vec<usize>, _>>()?;
+            }
+            Some("--shortlist-logits" | "--taps") => {
+                return Err("duplicate teacher capture option".into());
+            }
+            _ => break,
+        }
+        args.truncate(index);
+    }
     let details = if args.len() >= 2 && args[args.len() - 2] == "--audit-layer" {
         let layer = args[args.len() - 1]
             .to_string_lossy()
@@ -644,8 +662,11 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             }
             (model, prompts, output, max_tokens, Mode::Draft(Path::new(draft), rows, margin))
         }
-        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram | --ngram-confidence VALUE] [--ngram-depth TOKENS] [--verify-margin VALUE] [--selective-mxfp4 | --selective-mxfp4-stock-output | --invariant-gdn-input-from INDEX]] [--profile | --audit | --audit-layer INDEX | --audit-cache-mix]".into()),
+        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --shortlist-logits CONFIG.json | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram | --ngram-confidence VALUE] [--ngram-depth TOKENS] [--verify-margin VALUE] [--selective-mxfp4 | --selective-mxfp4-stock-output | --invariant-gdn-input-from INDEX]] [--profile | --audit | --audit-layer INDEX | --audit-cache-mix]".into()),
     };
+    if (!tap_layers.is_empty() || shortlist_config.is_some()) && !matches!(&mode, Mode::Capture) {
+        return Err("--taps and --shortlist-logits require teacher capture mode".into());
+    }
     if selective_mxfp4.is_some() && !matches!(&mode, Mode::Draft(_, 2, _)) {
         return Err("selective MXFP4 projection profiles require a two-row draft probe".into());
     }
@@ -684,6 +705,28 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let model = Path::new(model);
     let artifacts = NativeModelArtifacts::from_dir(model)?;
     let cfg = ModelConfig::from_manifest(artifacts.manifest());
+    let shortlist_ids = if let Some(shortlist) = &shortlist_config {
+        let tokens = &shortlist.vocabulary;
+        if shortlist.target_vocab_size != cfg.vocab_size
+            || tokens.len() < 2
+            || tokens.iter().any(|&token| token as usize >= cfg.vocab_size)
+            || tokens
+                .iter()
+                .collect::<std::collections::HashSet<_>>()
+                .len()
+                != tokens.len()
+        {
+            return Err("invalid teacher shortlist for target vocabulary".into());
+        }
+        Some(MlxArray::from_raw_data(
+            tokens.as_ptr().cast(),
+            std::mem::size_of_val(tokens.as_slice()),
+            &[tokens.len() as i32],
+            MlxDtype::Uint32,
+        ))
+    } else {
+        None
+    };
     if let ProbeDetails::Audit(Some(layer)) = details
         && layer >= cfg.layer_count
     {
@@ -748,6 +791,10 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     fs::create_dir(output)?;
     let mut states = BufWriter::new(File::create(output.join("states.f32"))?);
     let mut sequences = BufWriter::new(File::create(output.join("sequences.jsonl"))?);
+    let mut shortlist_file = shortlist_ids
+        .as_ref()
+        .map(|_| File::create(output.join("shortlist-next.f32")).map(BufWriter::new))
+        .transpose()?;
     let mut row = 0usize;
     let feature_size = cfg.hidden_size * (features.layers().len() + 1);
     for prompt in prompts {
@@ -777,9 +824,37 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
                 })?;
                 cache.advance(1);
                 let predicted = argmax(&logits, None);
-                try_eval(&[&predicted, &next_hidden])?;
+                if let Some((ids, writer)) = shortlist_ids.as_ref().zip(shortlist_file.as_mut()) {
+                    // Row index predicts the token after this row's anchor.
+                    let scores = contiguous(
+                        &astype(&take(&logits, ids, -1, None), MlxDtype::Float32, None),
+                        None,
+                    );
+                    try_eval(&[&predicted, &next_hidden, &scores])?;
+                    let values = scores.data_f32();
+                    if values.len() != ids.shape()[0] as usize
+                        || values.iter().any(|score| !score.is_finite())
+                    {
+                        return Err(format!(
+                            "invalid shortlist logits for {} at {index}",
+                            prompt.id
+                        )
+                        .into());
+                    }
+                    for score in values {
+                        writer.write_all(&score.to_le_bytes())?;
+                    }
+                } else {
+                    try_eval(&[&predicted, &next_hidden])?;
+                }
                 anchor = predicted.data_u32()[0];
                 hidden = next_hidden;
+            } else if let Some((ids, writer)) = shortlist_ids.as_ref().zip(shortlist_file.as_mut())
+            {
+                // Keep alignment with states.f32; this row has no successor.
+                for _ in 0..ids.shape()[0] {
+                    writer.write_all(&f32::NAN.to_le_bytes())?;
+                }
             }
         }
         serde_json::to_writer(
@@ -789,17 +864,21 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         sequences.write_all(b"\n")?;
         sequences.flush()?;
         states.flush()?;
+        if let Some(writer) = &mut shortlist_file {
+            writer.flush()?;
+        }
         row += max_tokens;
         eprintln!("{}: {max_tokens} teacher tokens", prompt.id);
     }
-    fs::write(
-        output.join("metadata.json"),
-        serde_json::to_vec(&serde_json::json!({
-            "version": if features.layers().is_empty() { 1 } else { 2 },
-            "hidden_size": feature_size, "rows": row, "tap_layers": features.layers(),
-            "vocab_size": cfg.vocab_size,
-        }))?,
-    )?;
+    let mut metadata = serde_json::json!({
+        "version": if features.layers().is_empty() { 1 } else { 2 },
+        "hidden_size": feature_size, "rows": row, "tap_layers": features.layers(),
+        "vocab_size": cfg.vocab_size,
+    });
+    if let Some(shortlist) = shortlist_config {
+        metadata["shortlist_next_vocabulary"] = serde_json::json!(shortlist.vocabulary);
+    }
+    fs::write(output.join("metadata.json"), serde_json::to_vec(&metadata)?)?;
     Ok(())
 }
 
