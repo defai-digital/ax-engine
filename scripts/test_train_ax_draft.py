@@ -7,7 +7,7 @@ import numpy as np
 
 try:
     import torch
-    from train_ax_draft import AxDraft, coverage, read_recording, training_examples
+    from train_ax_draft import AxDraft, coverage, load_vocabulary, read_recording, training_examples
 except ModuleNotFoundError as error:
     if error.name not in {"torch", "safetensors"}:
         raise
@@ -15,6 +15,21 @@ except ModuleNotFoundError as error:
 
 
 class AxDraftTrainingTests(unittest.TestCase):
+    def test_fixed_shortlist_preserves_class_order_and_checks_token_ids(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "config.json"
+            config = {"model_type": "ax_draft", "target_vocab_size": 8}
+            for tokens in ([7, 0, 4, 2], [7, 0, 4, 4], [8, 0, 4, 2], [True, 0, 4, 2]):
+                with self.subTest(tokens=tokens):
+                    path.write_text(json.dumps(config | {"vocabulary": tokens}))
+                    if tokens == [7, 0, 4, 2]:
+                        self.assertEqual(load_vocabulary(path, 8), tokens)
+                        with self.assertRaisesRegex(ValueError, "target vocabulary"):
+                            load_vocabulary(path, 9)
+                    else:
+                        with self.assertRaisesRegex(ValueError, "invalid AX Draft shortlist"):
+                            load_vocabulary(path, 8)
+
     def test_smaller_depth_decay_reduces_the_gradient_on_later_positions(self):
         torch.manual_seed(17)
         model = AxDraft(4, 8, 3, 4, 2)

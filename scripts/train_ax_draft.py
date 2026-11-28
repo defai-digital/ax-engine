@@ -116,6 +116,19 @@ def read_recording(root):
     return meta, records, np.memmap(state_path, dtype="<f4", mode="r", shape=shape)
 
 
+def load_vocabulary(config_path, target_vocab_size):
+    config = json.loads(config_path.read_text())
+    if (not isinstance(config, dict) or config.get("model_type") != "ax_draft"
+            or config.get("target_vocab_size") != target_vocab_size):
+        raise ValueError("expected an AX Draft config for the recording's target vocabulary")
+    vocabulary = config.get("vocabulary")
+    if (not isinstance(vocabulary, list) or len(vocabulary) < 4
+            or any(type(token) is not int or not 0 <= token < target_vocab_size for token in vocabulary)
+            or len(set(vocabulary)) != len(vocabulary)):
+        raise ValueError("invalid AX Draft shortlist")
+    return vocabulary
+
+
 def training_examples(records, states, classes, depth):
     hidden_rows, anchors, labels = [], [], []
     for record in records:
@@ -207,7 +220,10 @@ def main():
     parser.add_argument("--width", type=int, default=128)
     parser.add_argument("--depth", type=int, default=4)
     parser.add_argument("--rank", type=int, default=16)
-    parser.add_argument("--vocab", type=int, default=4096)
+    shortlist = parser.add_mutually_exclusive_group()
+    shortlist.add_argument("--vocab", type=int, default=4096)
+    shortlist.add_argument("--vocabulary-from", type=Path, metavar="CONFIG_JSON",
+                           help="keep an AX Draft checkpoint's shortlist and ordering")
     parser.add_argument("--final-only", action="store_true",
                         help="use only the final target row in a multi-layer recording")
     parser.add_argument("--align-candidates", action="store_true",
@@ -225,6 +241,8 @@ def main():
         parser.error("use depth 2–7 and positive width, rank, step and batch counts")
     if args.vocab < 4:
         parser.error("the shortlist must allow at least four tokens")
+    if args.coverage_only and args.vocabulary_from:
+        parser.error("--vocabulary-from is for training with an existing shortlist")
     if not 0 < args.depth_decay <= 1:
         parser.error("--depth-decay must be in (0, 1]")
     if args.output.exists():
@@ -255,7 +273,13 @@ def main():
             json.dump(sweep, output, indent=2)
             output.write("\n")
         return
-    vocabulary = ranked[: args.vocab]
+    if args.vocabulary_from:
+        try:
+            vocabulary = load_vocabulary(args.vocabulary_from, meta["vocab_size"])
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
+    else:
+        vocabulary = ranked[: args.vocab]
     classes = {token: index for index, token in enumerate(vocabulary)}
     hidden, anchors, labels = training_examples(train, states, classes, args.depth)
     if len(vocabulary) < 4 or not len(labels):
@@ -309,6 +333,8 @@ def main():
         "holdout_oracle": coverage(evaluation, set(vocabulary), (1, 3, 7)),
         "holdout_chain": holdout_chain,
     }
+    if args.vocabulary_from:
+        summary["fixed_vocabulary"] = True
     args.output.mkdir()
     save_file(model, args.output / "model.safetensors")
     (args.output / "config.json").write_text(json.dumps(config, indent=2) + "\n")
