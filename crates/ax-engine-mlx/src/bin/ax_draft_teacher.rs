@@ -156,6 +156,7 @@ fn probe(
     use_ngram: bool,
 ) -> Result<(), Box<dyn std::error::Error>> {
     let verify_margin = draft.and_then(|(draft, _, _)| draft.verify_margin());
+    let selective_mxfp4 = draft.is_some_and(|(draft, _, _)| draft.selective_mxfp4_enabled());
     let profile = matches!(details, ProbeDetails::Profile);
     let audit = matches!(details, ProbeDetails::Audit);
     let final_only = AxDraftFeatures::default();
@@ -275,6 +276,9 @@ fn probe(
             row["verify_margin"] = serde_json::json!(minimum);
             row["verify_fallbacks"] = serde_json::json!(verify_fallbacks);
         }
+        if selective_mxfp4 {
+            row["selective_mxfp4"] = serde_json::json!(true);
+        }
         if use_ngram {
             row["ngram_rounds"] = serde_json::json!(ngram_rounds);
             row["ngram_accepted"] = serde_json::json!(ngram_accepts);
@@ -308,6 +312,10 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         _ => ProbeDetails::None,
     };
     if !matches!(details, ProbeDetails::None) {
+        args.pop();
+    }
+    let selective_mxfp4 = args.last().is_some_and(|arg| arg == "--selective-mxfp4");
+    if selective_mxfp4 {
         args.pop();
     }
     let verify_margin = if args.len() >= 2 && args[args.len() - 2] == "--verify-margin" {
@@ -357,8 +365,11 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             }
             (model, prompts, output, max_tokens, Mode::Draft(Path::new(draft), rows, margin))
         }
-        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram] [--verify-margin VALUE]] [--profile | --audit]".into()),
+        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram] [--verify-margin VALUE] [--selective-mxfp4]] [--profile | --audit]".into()),
     };
+    if selective_mxfp4 && !matches!(&mode, Mode::Draft(_, 2, _)) {
+        return Err("--selective-mxfp4 requires a two-row draft probe".into());
+    }
     if verify_margin.is_some() && !matches!(&mode, Mode::Draft(_, 2, _)) {
         return Err("--verify-margin requires a two-row draft probe".into());
     }
@@ -411,6 +422,11 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             let draft = match verify_margin {
                 Some(minimum) => draft.with_verify_margin(minimum)?,
                 None => draft,
+            };
+            let draft = if selective_mxfp4 {
+                draft.with_selective_mxfp4(target)?
+            } else {
+                draft
             };
             return probe(
                 target,

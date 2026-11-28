@@ -28,6 +28,7 @@ pub(crate) enum ProjectionBatchPolicy {
 }
 
 thread_local! {
+    static AX_DRAFT_SELECTIVE_MXFP4: Cell<bool> = const { Cell::new(false) };
     static QWEN_PREFILL_DEQUANT_DENSE_FAMILY: Cell<bool> = const { Cell::new(false) };
     static PREFILL_DEQUANT_DENSE_T: RefCell<HashMap<usize, MlxArray>> =
         RefCell::new(HashMap::new());
@@ -37,6 +38,25 @@ thread_local! {
     static QWEN_PREFILL_NATIVE_OFFSET_CAUSAL: Cell<bool> = const { Cell::new(false) };
     static QWEN_PREFILL_SKIP_SWIGLU_COMPILE: Cell<bool> = const { Cell::new(false) };
     static GEMMA4_PREFILL_SKIP_LAST_FFN_PACKED: Cell<bool> = const { Cell::new(false) };
+}
+
+pub(crate) fn with_ax_draft_selective_mxfp4<T>(forward: impl FnOnce() -> T) -> T {
+    struct Restore(bool);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            AX_DRAFT_SELECTIVE_MXFP4.set(self.0);
+        }
+    }
+    let _restore = Restore(AX_DRAFT_SELECTIVE_MXFP4.replace(true));
+    forward()
+}
+
+// Qwen 3.8 27B FFN and GDN input projections use the batched path in this probe.
+fn ax_draft_selective_mxfp4_skips(input: i32, output: i32) -> bool {
+    matches!(
+        (input, output),
+        (17408, 5120) | (5120, 48 | 96 | 16384 | 16480 | 17408 | 34816)
+    )
 }
 
 /// Mark the current Qwen3.5 / Qwen3-Next layer so `qw` may dequant+dense.
@@ -1609,6 +1629,9 @@ fn invariant_mxfp4_qmv_fast_impl(x: &MlxArray, qw: &QuantizedWeight) -> Option<M
     }
     let out_dim = weight_shape[0];
     if out_dim <= 0 || out_dim % 8 != 0 || input_dim % 512 != 0 {
+        return None;
+    }
+    if AX_DRAFT_SELECTIVE_MXFP4.get() && ax_draft_selective_mxfp4_skips(input_dim, out_dim) {
         return None;
     }
     let packed_cols = input_dim / 8;

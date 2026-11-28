@@ -70,13 +70,13 @@ pub(crate) use mlp::{
 pub(crate) use norm::rms_norm_opt;
 pub(super) use rope::{build_linear_rope_freqs, build_llama3_rope_freqs, build_yarn_rope_freqs};
 pub(crate) use utils::Gemma4PrefillSkipLastFfnPackedGuard;
-pub(crate) use utils::scale_hidden_pub;
 pub(crate) use utils::{
     ProjectionBatchPolicy, add_then_multiply_scalar, apply_final_logit_softcap,
     clear_prefill_dequant_dense_cache, packed_qkv_kv_head_count, qw, qw_gather, qw_with_policy,
     scale_hidden, set_qwen_prefill_dequant_dense_family, shape_element_count,
     squeeze_switch_singleton,
 };
+pub(crate) use utils::{scale_hidden_pub, with_ax_draft_selective_mxfp4};
 
 // Additional re-exports used by test code (via `use super::*` in #[cfg(test)] mod).
 #[cfg(test)]

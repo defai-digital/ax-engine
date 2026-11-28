@@ -180,6 +180,7 @@ pub struct AxDraft {
     features: AxDraftFeatures,
     class_ids: HashMap<u32, u32>,
     verify_margin: Option<f32>,
+    selective_pair_config: Option<(u64, ModelConfig)>,
     vocabulary: MlxArray,
     context: MlxArray,
     anchor: MlxArray,
@@ -405,6 +406,7 @@ impl AxDraft {
             features,
             class_ids,
             verify_margin: None,
+            selective_pair_config: None,
         };
         try_eval(&[
             &model.context,
@@ -523,8 +525,48 @@ impl AxDraft {
         Ok(self)
     }
 
+    /// Use the measured selective projection route in the Qwen 3.8 27B pair probe.
+    pub fn with_selective_mxfp4(
+        mut self,
+        (target, weights): (&ModelConfig, &ModelWeights),
+    ) -> Result<Self, String> {
+        if target.model_family != "qwen3_5"
+            || target.hidden_size != 5120
+            || target.layer_count != 64
+            || target.intermediate_size != 17408
+        {
+            return Err("selective MXFP4 is scoped to Qwen 3.8 27B projection dimensions".into());
+        }
+        if weights.layers.len() != target.layer_count
+            || !weights.layers.iter().all(|layer| {
+                let output = layer
+                    .linear_attn
+                    .as_ref()
+                    .map(|linear| &linear.out_proj)
+                    .or(layer.o_proj.as_ref());
+                output.is_some_and(|weight| weight.is_mxfp4_quantized())
+            })
+        {
+            return Err("selective MXFP4 requires MXFP4 attention output projections".into());
+        }
+        if !crate::fastpath::qwen_linear_mtp_exact_enabled()
+            || !crate::fastpath::invariant_mxfp4_qmv_fast_enabled()
+        {
+            return Err("selective MXFP4 requires the exact and invariant MXFP4 profiles".into());
+        }
+        self.selective_pair_config = Some((
+            target.compile_cache_identity,
+            target.fork_compile_identity(),
+        ));
+        Ok(self)
+    }
+
     pub fn verify_margin(&self) -> Option<f32> {
         self.verify_margin
+    }
+
+    pub fn selective_mxfp4_enabled(&self) -> bool {
+        self.selective_pair_config.is_some()
     }
 
     fn singleton(
@@ -701,15 +743,29 @@ impl AxDraft {
         let verify_guard = crate::fastpath::scoped_qwen_linear_mtp_target_verify(relaxed);
         let qmm_guard = crate::model::shared::verify_qmm::QwenMtpVerifyQmmGuard::arm(relaxed);
         let (logits, post_norm) = self.features.capture(|| {
-            Ok(forward_all_positions_with_post_norm_ids(
-                cfg,
-                weights,
-                &block,
-                2,
-                &mut verified,
-                offset,
-                true,
-            ))
+            let mut forward = |config| {
+                forward_all_positions_with_post_norm_ids(
+                    config,
+                    weights,
+                    &block,
+                    2,
+                    &mut verified,
+                    offset,
+                    true,
+                )
+            };
+            if let Some((identity, variant)) = &self.selective_pair_config {
+                if *identity != cfg.compile_cache_identity || relaxed {
+                    return Err(
+                        "selective MXFP4 requires its configured target and exact profile".into(),
+                    );
+                }
+                Ok(crate::model::shared::with_ax_draft_selective_mxfp4(|| {
+                    forward(variant)
+                }))
+            } else {
+                Ok(forward(cfg))
+            }
         })?;
         verified.advance(2);
         if verified.hard_cap_exhausted() {
