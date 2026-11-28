@@ -4,12 +4,13 @@
 import argparse
 import json
 import os
-from pathlib import Path
+import re
 import socket
 import subprocess
 import time
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("lane", choices=("direct", "adaptive", "ax-draft"))
@@ -18,8 +19,17 @@ parser.add_argument("--target", type=Path, required=True)
 parser.add_argument("--drafter", type=Path)
 parser.add_argument("--output-dir", type=Path, required=True)
 parser.add_argument("--only", nargs="+", metavar="PROMPT_ID")
+parser.add_argument(
+    "--ax-draft-pipeline",
+    help="set layer scheduling for the AX Draft lane (off, layer, or block:N)",
+)
 args = parser.parse_args()
 lane = args.lane
+if args.ax_draft_pipeline is not None:
+    if lane != "ax-draft":
+        parser.error("--ax-draft-pipeline requires the ax-draft lane")
+    if not re.fullmatch(r"off|layer|block:[1-9][0-9]*", args.ax_draft_pipeline):
+        parser.error("--ax-draft-pipeline must be off, layer, or block:N with N >= 1")
 if lane != "direct" and args.drafter is None:
     parser.error("--drafter is required for speculative lanes")
 folder = args.output_dir
@@ -54,10 +64,21 @@ if lane == "ax-draft":
         AX_MLX_INVARIANT_MXFP4_QMV_FAST="1",
         AX_MLX_EXPERIMENTAL_AX_DRAFT_DIR=str(args.drafter.resolve()),
     )
+    if args.ax_draft_pipeline is not None:
+        env["AX_MLX_PIPELINE_GRANULARITY"] = args.ax_draft_pipeline
 elif lane == "direct":
-    env.update(AX_NO_SPEC="1", AX_MLX_DFLASH2="0", AX_MLX_QWEN_LINEAR_MTP_EXACT="1", AX_MLX_INVARIANT_MXFP4_QMV_FAST="1")
+    env.update(
+        AX_NO_SPEC="1",
+        AX_MLX_DFLASH2="0",
+        AX_MLX_QWEN_LINEAR_MTP_EXACT="1",
+        AX_MLX_INVARIANT_MXFP4_QMV_FAST="1",
+    )
 else:
-    env.update(AX_MLX_DFLASH2="1", AX_MLX_DFLASH2_DIR=str(args.drafter.resolve()), AX_MLX_DFLASH2_HANDOFF="0")
+    env.update(
+        AX_MLX_DFLASH2="1",
+        AX_MLX_DFLASH2_DIR=str(args.drafter.resolve()),
+        AX_MLX_DFLASH2_HANDOFF="0",
+    )
 with socket.socket() as sock:
     sock.bind(("127.0.0.1", 0))
     port = sock.getsockname()[1]
