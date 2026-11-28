@@ -6,6 +6,7 @@ use ax_engine_core::runner::RunnerRequestContext;
 use mlx_sys::{MlxArray, try_eval};
 
 use crate::ax_draft::resident::{MAX_RESIDENT_DEPTH, ResidentDraft, ResidentState};
+use crate::ax_draft::resident_gate::ResidentGate;
 use crate::ax_draft::suffix::{SuffixHistory, SuffixTable};
 use crate::ax_draft::{AxDraft, AxDraftMxfp4Projection};
 use crate::generate::chunked_prefill_with_final_hidden;
@@ -68,6 +69,7 @@ pub(super) fn load_ax_draft(
     let mtp_tail =
         std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_MTP_TAIL").is_some_and(|value| value == "1");
     let adapter = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_ADAPTER");
+    let gate = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_GATE");
     if adapter.is_some() && !draft.features().layers().is_empty() {
         return Err(MlxRunnerError::UnsupportedFeature(
             "resident adapter requires the target's final hidden row without layer taps".into(),
@@ -84,6 +86,11 @@ pub(super) fn load_ax_draft(
             .map_err(|_| {
                 MlxRunnerError::UnsupportedFeature("invalid resident AX Draft width".into())
             })?;
+        draft.resident_gate = gate
+            .as_deref()
+            .map(|path| ResidentGate::load(Path::new(path)))
+            .transpose()
+            .map_err(MlxRunnerError::UnsupportedFeature)?;
         draft.resident = Some(
             ResidentDraft::load(
                 (target_root, config),
@@ -113,9 +120,10 @@ pub(super) fn load_ax_draft(
         || readout_bits.is_some()
         || mtp_tail
         || adapter.is_some()
+        || gate.is_some()
     {
         return Err(MlxRunnerError::UnsupportedFeature(
-            "AX Draft resident policy, readout, MTP tail and adapter require a resident model"
+            "AX Draft resident policy, readout, MTP tail, adapter and gate require a resident model"
                 .into(),
         ));
     }

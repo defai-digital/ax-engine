@@ -8751,12 +8751,16 @@ impl MlxRunner {
                             .decode_telemetry
                             .record_prefill_cache_only_continuation();
                         None
-                    } else if let Some(draft) = self.ax_draft.as_ref().filter(|_| {
+                    } else if let Some(draft) = self.ax_draft.as_ref().filter(|draft| {
                         state.cache.seq_len() == 0
                             && !state.cache.has_fa_pool()
                             && ctx
                                 .is_some_and(|ctx| prefill_tokens.len() == ctx.prompt_len as usize)
                             && ax_draft_decode::eligible(ctx, sampling, is_greedy)
+                            && draft
+                                .resident_gate
+                                .as_ref()
+                                .is_none_or(|gate| gate.use_resident(prefill_tokens))
                     }) {
                         match self.prefill_ax_draft(
                             draft,
@@ -17390,6 +17394,8 @@ impl MlxRunner {
             mtp_uses_direct_pipeline,
             self.mtp_requested,
         ) || gemma_exact_direct_bootstrap)
+            // AX Draft keeps the prefill token outside KV for its first verifier round.
+            && state.ax_draft.is_none()
             && !state.cache.has_hard_fa_block_cap()
             && !think_single_token_required
             && !gemma_moe_long_mt_singleton

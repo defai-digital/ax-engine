@@ -50,6 +50,9 @@ parser.add_argument("--ax-draft-resident-readout-bits", type=int, choices=(4, 6)
 parser.add_argument("--ax-draft-resident-mtp-tail", action="store_true")
 parser.add_argument("--ax-draft-resident-adapter", type=Path)
 parser.add_argument(
+    "--ax-draft-resident-gate", type=Path, help="choose resident or direct decode before prefill",
+)
+parser.add_argument(
     "--ax-draft-resident-shortlist", type=Path, help="token IDs for guesses after the first",
 )
 args = parser.parse_args()
@@ -73,6 +76,7 @@ if not args.ax_draft_resident and (
     or args.ax_draft_resident_readout_bits
     or args.ax_draft_resident_mtp_tail
     or args.ax_draft_resident_adapter
+    or args.ax_draft_resident_gate
 ):
     parser.error("resident options require --ax-draft-resident")
 if args.ax_draft_resident_readout_bits and args.ax_draft_resident_shortlist:
@@ -169,6 +173,8 @@ if lane == "ax-draft":
             env["AX_DRAFT_EXPERIMENT_RESIDENT_READOUT_BITS"] = str(bits)
         if args.ax_draft_resident_mtp_tail:
             env["AX_DRAFT_EXPERIMENT_RESIDENT_MTP_TAIL"] = "1"
+        if args.ax_draft_resident_gate:
+            env["AX_DRAFT_EXPERIMENT_RESIDENT_GATE"] = str(args.ax_draft_resident_gate.resolve())
         if args.ax_draft_resident_adapter:
             adapter_path = args.ax_draft_resident_adapter.resolve()
             env["AX_DRAFT_EXPERIMENT_RESIDENT_ADAPTER"] = str(adapter_path)
@@ -200,6 +206,8 @@ server = [
     "--max-concurrent-requests", "1",
     "--mlx-mtp-policy", "auto" if lane == "adaptive" else "disabled",
 ]
+if args.ax_draft_resident_gate:
+    server.append("--disable-ngram-acceleration")
 
 
 def run(prompt, budget):
@@ -212,6 +220,8 @@ def run(prompt, budget):
     req = urllib.request.Request(
         url + "/v1/generate/stream", data=body, headers={"Content-Type": "application/json"}
     )
+    route_log = folder / f"{lane}.log"
+    log_offset = route_log.stat().st_size if args.ax_draft_resident_gate else None
     start = time.monotonic()
     first = last = result = None
     seen = []
@@ -250,10 +260,24 @@ def run(prompt, budget):
     performance = result["performance"]
     if first is None or first >= last or performance["generation_token_count"] != len(seen) - 1:
         raise RuntimeError(f"incomplete decode timing for {prompt['id']}")
-    if bool(performance["mtp"]["active"]) != (lane != "direct"):
+    route = {}
+    expected_active = lane != "direct"
+    if log_offset is not None:
+        with route_log.open("rb") as stream:
+            stream.seek(log_offset)
+            decisions = re.findall(
+                rb"AX Draft prefill route resident=(true|false) score=(\S+)", stream.read()
+            )
+        if len(decisions) != 1:
+            raise RuntimeError(f"expected one prefill route for {prompt['id']}")
+        decision, score = decisions[0]
+        expected_active = decision == b"true"
+        route = {"resident_selected": expected_active, "resident_score": float(score)}
+    if bool(performance["mtp"]["active"]) != expected_active:
         raise RuntimeError(f"unexpected speculation route for {prompt['id']}")
     return {
         "id": prompt["id"],
+        **route,
         "request_id": result["request_id"],
         "tokens": seen,
         "finish_reason": result["finish_reason"],
