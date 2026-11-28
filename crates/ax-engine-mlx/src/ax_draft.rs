@@ -82,6 +82,20 @@ impl AxDraftFeatures {
         Ok((value, self.pack(features, final_hidden)?))
     }
 
+    /// Return an uncombined tap so a benchmark can synchronize it independently.
+    #[doc(hidden)]
+    pub fn capture_single<T>(&self, forward: impl FnOnce() -> T) -> Result<(T, MlxArray), String> {
+        if self.0.len() != 1 {
+            return Err("independent tap capture requires exactly one target layer".into());
+        }
+        let _guard = layer_capture::capture_layers(&self.0);
+        let value = forward();
+        let tap = layer_capture::take()
+            .and_then(|mut taps| taps.pop())
+            .ok_or("AX Draft target omitted the timed tap")?;
+        Ok((value, tap))
+    }
+
     pub fn capture_last<T>(
         &self,
         expected_rows: usize,

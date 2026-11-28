@@ -37,6 +37,7 @@ struct TeacherShortlist {
 enum Mode<'a> {
     Capture,
     Direct,
+    ProfileExits,
     Draft(&'a Path, i32, Option<f32>),
 }
 
@@ -102,6 +103,87 @@ fn greedy_step(
     try_eval(&[&predicted])?;
     cache.advance(1);
     Ok((predicted.data_u32()[0], logits))
+}
+
+fn profile_exits(
+    target: (&ModelConfig, &ModelWeights),
+    prompts: &[Prompt],
+    layers: &[usize],
+    max_tokens: usize,
+    output: &Path,
+) -> Result<(), Box<dyn std::error::Error>> {
+    let mut report = BufWriter::new(File::create(output)?);
+    for prompt in prompts {
+        let mut canonical = Vec::new();
+        let mut control = Vec::new();
+        let (mut cache, mut anchor, hidden) =
+            prefill(target, &prompt.input_ids, &AxDraftFeatures::default())?;
+        try_eval(&[&hidden])?;
+        let first_anchor = anchor;
+        for _ in 1..max_tokens {
+            let start = Instant::now();
+            (anchor, _) = greedy_step(target, &mut cache, anchor)?;
+            control.push(start.elapsed().as_micros());
+            canonical.push(anchor);
+        }
+        let mut splits = Vec::new();
+        for &layer in layers {
+            let tap = AxDraftFeatures::new(vec![layer], target.0)?;
+            let (mut cache, mut anchor, hidden) =
+                prefill(target, &prompt.input_ids, &AxDraftFeatures::default())?;
+            try_eval(&[&hidden])?;
+            if anchor != first_anchor {
+                return Err(
+                    format!("repeated prefill changed the anchor for {}", prompt.id).into(),
+                );
+            }
+            let mut rows = Vec::new();
+            for (index, &expected) in canonical.iter().enumerate() {
+                let offset = cache.seq_len();
+                let start = Instant::now();
+                let (predicted, early) = tap.capture_single(|| {
+                    let (logits, _) = forward_all_positions_with_post_norm_greedy(
+                        target.0,
+                        target.1,
+                        &[anchor],
+                        &mut cache,
+                        offset,
+                    );
+                    argmax(&logits, None)
+                })?;
+                let built = Instant::now();
+                try_eval(&[&early])?;
+                let prefix = Instant::now();
+                try_eval(&[&predicted])?;
+                let end = Instant::now();
+                anchor = predicted.data_u32()[0];
+                if anchor != expected {
+                    return Err(format!(
+                        "synchronized exit changed {} at token {}",
+                        prompt.id,
+                        index + 1
+                    )
+                    .into());
+                }
+                cache.advance(1);
+                rows.push(serde_json::json!({
+                    "build_us": (built - start).as_micros(),
+                    "prefix_eval_us": (prefix - built).as_micros(),
+                    "tail_eval_us": (end - prefix).as_micros(),
+                }));
+            }
+            splits.push(serde_json::json!({"depth": layer + 1, "rows": rows}));
+        }
+        serde_json::to_writer(
+            &mut report,
+            &serde_json::json!({
+                "id": prompt.id, "direct_us": control, "splits": splits,
+            }),
+        )?;
+        report.write_all(b"\n")?;
+        report.flush()?;
+    }
+    Ok(())
 }
 
 fn top_two_margin(logits: &MlxArray) -> Result<f32, String> {
@@ -727,6 +809,9 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         [model, prompts, output, max_tokens, flag] if flag == "--direct" => {
             (model, prompts, output, max_tokens, Mode::Direct)
         }
+        [model, prompts, output, max_tokens, flag] if flag == "--profile-exits" => {
+            (model, prompts, output, max_tokens, Mode::ProfileExits)
+        }
         [model, prompts, output, max_tokens, draft, rows] => {
             let rows = rows.to_string_lossy().parse::<i32>()?;
             if !(2..=16).contains(&rows) {
@@ -737,9 +822,20 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             }
             (model, prompts, output, max_tokens, Mode::Draft(Path::new(draft), rows, margin))
         }
-        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --shortlist-logits CONFIG.json | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram | --ngram-confidence VALUE] [--ngram-depth TOKENS] [--verify-margin VALUE] [--selective-mxfp4 | --selective-mxfp4-stock-output | --invariant-gdn-input-from INDEX] [--recheck-pair-tail]] [--profile | --trace-rounds | --audit | --audit-layer INDEX | --audit-cache-mix]".into()),
+        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --shortlist-logits CONFIG.json | --profile-exits --taps LAYER,LAYER | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram | --ngram-confidence VALUE] [--ngram-depth TOKENS] [--verify-margin VALUE] [--selective-mxfp4 | --selective-mxfp4-stock-output | --invariant-gdn-input-from INDEX] [--recheck-pair-tail]] [--profile | --trace-rounds | --audit | --audit-layer INDEX | --audit-cache-mix]".into()),
     };
-    if (!tap_layers.is_empty() || shortlist_config.is_some()) && !matches!(&mode, Mode::Capture) {
+    if matches!(&mode, Mode::ProfileExits) {
+        if tap_layers.is_empty()
+            || shortlist_config.is_some()
+            || !matches!(details, ProbeDetails::None)
+        {
+            return Err(
+                "--profile-exits requires --taps and no additional capture or probe options".into(),
+            );
+        }
+    } else if (!tap_layers.is_empty() || shortlist_config.is_some())
+        && !matches!(&mode, Mode::Capture)
+    {
         return Err("--taps and --shortlist-logits require teacher capture mode".into());
     }
     if selective_mxfp4.is_some() && !matches!(&mode, Mode::Draft(_, 2, _)) {
@@ -849,6 +945,9 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let target = (&cfg, &weights);
     match mode {
         Mode::Capture => {}
+        Mode::ProfileExits => {
+            return profile_exits(target, &prompts, features.layers(), max_tokens, output);
+        }
         Mode::Direct => {
             return probe(target, None, &prompts, max_tokens, output, details, None);
         }
