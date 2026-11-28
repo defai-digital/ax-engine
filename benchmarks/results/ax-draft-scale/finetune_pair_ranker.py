@@ -14,7 +14,7 @@ from safetensors.numpy import save_file
 from replay_pair_routing import load_draft, read_lines
 
 
-def training_rows(recording, config, excluded):
+def teacher_recording(recording, config):
     metadata = json.loads((recording / "metadata.json").read_text())
     width = config["hidden_size"]
     shape = (metadata["rows"], width)
@@ -28,12 +28,10 @@ def training_rows(recording, config, excluded):
     ):
         raise ValueError("teacher recording and draft have incompatible feature layouts")
     states = np.memmap(state_path, dtype="<f4", mode="r", shape=shape)
-    classes = {token: index for index, token in enumerate(config["vocabulary"])}
-    indexes, anchors, labels = [], [], []
-    trained = set()
     seen = set()
     end = 0
-    for record in read_lines(recording / "sequences.jsonl"):
+    records = read_lines(recording / "sequences.jsonl")
+    for record in records:
         tokens = record["tokens"]
         request_id = record["id"]
         if record["row"] != end or request_id in seen:
@@ -42,29 +40,48 @@ def training_rows(recording, config, excluded):
             raise ValueError(f"teacher has an out-of-range token for {request_id}")
         seen.add(request_id)
         end += len(tokens)
+    if end != shape[0]:
+        raise ValueError("incomplete teacher state index")
+    return states, records
+
+
+def training_rows(recording, config, excluded, depth=1):
+    states, records = teacher_recording(recording, config)
+    classes = {token: index for index, token in enumerate(config["vocabulary"])}
+    indexes, anchors, labels = [], [], []
+    trained = set()
+    for record in records:
+        request_id, tokens = record["id"], record["tokens"]
         if request_id in excluded:
             continue
-        for pos, (anchor, next_token) in enumerate(zip(tokens[:-1], tokens[1:], strict=True)):
-            if next_token in classes:
+        for pos in range(len(tokens) - depth):
+            continuation = tokens[pos + 1 : pos + depth + 1]
+            if all(token in classes for token in continuation):
                 indexes.append(record["row"] + pos)
-                anchors.append(classes.get(anchor, len(classes)))
-                labels.append(classes[next_token])
+                anchors.append(classes.get(tokens[pos], len(classes)))
+                labels.append([classes[token] for token in continuation])
                 trained.add(request_id)
-    if end != shape[0] or not labels:
-        raise ValueError("empty training split or incomplete state index")
+    if not labels:
+        raise ValueError("empty training split")
+    labels = np.asarray(labels, dtype=np.int32)
     return (
         mx.array(states[indexes]),
         mx.array(np.asarray(anchors, dtype=np.int32)),
-        mx.array(np.asarray(labels, dtype=np.int32)),
+        mx.array(labels[:, 0] if depth == 1 else labels),
         sorted(trained),
     )
 
 
-def pair_logits(parameters, hidden, anchor):
+def pair_features(parameters, hidden, anchor):
     normalized = hidden * mx.rsqrt(mx.mean(mx.square(hidden), axis=-1, keepdims=True) + 1e-5)
     context = normalized @ parameters["context.weight"].T + parameters["anchor.weight"][anchor]
     shared = context + nn.silu(context @ parameters["mix.weight"].T + parameters["mix.bias"])
     depth_features = nn.silu(shared @ parameters["depth_down.weight"].T)
+    return shared, depth_features
+
+
+def pair_logits(parameters, hidden, anchor):
+    shared, depth_features = pair_features(parameters, hidden, anchor)
     adapted = (depth_features * parameters["depth_gate"][0]) @ parameters["depth_up.weight"].T
     queries = nn.silu(shared + parameters["depth"][0] + adapted)
     return queries @ parameters["output.weight"].T + parameters["output.bias"]
