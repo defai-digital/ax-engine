@@ -31,12 +31,15 @@ pub(crate) fn validate(root: &Path, manifest: &NativeModelManifest) -> Result<()
             return Ok(());
         }
     }
+    // MXFP8 experts make an MXFP8 pack, which needs audited admission. MXFP8
+    // protection floors beside MXFP4 experts (AXQuant 3.x) do not.
     let block_mxfp8 = flash_next
         && manifest.tensors.iter().any(|tensor| {
-            tensor
-                .quantization
-                .as_ref()
-                .is_some_and(|quant| quant.mode == "mxfp8")
+            is_expert(tensor.role)
+                && tensor
+                    .quantization
+                    .as_ref()
+                    .is_some_and(|quant| quant.mode == "mxfp8")
         })
         && !crate::convert::audited_mxfp8_runtime_format(root, manifest);
     let mut has_product_projection = false;
@@ -56,6 +59,16 @@ pub(crate) fn validate(root: &Path, manifest: &NativeModelManifest) -> Result<()
     Ok(())
 }
 
+fn is_expert(role: NativeTensorRole) -> bool {
+    matches!(
+        role,
+        NativeTensorRole::FfnGateExps
+            | NativeTensorRole::FfnUpExps
+            | NativeTensorRole::FfnDownExps
+            | NativeTensorRole::FfnGateUpExpsPacked
+    )
+}
+
 /// The supported affine width: 6-bit, group 64.
 fn is_affine6(quant: &NativeTensorQuantization) -> bool {
     quant.mode == "affine" && (quant.bits, quant.group_size) == (6, 64)
@@ -66,18 +79,12 @@ fn validate_projection(
     role: NativeTensorRole,
     block_mxfp8: bool,
 ) -> Result<(), String> {
-    let expert = matches!(
-        role,
-        NativeTensorRole::FfnGateExps
-            | NativeTensorRole::FfnUpExps
-            | NativeTensorRole::FfnDownExps
-            | NativeTensorRole::FfnGateUpExpsPacked
-    );
+    let expert = is_expert(role);
     if quant.mode == "mxfp4" && (quant.bits, quant.group_size) == (4, 32) {
         return Ok(());
     }
     if quant.mode == "mxfp8" && (quant.bits, quant.group_size) == (8, 32) {
-        if block_mxfp8 {
+        if block_mxfp8 && expert {
             return Err("Flash Next MXFP8 admission requires an audited AXQ MTP pack; use the pinned MXFP4 MTP pack".into());
         }
         return Ok(());
@@ -278,6 +285,36 @@ mod tests {
             value["dtype"] = serde_json::json!("bf16");
         }
         value
+    }
+
+    /// AXQuant 3.x Flash Next MXFP4 packs store protection floors as MXFP8.
+    /// Only MXFP8 experts make an MXFP8 pack that needs audited admission.
+    #[test]
+    fn flash_next_mxfp4_admits_mxfp8_floors_but_not_unaudited_mxfp8_experts() {
+        let root = empty_pack_dir("mxfp8-floors");
+        let floors = |expert_mode: &str, expert_bits: u32| {
+            manifest_from(
+                "qwen4_exp",
+                serde_json::json!([
+                    listed_tensor(
+                        "layers.0.mlp.experts.gate_proj.weight",
+                        "ffn_gate_exps",
+                        Some((expert_mode, expert_bits, 32)),
+                    ),
+                    listed_tensor("embed.weight", "token_embedding", Some(("mxfp8", 8, 32))),
+                    listed_tensor("lm_head.weight", "lm_head", Some(("mxfp8", 8, 32))),
+                    listed_tensor(
+                        "layers.0.mlp.gate.weight",
+                        "ffn_gate_inp",
+                        Some(("mxfp8", 8, 32))
+                    ),
+                ]),
+            )
+        };
+        validate(&root, &floors("mxfp4", 4)).unwrap();
+        let error = validate(&root, &floors("mxfp8", 8)).unwrap_err();
+        assert!(error.contains("audited AXQ MTP pack"), "{error}");
+        std::fs::remove_dir_all(root).unwrap();
     }
 
     /// Admission reads the manifest only. The named weight file is absent on
