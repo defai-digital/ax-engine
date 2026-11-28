@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure singleton-invariant MXFP4 tilings on real three-row projections."""
+"""Measure singleton-invariant MXFP4 tilings on real short projections."""
 
 import argparse
 import json
@@ -12,6 +12,8 @@ import mlx.core as mx
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("pack", type=Path)
 parser.add_argument("--seed", type=int, default=81)
+parser.add_argument("--rows", type=int, choices=(2, 3, 4), default=3)
+parser.add_argument("--dtype", choices=("float16", "bfloat16"), default="bfloat16")
 parser.add_argument(
     "--kernel-source",
     type=Path,
@@ -138,10 +140,14 @@ for name, (weight, scales) in {
     "gdn_qkvz": packed("linear_attn.in_proj_qkv", "linear_attn.in_proj_z"),
     "gdn_output": projection("linear_attn.out_proj"),
 }.items():
-    x = mx.random.normal((3, weight.shape[1] * 8)).astype(mx.bfloat16)
+    x = mx.random.normal((args.rows, weight.shape[1] * 8)).astype(getattr(mx, args.dtype))
     mx.eval(x, weight, scales)
-    reference = mx.concatenate([run("stock", x[i : i + 1], weight, scales) for i in range(3)])
+    reference = mx.concatenate(
+        [run("stock", x[i : i + 1], weight, scales) for i in range(args.rows)]
+    )
+    batched_reference = run("stock", x, weight, scales)
     mx.eval(reference)
+    mx.eval(batched_reference)
     result = {}
     kinds = ["stock", *kernels]
     schedules = {kind: [] for kind in kinds}
@@ -157,9 +163,11 @@ for name, (weight, scales) in {
     for kind in kinds:
         actual = run(kind, x, weight, scales)
         different = mx.sum(actual.view(mx.uint16) != reference.view(mx.uint16))
+        different_batched = mx.sum(actual.view(mx.uint16) != batched_reference.view(mx.uint16))
         result[kind] = {
             "median_ms": st.median(schedules[kind]),
             "different_bits": int(different.item()),
+            "different_bits_from_batched_stock": int(different_batched.item()),
         }
     report[name] = result
 print(json.dumps(report, indent=2))
