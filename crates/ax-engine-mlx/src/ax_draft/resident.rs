@@ -14,11 +14,54 @@ type Model<'a> = (&'a ModelConfig, &'a ModelWeights);
 pub(crate) const MAX_RESIDENT_DEPTH: usize = 8;
 
 struct DraftReadout {
-    tokens: MlxArray,
+    tokens: Option<MlxArray>,
     weight: QuantizedWeight,
 }
 
 impl DraftReadout {
+    fn requantize(head: &QuantizedWeight, bits: i32) -> Result<Self, String> {
+        if !matches!(bits, 4 | 6)
+            || head.mode != "affine"
+            || head.linear_bias.is_some()
+            || head.bits != 8
+            || head.group_size != 64
+        {
+            return Err("resident readout requantization requires an affine 8-bit group-64 head and a 4- or 6-bit destination".into());
+        }
+        let scales = head
+            .scales
+            .as_ref()
+            .ok_or("resident readout lacks scales")?;
+        let biases = head
+            .biases
+            .as_ref()
+            .ok_or("resident readout lacks biases")?;
+        let dense = astype(
+            &mlx_sys::dequantize(&head.weight, scales, Some(biases), Some(64), Some(8), None),
+            MlxDtype::Float16,
+            None,
+        );
+        let parts = mlx_sys::quantize(
+            &dense,
+            Some(64),
+            Some(bits),
+            mlx_sys::MlxQuantizationMode::Affine,
+            None,
+            None,
+        );
+        let [packed, scales, biases]: [MlxArray; 3] = parts
+            .try_into()
+            .map_err(|_| "resident readout requantization returned unexpected tensors")?;
+        try_eval(&[&packed, &scales, &biases])?;
+        let mut weight = QuantizedWeight::new(packed, Some(scales), Some(biases));
+        weight.group_size = 64;
+        weight.bits = bits;
+        Ok(Self {
+            tokens: None,
+            weight,
+        })
+    }
+
     fn load(
         path: &Path,
         head: &QuantizedWeight,
@@ -55,7 +98,10 @@ impl DraftReadout {
         ready.extend(weight.scales.as_ref());
         ready.extend(weight.biases.as_ref());
         try_eval(&ready)?;
-        Ok(Self { tokens, weight })
+        Ok(Self {
+            tokens: Some(tokens),
+            weight,
+        })
     }
 }
 
@@ -87,7 +133,7 @@ fn lazy_draft_with_readout(
     let mut selected = width;
     for step in 0..width {
         let offset = cache.seq_len();
-        let tail = readout.filter(|_| step > 0);
+        let tail = readout.filter(|r| step > 0 || (r.tokens.is_none() && policy.is_none()));
         let (logits, _) = forward_ids_with_draft_readout(
             cfg,
             weights,
@@ -100,7 +146,9 @@ fn lazy_draft_with_readout(
         );
         let winners = argmax(&logits, None);
         token_ids = if let Some(head) = tail {
-            take(&head.tokens, &winners, 0, None)
+            head.tokens
+                .as_ref()
+                .map_or_else(|| winners.clone(), |tokens| take(tokens, &winners, 0, None))
         } else if input_len == 1 {
             winners
         } else {
@@ -203,6 +251,7 @@ impl ResidentDraft {
         width: usize,
         policy: Option<&Path>,
         shortlist: Option<&Path>,
+        readout_bits: Option<i32>,
     ) -> Result<Self, Box<dyn std::error::Error>> {
         if !(1..=MAX_RESIDENT_DEPTH).contains(&width) || (policy.is_some() && width > 4) {
             return Err(
@@ -218,9 +267,14 @@ impl ResidentDraft {
         if !model_takes_tree(&cfg, &weights) {
             return Err("resident AX Draft requires a dense Qwen drafter".into());
         }
-        let readout = shortlist
-            .map(|path| DraftReadout::load(path, &weights.lm_head, cfg.vocab_size))
-            .transpose()?;
+        let readout = match (shortlist, readout_bits) {
+            (Some(_), Some(_)) => {
+                return Err("resident shortlist and requantization are mutually exclusive".into());
+            }
+            (Some(path), None) => Some(DraftReadout::load(path, &weights.lm_head, cfg.vocab_size)?),
+            (None, Some(bits)) => Some(DraftReadout::requantize(&weights.lm_head, bits)?),
+            (None, None) => None,
+        };
         Ok(Self {
             cfg,
             weights,

@@ -64,6 +64,7 @@ pub(super) fn load_ax_draft(
     }
     let policy = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_POLICY");
     let shortlist = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_SHORTLIST");
+    let readout_bits = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_READOUT_BITS");
     if let Some(path) = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_DIR") {
         if draft.suffix_table.is_some() {
             return Err(MlxRunnerError::UnsupportedFeature(
@@ -83,12 +84,24 @@ pub(super) fn load_ax_draft(
                 width,
                 policy.as_deref().map(Path::new),
                 shortlist.as_deref().map(Path::new),
+                readout_bits
+                    .as_ref()
+                    .map(|v| {
+                        v.to_str()
+                            .and_then(|s| s.parse::<i32>().ok())
+                            .ok_or_else(|| {
+                                MlxRunnerError::UnsupportedFeature(
+                                    "invalid resident readout bit width".into(),
+                                )
+                            })
+                    })
+                    .transpose()?,
             )
             .map_err(|err| MlxRunnerError::UnsupportedFeature(err.to_string()))?,
         );
-    } else if policy.is_some() || shortlist.is_some() {
+    } else if policy.is_some() || shortlist.is_some() || readout_bits.is_some() {
         return Err(MlxRunnerError::UnsupportedFeature(
-            "AX Draft resident policy and shortlist require a resident model".into(),
+            "AX Draft resident policy and readout options require a resident model".into(),
         ));
     }
     tracing::info!(target: "ax_engine_mlx::runner", pair_tail_recheck,
