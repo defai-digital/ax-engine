@@ -1,0 +1,5469 @@
+{
+  "host": "Apple M2 Ultra",
+  "mlx": "0.32.4",
+  "rank192": {
+    "device": "Device(gpu, 0)",
+    "rank": 192,
+    "steps": 1600,
+    "seed": 42,
+    "training_requests": 886,
+    "training_ngram_misses": 22998,
+    "training_vocab": 5233,
+    "full_vocab": 248320,
+    "training_input_sha256": "fe78e7afcb659165e93381b7670e5f618d9e5b4f07aa403831a02df17a361f19",
+    "target_manifest_sha256": "524163237ca2b879bff41f782a5eee6a1266b4f80f5d2c99e07117b7b899127a",
+    "base_checkpoint_sha256": "15fa34fedb543fd298afb859de535867e8a3572a8853e7ff7270b8b27580f48c",
+    "training_mean_loss_per_100": {
+      "free": [
+        4.434855306148529,
+        3.0141100168228148,
+        2.271744838953018,
+        1.7624218726158143,
+        1.4493643218278884,
+        1.1819592547416686,
+        0.9164164969325066,
+        0.753828059732914,
+        0.6057941123843193,
+        0.49377209559082985,
+        0.42150713041424753,
+        0.3795817233622074,
+        0.29581808269023896,
+        0.25853191889822486,
+        0.22914205245673658,
+        0.19298919431865216
+      ],
+      "tied": [
+        3.981332974433899,
+        2.7871068215370176,
+        2.219721269607544,
+        1.8369732332229614,
+        1.6060617434978486,
+        1.464472885131836,
+        1.2325263810157776,
+        1.1151258164644242,
+        0.972851681113243,
+        0.89072585105896,
+        0.7919301491975784,
+        0.7159844493865967,
+        0.6350846555829048,
+        0.5650678914785385,
+        0.5175014390051365,
+        0.4708342763781548
+      ],
+      "tied_feature": [
+        4.422355942726135,
+        3.2071963214874266,
+        2.662414866685867,
+        2.3182916760444643,
+        2.1181739807128905,
+        1.9777008652687074,
+        1.781718819141388,
+        1.6996544671058655,
+        1.553984717130661,
+        1.489769670367241,
+        1.4091692006587981,
+        1.3445173102617263,
+        1.283162242770195,
+        1.2104295784235,
+        1.1821205270290376,
+        1.1244779360294341
+      ]
+    },
+    "trained_weight_sha256": {
+      "free": "6b32d28bdf829f147fd22a6cef3d7ff372e7d9ae932a9027bdb285013267b377",
+      "tied": "1e47203c8adebf90c10b8060ded26348b962f7d2f6d71b8a27e9fbafb6a0d0c7",
+      "tied_feature": "2b747f8a40116bad1b62dd6ca88e3c46ddd3e8b4d39cd91a3c82cc787207f7a5"
+    },
+    "scorer_median_ms": {
+      "base": 0.3951875,
+      "free_train_vocab": 0.3629375,
+      "tied_train_vocab": 0.3630835,
+      "tied_full_vocab": 0.665354,
+      "feature_train_vocab": 0.36924999999999997,
+      "feature_full_vocab": 0.6715
+    },
+    "projected_true_successor": {
+      "code": {
+        "rows": 2593,
+        "top1": 979,
+        "top8": 1562
+      },
+      "chat": {
+        "rows": 643,
+        "top1": 218,
+        "top8": 369
+      },
+      "math": {
+        "rows": 354,
+        "top1": 150,
+        "top8": 246
+      }
+    },
+    "arms": {
+      "base": {
+        "gate": 1.25,
+        "development_sweep": {
+          "0.125": {
+            "estimated_tps": 37.91533981936091,
+            "learned": 1046,
+            "learned_accepted": 313,
+            "ngram": 353,
+            "ngram_accepted": 195,
+            "direct": 133,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "0.25": {
+            "estimated_tps": 38.076447969731035,
+            "learned": 948,
+            "learned_accepted": 306,
+            "ngram": 353,
+            "ngram_accepted": 196,
+            "direct": 237,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "0.5": {
+            "estimated_tps": 38.38986873345723,
+            "learned": 807,
+            "learned_accepted": 300,
+            "ngram": 353,
+            "ngram_accepted": 197,
+            "direct": 383,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "0.75": {
+            "estimated_tps": 38.632077104818386,
+            "learned": 699,
+            "learned_accepted": 296,
+            "ngram": 352,
+            "ngram_accepted": 197,
+            "direct": 496,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "1.0": {
+            "estimated_tps": 38.667399527703886,
+            "learned": 615,
+            "learned_accepted": 286,
+            "ngram": 352,
+            "ngram_accepted": 197,
+            "direct": 590,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "1.25": {
+            "estimated_tps": 38.69740623241222,
+            "learned": 540,
+            "learned_accepted": 277,
+            "direct": 674,
+            "ngram": 352,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "1.5": {
+            "estimated_tps": 38.63641615822221,
+            "learned": 473,
+            "learned_accepted": 263,
+            "direct": 753,
+            "ngram": 352,
+            "ngram_accepted": 199,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "2.0": {
+            "estimated_tps": 38.45023877352027,
+            "learned": 378,
+            "learned_accepted": 242,
+            "direct": 874,
+            "ngram": 348,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "3.0": {
+            "estimated_tps": 37.9385843697046,
+            "learned": 279,
+            "learned_accepted": 206,
+            "direct": 1007,
+            "ngram": 351,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "4.0": {
+            "estimated_tps": 37.425656068115394,
+            "learned": 219,
+            "learned_accepted": 175,
+            "direct": 1093,
+            "ngram": 357,
+            "ngram_accepted": 196,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "6.0": {
+            "estimated_tps": 36.87700086207413,
+            "direct": 1204,
+            "learned": 146,
+            "learned_accepted": 136,
+            "ngram": 356,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "8.0": {
+            "estimated_tps": 36.08577446799846,
+            "direct": 1299,
+            "learned": 88,
+            "learned_accepted": 86,
+            "ngram": 366,
+            "ngram_accepted": 201,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "12.0": {
+            "estimated_tps": 35.36636116701346,
+            "direct": 1385,
+            "learned": 40,
+            "learned_accepted": 40,
+            "ngram": 372,
+            "ngram_accepted": 203,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "20.0": {
+            "estimated_tps": 34.81859761839318,
+            "direct": 1446,
+            "ngram": 381,
+            "ngram_accepted": 205,
+            "learned": 4,
+            "learned_accepted": 4,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          }
+        },
+        "cohorts": {
+          "code_dev": {
+            "estimated_tps": 38.69740623241222,
+            "learned": 540,
+            "learned_accepted": 277,
+            "direct": 674,
+            "ngram": 352,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 39.142850248468875,
+            "learned": 451,
+            "learned_accepted": 251,
+            "direct": 487,
+            "ngram": 220,
+            "ngram_accepted": 121,
+            "ngram_miss_top1": 427,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 34.93542327897602,
+            "learned": 220,
+            "learned_accepted": 77,
+            "direct": 361,
+            "ngram": 68,
+            "ngram_accepted": 36,
+            "ngram_miss_top1": 130,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 38.913800705165905,
+            "direct": 151,
+            "learned": 142,
+            "learned_accepted": 81,
+            "ngram": 93,
+            "ngram_accepted": 41,
+            "ngram_miss_top1": 139,
+            "ngram_misses": 356
+          }
+        },
+        "fixed_base_gate": {
+          "code_dev": {
+            "estimated_tps": 38.667399527703886,
+            "learned": 615,
+            "learned_accepted": 286,
+            "ngram": 352,
+            "ngram_accepted": 197,
+            "direct": 590,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 39.321344262478014,
+            "learned": 497,
+            "learned_accepted": 264,
+            "ngram": 218,
+            "ngram_accepted": 120,
+            "direct": 431,
+            "ngram_miss_top1": 427,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 34.91476138244657,
+            "learned": 250,
+            "learned_accepted": 81,
+            "direct": 327,
+            "ngram": 68,
+            "ngram_accepted": 36,
+            "ngram_miss_top1": 130,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 39.15448505730134,
+            "direct": 129,
+            "learned": 159,
+            "learned_accepted": 86,
+            "ngram": 93,
+            "ngram_accepted": 41,
+            "ngram_miss_top1": 139,
+            "ngram_misses": 356
+          }
+        }
+      },
+      "free_train_vocab": {
+        "gate": 1.25,
+        "development_sweep": {
+          "0.125": {
+            "estimated_tps": 36.68142744719747,
+            "learned": 1113,
+            "learned_accepted": 262,
+            "ngram": 349,
+            "ngram_accepted": 195,
+            "direct": 121,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "0.25": {
+            "estimated_tps": 36.93092457294922,
+            "learned": 1023,
+            "learned_accepted": 262,
+            "ngram": 349,
+            "ngram_accepted": 195,
+            "direct": 211,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "0.5": {
+            "estimated_tps": 37.17853132527046,
+            "learned": 864,
+            "learned_accepted": 252,
+            "ngram": 347,
+            "ngram_accepted": 195,
+            "direct": 382,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "0.75": {
+            "estimated_tps": 37.38352063976529,
+            "learned": 742,
+            "learned_accepted": 244,
+            "ngram": 346,
+            "ngram_accepted": 196,
+            "direct": 512,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "1.0": {
+            "estimated_tps": 37.53897152911138,
+            "learned": 654,
+            "learned_accepted": 239,
+            "ngram": 343,
+            "ngram_accepted": 196,
+            "direct": 608,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "1.25": {
+            "estimated_tps": 37.61399432626406,
+            "learned": 583,
+            "learned_accepted": 233,
+            "ngram": 345,
+            "ngram_accepted": 196,
+            "direct": 683,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "1.5": {
+            "estimated_tps": 37.60824845744899,
+            "learned": 519,
+            "learned_accepted": 224,
+            "ngram": 346,
+            "ngram_accepted": 196,
+            "direct": 755,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "2.0": {
+            "estimated_tps": 37.514305213162764,
+            "learned": 418,
+            "learned_accepted": 206,
+            "ngram": 350,
+            "ngram_accepted": 196,
+            "direct": 870,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "3.0": {
+            "estimated_tps": 37.2240852510832,
+            "learned": 275,
+            "learned_accepted": 173,
+            "direct": 1039,
+            "ngram": 357,
+            "ngram_accepted": 196,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "4.0": {
+            "estimated_tps": 36.88702967805875,
+            "learned": 197,
+            "learned_accepted": 145,
+            "direct": 1141,
+            "ngram": 360,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "6.0": {
+            "estimated_tps": 36.55950592925831,
+            "direct": 1228,
+            "learned": 133,
+            "learned_accepted": 117,
+            "ngram": 362,
+            "ngram_accepted": 200,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "8.0": {
+            "estimated_tps": 35.962297855759786,
+            "direct": 1310,
+            "learned": 83,
+            "learned_accepted": 78,
+            "ngram": 367,
+            "ngram_accepted": 202,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "12.0": {
+            "estimated_tps": 35.328962812120565,
+            "direct": 1386,
+            "learned": 37,
+            "learned_accepted": 37,
+            "ngram": 376,
+            "ngram_accepted": 204,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "20.0": {
+            "estimated_tps": 34.81665168117018,
+            "direct": 1445,
+            "learned": 4,
+            "learned_accepted": 4,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          }
+        },
+        "cohorts": {
+          "code_dev": {
+            "estimated_tps": 37.61399432626406,
+            "learned": 583,
+            "learned_accepted": 233,
+            "ngram": 345,
+            "ngram_accepted": 196,
+            "direct": 683,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.5337968591669,
+            "learned": 489,
+            "learned_accepted": 198,
+            "ngram": 231,
+            "ngram_accepted": 125,
+            "direct": 487,
+            "ngram_miss_top1": 331,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 34.86215043468642,
+            "learned": 236,
+            "learned_accepted": 78,
+            "direct": 342,
+            "ngram": 70,
+            "ngram_accepted": 36,
+            "ngram_miss_top1": 124,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 37.59474458613284,
+            "direct": 140,
+            "learned": 164,
+            "learned_accepted": 69,
+            "ngram": 94,
+            "ngram_accepted": 41,
+            "ngram_miss_top1": 101,
+            "ngram_misses": 356
+          }
+        },
+        "fixed_base_gate": {
+          "code_dev": {
+            "estimated_tps": 37.53897152911138,
+            "learned": 654,
+            "learned_accepted": 239,
+            "ngram": 343,
+            "ngram_accepted": 196,
+            "direct": 608,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.43301815090875,
+            "learned": 566,
+            "learned_accepted": 205,
+            "ngram": 231,
+            "ngram_accepted": 125,
+            "direct": 403,
+            "ngram_miss_top1": 331,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 34.858257533423135,
+            "learned": 277,
+            "learned_accepted": 84,
+            "direct": 295,
+            "ngram": 70,
+            "ngram_accepted": 36,
+            "ngram_miss_top1": 124,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 37.470236557409486,
+            "direct": 121,
+            "learned": 182,
+            "learned_accepted": 70,
+            "ngram": 94,
+            "ngram_accepted": 41,
+            "ngram_miss_top1": 101,
+            "ngram_misses": 356
+          }
+        }
+      },
+      "tied_train_vocab": {
+        "gate": 1.25,
+        "development_sweep": {
+          "0.125": {
+            "estimated_tps": 36.943657841999816,
+            "learned": 1122,
+            "learned_accepted": 281,
+            "ngram": 346,
+            "ngram_accepted": 190,
+            "direct": 101,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "0.25": {
+            "estimated_tps": 37.04809800574059,
+            "learned": 1034,
+            "learned_accepted": 273,
+            "ngram": 346,
+            "ngram_accepted": 191,
+            "direct": 196,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "0.5": {
+            "estimated_tps": 37.349743089090325,
+            "learned": 847,
+            "learned_accepted": 262,
+            "ngram": 347,
+            "ngram_accepted": 191,
+            "direct": 393,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "0.75": {
+            "estimated_tps": 37.596228930334256,
+            "learned": 725,
+            "learned_accepted": 255,
+            "direct": 520,
+            "ngram": 347,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "1.0": {
+            "estimated_tps": 37.70793343295588,
+            "learned": 635,
+            "learned_accepted": 248,
+            "direct": 616,
+            "ngram": 348,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "1.25": {
+            "estimated_tps": 37.846920120406274,
+            "learned": 560,
+            "learned_accepted": 244,
+            "direct": 697,
+            "ngram": 346,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "1.5": {
+            "estimated_tps": 37.8418193423526,
+            "learned": 504,
+            "learned_accepted": 234,
+            "direct": 761,
+            "ngram": 346,
+            "ngram_accepted": 195,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "2.0": {
+            "estimated_tps": 37.767381236694256,
+            "learned": 420,
+            "learned_accepted": 218,
+            "direct": 859,
+            "ngram": 347,
+            "ngram_accepted": 196,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "3.0": {
+            "estimated_tps": 37.44849961193685,
+            "learned": 296,
+            "learned_accepted": 185,
+            "direct": 1012,
+            "ngram": 350,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "4.0": {
+            "estimated_tps": 37.00551826049386,
+            "learned": 210,
+            "learned_accepted": 152,
+            "direct": 1127,
+            "ngram": 354,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "6.0": {
+            "estimated_tps": 36.62157834075705,
+            "direct": 1227,
+            "learned": 136,
+            "learned_accepted": 120,
+            "ngram": 357,
+            "ngram_accepted": 200,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "8.0": {
+            "estimated_tps": 36.10336443414562,
+            "direct": 1298,
+            "learned": 91,
+            "learned_accepted": 88,
+            "ngram": 363,
+            "ngram_accepted": 200,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "12.0": {
+            "estimated_tps": 35.14202016970502,
+            "direct": 1412,
+            "learned": 26,
+            "learned_accepted": 26,
+            "ngram": 373,
+            "ngram_accepted": 203,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "20.0": {
+            "estimated_tps": 34.75480079397582,
+            "direct": 1453,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          }
+        },
+        "cohorts": {
+          "code_dev": {
+            "estimated_tps": 37.846920120406274,
+            "learned": 560,
+            "learned_accepted": 244,
+            "direct": 697,
+            "ngram": 346,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 38.092154366695745,
+            "learned": 451,
+            "learned_accepted": 217,
+            "direct": 516,
+            "ngram": 226,
+            "ngram_accepted": 120,
+            "ngram_miss_top1": 367,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 35.141323514228844,
+            "learned": 211,
+            "learned_accepted": 79,
+            "direct": 368,
+            "ngram": 67,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 136,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 38.06162776725675,
+            "direct": 163,
+            "learned": 138,
+            "learned_accepted": 71,
+            "ngram": 95,
+            "ngram_accepted": 41,
+            "ngram_miss_top1": 116,
+            "ngram_misses": 356
+          }
+        },
+        "fixed_base_gate": {
+          "code_dev": {
+            "estimated_tps": 37.70793343295588,
+            "learned": 635,
+            "learned_accepted": 248,
+            "direct": 616,
+            "ngram": 348,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 38.127328393361296,
+            "learned": 513,
+            "learned_accepted": 226,
+            "direct": 442,
+            "ngram": 228,
+            "ngram_accepted": 121,
+            "ngram_miss_top1": 367,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 35.08083503369237,
+            "learned": 246,
+            "learned_accepted": 84,
+            "direct": 328,
+            "ngram": 68,
+            "ngram_accepted": 36,
+            "ngram_miss_top1": 136,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 38.130007376556215,
+            "direct": 144,
+            "learned": 154,
+            "learned_accepted": 75,
+            "ngram": 95,
+            "ngram_accepted": 40,
+            "ngram_miss_top1": 116,
+            "ngram_misses": 356
+          }
+        }
+      },
+      "tied_full_vocab": {
+        "gate": 1.25,
+        "development_sweep": {
+          "0.125": {
+            "estimated_tps": 36.71835505898596,
+            "learned": 1109,
+            "learned_accepted": 278,
+            "ngram": 347,
+            "ngram_accepted": 191,
+            "direct": 115,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "0.25": {
+            "estimated_tps": 36.875837243447165,
+            "learned": 1001,
+            "learned_accepted": 270,
+            "ngram": 347,
+            "ngram_accepted": 192,
+            "direct": 230,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "0.5": {
+            "estimated_tps": 37.138940517051815,
+            "learned": 826,
+            "learned_accepted": 259,
+            "ngram": 348,
+            "ngram_accepted": 192,
+            "direct": 415,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "0.75": {
+            "estimated_tps": 37.42562985873011,
+            "learned": 704,
+            "learned_accepted": 255,
+            "direct": 541,
+            "ngram": 347,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "1.0": {
+            "estimated_tps": 37.53520186509079,
+            "learned": 614,
+            "learned_accepted": 248,
+            "direct": 637,
+            "ngram": 348,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "1.25": {
+            "estimated_tps": 37.673794351571466,
+            "learned": 531,
+            "learned_accepted": 243,
+            "direct": 727,
+            "ngram": 346,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "1.5": {
+            "estimated_tps": 37.63461731298468,
+            "learned": 479,
+            "learned_accepted": 231,
+            "direct": 788,
+            "ngram": 346,
+            "ngram_accepted": 196,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "2.0": {
+            "estimated_tps": 37.503525387853784,
+            "learned": 406,
+            "learned_accepted": 215,
+            "direct": 875,
+            "ngram": 348,
+            "ngram_accepted": 196,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "3.0": {
+            "estimated_tps": 37.172440261509514,
+            "learned": 286,
+            "learned_accepted": 182,
+            "direct": 1024,
+            "ngram": 351,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "4.0": {
+            "estimated_tps": 36.73634797062834,
+            "learned": 206,
+            "learned_accepted": 150,
+            "direct": 1133,
+            "ngram": 354,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "6.0": {
+            "estimated_tps": 36.32899174127365,
+            "direct": 1232,
+            "learned": 133,
+            "learned_accepted": 117,
+            "ngram": 358,
+            "ngram_accepted": 200,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "8.0": {
+            "estimated_tps": 35.85033253097977,
+            "direct": 1300,
+            "learned": 89,
+            "learned_accepted": 86,
+            "ngram": 364,
+            "ngram_accepted": 201,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "12.0": {
+            "estimated_tps": 34.80985939360008,
+            "direct": 1421,
+            "learned": 20,
+            "learned_accepted": 20,
+            "ngram": 376,
+            "ngram_accepted": 203,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "20.0": {
+            "estimated_tps": 34.5248597036962,
+            "direct": 1453,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          }
+        },
+        "cohorts": {
+          "code_dev": {
+            "estimated_tps": 37.673794351571466,
+            "learned": 531,
+            "learned_accepted": 243,
+            "direct": 727,
+            "ngram": 346,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.73187974544753,
+            "learned": 444,
+            "learned_accepted": 212,
+            "direct": 528,
+            "ngram": 226,
+            "ngram_accepted": 120,
+            "ngram_miss_top1": 359,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 34.943208600521686,
+            "learned": 183,
+            "learned_accepted": 76,
+            "direct": 399,
+            "ngram": 67,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 130,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 37.88128355244029,
+            "direct": 167,
+            "learned": 134,
+            "learned_accepted": 71,
+            "ngram": 95,
+            "ngram_accepted": 41,
+            "ngram_miss_top1": 116,
+            "ngram_misses": 356
+          }
+        },
+        "fixed_base_gate": {
+          "code_dev": {
+            "estimated_tps": 37.53520186509079,
+            "learned": 614,
+            "learned_accepted": 248,
+            "direct": 637,
+            "ngram": 348,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.75653772261064,
+            "learned": 502,
+            "learned_accepted": 220,
+            "direct": 459,
+            "ngram": 228,
+            "ngram_accepted": 121,
+            "ngram_miss_top1": 359,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 34.89096954432962,
+            "learned": 224,
+            "learned_accepted": 82,
+            "direct": 352,
+            "ngram": 68,
+            "ngram_accepted": 36,
+            "ngram_miss_top1": 130,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 37.95131394758176,
+            "direct": 148,
+            "learned": 150,
+            "learned_accepted": 75,
+            "ngram": 95,
+            "ngram_accepted": 40,
+            "ngram_miss_top1": 116,
+            "ngram_misses": 356
+          }
+        }
+      },
+      "feature_train_vocab": {
+        "gate": 1.25,
+        "development_sweep": {
+          "0.125": {
+            "estimated_tps": 37.39642746077857,
+            "learned": 1058,
+            "learned_accepted": 293,
+            "direct": 144,
+            "ngram": 353,
+            "ngram_accepted": 192,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "0.25": {
+            "estimated_tps": 37.53216829328141,
+            "learned": 952,
+            "learned_accepted": 285,
+            "direct": 257,
+            "ngram": 354,
+            "ngram_accepted": 192,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "0.5": {
+            "estimated_tps": 37.73995829739145,
+            "learned": 774,
+            "learned_accepted": 270,
+            "direct": 453,
+            "ngram": 351,
+            "ngram_accepted": 192,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "0.75": {
+            "estimated_tps": 37.735875408893264,
+            "learned": 645,
+            "learned_accepted": 252,
+            "direct": 600,
+            "ngram": 351,
+            "ngram_accepted": 192,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "1.0": {
+            "estimated_tps": 37.74487621973015,
+            "learned": 526,
+            "learned_accepted": 235,
+            "direct": 735,
+            "ngram": 351,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "1.25": {
+            "estimated_tps": 37.84812335802157,
+            "learned": 448,
+            "learned_accepted": 228,
+            "direct": 820,
+            "ngram": 350,
+            "ngram_accepted": 194,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "1.5": {
+            "estimated_tps": 37.81967649578857,
+            "learned": 407,
+            "learned_accepted": 220,
+            "direct": 868,
+            "ngram": 350,
+            "ngram_accepted": 195,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "2.0": {
+            "estimated_tps": 37.56648967789334,
+            "learned": 321,
+            "learned_accepted": 196,
+            "direct": 979,
+            "ngram": 349,
+            "ngram_accepted": 195,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "3.0": {
+            "estimated_tps": 37.08902942117417,
+            "learned": 202,
+            "learned_accepted": 154,
+            "direct": 1132,
+            "ngram": 354,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "4.0": {
+            "estimated_tps": 36.59356326631728,
+            "direct": 1217,
+            "learned": 147,
+            "learned_accepted": 122,
+            "ngram": 356,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "6.0": {
+            "estimated_tps": 35.70734724906785,
+            "direct": 1336,
+            "learned": 69,
+            "learned_accepted": 65,
+            "ngram": 370,
+            "ngram_accepted": 200,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "8.0": {
+            "estimated_tps": 35.13914534347365,
+            "direct": 1410,
+            "learned": 24,
+            "learned_accepted": 24,
+            "ngram": 377,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "12.0": {
+            "estimated_tps": 34.75480079397582,
+            "direct": 1453,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "20.0": {
+            "estimated_tps": 34.75480079397582,
+            "direct": 1453,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          }
+        },
+        "cohorts": {
+          "code_dev": {
+            "estimated_tps": 37.84812335802157,
+            "learned": 448,
+            "learned_accepted": 228,
+            "direct": 820,
+            "ngram": 350,
+            "ngram_accepted": 194,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 38.10121698694603,
+            "learned": 398,
+            "learned_accepted": 207,
+            "direct": 576,
+            "ngram": 226,
+            "ngram_accepted": 123,
+            "ngram_miss_top1": 386,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 35.559007474049636,
+            "learned": 171,
+            "learned_accepted": 82,
+            "direct": 405,
+            "ngram": 67,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 160,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 38.315885631543765,
+            "direct": 184,
+            "learned": 116,
+            "learned_accepted": 72,
+            "ngram": 96,
+            "ngram_accepted": 40,
+            "ngram_miss_top1": 115,
+            "ngram_misses": 356
+          }
+        },
+        "fixed_base_gate": {
+          "code_dev": {
+            "estimated_tps": 37.74487621973015,
+            "learned": 526,
+            "learned_accepted": 235,
+            "direct": 735,
+            "ngram": 351,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 38.191727364311106,
+            "learned": 459,
+            "learned_accepted": 219,
+            "direct": 499,
+            "ngram": 230,
+            "ngram_accepted": 123,
+            "ngram_miss_top1": 386,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 35.70108477908256,
+            "learned": 198,
+            "learned_accepted": 89,
+            "direct": 371,
+            "ngram": 67,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 160,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 38.28561544414562,
+            "direct": 165,
+            "learned": 133,
+            "learned_accepted": 74,
+            "ngram": 96,
+            "ngram_accepted": 40,
+            "ngram_miss_top1": 115,
+            "ngram_misses": 356
+          }
+        }
+      },
+      "feature_full_vocab": {
+        "gate": 1.25,
+        "development_sweep": {
+          "0.125": {
+            "estimated_tps": 37.17689866878384,
+            "learned": 1056,
+            "learned_accepted": 293,
+            "direct": 146,
+            "ngram": 353,
+            "ngram_accepted": 192,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "0.25": {
+            "estimated_tps": 37.335382766265774,
+            "learned": 941,
+            "learned_accepted": 285,
+            "direct": 268,
+            "ngram": 354,
+            "ngram_accepted": 192,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "0.5": {
+            "estimated_tps": 37.516489414989884,
+            "learned": 763,
+            "learned_accepted": 269,
+            "direct": 465,
+            "ngram": 351,
+            "ngram_accepted": 192,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "0.75": {
+            "estimated_tps": 37.52143930399002,
+            "learned": 637,
+            "learned_accepted": 252,
+            "direct": 608,
+            "ngram": 351,
+            "ngram_accepted": 192,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "1.0": {
+            "estimated_tps": 37.5272858491112,
+            "learned": 518,
+            "learned_accepted": 235,
+            "direct": 743,
+            "ngram": 351,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "1.25": {
+            "estimated_tps": 37.61352050218516,
+            "learned": 445,
+            "learned_accepted": 228,
+            "direct": 823,
+            "ngram": 350,
+            "ngram_accepted": 194,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "1.5": {
+            "estimated_tps": 37.584085730578515,
+            "learned": 404,
+            "learned_accepted": 220,
+            "direct": 871,
+            "ngram": 350,
+            "ngram_accepted": 195,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "2.0": {
+            "estimated_tps": 37.32646248644375,
+            "learned": 319,
+            "learned_accepted": 196,
+            "direct": 981,
+            "ngram": 349,
+            "ngram_accepted": 195,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "3.0": {
+            "estimated_tps": 36.82571366550021,
+            "learned": 201,
+            "learned_accepted": 153,
+            "direct": 1134,
+            "ngram": 354,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "4.0": {
+            "estimated_tps": 36.34890148927005,
+            "direct": 1217,
+            "learned": 147,
+            "learned_accepted": 122,
+            "ngram": 356,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "6.0": {
+            "estimated_tps": 35.46994188570527,
+            "direct": 1337,
+            "learned": 68,
+            "learned_accepted": 65,
+            "ngram": 370,
+            "ngram_accepted": 200,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "8.0": {
+            "estimated_tps": 34.90193193500671,
+            "direct": 1410,
+            "learned": 24,
+            "learned_accepted": 24,
+            "ngram": 377,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "12.0": {
+            "estimated_tps": 34.519664179112546,
+            "direct": 1453,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "20.0": {
+            "estimated_tps": 34.519664179112546,
+            "direct": 1453,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          }
+        },
+        "cohorts": {
+          "code_dev": {
+            "estimated_tps": 37.61352050218516,
+            "learned": 445,
+            "learned_accepted": 228,
+            "direct": 823,
+            "ngram": 350,
+            "ngram_accepted": 194,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.848595982816605,
+            "learned": 398,
+            "learned_accepted": 207,
+            "direct": 576,
+            "ngram": 226,
+            "ngram_accepted": 123,
+            "ngram_miss_top1": 384,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 35.23279986623011,
+            "learned": 167,
+            "learned_accepted": 80,
+            "direct": 411,
+            "ngram": 67,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 162,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 38.080968126281824,
+            "direct": 184,
+            "learned": 116,
+            "learned_accepted": 72,
+            "ngram": 96,
+            "ngram_accepted": 40,
+            "ngram_miss_top1": 115,
+            "ngram_misses": 356
+          }
+        },
+        "fixed_base_gate": {
+          "code_dev": {
+            "estimated_tps": 37.5272858491112,
+            "learned": 518,
+            "learned_accepted": 235,
+            "direct": 743,
+            "ngram": 351,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.95778640848823,
+            "learned": 455,
+            "learned_accepted": 219,
+            "direct": 503,
+            "ngram": 230,
+            "ngram_accepted": 123,
+            "ngram_miss_top1": 384,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 35.46323892489852,
+            "learned": 195,
+            "learned_accepted": 89,
+            "direct": 374,
+            "ngram": 67,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 162,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 38.07645653710444,
+            "direct": 167,
+            "learned": 131,
+            "learned_accepted": 74,
+            "ngram": 96,
+            "ngram_accepted": 40,
+            "ngram_miss_top1": 115,
+            "ngram_misses": 356
+          }
+        }
+      }
+    }
+  },
+  "rank512": {
+    "device": "Device(gpu, 0)",
+    "rank": 512,
+    "steps": 1600,
+    "seed": 42,
+    "training_requests": 886,
+    "training_ngram_misses": 22998,
+    "training_vocab": 5233,
+    "full_vocab": 248320,
+    "training_input_sha256": "fe78e7afcb659165e93381b7670e5f618d9e5b4f07aa403831a02df17a361f19",
+    "target_manifest_sha256": "524163237ca2b879bff41f782a5eee6a1266b4f80f5d2c99e07117b7b899127a",
+    "base_checkpoint_sha256": "15fa34fedb543fd298afb859de535867e8a3572a8853e7ff7270b8b27580f48c",
+    "training_mean_loss_per_100": {
+      "free": [
+        4.396137478351593,
+        2.940222727060318,
+        2.1519605576992036,
+        1.6230432987213135,
+        1.294529191851616,
+        1.0588406920433044,
+        0.7892844849824905,
+        0.6382790067791939,
+        0.5279164785146713,
+        0.420631245970726,
+        0.3648804561793804,
+        0.3332613740861416,
+        0.25302746273577215,
+        0.22148379795253276,
+        0.20608788199722766,
+        0.1751906156167388
+      ],
+      "tied": [
+        3.942499771118164,
+        2.690828934907913,
+        2.0706197559833526,
+        1.6491801035404205,
+        1.3816451191902162,
+        1.215906128883362,
+        0.9875079643726349,
+        0.8349005094170571,
+        0.7063988777995109,
+        0.6230825760960579,
+        0.5248110207915306,
+        0.4728067901730537,
+        0.395321888923645,
+        0.33786635667085646,
+        0.2975336265563965,
+        0.27546552062034607
+      ],
+      "tied_feature": [
+        4.493804547786713,
+        3.220846240520477,
+        2.6109753847122192,
+        2.218205608129501,
+        1.9723723387718202,
+        1.8194365298748016,
+        1.6082960176467895,
+        1.494349708557129,
+        1.3493818670511246,
+        1.2741667193174362,
+        1.1934414553642272,
+        1.1326326739788055,
+        1.0621030366420745,
+        0.9934137392044068,
+        0.9645758384466171,
+        0.9193958133459091
+      ]
+    },
+    "trained_weight_sha256": {
+      "free": "bbaa716f23470bd048cea909e972fc287d3704b4b070edfe584b2d243f7c91af",
+      "tied": "6a1bf6614790a148a2f657e518c31e8585cb1f464e0a6d245d2dcf570a5c28e2",
+      "tied_feature": "cba56025022cdd4a7579bbeded2dcf8ae150d20f602533afb8dfb01fd7e794ec"
+    },
+    "scorer_median_ms": {
+      "base": 0.3933335,
+      "free_train_vocab": 0.3734995,
+      "tied_train_vocab": 0.3645625,
+      "tied_full_vocab": 0.878396,
+      "feature_train_vocab": 0.367854,
+      "feature_full_vocab": 0.8777710000000001
+    },
+    "projected_true_successor": {
+      "code": {
+        "rows": 2593,
+        "top1": 1357,
+        "top8": 2183
+      },
+      "chat": {
+        "rows": 643,
+        "top1": 305,
+        "top8": 498
+      },
+      "math": {
+        "rows": 354,
+        "top1": 209,
+        "top8": 328
+      }
+    },
+    "arms": {
+      "base": {
+        "gate": 1.25,
+        "development_sweep": {
+          "0.125": {
+            "estimated_tps": 37.91533981936091,
+            "learned": 1046,
+            "learned_accepted": 313,
+            "ngram": 353,
+            "ngram_accepted": 195,
+            "direct": 133,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "0.25": {
+            "estimated_tps": 38.076447969731035,
+            "learned": 948,
+            "learned_accepted": 306,
+            "ngram": 353,
+            "ngram_accepted": 196,
+            "direct": 237,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "0.5": {
+            "estimated_tps": 38.38986873345723,
+            "learned": 807,
+            "learned_accepted": 300,
+            "ngram": 353,
+            "ngram_accepted": 197,
+            "direct": 383,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "0.75": {
+            "estimated_tps": 38.632077104818386,
+            "learned": 699,
+            "learned_accepted": 296,
+            "ngram": 352,
+            "ngram_accepted": 197,
+            "direct": 496,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "1.0": {
+            "estimated_tps": 38.667399527703886,
+            "learned": 615,
+            "learned_accepted": 286,
+            "ngram": 352,
+            "ngram_accepted": 197,
+            "direct": 590,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "1.25": {
+            "estimated_tps": 38.69740623241222,
+            "learned": 540,
+            "learned_accepted": 277,
+            "direct": 674,
+            "ngram": 352,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "1.5": {
+            "estimated_tps": 38.63641615822221,
+            "learned": 473,
+            "learned_accepted": 263,
+            "direct": 753,
+            "ngram": 352,
+            "ngram_accepted": 199,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "2.0": {
+            "estimated_tps": 38.45023877352027,
+            "learned": 378,
+            "learned_accepted": 242,
+            "direct": 874,
+            "ngram": 348,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "3.0": {
+            "estimated_tps": 37.9385843697046,
+            "learned": 279,
+            "learned_accepted": 206,
+            "direct": 1007,
+            "ngram": 351,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "4.0": {
+            "estimated_tps": 37.425656068115394,
+            "learned": 219,
+            "learned_accepted": 175,
+            "direct": 1093,
+            "ngram": 357,
+            "ngram_accepted": 196,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "6.0": {
+            "estimated_tps": 36.87700086207413,
+            "direct": 1204,
+            "learned": 146,
+            "learned_accepted": 136,
+            "ngram": 356,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "8.0": {
+            "estimated_tps": 36.08577446799846,
+            "direct": 1299,
+            "learned": 88,
+            "learned_accepted": 86,
+            "ngram": 366,
+            "ngram_accepted": 201,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "12.0": {
+            "estimated_tps": 35.36636116701346,
+            "direct": 1385,
+            "learned": 40,
+            "learned_accepted": 40,
+            "ngram": 372,
+            "ngram_accepted": 203,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "20.0": {
+            "estimated_tps": 34.81859761839318,
+            "direct": 1446,
+            "ngram": 381,
+            "ngram_accepted": 205,
+            "learned": 4,
+            "learned_accepted": 4,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          }
+        },
+        "cohorts": {
+          "code_dev": {
+            "estimated_tps": 38.69740623241222,
+            "learned": 540,
+            "learned_accepted": 277,
+            "direct": 674,
+            "ngram": 352,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 39.142850248468875,
+            "learned": 451,
+            "learned_accepted": 251,
+            "direct": 487,
+            "ngram": 220,
+            "ngram_accepted": 121,
+            "ngram_miss_top1": 427,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 34.93542327897602,
+            "learned": 220,
+            "learned_accepted": 77,
+            "direct": 361,
+            "ngram": 68,
+            "ngram_accepted": 36,
+            "ngram_miss_top1": 130,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 38.913800705165905,
+            "direct": 151,
+            "learned": 142,
+            "learned_accepted": 81,
+            "ngram": 93,
+            "ngram_accepted": 41,
+            "ngram_miss_top1": 139,
+            "ngram_misses": 356
+          }
+        },
+        "fixed_base_gate": {
+          "code_dev": {
+            "estimated_tps": 38.667399527703886,
+            "learned": 615,
+            "learned_accepted": 286,
+            "ngram": 352,
+            "ngram_accepted": 197,
+            "direct": 590,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 39.321344262478014,
+            "learned": 497,
+            "learned_accepted": 264,
+            "ngram": 218,
+            "ngram_accepted": 120,
+            "direct": 431,
+            "ngram_miss_top1": 427,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 34.91476138244657,
+            "learned": 250,
+            "learned_accepted": 81,
+            "direct": 327,
+            "ngram": 68,
+            "ngram_accepted": 36,
+            "ngram_miss_top1": 130,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 39.15448505730134,
+            "direct": 129,
+            "learned": 159,
+            "learned_accepted": 86,
+            "ngram": 93,
+            "ngram_accepted": 41,
+            "ngram_miss_top1": 139,
+            "ngram_misses": 356
+          }
+        }
+      },
+      "free_train_vocab": {
+        "gate": 2.0,
+        "development_sweep": {
+          "0.125": {
+            "estimated_tps": 36.36276086387194,
+            "learned": 1134,
+            "learned_accepted": 249,
+            "ngram": 351,
+            "ngram_accepted": 195,
+            "direct": 111,
+            "ngram_miss_top1": 329,
+            "ngram_misses": 1451
+          },
+          "0.25": {
+            "estimated_tps": 36.58947048456022,
+            "learned": 1029,
+            "learned_accepted": 245,
+            "ngram": 351,
+            "ngram_accepted": 196,
+            "direct": 219,
+            "ngram_miss_top1": 329,
+            "ngram_misses": 1451
+          },
+          "0.5": {
+            "estimated_tps": 36.85570425149796,
+            "learned": 873,
+            "learned_accepted": 236,
+            "direct": 381,
+            "ngram": 353,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 329,
+            "ngram_misses": 1451
+          },
+          "0.75": {
+            "estimated_tps": 37.07149607820537,
+            "learned": 750,
+            "learned_accepted": 230,
+            "direct": 507,
+            "ngram": 356,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 329,
+            "ngram_misses": 1451
+          },
+          "1.0": {
+            "estimated_tps": 37.13854933808187,
+            "learned": 661,
+            "learned_accepted": 221,
+            "direct": 605,
+            "ngram": 356,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 329,
+            "ngram_misses": 1451
+          },
+          "1.25": {
+            "estimated_tps": 37.24056362954083,
+            "learned": 567,
+            "learned_accepted": 212,
+            "direct": 707,
+            "ngram": 356,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 329,
+            "ngram_misses": 1451
+          },
+          "1.5": {
+            "estimated_tps": 37.22219951764961,
+            "learned": 493,
+            "learned_accepted": 201,
+            "direct": 791,
+            "ngram": 357,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 329,
+            "ngram_misses": 1451
+          },
+          "2.0": {
+            "estimated_tps": 37.27011822753019,
+            "learned": 398,
+            "learned_accepted": 190,
+            "direct": 899,
+            "ngram": 355,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 329,
+            "ngram_misses": 1451
+          },
+          "3.0": {
+            "estimated_tps": 37.180217452876995,
+            "learned": 276,
+            "learned_accepted": 169,
+            "direct": 1040,
+            "ngram": 357,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 329,
+            "ngram_misses": 1451
+          },
+          "4.0": {
+            "estimated_tps": 36.94432940878886,
+            "learned": 207,
+            "learned_accepted": 147,
+            "direct": 1129,
+            "ngram": 358,
+            "ngram_accepted": 199,
+            "ngram_miss_top1": 329,
+            "ngram_misses": 1451
+          },
+          "6.0": {
+            "estimated_tps": 36.55079183769053,
+            "direct": 1217,
+            "learned": 145,
+            "learned_accepted": 118,
+            "ngram": 360,
+            "ngram_accepted": 200,
+            "ngram_miss_top1": 329,
+            "ngram_misses": 1451
+          },
+          "8.0": {
+            "estimated_tps": 36.10344154533133,
+            "direct": 1290,
+            "learned": 99,
+            "learned_accepted": 88,
+            "ngram": 362,
+            "ngram_accepted": 201,
+            "ngram_miss_top1": 329,
+            "ngram_misses": 1451
+          },
+          "12.0": {
+            "estimated_tps": 35.27353903968652,
+            "direct": 1389,
+            "learned": 37,
+            "learned_accepted": 35,
+            "ngram": 376,
+            "ngram_accepted": 203,
+            "ngram_miss_top1": 329,
+            "ngram_misses": 1451
+          },
+          "20.0": {
+            "estimated_tps": 34.81665168117018,
+            "direct": 1445,
+            "learned": 4,
+            "learned_accepted": 4,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 329,
+            "ngram_misses": 1451
+          }
+        },
+        "cohorts": {
+          "code_dev": {
+            "estimated_tps": 37.27011822753019,
+            "learned": 398,
+            "learned_accepted": 190,
+            "direct": 899,
+            "ngram": 355,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 329,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.69639085912129,
+            "learned": 338,
+            "learned_accepted": 185,
+            "direct": 653,
+            "ngram": 231,
+            "ngram_accepted": 123,
+            "ngram_miss_top1": 336,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 34.8805698326635,
+            "learned": 154,
+            "learned_accepted": 65,
+            "direct": 438,
+            "ngram": 68,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 123,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 37.553849636993064,
+            "direct": 202,
+            "learned": 108,
+            "learned_accepted": 62,
+            "ngram": 96,
+            "ngram_accepted": 40,
+            "ngram_miss_top1": 98,
+            "ngram_misses": 356
+          }
+        },
+        "fixed_base_gate": {
+          "code_dev": {
+            "estimated_tps": 37.13854933808187,
+            "learned": 661,
+            "learned_accepted": 221,
+            "direct": 605,
+            "ngram": 356,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 329,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.851858713823454,
+            "learned": 525,
+            "learned_accepted": 218,
+            "direct": 438,
+            "ngram": 228,
+            "ngram_accepted": 121,
+            "ngram_miss_top1": 336,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 34.71324945697653,
+            "learned": 274,
+            "learned_accepted": 79,
+            "direct": 305,
+            "ngram": 67,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 123,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 37.33995283903848,
+            "direct": 142,
+            "learned": 162,
+            "learned_accepted": 67,
+            "ngram": 97,
+            "ngram_accepted": 40,
+            "ngram_miss_top1": 98,
+            "ngram_misses": 356
+          }
+        }
+      },
+      "tied_train_vocab": {
+        "gate": 1.25,
+        "development_sweep": {
+          "0.125": {
+            "estimated_tps": 37.029009454534425,
+            "learned": 1107,
+            "learned_accepted": 280,
+            "ngram": 345,
+            "ngram_accepted": 193,
+            "direct": 115,
+            "ngram_miss_top1": 377,
+            "ngram_misses": 1451
+          },
+          "0.25": {
+            "estimated_tps": 37.17708224919112,
+            "learned": 1019,
+            "learned_accepted": 275,
+            "ngram": 344,
+            "ngram_accepted": 193,
+            "direct": 209,
+            "ngram_miss_top1": 377,
+            "ngram_misses": 1451
+          },
+          "0.5": {
+            "estimated_tps": 37.487996665845344,
+            "learned": 844,
+            "learned_accepted": 264,
+            "ngram": 345,
+            "ngram_accepted": 195,
+            "direct": 392,
+            "ngram_miss_top1": 377,
+            "ngram_misses": 1451
+          },
+          "0.75": {
+            "estimated_tps": 37.59427463439266,
+            "learned": 721,
+            "learned_accepted": 250,
+            "ngram": 344,
+            "ngram_accepted": 197,
+            "direct": 528,
+            "ngram_miss_top1": 377,
+            "ngram_misses": 1451
+          },
+          "1.0": {
+            "estimated_tps": 37.63954838669919,
+            "learned": 620,
+            "learned_accepted": 238,
+            "ngram": 342,
+            "ngram_accepted": 197,
+            "direct": 643,
+            "ngram_miss_top1": 377,
+            "ngram_misses": 1451
+          },
+          "1.25": {
+            "estimated_tps": 37.710640449809986,
+            "learned": 536,
+            "learned_accepted": 229,
+            "ngram": 344,
+            "ngram_accepted": 198,
+            "direct": 733,
+            "ngram_miss_top1": 377,
+            "ngram_misses": 1451
+          },
+          "1.5": {
+            "estimated_tps": 37.69314754710035,
+            "learned": 468,
+            "learned_accepted": 219,
+            "ngram": 346,
+            "ngram_accepted": 198,
+            "direct": 809,
+            "ngram_miss_top1": 377,
+            "ngram_misses": 1451
+          },
+          "2.0": {
+            "estimated_tps": 37.597763816787115,
+            "learned": 356,
+            "learned_accepted": 199,
+            "direct": 941,
+            "ngram": 346,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 377,
+            "ngram_misses": 1451
+          },
+          "3.0": {
+            "estimated_tps": 37.33980600882126,
+            "learned": 268,
+            "learned_accepted": 175,
+            "direct": 1048,
+            "ngram": 351,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 377,
+            "ngram_misses": 1451
+          },
+          "4.0": {
+            "estimated_tps": 36.997940670113096,
+            "direct": 1141,
+            "learned": 199,
+            "learned_accepted": 149,
+            "ngram": 353,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 377,
+            "ngram_misses": 1451
+          },
+          "6.0": {
+            "estimated_tps": 36.33041428743391,
+            "direct": 1260,
+            "learned": 119,
+            "learned_accepted": 105,
+            "ngram": 358,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 377,
+            "ngram_misses": 1451
+          },
+          "8.0": {
+            "estimated_tps": 35.797224217962594,
+            "direct": 1330,
+            "learned": 74,
+            "learned_accepted": 69,
+            "ngram": 366,
+            "ngram_accepted": 201,
+            "ngram_miss_top1": 377,
+            "ngram_misses": 1451
+          },
+          "12.0": {
+            "estimated_tps": 35.19874409131697,
+            "direct": 1401,
+            "learned": 31,
+            "learned_accepted": 31,
+            "ngram": 375,
+            "ngram_accepted": 202,
+            "ngram_miss_top1": 377,
+            "ngram_misses": 1451
+          },
+          "20.0": {
+            "estimated_tps": 34.75480079397582,
+            "direct": 1453,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 377,
+            "ngram_misses": 1451
+          }
+        },
+        "cohorts": {
+          "code_dev": {
+            "estimated_tps": 37.710640449809986,
+            "learned": 536,
+            "learned_accepted": 229,
+            "ngram": 344,
+            "ngram_accepted": 198,
+            "direct": 733,
+            "ngram_miss_top1": 377,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.96180985336197,
+            "learned": 439,
+            "learned_accepted": 208,
+            "ngram": 228,
+            "ngram_accepted": 123,
+            "direct": 532,
+            "ngram_miss_top1": 352,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 35.109991259240545,
+            "learned": 214,
+            "learned_accepted": 79,
+            "direct": 363,
+            "ngram": 69,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 137,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 38.222894063732284,
+            "direct": 160,
+            "learned": 139,
+            "learned_accepted": 74,
+            "ngram": 95,
+            "ngram_accepted": 40,
+            "ngram_miss_top1": 115,
+            "ngram_misses": 356
+          }
+        },
+        "fixed_base_gate": {
+          "code_dev": {
+            "estimated_tps": 37.63954838669919,
+            "learned": 620,
+            "learned_accepted": 238,
+            "ngram": 342,
+            "ngram_accepted": 197,
+            "direct": 643,
+            "ngram_miss_top1": 377,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.90083135190454,
+            "learned": 498,
+            "learned_accepted": 214,
+            "ngram": 228,
+            "ngram_accepted": 123,
+            "direct": 467,
+            "ngram_miss_top1": 352,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 35.15288420966096,
+            "learned": 243,
+            "learned_accepted": 84,
+            "direct": 331,
+            "ngram": 67,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 137,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 38.23853613399676,
+            "direct": 137,
+            "learned": 161,
+            "learned_accepted": 77,
+            "ngram": 93,
+            "ngram_accepted": 40,
+            "ngram_miss_top1": 115,
+            "ngram_misses": 356
+          }
+        }
+      },
+      "tied_full_vocab": {
+        "gate": 1.25,
+        "development_sweep": {
+          "0.125": {
+            "estimated_tps": 36.642716809737884,
+            "learned": 1060,
+            "learned_accepted": 274,
+            "ngram": 346,
+            "ngram_accepted": 193,
+            "direct": 167,
+            "ngram_miss_top1": 370,
+            "ngram_misses": 1451
+          },
+          "0.25": {
+            "estimated_tps": 36.81249167116461,
+            "learned": 955,
+            "learned_accepted": 268,
+            "ngram": 345,
+            "ngram_accepted": 193,
+            "direct": 279,
+            "ngram_miss_top1": 370,
+            "ngram_misses": 1451
+          },
+          "0.5": {
+            "estimated_tps": 37.077068166314575,
+            "learned": 786,
+            "learned_accepted": 256,
+            "ngram": 346,
+            "ngram_accepted": 195,
+            "direct": 457,
+            "ngram_miss_top1": 370,
+            "ngram_misses": 1451
+          },
+          "0.75": {
+            "estimated_tps": 37.178643043124225,
+            "learned": 663,
+            "learned_accepted": 242,
+            "ngram": 344,
+            "ngram_accepted": 197,
+            "direct": 594,
+            "ngram_miss_top1": 370,
+            "ngram_misses": 1451
+          },
+          "1.0": {
+            "estimated_tps": 37.220353934683544,
+            "learned": 576,
+            "learned_accepted": 232,
+            "ngram": 342,
+            "ngram_accepted": 197,
+            "direct": 693,
+            "ngram_miss_top1": 370,
+            "ngram_misses": 1451
+          },
+          "1.25": {
+            "estimated_tps": 37.24525600573922,
+            "learned": 507,
+            "learned_accepted": 223,
+            "ngram": 344,
+            "ngram_accepted": 198,
+            "direct": 768,
+            "ngram_miss_top1": 370,
+            "ngram_misses": 1451
+          },
+          "1.5": {
+            "estimated_tps": 37.244543852132175,
+            "learned": 439,
+            "learned_accepted": 214,
+            "ngram": 347,
+            "ngram_accepted": 198,
+            "direct": 842,
+            "ngram_miss_top1": 370,
+            "ngram_misses": 1451
+          },
+          "2.0": {
+            "estimated_tps": 37.1204748239695,
+            "learned": 343,
+            "learned_accepted": 195,
+            "direct": 957,
+            "ngram": 347,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 370,
+            "ngram_misses": 1451
+          },
+          "3.0": {
+            "estimated_tps": 36.832152168761056,
+            "learned": 252,
+            "learned_accepted": 169,
+            "direct": 1070,
+            "ngram": 351,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 370,
+            "ngram_misses": 1451
+          },
+          "4.0": {
+            "estimated_tps": 36.48741036072467,
+            "direct": 1153,
+            "learned": 192,
+            "learned_accepted": 144,
+            "ngram": 353,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 370,
+            "ngram_misses": 1451
+          },
+          "6.0": {
+            "estimated_tps": 35.88779080749627,
+            "direct": 1262,
+            "learned": 118,
+            "learned_accepted": 104,
+            "ngram": 358,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 370,
+            "ngram_misses": 1451
+          },
+          "8.0": {
+            "estimated_tps": 35.34371925559791,
+            "direct": 1334,
+            "learned": 72,
+            "learned_accepted": 67,
+            "ngram": 366,
+            "ngram_accepted": 201,
+            "ngram_miss_top1": 370,
+            "ngram_misses": 1451
+          },
+          "12.0": {
+            "estimated_tps": 34.73724727694013,
+            "direct": 1407,
+            "learned": 27,
+            "learned_accepted": 27,
+            "ngram": 376,
+            "ngram_accepted": 203,
+            "ngram_miss_top1": 370,
+            "ngram_misses": 1451
+          },
+          "20.0": {
+            "estimated_tps": 34.344121057801694,
+            "direct": 1453,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 370,
+            "ngram_misses": 1451
+          }
+        },
+        "cohorts": {
+          "code_dev": {
+            "estimated_tps": 37.24525600573922,
+            "learned": 507,
+            "learned_accepted": 223,
+            "ngram": 344,
+            "ngram_accepted": 198,
+            "direct": 768,
+            "ngram_miss_top1": 370,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.63931541263346,
+            "learned": 402,
+            "learned_accepted": 207,
+            "ngram": 228,
+            "ngram_accepted": 123,
+            "direct": 570,
+            "ngram_miss_top1": 342,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 34.642896516826426,
+            "learned": 184,
+            "learned_accepted": 74,
+            "direct": 399,
+            "ngram": 68,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 124,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 37.678500599042934,
+            "direct": 165,
+            "learned": 136,
+            "learned_accepted": 72,
+            "ngram": 95,
+            "ngram_accepted": 40,
+            "ngram_miss_top1": 113,
+            "ngram_misses": 356
+          }
+        },
+        "fixed_base_gate": {
+          "code_dev": {
+            "estimated_tps": 37.220353934683544,
+            "learned": 576,
+            "learned_accepted": 232,
+            "ngram": 342,
+            "ngram_accepted": 197,
+            "direct": 693,
+            "ngram_miss_top1": 370,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.534479225024704,
+            "learned": 466,
+            "learned_accepted": 212,
+            "ngram": 228,
+            "ngram_accepted": 123,
+            "direct": 501,
+            "ngram_miss_top1": 342,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 34.591400600994035,
+            "learned": 226,
+            "learned_accepted": 79,
+            "direct": 352,
+            "ngram": 68,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 124,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 37.718424869024666,
+            "direct": 144,
+            "learned": 156,
+            "learned_accepted": 75,
+            "ngram": 93,
+            "ngram_accepted": 40,
+            "ngram_miss_top1": 113,
+            "ngram_misses": 356
+          }
+        }
+      },
+      "feature_train_vocab": {
+        "gate": 0.75,
+        "development_sweep": {
+          "0.125": {
+            "estimated_tps": 37.62864133991427,
+            "learned": 1069,
+            "learned_accepted": 305,
+            "ngram": 347,
+            "ngram_accepted": 192,
+            "direct": 127,
+            "ngram_miss_top1": 412,
+            "ngram_misses": 1451
+          },
+          "0.25": {
+            "estimated_tps": 37.78359663559219,
+            "learned": 957,
+            "learned_accepted": 297,
+            "ngram": 348,
+            "ngram_accepted": 192,
+            "direct": 246,
+            "ngram_miss_top1": 412,
+            "ngram_misses": 1451
+          },
+          "0.5": {
+            "estimated_tps": 37.914254748253505,
+            "learned": 774,
+            "learned_accepted": 278,
+            "ngram": 349,
+            "ngram_accepted": 192,
+            "direct": 447,
+            "ngram_miss_top1": 412,
+            "ngram_misses": 1451
+          },
+          "0.75": {
+            "estimated_tps": 38.05986637228536,
+            "learned": 645,
+            "learned_accepted": 267,
+            "ngram": 349,
+            "ngram_accepted": 192,
+            "direct": 587,
+            "ngram_miss_top1": 412,
+            "ngram_misses": 1451
+          },
+          "1.0": {
+            "estimated_tps": 38.03930271091515,
+            "learned": 528,
+            "learned_accepted": 248,
+            "ngram": 350,
+            "ngram_accepted": 194,
+            "direct": 720,
+            "ngram_miss_top1": 412,
+            "ngram_misses": 1451
+          },
+          "1.25": {
+            "estimated_tps": 37.996813712827965,
+            "learned": 457,
+            "learned_accepted": 236,
+            "ngram": 348,
+            "ngram_accepted": 194,
+            "direct": 805,
+            "ngram_miss_top1": 412,
+            "ngram_misses": 1451
+          },
+          "1.5": {
+            "estimated_tps": 37.903567640370184,
+            "learned": 388,
+            "learned_accepted": 222,
+            "ngram": 347,
+            "ngram_accepted": 194,
+            "direct": 889,
+            "ngram_miss_top1": 412,
+            "ngram_misses": 1451
+          },
+          "2.0": {
+            "estimated_tps": 37.73547282278018,
+            "learned": 307,
+            "learned_accepted": 202,
+            "ngram": 348,
+            "ngram_accepted": 195,
+            "direct": 988,
+            "ngram_miss_top1": 412,
+            "ngram_misses": 1451
+          },
+          "3.0": {
+            "estimated_tps": 37.06856611700083,
+            "learned": 194,
+            "learned_accepted": 152,
+            "ngram": 355,
+            "ngram_accepted": 198,
+            "direct": 1141,
+            "ngram_miss_top1": 412,
+            "ngram_misses": 1451
+          },
+          "4.0": {
+            "estimated_tps": 36.453420844189864,
+            "direct": 1239,
+            "learned": 130,
+            "learned_accepted": 112,
+            "ngram": 360,
+            "ngram_accepted": 199,
+            "ngram_miss_top1": 412,
+            "ngram_misses": 1451
+          },
+          "6.0": {
+            "estimated_tps": 35.61301120414668,
+            "direct": 1349,
+            "learned": 61,
+            "learned_accepted": 59,
+            "ngram": 371,
+            "ngram_accepted": 200,
+            "ngram_miss_top1": 412,
+            "ngram_misses": 1451
+          },
+          "8.0": {
+            "estimated_tps": 35.067703853098905,
+            "direct": 1414,
+            "learned": 21,
+            "learned_accepted": 21,
+            "ngram": 380,
+            "ngram_accepted": 204,
+            "ngram_miss_top1": 412,
+            "ngram_misses": 1451
+          },
+          "12.0": {
+            "estimated_tps": 34.75480079397582,
+            "direct": 1453,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 412,
+            "ngram_misses": 1451
+          },
+          "20.0": {
+            "estimated_tps": 34.75480079397582,
+            "direct": 1453,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 412,
+            "ngram_misses": 1451
+          }
+        },
+        "cohorts": {
+          "code_dev": {
+            "estimated_tps": 38.05986637228536,
+            "learned": 645,
+            "learned_accepted": 267,
+            "ngram": 349,
+            "ngram_accepted": 192,
+            "direct": 587,
+            "ngram_miss_top1": 412,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 38.39228139927527,
+            "learned": 515,
+            "learned_accepted": 236,
+            "ngram": 224,
+            "ngram_accepted": 120,
+            "direct": 435,
+            "ngram_miss_top1": 389,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 35.904837864583634,
+            "learned": 251,
+            "learned_accepted": 101,
+            "direct": 307,
+            "ngram": 66,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 162,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 38.159076667010204,
+            "direct": 146,
+            "learned": 150,
+            "learned_accepted": 75,
+            "ngram": 97,
+            "ngram_accepted": 40,
+            "ngram_miss_top1": 128,
+            "ngram_misses": 356
+          }
+        },
+        "fixed_base_gate": {
+          "code_dev": {
+            "estimated_tps": 38.03930271091515,
+            "learned": 528,
+            "learned_accepted": 248,
+            "ngram": 350,
+            "ngram_accepted": 194,
+            "direct": 720,
+            "ngram_miss_top1": 412,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 38.291917888336314,
+            "learned": 429,
+            "learned_accepted": 222,
+            "direct": 533,
+            "ngram": 227,
+            "ngram_accepted": 119,
+            "ngram_miss_top1": 389,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 35.90521465650404,
+            "learned": 203,
+            "learned_accepted": 94,
+            "direct": 361,
+            "ngram": 67,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 162,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 38.34628709633603,
+            "direct": 162,
+            "learned": 136,
+            "learned_accepted": 75,
+            "ngram": 95,
+            "ngram_accepted": 40,
+            "ngram_miss_top1": 128,
+            "ngram_misses": 356
+          }
+        }
+      },
+      "feature_full_vocab": {
+        "gate": 0.75,
+        "development_sweep": {
+          "0.125": {
+            "estimated_tps": 37.19282533576126,
+            "learned": 1061,
+            "learned_accepted": 302,
+            "ngram": 347,
+            "ngram_accepted": 192,
+            "direct": 138,
+            "ngram_miss_top1": 409,
+            "ngram_misses": 1451
+          },
+          "0.25": {
+            "estimated_tps": 37.359015645443634,
+            "learned": 943,
+            "learned_accepted": 294,
+            "ngram": 348,
+            "ngram_accepted": 192,
+            "direct": 263,
+            "ngram_miss_top1": 409,
+            "ngram_misses": 1451
+          },
+          "0.5": {
+            "estimated_tps": 37.53175646600278,
+            "learned": 757,
+            "learned_accepted": 275,
+            "ngram": 349,
+            "ngram_accepted": 194,
+            "direct": 465,
+            "ngram_miss_top1": 409,
+            "ngram_misses": 1451
+          },
+          "0.75": {
+            "estimated_tps": 37.66492505011537,
+            "learned": 630,
+            "learned_accepted": 264,
+            "ngram": 349,
+            "ngram_accepted": 194,
+            "direct": 603,
+            "ngram_miss_top1": 409,
+            "ngram_misses": 1451
+          },
+          "1.0": {
+            "estimated_tps": 37.613327847006076,
+            "learned": 522,
+            "learned_accepted": 247,
+            "ngram": 350,
+            "ngram_accepted": 194,
+            "direct": 727,
+            "ngram_miss_top1": 409,
+            "ngram_misses": 1451
+          },
+          "1.25": {
+            "estimated_tps": 37.55554352959151,
+            "learned": 455,
+            "learned_accepted": 235,
+            "ngram": 348,
+            "ngram_accepted": 194,
+            "direct": 808,
+            "ngram_miss_top1": 409,
+            "ngram_misses": 1451
+          },
+          "1.5": {
+            "estimated_tps": 37.43832522035287,
+            "learned": 386,
+            "learned_accepted": 220,
+            "ngram": 347,
+            "ngram_accepted": 194,
+            "direct": 893,
+            "ngram_miss_top1": 409,
+            "ngram_misses": 1451
+          },
+          "2.0": {
+            "estimated_tps": 37.25031508823389,
+            "learned": 304,
+            "learned_accepted": 199,
+            "ngram": 348,
+            "ngram_accepted": 195,
+            "direct": 994,
+            "ngram_miss_top1": 409,
+            "ngram_misses": 1451
+          },
+          "3.0": {
+            "estimated_tps": 36.625205125918214,
+            "learned": 192,
+            "learned_accepted": 151,
+            "ngram": 355,
+            "ngram_accepted": 198,
+            "direct": 1144,
+            "ngram_miss_top1": 409,
+            "ngram_misses": 1451
+          },
+          "4.0": {
+            "estimated_tps": 36.02832602106443,
+            "direct": 1239,
+            "learned": 130,
+            "learned_accepted": 112,
+            "ngram": 360,
+            "ngram_accepted": 199,
+            "ngram_miss_top1": 409,
+            "ngram_misses": 1451
+          },
+          "6.0": {
+            "estimated_tps": 35.17900191132569,
+            "direct": 1351,
+            "learned": 60,
+            "learned_accepted": 58,
+            "ngram": 371,
+            "ngram_accepted": 200,
+            "ngram_miss_top1": 409,
+            "ngram_misses": 1451
+          },
+          "8.0": {
+            "estimated_tps": 34.642136030592894,
+            "direct": 1417,
+            "learned": 19,
+            "learned_accepted": 19,
+            "ngram": 380,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 409,
+            "ngram_misses": 1451
+          },
+          "12.0": {
+            "estimated_tps": 34.34464397124419,
+            "direct": 1453,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 409,
+            "ngram_misses": 1451
+          },
+          "20.0": {
+            "estimated_tps": 34.34464397124419,
+            "direct": 1453,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 409,
+            "ngram_misses": 1451
+          }
+        },
+        "cohorts": {
+          "code_dev": {
+            "estimated_tps": 37.66492505011537,
+            "learned": 630,
+            "learned_accepted": 264,
+            "ngram": 349,
+            "ngram_accepted": 194,
+            "direct": 603,
+            "ngram_miss_top1": 409,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.98727870891389,
+            "learned": 507,
+            "learned_accepted": 236,
+            "ngram": 224,
+            "ngram_accepted": 120,
+            "direct": 443,
+            "ngram_miss_top1": 390,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 35.50022549566513,
+            "learned": 238,
+            "learned_accepted": 100,
+            "direct": 321,
+            "ngram": 66,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 163,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 37.75787539628843,
+            "direct": 146,
+            "learned": 150,
+            "learned_accepted": 75,
+            "ngram": 97,
+            "ngram_accepted": 40,
+            "ngram_miss_top1": 127,
+            "ngram_misses": 356
+          }
+        },
+        "fixed_base_gate": {
+          "code_dev": {
+            "estimated_tps": 37.613327847006076,
+            "learned": 522,
+            "learned_accepted": 247,
+            "ngram": 350,
+            "ngram_accepted": 194,
+            "direct": 727,
+            "ngram_miss_top1": 409,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.860084503692306,
+            "learned": 427,
+            "learned_accepted": 222,
+            "direct": 535,
+            "ngram": 227,
+            "ngram_accepted": 119,
+            "ngram_miss_top1": 390,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 35.47377998353844,
+            "learned": 200,
+            "learned_accepted": 94,
+            "direct": 364,
+            "ngram": 67,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 163,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 37.95024680427613,
+            "direct": 163,
+            "learned": 135,
+            "learned_accepted": 75,
+            "ngram": 95,
+            "ngram_accepted": 40,
+            "ngram_miss_top1": 127,
+            "ngram_misses": 356
+          }
+        }
+      }
+    }
+  },
+  "rank512_learned_export_verified": {
+    "frozen_sha256": "c1c2f2edf8603c939d594fb5969313858ad68e83c8eea6c3e4d67ef5f29b07cd",
+    "trained_weight_sha256": {
+      "free": "bbaa716f23470bd048cea909e972fc287d3704b4b070edfe584b2d243f7c91af",
+      "tied": "6a1bf6614790a148a2f657e518c31e8585cb1f464e0a6d245d2dcf570a5c28e2",
+      "tied_feature": "cba56025022cdd4a7579bbeded2dcf8ae150d20f602533afb8dfb01fd7e794ec"
+    },
+    "export_sha256": "ba42fdd2d4543aafa0c7e090001a122c62718de7ee4d52e8a8fe40e1eb7ba1b1"
+  },
+  "rank192_learned_projection": {
+    "device": "Device(gpu, 0)",
+    "rank": 192,
+    "steps": 1600,
+    "seed": 42,
+    "training_requests": 886,
+    "training_ngram_misses": 22998,
+    "training_vocab": 5233,
+    "full_vocab": 248320,
+    "training_input_sha256": "fe78e7afcb659165e93381b7670e5f618d9e5b4f07aa403831a02df17a361f19",
+    "target_manifest_sha256": "524163237ca2b879bff41f782a5eee6a1266b4f80f5d2c99e07117b7b899127a",
+    "base_checkpoint_sha256": "15fa34fedb543fd298afb859de535867e8a3572a8853e7ff7270b8b27580f48c",
+    "training_mean_loss_per_100": {
+      "free": [
+        4.434855306148529,
+        3.0141100168228148,
+        2.271744838953018,
+        1.7624218726158143,
+        1.4493643218278884,
+        1.1819592547416686,
+        0.9164164969325066,
+        0.753828059732914,
+        0.6057941123843193,
+        0.49377209559082985,
+        0.42150713041424753,
+        0.3795817233622074,
+        0.29581808269023896,
+        0.25853191889822486,
+        0.22914205245673658,
+        0.19298919431865216
+      ],
+      "tied": [
+        3.981332974433899,
+        2.7871068215370176,
+        2.219721269607544,
+        1.8369732332229614,
+        1.6060617434978486,
+        1.464472885131836,
+        1.2325263810157776,
+        1.1151258164644242,
+        0.972851681113243,
+        0.89072585105896,
+        0.7919301491975784,
+        0.7159844493865967,
+        0.6350846555829048,
+        0.5650678914785385,
+        0.5175014390051365,
+        0.4708342763781548
+      ],
+      "tied_feature": [
+        4.422355942726135,
+        3.2071963214874266,
+        2.662414866685867,
+        2.3182916760444643,
+        2.1181739807128905,
+        1.9777008652687074,
+        1.781718819141388,
+        1.6996544671058655,
+        1.553984717130661,
+        1.489769670367241,
+        1.4091692006587981,
+        1.3445173102617263,
+        1.283162242770195,
+        1.2104295784235,
+        1.1821205270290376,
+        1.1244779360294341
+      ],
+      "learned_basis": [
+        4.129185128211975,
+        2.8146473848819733,
+        2.143016929626465,
+        1.7130561220645903,
+        1.4012090688943863,
+        1.2020907998085022,
+        0.9239604485034942,
+        0.7668965521454811,
+        0.6451418197154999,
+        0.5443997447192669,
+        0.46125330254435537,
+        0.4153352136909962,
+        0.3426053516566753,
+        0.2886539439857006,
+        0.2625312504172325,
+        0.22747722759842873
+      ]
+    },
+    "trained_weight_sha256": {
+      "free": "6b32d28bdf829f147fd22a6cef3d7ff372e7d9ae932a9027bdb285013267b377",
+      "tied": "1e47203c8adebf90c10b8060ded26348b962f7d2f6d71b8a27e9fbafb6a0d0c7",
+      "tied_feature": "2b747f8a40116bad1b62dd6ca88e3c46ddd3e8b4d39cd91a3c82cc787207f7a5",
+      "learned_basis": "0eeb399255e16b374a47ca2ca8327dad117dfcb9d30d2cbad1ac15b87dc0188d"
+    },
+    "scorer_median_ms": {
+      "base": 0.400125,
+      "free_train_vocab": 0.370104,
+      "tied_train_vocab": 0.3706875,
+      "tied_full_vocab": 0.671146,
+      "feature_train_vocab": 0.3774165,
+      "feature_full_vocab": 0.6772705,
+      "learned_train_vocab": 0.374,
+      "learned_full_vocab": 0.674875
+    },
+    "projected_true_successor": {
+      "code": {
+        "rows": 2593,
+        "top1": 979,
+        "top8": 1562
+      },
+      "chat": {
+        "rows": 643,
+        "top1": 218,
+        "top8": 369
+      },
+      "math": {
+        "rows": 354,
+        "top1": 150,
+        "top8": 246
+      }
+    },
+    "arms": {
+      "base": {
+        "gate": 1.25,
+        "development_sweep": {
+          "0.125": {
+            "estimated_tps": 37.91533981936091,
+            "learned": 1046,
+            "learned_accepted": 313,
+            "ngram": 353,
+            "ngram_accepted": 195,
+            "direct": 133,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "0.25": {
+            "estimated_tps": 38.076447969731035,
+            "learned": 948,
+            "learned_accepted": 306,
+            "ngram": 353,
+            "ngram_accepted": 196,
+            "direct": 237,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "0.5": {
+            "estimated_tps": 38.38986873345723,
+            "learned": 807,
+            "learned_accepted": 300,
+            "ngram": 353,
+            "ngram_accepted": 197,
+            "direct": 383,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "0.75": {
+            "estimated_tps": 38.632077104818386,
+            "learned": 699,
+            "learned_accepted": 296,
+            "ngram": 352,
+            "ngram_accepted": 197,
+            "direct": 496,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "1.0": {
+            "estimated_tps": 38.667399527703886,
+            "learned": 615,
+            "learned_accepted": 286,
+            "ngram": 352,
+            "ngram_accepted": 197,
+            "direct": 590,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "1.25": {
+            "estimated_tps": 38.69740623241222,
+            "learned": 540,
+            "learned_accepted": 277,
+            "direct": 674,
+            "ngram": 352,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "1.5": {
+            "estimated_tps": 38.63641615822221,
+            "learned": 473,
+            "learned_accepted": 263,
+            "direct": 753,
+            "ngram": 352,
+            "ngram_accepted": 199,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "2.0": {
+            "estimated_tps": 38.45023877352027,
+            "learned": 378,
+            "learned_accepted": 242,
+            "direct": 874,
+            "ngram": 348,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "3.0": {
+            "estimated_tps": 37.9385843697046,
+            "learned": 279,
+            "learned_accepted": 206,
+            "direct": 1007,
+            "ngram": 351,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "4.0": {
+            "estimated_tps": 37.425656068115394,
+            "learned": 219,
+            "learned_accepted": 175,
+            "direct": 1093,
+            "ngram": 357,
+            "ngram_accepted": 196,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "6.0": {
+            "estimated_tps": 36.87700086207413,
+            "direct": 1204,
+            "learned": 146,
+            "learned_accepted": 136,
+            "ngram": 356,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "8.0": {
+            "estimated_tps": 36.08577446799846,
+            "direct": 1299,
+            "learned": 88,
+            "learned_accepted": 86,
+            "ngram": 366,
+            "ngram_accepted": 201,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "12.0": {
+            "estimated_tps": 35.36636116701346,
+            "direct": 1385,
+            "learned": 40,
+            "learned_accepted": 40,
+            "ngram": 372,
+            "ngram_accepted": 203,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "20.0": {
+            "estimated_tps": 34.81859761839318,
+            "direct": 1446,
+            "ngram": 381,
+            "ngram_accepted": 205,
+            "learned": 4,
+            "learned_accepted": 4,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          }
+        },
+        "cohorts": {
+          "code_dev": {
+            "estimated_tps": 38.69740623241222,
+            "learned": 540,
+            "learned_accepted": 277,
+            "direct": 674,
+            "ngram": 352,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 39.142850248468875,
+            "learned": 451,
+            "learned_accepted": 251,
+            "direct": 487,
+            "ngram": 220,
+            "ngram_accepted": 121,
+            "ngram_miss_top1": 427,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 34.93542327897602,
+            "learned": 220,
+            "learned_accepted": 77,
+            "direct": 361,
+            "ngram": 68,
+            "ngram_accepted": 36,
+            "ngram_miss_top1": 130,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 38.913800705165905,
+            "direct": 151,
+            "learned": 142,
+            "learned_accepted": 81,
+            "ngram": 93,
+            "ngram_accepted": 41,
+            "ngram_miss_top1": 139,
+            "ngram_misses": 356
+          }
+        },
+        "fixed_base_gate": {
+          "code_dev": {
+            "estimated_tps": 38.667399527703886,
+            "learned": 615,
+            "learned_accepted": 286,
+            "ngram": 352,
+            "ngram_accepted": 197,
+            "direct": 590,
+            "ngram_miss_top1": 439,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 39.321344262478014,
+            "learned": 497,
+            "learned_accepted": 264,
+            "ngram": 218,
+            "ngram_accepted": 120,
+            "direct": 431,
+            "ngram_miss_top1": 427,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 34.91476138244657,
+            "learned": 250,
+            "learned_accepted": 81,
+            "direct": 327,
+            "ngram": 68,
+            "ngram_accepted": 36,
+            "ngram_miss_top1": 130,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 39.15448505730134,
+            "direct": 129,
+            "learned": 159,
+            "learned_accepted": 86,
+            "ngram": 93,
+            "ngram_accepted": 41,
+            "ngram_miss_top1": 139,
+            "ngram_misses": 356
+          }
+        }
+      },
+      "free_train_vocab": {
+        "gate": 1.25,
+        "development_sweep": {
+          "0.125": {
+            "estimated_tps": 36.68142744719747,
+            "learned": 1113,
+            "learned_accepted": 262,
+            "ngram": 349,
+            "ngram_accepted": 195,
+            "direct": 121,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "0.25": {
+            "estimated_tps": 36.93092457294922,
+            "learned": 1023,
+            "learned_accepted": 262,
+            "ngram": 349,
+            "ngram_accepted": 195,
+            "direct": 211,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "0.5": {
+            "estimated_tps": 37.17853132527046,
+            "learned": 864,
+            "learned_accepted": 252,
+            "ngram": 347,
+            "ngram_accepted": 195,
+            "direct": 382,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "0.75": {
+            "estimated_tps": 37.38352063976529,
+            "learned": 742,
+            "learned_accepted": 244,
+            "ngram": 346,
+            "ngram_accepted": 196,
+            "direct": 512,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "1.0": {
+            "estimated_tps": 37.53897152911138,
+            "learned": 654,
+            "learned_accepted": 239,
+            "ngram": 343,
+            "ngram_accepted": 196,
+            "direct": 608,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "1.25": {
+            "estimated_tps": 37.61399432626406,
+            "learned": 583,
+            "learned_accepted": 233,
+            "ngram": 345,
+            "ngram_accepted": 196,
+            "direct": 683,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "1.5": {
+            "estimated_tps": 37.60824845744899,
+            "learned": 519,
+            "learned_accepted": 224,
+            "ngram": 346,
+            "ngram_accepted": 196,
+            "direct": 755,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "2.0": {
+            "estimated_tps": 37.514305213162764,
+            "learned": 418,
+            "learned_accepted": 206,
+            "ngram": 350,
+            "ngram_accepted": 196,
+            "direct": 870,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "3.0": {
+            "estimated_tps": 37.2240852510832,
+            "learned": 275,
+            "learned_accepted": 173,
+            "direct": 1039,
+            "ngram": 357,
+            "ngram_accepted": 196,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "4.0": {
+            "estimated_tps": 36.88702967805875,
+            "learned": 197,
+            "learned_accepted": 145,
+            "direct": 1141,
+            "ngram": 360,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "6.0": {
+            "estimated_tps": 36.55950592925831,
+            "direct": 1228,
+            "learned": 133,
+            "learned_accepted": 117,
+            "ngram": 362,
+            "ngram_accepted": 200,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "8.0": {
+            "estimated_tps": 35.962297855759786,
+            "direct": 1310,
+            "learned": 83,
+            "learned_accepted": 78,
+            "ngram": 367,
+            "ngram_accepted": 202,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "12.0": {
+            "estimated_tps": 35.328962812120565,
+            "direct": 1386,
+            "learned": 37,
+            "learned_accepted": 37,
+            "ngram": 376,
+            "ngram_accepted": 204,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "20.0": {
+            "estimated_tps": 34.81665168117018,
+            "direct": 1445,
+            "learned": 4,
+            "learned_accepted": 4,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          }
+        },
+        "cohorts": {
+          "code_dev": {
+            "estimated_tps": 37.61399432626406,
+            "learned": 583,
+            "learned_accepted": 233,
+            "ngram": 345,
+            "ngram_accepted": 196,
+            "direct": 683,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.5337968591669,
+            "learned": 489,
+            "learned_accepted": 198,
+            "ngram": 231,
+            "ngram_accepted": 125,
+            "direct": 487,
+            "ngram_miss_top1": 331,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 34.86215043468642,
+            "learned": 236,
+            "learned_accepted": 78,
+            "direct": 342,
+            "ngram": 70,
+            "ngram_accepted": 36,
+            "ngram_miss_top1": 124,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 37.59474458613284,
+            "direct": 140,
+            "learned": 164,
+            "learned_accepted": 69,
+            "ngram": 94,
+            "ngram_accepted": 41,
+            "ngram_miss_top1": 101,
+            "ngram_misses": 356
+          }
+        },
+        "fixed_base_gate": {
+          "code_dev": {
+            "estimated_tps": 37.53897152911138,
+            "learned": 654,
+            "learned_accepted": 239,
+            "ngram": 343,
+            "ngram_accepted": 196,
+            "direct": 608,
+            "ngram_miss_top1": 344,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.43301815090875,
+            "learned": 566,
+            "learned_accepted": 205,
+            "ngram": 231,
+            "ngram_accepted": 125,
+            "direct": 403,
+            "ngram_miss_top1": 331,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 34.858257533423135,
+            "learned": 277,
+            "learned_accepted": 84,
+            "direct": 295,
+            "ngram": 70,
+            "ngram_accepted": 36,
+            "ngram_miss_top1": 124,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 37.470236557409486,
+            "direct": 121,
+            "learned": 182,
+            "learned_accepted": 70,
+            "ngram": 94,
+            "ngram_accepted": 41,
+            "ngram_miss_top1": 101,
+            "ngram_misses": 356
+          }
+        }
+      },
+      "tied_train_vocab": {
+        "gate": 1.25,
+        "development_sweep": {
+          "0.125": {
+            "estimated_tps": 36.943657841999816,
+            "learned": 1122,
+            "learned_accepted": 281,
+            "ngram": 346,
+            "ngram_accepted": 190,
+            "direct": 101,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "0.25": {
+            "estimated_tps": 37.04809800574059,
+            "learned": 1034,
+            "learned_accepted": 273,
+            "ngram": 346,
+            "ngram_accepted": 191,
+            "direct": 196,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "0.5": {
+            "estimated_tps": 37.349743089090325,
+            "learned": 847,
+            "learned_accepted": 262,
+            "ngram": 347,
+            "ngram_accepted": 191,
+            "direct": 393,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "0.75": {
+            "estimated_tps": 37.596228930334256,
+            "learned": 725,
+            "learned_accepted": 255,
+            "direct": 520,
+            "ngram": 347,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "1.0": {
+            "estimated_tps": 37.70793343295588,
+            "learned": 635,
+            "learned_accepted": 248,
+            "direct": 616,
+            "ngram": 348,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "1.25": {
+            "estimated_tps": 37.846920120406274,
+            "learned": 560,
+            "learned_accepted": 244,
+            "direct": 697,
+            "ngram": 346,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "1.5": {
+            "estimated_tps": 37.8418193423526,
+            "learned": 504,
+            "learned_accepted": 234,
+            "direct": 761,
+            "ngram": 346,
+            "ngram_accepted": 195,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "2.0": {
+            "estimated_tps": 37.767381236694256,
+            "learned": 420,
+            "learned_accepted": 218,
+            "direct": 859,
+            "ngram": 347,
+            "ngram_accepted": 196,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "3.0": {
+            "estimated_tps": 37.44849961193685,
+            "learned": 296,
+            "learned_accepted": 185,
+            "direct": 1012,
+            "ngram": 350,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "4.0": {
+            "estimated_tps": 37.00551826049386,
+            "learned": 210,
+            "learned_accepted": 152,
+            "direct": 1127,
+            "ngram": 354,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "6.0": {
+            "estimated_tps": 36.62157834075705,
+            "direct": 1227,
+            "learned": 136,
+            "learned_accepted": 120,
+            "ngram": 357,
+            "ngram_accepted": 200,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "8.0": {
+            "estimated_tps": 36.10336443414562,
+            "direct": 1298,
+            "learned": 91,
+            "learned_accepted": 88,
+            "ngram": 363,
+            "ngram_accepted": 200,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "12.0": {
+            "estimated_tps": 35.14202016970502,
+            "direct": 1412,
+            "learned": 26,
+            "learned_accepted": 26,
+            "ngram": 373,
+            "ngram_accepted": 203,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "20.0": {
+            "estimated_tps": 34.75480079397582,
+            "direct": 1453,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          }
+        },
+        "cohorts": {
+          "code_dev": {
+            "estimated_tps": 37.846920120406274,
+            "learned": 560,
+            "learned_accepted": 244,
+            "direct": 697,
+            "ngram": 346,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 38.092154366695745,
+            "learned": 451,
+            "learned_accepted": 217,
+            "direct": 516,
+            "ngram": 226,
+            "ngram_accepted": 120,
+            "ngram_miss_top1": 367,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 35.141323514228844,
+            "learned": 211,
+            "learned_accepted": 79,
+            "direct": 368,
+            "ngram": 67,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 136,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 38.06162776725675,
+            "direct": 163,
+            "learned": 138,
+            "learned_accepted": 71,
+            "ngram": 95,
+            "ngram_accepted": 41,
+            "ngram_miss_top1": 116,
+            "ngram_misses": 356
+          }
+        },
+        "fixed_base_gate": {
+          "code_dev": {
+            "estimated_tps": 37.70793343295588,
+            "learned": 635,
+            "learned_accepted": 248,
+            "direct": 616,
+            "ngram": 348,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 372,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 38.127328393361296,
+            "learned": 513,
+            "learned_accepted": 226,
+            "direct": 442,
+            "ngram": 228,
+            "ngram_accepted": 121,
+            "ngram_miss_top1": 367,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 35.08083503369237,
+            "learned": 246,
+            "learned_accepted": 84,
+            "direct": 328,
+            "ngram": 68,
+            "ngram_accepted": 36,
+            "ngram_miss_top1": 136,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 38.130007376556215,
+            "direct": 144,
+            "learned": 154,
+            "learned_accepted": 75,
+            "ngram": 95,
+            "ngram_accepted": 40,
+            "ngram_miss_top1": 116,
+            "ngram_misses": 356
+          }
+        }
+      },
+      "tied_full_vocab": {
+        "gate": 1.25,
+        "development_sweep": {
+          "0.125": {
+            "estimated_tps": 36.71766665417356,
+            "learned": 1109,
+            "learned_accepted": 278,
+            "ngram": 347,
+            "ngram_accepted": 191,
+            "direct": 115,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "0.25": {
+            "estimated_tps": 36.87513893398758,
+            "learned": 1001,
+            "learned_accepted": 270,
+            "ngram": 347,
+            "ngram_accepted": 192,
+            "direct": 230,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "0.5": {
+            "estimated_tps": 37.13822643019286,
+            "learned": 826,
+            "learned_accepted": 259,
+            "ngram": 348,
+            "ngram_accepted": 192,
+            "direct": 415,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "0.75": {
+            "estimated_tps": 37.42490235809058,
+            "learned": 704,
+            "learned_accepted": 255,
+            "direct": 541,
+            "ngram": 347,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "1.0": {
+            "estimated_tps": 37.53446655767419,
+            "learned": 614,
+            "learned_accepted": 248,
+            "direct": 637,
+            "ngram": 348,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "1.25": {
+            "estimated_tps": 37.67304944276333,
+            "learned": 531,
+            "learned_accepted": 243,
+            "direct": 727,
+            "ngram": 346,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "1.5": {
+            "estimated_tps": 37.6338692065981,
+            "learned": 479,
+            "learned_accepted": 231,
+            "direct": 788,
+            "ngram": 346,
+            "ngram_accepted": 196,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "2.0": {
+            "estimated_tps": 37.50277423629211,
+            "learned": 406,
+            "learned_accepted": 215,
+            "direct": 875,
+            "ngram": 348,
+            "ngram_accepted": 196,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "3.0": {
+            "estimated_tps": 37.17168552941545,
+            "learned": 286,
+            "learned_accepted": 182,
+            "direct": 1024,
+            "ngram": 351,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "4.0": {
+            "estimated_tps": 36.735594450076945,
+            "learned": 206,
+            "learned_accepted": 150,
+            "direct": 1133,
+            "ngram": 354,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "6.0": {
+            "estimated_tps": 36.32824046605178,
+            "direct": 1232,
+            "learned": 133,
+            "learned_accepted": 117,
+            "ngram": 358,
+            "ngram_accepted": 200,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "8.0": {
+            "estimated_tps": 35.84958800228985,
+            "direct": 1300,
+            "learned": 89,
+            "learned_accepted": 86,
+            "ngram": 364,
+            "ngram_accepted": 201,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "12.0": {
+            "estimated_tps": 34.80913106183314,
+            "direct": 1421,
+            "learned": 20,
+            "learned_accepted": 20,
+            "ngram": 376,
+            "ngram_accepted": 203,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "20.0": {
+            "estimated_tps": 34.52413725803293,
+            "direct": 1453,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          }
+        },
+        "cohorts": {
+          "code_dev": {
+            "estimated_tps": 37.67304944276333,
+            "learned": 531,
+            "learned_accepted": 243,
+            "direct": 727,
+            "ngram": 346,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.731110076405784,
+            "learned": 444,
+            "learned_accepted": 212,
+            "direct": 528,
+            "ngram": 226,
+            "ngram_accepted": 120,
+            "ngram_miss_top1": 359,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 34.94241856130173,
+            "learned": 183,
+            "learned_accepted": 76,
+            "direct": 399,
+            "ngram": 67,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 130,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 37.88056667327737,
+            "direct": 167,
+            "learned": 134,
+            "learned_accepted": 71,
+            "ngram": 95,
+            "ngram_accepted": 41,
+            "ngram_miss_top1": 116,
+            "ngram_misses": 356
+          }
+        },
+        "fixed_base_gate": {
+          "code_dev": {
+            "estimated_tps": 37.53446655767419,
+            "learned": 614,
+            "learned_accepted": 248,
+            "direct": 637,
+            "ngram": 348,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 368,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.75577580478255,
+            "learned": 502,
+            "learned_accepted": 220,
+            "direct": 459,
+            "ngram": 228,
+            "ngram_accepted": 121,
+            "ngram_miss_top1": 359,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 34.89019005607242,
+            "learned": 224,
+            "learned_accepted": 82,
+            "direct": 352,
+            "ngram": 68,
+            "ngram_accepted": 36,
+            "ngram_miss_top1": 130,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 37.95060168329783,
+            "direct": 148,
+            "learned": 150,
+            "learned_accepted": 75,
+            "ngram": 95,
+            "ngram_accepted": 40,
+            "ngram_miss_top1": 116,
+            "ngram_misses": 356
+          }
+        }
+      },
+      "feature_train_vocab": {
+        "gate": 1.25,
+        "development_sweep": {
+          "0.125": {
+            "estimated_tps": 37.39642746077857,
+            "learned": 1058,
+            "learned_accepted": 293,
+            "direct": 144,
+            "ngram": 353,
+            "ngram_accepted": 192,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "0.25": {
+            "estimated_tps": 37.53216829328141,
+            "learned": 952,
+            "learned_accepted": 285,
+            "direct": 257,
+            "ngram": 354,
+            "ngram_accepted": 192,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "0.5": {
+            "estimated_tps": 37.73995829739145,
+            "learned": 774,
+            "learned_accepted": 270,
+            "direct": 453,
+            "ngram": 351,
+            "ngram_accepted": 192,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "0.75": {
+            "estimated_tps": 37.735875408893264,
+            "learned": 645,
+            "learned_accepted": 252,
+            "direct": 600,
+            "ngram": 351,
+            "ngram_accepted": 192,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "1.0": {
+            "estimated_tps": 37.74487621973015,
+            "learned": 526,
+            "learned_accepted": 235,
+            "direct": 735,
+            "ngram": 351,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "1.25": {
+            "estimated_tps": 37.84812335802157,
+            "learned": 448,
+            "learned_accepted": 228,
+            "direct": 820,
+            "ngram": 350,
+            "ngram_accepted": 194,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "1.5": {
+            "estimated_tps": 37.81967649578857,
+            "learned": 407,
+            "learned_accepted": 220,
+            "direct": 868,
+            "ngram": 350,
+            "ngram_accepted": 195,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "2.0": {
+            "estimated_tps": 37.56648967789334,
+            "learned": 321,
+            "learned_accepted": 196,
+            "direct": 979,
+            "ngram": 349,
+            "ngram_accepted": 195,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "3.0": {
+            "estimated_tps": 37.08902942117417,
+            "learned": 202,
+            "learned_accepted": 154,
+            "direct": 1132,
+            "ngram": 354,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "4.0": {
+            "estimated_tps": 36.59356326631728,
+            "direct": 1217,
+            "learned": 147,
+            "learned_accepted": 122,
+            "ngram": 356,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "6.0": {
+            "estimated_tps": 35.70734724906785,
+            "direct": 1336,
+            "learned": 69,
+            "learned_accepted": 65,
+            "ngram": 370,
+            "ngram_accepted": 200,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "8.0": {
+            "estimated_tps": 35.13914534347365,
+            "direct": 1410,
+            "learned": 24,
+            "learned_accepted": 24,
+            "ngram": 377,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "12.0": {
+            "estimated_tps": 34.75480079397582,
+            "direct": 1453,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "20.0": {
+            "estimated_tps": 34.75480079397582,
+            "direct": 1453,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          }
+        },
+        "cohorts": {
+          "code_dev": {
+            "estimated_tps": 37.84812335802157,
+            "learned": 448,
+            "learned_accepted": 228,
+            "direct": 820,
+            "ngram": 350,
+            "ngram_accepted": 194,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 38.10121698694603,
+            "learned": 398,
+            "learned_accepted": 207,
+            "direct": 576,
+            "ngram": 226,
+            "ngram_accepted": 123,
+            "ngram_miss_top1": 386,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 35.559007474049636,
+            "learned": 171,
+            "learned_accepted": 82,
+            "direct": 405,
+            "ngram": 67,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 160,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 38.315885631543765,
+            "direct": 184,
+            "learned": 116,
+            "learned_accepted": 72,
+            "ngram": 96,
+            "ngram_accepted": 40,
+            "ngram_miss_top1": 115,
+            "ngram_misses": 356
+          }
+        },
+        "fixed_base_gate": {
+          "code_dev": {
+            "estimated_tps": 37.74487621973015,
+            "learned": 526,
+            "learned_accepted": 235,
+            "direct": 735,
+            "ngram": 351,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 38.191727364311106,
+            "learned": 459,
+            "learned_accepted": 219,
+            "direct": 499,
+            "ngram": 230,
+            "ngram_accepted": 123,
+            "ngram_miss_top1": 386,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 35.70108477908256,
+            "learned": 198,
+            "learned_accepted": 89,
+            "direct": 371,
+            "ngram": 67,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 160,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 38.28561544414562,
+            "direct": 165,
+            "learned": 133,
+            "learned_accepted": 74,
+            "ngram": 96,
+            "ngram_accepted": 40,
+            "ngram_miss_top1": 115,
+            "ngram_misses": 356
+          }
+        }
+      },
+      "feature_full_vocab": {
+        "gate": 1.25,
+        "development_sweep": {
+          "0.125": {
+            "estimated_tps": 37.17622369882494,
+            "learned": 1056,
+            "learned_accepted": 293,
+            "direct": 146,
+            "ngram": 353,
+            "ngram_accepted": 192,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "0.25": {
+            "estimated_tps": 37.33469804516342,
+            "learned": 941,
+            "learned_accepted": 285,
+            "direct": 268,
+            "ngram": 354,
+            "ngram_accepted": 192,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "0.5": {
+            "estimated_tps": 37.51578711559321,
+            "learned": 763,
+            "learned_accepted": 269,
+            "direct": 465,
+            "ngram": 351,
+            "ngram_accepted": 192,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "0.75": {
+            "estimated_tps": 37.520727046746174,
+            "learned": 637,
+            "learned_accepted": 252,
+            "direct": 608,
+            "ngram": 351,
+            "ngram_accepted": 192,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "1.0": {
+            "estimated_tps": 37.52656416936274,
+            "learned": 518,
+            "learned_accepted": 235,
+            "direct": 743,
+            "ngram": 351,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "1.25": {
+            "estimated_tps": 37.6127914581874,
+            "learned": 445,
+            "learned_accepted": 228,
+            "direct": 823,
+            "ngram": 350,
+            "ngram_accepted": 194,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "1.5": {
+            "estimated_tps": 37.583353789741565,
+            "learned": 404,
+            "learned_accepted": 220,
+            "direct": 871,
+            "ngram": 350,
+            "ngram_accepted": 195,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "2.0": {
+            "estimated_tps": 37.32572632306284,
+            "learned": 319,
+            "learned_accepted": 196,
+            "direct": 981,
+            "ngram": 349,
+            "ngram_accepted": 195,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "3.0": {
+            "estimated_tps": 36.82497774063015,
+            "learned": 201,
+            "learned_accepted": 153,
+            "direct": 1134,
+            "ngram": 354,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "4.0": {
+            "estimated_tps": 36.34816885297301,
+            "direct": 1217,
+            "learned": 147,
+            "learned_accepted": 122,
+            "ngram": 356,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "6.0": {
+            "estimated_tps": 35.46922319057467,
+            "direct": 1337,
+            "learned": 68,
+            "learned_accepted": 65,
+            "ngram": 370,
+            "ngram_accepted": 200,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "8.0": {
+            "estimated_tps": 34.90122164919853,
+            "direct": 1410,
+            "learned": 24,
+            "learned_accepted": 24,
+            "ngram": 377,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "12.0": {
+            "estimated_tps": 34.51896012241984,
+            "direct": 1453,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "20.0": {
+            "estimated_tps": 34.51896012241984,
+            "direct": 1453,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          }
+        },
+        "cohorts": {
+          "code_dev": {
+            "estimated_tps": 37.6127914581874,
+            "learned": 445,
+            "learned_accepted": 228,
+            "direct": 823,
+            "ngram": 350,
+            "ngram_accepted": 194,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.84783947020607,
+            "learned": 398,
+            "learned_accepted": 207,
+            "direct": 576,
+            "ngram": 226,
+            "ngram_accepted": 123,
+            "ngram_miss_top1": 384,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 35.23202231433975,
+            "learned": 167,
+            "learned_accepted": 80,
+            "direct": 411,
+            "ngram": 67,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 162,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 38.080264274953166,
+            "direct": 184,
+            "learned": 116,
+            "learned_accepted": 72,
+            "ngram": 96,
+            "ngram_accepted": 40,
+            "ngram_miss_top1": 115,
+            "ngram_misses": 356
+          }
+        },
+        "fixed_base_gate": {
+          "code_dev": {
+            "estimated_tps": 37.52656416936274,
+            "learned": 518,
+            "learned_accepted": 235,
+            "direct": 743,
+            "ngram": 351,
+            "ngram_accepted": 193,
+            "ngram_miss_top1": 399,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.95703807507206,
+            "learned": 455,
+            "learned_accepted": 219,
+            "direct": 503,
+            "ngram": 230,
+            "ngram_accepted": 123,
+            "ngram_miss_top1": 384,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 35.46246354161353,
+            "learned": 195,
+            "learned_accepted": 89,
+            "direct": 374,
+            "ngram": 67,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 162,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 38.07575760707812,
+            "direct": 167,
+            "learned": 131,
+            "learned_accepted": 74,
+            "ngram": 96,
+            "ngram_accepted": 40,
+            "ngram_miss_top1": 115,
+            "ngram_misses": 356
+          }
+        }
+      },
+      "learned_train_vocab": {
+        "gate": 2.0,
+        "development_sweep": {
+          "0.125": {
+            "estimated_tps": 36.36891335433169,
+            "learned": 1146,
+            "learned_accepted": 252,
+            "ngram": 351,
+            "ngram_accepted": 194,
+            "direct": 97,
+            "ngram_miss_top1": 332,
+            "ngram_misses": 1451
+          },
+          "0.25": {
+            "estimated_tps": 36.599190178323596,
+            "learned": 1055,
+            "learned_accepted": 250,
+            "ngram": 350,
+            "ngram_accepted": 195,
+            "direct": 190,
+            "ngram_miss_top1": 332,
+            "ngram_misses": 1451
+          },
+          "0.5": {
+            "estimated_tps": 36.85460528368552,
+            "learned": 919,
+            "learned_accepted": 243,
+            "ngram": 350,
+            "ngram_accepted": 196,
+            "direct": 332,
+            "ngram_miss_top1": 332,
+            "ngram_misses": 1451
+          },
+          "0.75": {
+            "estimated_tps": 37.13404188181265,
+            "learned": 783,
+            "learned_accepted": 238,
+            "ngram": 350,
+            "ngram_accepted": 196,
+            "direct": 473,
+            "ngram_miss_top1": 332,
+            "ngram_misses": 1451
+          },
+          "1.0": {
+            "estimated_tps": 37.34278812458846,
+            "learned": 674,
+            "learned_accepted": 233,
+            "ngram": 349,
+            "ngram_accepted": 196,
+            "direct": 588,
+            "ngram_miss_top1": 332,
+            "ngram_misses": 1451
+          },
+          "1.25": {
+            "estimated_tps": 37.48095045134075,
+            "learned": 596,
+            "learned_accepted": 229,
+            "direct": 669,
+            "ngram": 350,
+            "ngram_accepted": 196,
+            "ngram_miss_top1": 332,
+            "ngram_misses": 1451
+          },
+          "1.5": {
+            "estimated_tps": 37.46437219161461,
+            "learned": 535,
+            "learned_accepted": 220,
+            "direct": 737,
+            "ngram": 352,
+            "ngram_accepted": 196,
+            "ngram_miss_top1": 332,
+            "ngram_misses": 1451
+          },
+          "2.0": {
+            "estimated_tps": 37.55155122083362,
+            "learned": 417,
+            "learned_accepted": 207,
+            "direct": 866,
+            "ngram": 353,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 332,
+            "ngram_misses": 1451
+          },
+          "3.0": {
+            "estimated_tps": 37.31168265516864,
+            "learned": 289,
+            "learned_accepted": 178,
+            "direct": 1021,
+            "ngram": 355,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 332,
+            "ngram_misses": 1451
+          },
+          "4.0": {
+            "estimated_tps": 37.04313339846359,
+            "learned": 223,
+            "learned_accepted": 155,
+            "direct": 1107,
+            "ngram": 357,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 332,
+            "ngram_misses": 1451
+          },
+          "6.0": {
+            "estimated_tps": 36.52974052444692,
+            "direct": 1226,
+            "learned": 139,
+            "learned_accepted": 115,
+            "ngram": 359,
+            "ngram_accepted": 201,
+            "ngram_miss_top1": 332,
+            "ngram_misses": 1451
+          },
+          "8.0": {
+            "estimated_tps": 36.02738000196063,
+            "direct": 1302,
+            "learned": 89,
+            "learned_accepted": 83,
+            "ngram": 365,
+            "ngram_accepted": 201,
+            "ngram_miss_top1": 332,
+            "ngram_misses": 1451
+          },
+          "12.0": {
+            "estimated_tps": 35.43930059825829,
+            "direct": 1372,
+            "learned": 47,
+            "learned_accepted": 46,
+            "ngram": 373,
+            "ngram_accepted": 202,
+            "ngram_miss_top1": 332,
+            "ngram_misses": 1451
+          },
+          "20.0": {
+            "estimated_tps": 34.86318450921958,
+            "direct": 1439,
+            "learned": 7,
+            "learned_accepted": 7,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 332,
+            "ngram_misses": 1451
+          }
+        },
+        "cohorts": {
+          "code_dev": {
+            "estimated_tps": 37.55155122083362,
+            "learned": 417,
+            "learned_accepted": 207,
+            "direct": 866,
+            "ngram": 353,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 332,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.54420813642511,
+            "learned": 350,
+            "learned_accepted": 183,
+            "direct": 647,
+            "ngram": 229,
+            "ngram_accepted": 121,
+            "ngram_miss_top1": 318,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 34.91192540076691,
+            "learned": 148,
+            "learned_accepted": 65,
+            "direct": 442,
+            "ngram": 70,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 130,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 37.35999870539916,
+            "direct": 193,
+            "learned": 116,
+            "learned_accepted": 59,
+            "ngram": 98,
+            "ngram_accepted": 42,
+            "ngram_miss_top1": 94,
+            "ngram_misses": 356
+          }
+        },
+        "fixed_base_gate": {
+          "code_dev": {
+            "estimated_tps": 37.34278812458846,
+            "learned": 674,
+            "learned_accepted": 233,
+            "ngram": 349,
+            "ngram_accepted": 196,
+            "direct": 588,
+            "ngram_miss_top1": 332,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.46341513182389,
+            "learned": 532,
+            "learned_accepted": 207,
+            "ngram": 227,
+            "ngram_accepted": 119,
+            "direct": 445,
+            "ngram_miss_top1": 318,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 35.16410872228105,
+            "learned": 281,
+            "learned_accepted": 90,
+            "direct": 286,
+            "ngram": 68,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 130,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 37.23711678455348,
+            "direct": 133,
+            "learned": 171,
+            "learned_accepted": 65,
+            "ngram": 97,
+            "ngram_accepted": 42,
+            "ngram_miss_top1": 94,
+            "ngram_misses": 356
+          }
+        }
+      },
+      "learned_full_vocab": {
+        "gate": 2.0,
+        "development_sweep": {
+          "0.125": {
+            "estimated_tps": 36.19254002902912,
+            "learned": 1130,
+            "learned_accepted": 252,
+            "ngram": 351,
+            "ngram_accepted": 194,
+            "direct": 113,
+            "ngram_miss_top1": 333,
+            "ngram_misses": 1451
+          },
+          "0.25": {
+            "estimated_tps": 36.4093701730247,
+            "learned": 1043,
+            "learned_accepted": 250,
+            "ngram": 350,
+            "ngram_accepted": 195,
+            "direct": 202,
+            "ngram_miss_top1": 333,
+            "ngram_misses": 1451
+          },
+          "0.5": {
+            "estimated_tps": 36.67480465057515,
+            "learned": 902,
+            "learned_accepted": 243,
+            "ngram": 350,
+            "ngram_accepted": 196,
+            "direct": 349,
+            "ngram_miss_top1": 333,
+            "ngram_misses": 1451
+          },
+          "0.75": {
+            "estimated_tps": 36.95338589302592,
+            "learned": 765,
+            "learned_accepted": 238,
+            "ngram": 350,
+            "ngram_accepted": 196,
+            "direct": 491,
+            "ngram_miss_top1": 333,
+            "ngram_misses": 1451
+          },
+          "1.0": {
+            "estimated_tps": 37.161810339534554,
+            "learned": 655,
+            "learned_accepted": 233,
+            "ngram": 349,
+            "ngram_accepted": 196,
+            "direct": 607,
+            "ngram_miss_top1": 333,
+            "ngram_misses": 1451
+          },
+          "1.25": {
+            "estimated_tps": 37.25729569133022,
+            "learned": 576,
+            "learned_accepted": 227,
+            "direct": 690,
+            "ngram": 351,
+            "ngram_accepted": 196,
+            "ngram_miss_top1": 333,
+            "ngram_misses": 1451
+          },
+          "1.5": {
+            "estimated_tps": 37.26240635685497,
+            "learned": 515,
+            "learned_accepted": 219,
+            "direct": 758,
+            "ngram": 352,
+            "ngram_accepted": 196,
+            "ngram_miss_top1": 333,
+            "ngram_misses": 1451
+          },
+          "2.0": {
+            "estimated_tps": 37.30862841155988,
+            "learned": 403,
+            "learned_accepted": 205,
+            "direct": 882,
+            "ngram": 353,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 333,
+            "ngram_misses": 1451
+          },
+          "3.0": {
+            "estimated_tps": 37.05928570044339,
+            "learned": 285,
+            "learned_accepted": 177,
+            "direct": 1026,
+            "ngram": 355,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 333,
+            "ngram_misses": 1451
+          },
+          "4.0": {
+            "estimated_tps": 36.802641123506326,
+            "learned": 222,
+            "learned_accepted": 155,
+            "direct": 1108,
+            "ngram": 357,
+            "ngram_accepted": 198,
+            "ngram_miss_top1": 333,
+            "ngram_misses": 1451
+          },
+          "6.0": {
+            "estimated_tps": 36.28981559300326,
+            "direct": 1227,
+            "learned": 138,
+            "learned_accepted": 115,
+            "ngram": 359,
+            "ngram_accepted": 201,
+            "ngram_miss_top1": 333,
+            "ngram_misses": 1451
+          },
+          "8.0": {
+            "estimated_tps": 35.73733513427458,
+            "direct": 1308,
+            "learned": 86,
+            "learned_accepted": 80,
+            "ngram": 365,
+            "ngram_accepted": 201,
+            "ngram_miss_top1": 333,
+            "ngram_misses": 1451
+          },
+          "12.0": {
+            "estimated_tps": 35.16991503741871,
+            "direct": 1376,
+            "learned": 45,
+            "learned_accepted": 44,
+            "ngram": 373,
+            "ngram_accepted": 202,
+            "ngram_miss_top1": 333,
+            "ngram_misses": 1451
+          },
+          "20.0": {
+            "estimated_tps": 34.613565114920334,
+            "direct": 1441,
+            "learned": 6,
+            "learned_accepted": 6,
+            "ngram": 382,
+            "ngram_accepted": 205,
+            "ngram_miss_top1": 333,
+            "ngram_misses": 1451
+          }
+        },
+        "cohorts": {
+          "code_dev": {
+            "estimated_tps": 37.30862841155988,
+            "learned": 403,
+            "learned_accepted": 205,
+            "direct": 882,
+            "ngram": 353,
+            "ngram_accepted": 197,
+            "ngram_miss_top1": 333,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.28837892580864,
+            "learned": 337,
+            "learned_accepted": 181,
+            "direct": 662,
+            "ngram": 229,
+            "ngram_accepted": 121,
+            "ngram_miss_top1": 319,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 34.600753875552556,
+            "learned": 136,
+            "learned_accepted": 62,
+            "direct": 457,
+            "ngram": 70,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 124,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 37.142498852797424,
+            "direct": 194,
+            "learned": 115,
+            "learned_accepted": 59,
+            "ngram": 98,
+            "ngram_accepted": 42,
+            "ngram_miss_top1": 94,
+            "ngram_misses": 356
+          }
+        },
+        "fixed_base_gate": {
+          "code_dev": {
+            "estimated_tps": 37.161810339534554,
+            "learned": 655,
+            "learned_accepted": 233,
+            "ngram": 349,
+            "ngram_accepted": 196,
+            "direct": 607,
+            "ngram_miss_top1": 333,
+            "ngram_misses": 1451
+          },
+          "code_followup": {
+            "estimated_tps": 37.28532516377899,
+            "learned": 522,
+            "learned_accepted": 208,
+            "ngram": 227,
+            "ngram_accepted": 119,
+            "direct": 454,
+            "ngram_miss_top1": 319,
+            "ngram_misses": 1150
+          },
+          "chat": {
+            "estimated_tps": 34.760283713233285,
+            "learned": 270,
+            "learned_accepted": 85,
+            "direct": 302,
+            "ngram": 68,
+            "ngram_accepted": 37,
+            "ngram_miss_top1": 124,
+            "ngram_misses": 648
+          },
+          "math": {
+            "estimated_tps": 37.05857424062505,
+            "direct": 137,
+            "learned": 167,
+            "learned_accepted": 65,
+            "ngram": 97,
+            "ngram_accepted": 42,
+            "ngram_miss_top1": 94,
+            "ngram_misses": 356
+          }
+        }
+      }
+    },
+    "chat_specialist_reference": {
+      "estimated_tps": 35.211467674914076,
+      "direct": 355,
+      "learned": 221,
+      "learned_accepted": 83,
+      "ngram": 67,
+      "ngram_accepted": 36,
+      "ngram_miss_top1": 136,
+      "ngram_misses": 648,
+      "margin": 1.0,
+      "weight_sha256": "d22039fbc4d3bb15dd28e24a297dd4eef351a13fa470d4e999a31dbd5f05840f"
+    }
+  },
+  "rank512_paired_ranking_and_coverage": {
+    "192": {
+      "code": {
+        "feature_train_vocab": {
+          "outside_base_labels": 705,
+          "covered_by_new_training_ids": 175,
+          "outside_base_correct": 16,
+          "outside_training_ids_correct": 0
+        },
+        "feature_full_vocab": {
+          "outside_base_labels": 705,
+          "covered_by_new_training_ids": 175,
+          "outside_base_correct": 15,
+          "outside_training_ids_correct": 1
+        },
+        "perfect_base_or_feature_top1": {
+          "code_dev": 42.85389477949874,
+          "code_followup": 43.94668076226858
+        }
+      },
+      "chat": {
+        "feature_train_vocab": {
+          "outside_base_labels": 293,
+          "covered_by_new_training_ids": 114,
+          "outside_base_correct": 14,
+          "outside_training_ids_correct": 0
+        },
+        "feature_full_vocab": {
+          "outside_base_labels": 293,
+          "covered_by_new_training_ids": 114,
+          "outside_base_correct": 16,
+          "outside_training_ids_correct": 2
+        },
+        "perfect_base_or_feature_top1": {
+          "chat": 39.67913759023695
+        }
+      }
+    },
+    "512": {
+      "code": {
+        "feature_train_vocab": {
+          "outside_base_labels": 705,
+          "covered_by_new_training_ids": 175,
+          "outside_base_correct": 18,
+          "outside_training_ids_correct": 0
+        },
+        "feature_full_vocab": {
+          "outside_base_labels": 705,
+          "covered_by_new_training_ids": 175,
+          "outside_base_correct": 20,
+          "outside_training_ids_correct": 4
+        },
+        "perfect_base_or_feature_top1": {
+          "code_dev": 42.89763334408969,
+          "code_followup": 43.88549832913521
+        }
+      },
+      "chat": {
+        "feature_train_vocab": {
+          "outside_base_labels": 293,
+          "covered_by_new_training_ids": 114,
+          "outside_base_correct": 14,
+          "outside_training_ids_correct": 0
+        },
+        "feature_full_vocab": {
+          "outside_base_labels": 293,
+          "covered_by_new_training_ids": 114,
+          "outside_base_correct": 15,
+          "outside_training_ids_correct": 1
+        },
+        "perfect_base_or_feature_top1": {
+          "chat": 39.912629652994184
+        }
+      }
+    },
+    "affine_projection_max_score_delta": 0.01795482635498047
+  },
+  "rank512_native_v3_export": {
+    "device": "Device(gpu, 0)",
+    "steps": 1600,
+    "training_sha256": "fe78e7afcb659165e93381b7670e5f618d9e5b4f07aa403831a02df17a361f19",
+    "frozen_sha256": "c1c2f2edf8603c939d594fb5969313858ad68e83c8eea6c3e4d67ef5f29b07cd",
+    "export_sha256": "ba42fdd2d4543aafa0c7e090001a122c62718de7ee4d52e8a8fe40e1eb7ba1b1",
+    "margin": 0.5,
+    "training_loss": [
+      4.430430672168732,
+      3.1123919773101805,
+      2.5014513397216795,
+      2.116756546497345,
+      1.8772554314136505,
+      1.7281206572055816,
+      1.528007719516754,
+      1.4157709348201752,
+      1.275865491628647,
+      1.2140635854005815,
+      1.1332717072963714,
+      1.0762150233983994,
+      1.01127301633358,
+      0.9428337782621383,
+      0.9193838906288146,
+      0.8740505456924439
+    ],
+    "development_sweep": {
+      "0.125": {
+        "estimated_tps": 37.785150026853884,
+        "learned": 1052,
+        "learned_accepted": 310,
+        "ngram": 346,
+        "ngram_accepted": 192,
+        "direct": 140,
+        "ngram_miss_top1": 428,
+        "ngram_misses": 1451
+      },
+      "0.25": {
+        "estimated_tps": 37.881137673920065,
+        "learned": 947,
+        "learned_accepted": 300,
+        "ngram": 346,
+        "ngram_accepted": 192,
+        "direct": 255,
+        "ngram_miss_top1": 428,
+        "ngram_misses": 1451
+      },
+      "0.5": {
+        "estimated_tps": 38.067564484076556,
+        "learned": 792,
+        "learned_accepted": 289,
+        "ngram": 343,
+        "ngram_accepted": 190,
+        "direct": 426,
+        "ngram_miss_top1": 428,
+        "ngram_misses": 1451
+      },
+      "0.75": {
+        "estimated_tps": 38.06637548399145,
+        "learned": 662,
+        "learned_accepted": 270,
+        "ngram": 343,
+        "ngram_accepted": 191,
+        "direct": 574,
+        "ngram_miss_top1": 428,
+        "ngram_misses": 1451
+      },
+      "1.0": {
+        "estimated_tps": 37.94169263643053,
+        "learned": 573,
+        "learned_accepted": 252,
+        "ngram": 344,
+        "ngram_accepted": 191,
+        "direct": 680,
+        "ngram_miss_top1": 428,
+        "ngram_misses": 1451
+      },
+      "1.25": {
+        "estimated_tps": 37.90147214487714,
+        "learned": 478,
+        "learned_accepted": 235,
+        "ngram": 344,
+        "ngram_accepted": 193,
+        "direct": 790,
+        "ngram_miss_top1": 428,
+        "ngram_misses": 1451
+      },
+      "1.5": {
+        "estimated_tps": 37.85428568954194,
+        "learned": 404,
+        "learned_accepted": 221,
+        "ngram": 348,
+        "ngram_accepted": 195,
+        "direct": 872,
+        "ngram_miss_top1": 428,
+        "ngram_misses": 1451
+      },
+      "2.0": {
+        "estimated_tps": 37.66706640576119,
+        "learned": 308,
+        "learned_accepted": 198,
+        "ngram": 349,
+        "ngram_accepted": 196,
+        "direct": 989,
+        "ngram_miss_top1": 428,
+        "ngram_misses": 1451
+      },
+      "3.0": {
+        "estimated_tps": 36.96540094594282,
+        "learned": 193,
+        "learned_accepted": 148,
+        "direct": 1145,
+        "ngram": 357,
+        "ngram_accepted": 197,
+        "ngram_miss_top1": 428,
+        "ngram_misses": 1451
+      },
+      "4.0": {
+        "estimated_tps": 36.52700999201024,
+        "learned": 140,
+        "learned_accepted": 118,
+        "direct": 1225,
+        "ngram": 359,
+        "ngram_accepted": 198,
+        "ngram_miss_top1": 428,
+        "ngram_misses": 1451
+      },
+      "6.0": {
+        "estimated_tps": 35.75042168305729,
+        "direct": 1336,
+        "learned": 67,
+        "learned_accepted": 65,
+        "ngram": 370,
+        "ngram_accepted": 202,
+        "ngram_miss_top1": 428,
+        "ngram_misses": 1451
+      },
+      "8.0": {
+        "estimated_tps": 35.1036600708516,
+        "direct": 1412,
+        "learned": 22,
+        "learned_accepted": 22,
+        "ngram": 379,
+        "ngram_accepted": 205,
+        "ngram_miss_top1": 428,
+        "ngram_misses": 1451
+      },
+      "12.0": {
+        "estimated_tps": 34.75480079397582,
+        "direct": 1453,
+        "ngram": 382,
+        "ngram_accepted": 205,
+        "ngram_miss_top1": 428,
+        "ngram_misses": 1451
+      },
+      "20.0": {
+        "estimated_tps": 34.75480079397582,
+        "direct": 1453,
+        "ngram": 382,
+        "ngram_accepted": 205,
+        "ngram_miss_top1": 428,
+        "ngram_misses": 1451
+      }
+    },
+    "folded_agreement": {
+      "code": {
+        "positions": 3570,
+        "argmax_differences": 0,
+        "proposal_differences": 0,
+        "max_margin_difference": 3.0517578125e-05
+      },
+      "chat": {
+        "positions": 762,
+        "argmax_differences": 0,
+        "proposal_differences": 0,
+        "max_margin_difference": 2.384185791015625e-05
+      },
+      "math": {
+        "positions": 508,
+        "argmax_differences": 0,
+        "proposal_differences": 0,
+        "max_margin_difference": 2.574920654296875e-05
+      }
+    },
+    "folded_replay": {
+      "code_dev": {
+        "estimated_tps": 38.067564484076556,
+        "learned": 792,
+        "learned_accepted": 289,
+        "ngram": 343,
+        "ngram_accepted": 190,
+        "direct": 426,
+        "ngram_miss_top1": 428,
+        "ngram_misses": 1451
+      },
+      "code_followup": {
+        "estimated_tps": 38.41074052107398,
+        "learned": 632,
+        "learned_accepted": 254,
+        "ngram": 226,
+        "ngram_accepted": 119,
+        "direct": 299,
+        "ngram_miss_top1": 394,
+        "ngram_misses": 1150
+      },
+      "chat": {
+        "estimated_tps": 35.28228892509495,
+        "learned": 332,
+        "learned_accepted": 101,
+        "direct": 226,
+        "ngram": 67,
+        "ngram_accepted": 36,
+        "ngram_miss_top1": 155,
+        "ngram_misses": 648
+      },
+      "math": {
+        "estimated_tps": 37.90187945619758,
+        "direct": 84,
+        "learned": 211,
+        "learned_accepted": 82,
+        "ngram": 93,
+        "ngram_accepted": 38,
+        "ngram_miss_top1": 125,
+        "ngram_misses": 356
+      }
+    }
+  },
+  "native_serving": {
+    "server_sha256": "b5e6b57addea2e7362c96c802c19e091cc9623f95828e8586132281f1ed1cfa7",
+    "suites": {
+      "code": {
+        "direct": {
+          "exact": 4,
+          "tok_s": 35.87925995860518,
+          "drafted": 0,
+          "accepted": 0,
+          "prompts": {
+            "tap-test-code-heap": {
+              "first_difference_one_based": null,
+              "generation_time_us": 7102797,
+              "drafted": 0,
+              "accepted": 0,
+              "tokens_sha256": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107"
+            },
+            "tap-test-code-uri": {
+              "first_difference_one_based": null,
+              "generation_time_us": 7111152,
+              "drafted": 0,
+              "accepted": 0,
+              "tokens_sha256": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf"
+            },
+            "tap-test-code-join": {
+              "first_difference_one_based": null,
+              "generation_time_us": 7107692,
+              "drafted": 0,
+              "accepted": 0,
+              "tokens_sha256": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505"
+            },
+            "tap-test-code-break": {
+              "first_difference_one_based": null,
+              "generation_time_us": 7107039,
+              "drafted": 0,
+              "accepted": 0,
+              "tokens_sha256": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc"
+            }
+          }
+        },
+        "baseline": {
+          "exact": 4,
+          "tok_s": 38.76243552134868,
+          "drafted": 470,
+          "accepted": 233,
+          "prompts": {
+            "tap-test-code-heap": {
+              "first_difference_one_based": null,
+              "generation_time_us": 6612085,
+              "drafted": 128,
+              "accepted": 63,
+              "tokens_sha256": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107"
+            },
+            "tap-test-code-uri": {
+              "first_difference_one_based": null,
+              "generation_time_us": 6872966,
+              "drafted": 105,
+              "accepted": 48,
+              "tokens_sha256": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf"
+            },
+            "tap-test-code-join": {
+              "first_difference_one_based": null,
+              "generation_time_us": 6084435,
+              "drafted": 135,
+              "accepted": 74,
+              "tokens_sha256": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505"
+            },
+            "tap-test-code-break": {
+              "first_difference_one_based": null,
+              "generation_time_us": 6744650,
+              "drafted": 102,
+              "accepted": 48,
+              "tokens_sha256": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc"
+            }
+          }
+        },
+        "candidate": {
+          "exact": 3,
+          "tok_s": 37.6632063042004,
+          "drafted": 563,
+          "accepted": 233,
+          "prompts": {
+            "tap-test-code-heap": {
+              "first_difference_one_based": null,
+              "generation_time_us": 6635462,
+              "drafted": 141,
+              "accepted": 64,
+              "tokens_sha256": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107"
+            },
+            "tap-test-code-uri": {
+              "first_difference_one_based": null,
+              "generation_time_us": 7173840,
+              "drafted": 137,
+              "accepted": 47,
+              "tokens_sha256": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf"
+            },
+            "tap-test-code-join": {
+              "first_difference_one_based": null,
+              "generation_time_us": 6103067,
+              "drafted": 144,
+              "accepted": 77,
+              "tokens_sha256": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505"
+            },
+            "tap-test-code-break": {
+              "first_difference_one_based": 64,
+              "generation_time_us": 7169765,
+              "drafted": 141,
+              "accepted": 45,
+              "tokens_sha256": "8a412b33a23cdc3ade526c2d0fb31bb71365e4f0caf3199be9bf2c56bdc2a37d"
+            }
+          }
+        }
+      },
+      "chat": {
+        "direct": {
+          "exact": 6,
+          "tok_s": 35.96103070165917,
+          "drafted": 0,
+          "accepted": 0,
+          "prompts": {
+            "chat-shift": {
+              "first_difference_one_based": null,
+              "generation_time_us": 3530356,
+              "drafted": 0,
+              "accepted": 0,
+              "tokens_sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c"
+            },
+            "chat-coffee": {
+              "first_difference_one_based": null,
+              "generation_time_us": 3530267,
+              "drafted": 0,
+              "accepted": 0,
+              "tokens_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f"
+            },
+            "chat-draft": {
+              "first_difference_one_based": null,
+              "generation_time_us": 3533712,
+              "drafted": 0,
+              "accepted": 0,
+              "tokens_sha256": "0f81c6318cd95c329184b0e07252f459e1317a056e57a359cf49feb6667240de"
+            },
+            "chat-budget": {
+              "first_difference_one_based": null,
+              "generation_time_us": 3533756,
+              "drafted": 0,
+              "accepted": 0,
+              "tokens_sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d"
+            },
+            "chat-bus-zh": {
+              "first_difference_one_based": null,
+              "generation_time_us": 3530413,
+              "drafted": 0,
+              "accepted": 0,
+              "tokens_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7"
+            },
+            "chat-reading-zh": {
+              "first_difference_one_based": null,
+              "generation_time_us": 3531100,
+              "drafted": 0,
+              "accepted": 0,
+              "tokens_sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c"
+            }
+          }
+        },
+        "baseline": {
+          "exact": 6,
+          "tok_s": 35.91164491168752,
+          "drafted": 285,
+          "accepted": 116,
+          "prompts": {
+            "chat-shift": {
+              "first_difference_one_based": null,
+              "generation_time_us": 3393170,
+              "drafted": 40,
+              "accepted": 21,
+              "tokens_sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c"
+            },
+            "chat-coffee": {
+              "first_difference_one_based": null,
+              "generation_time_us": 3577317,
+              "drafted": 24,
+              "accepted": 12,
+              "tokens_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f"
+            },
+            "chat-draft": {
+              "first_difference_one_based": null,
+              "generation_time_us": 3168720,
+              "drafted": 54,
+              "accepted": 33,
+              "tokens_sha256": "0f81c6318cd95c329184b0e07252f459e1317a056e57a359cf49feb6667240de"
+            },
+            "chat-budget": {
+              "first_difference_one_based": null,
+              "generation_time_us": 3518010,
+              "drafted": 47,
+              "accepted": 22,
+              "tokens_sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d"
+            },
+            "chat-bus-zh": {
+              "first_difference_one_based": null,
+              "generation_time_us": 3833256,
+              "drafted": 67,
+              "accepted": 14,
+              "tokens_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7"
+            },
+            "chat-reading-zh": {
+              "first_difference_one_based": null,
+              "generation_time_us": 3728271,
+              "drafted": 53,
+              "accepted": 14,
+              "tokens_sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c"
+            }
+          }
+        },
+        "candidate": {
+          "exact": 4,
+          "tok_s": 35.57774095912173,
+          "drafted": 398,
+          "accepted": 134,
+          "prompts": {
+            "chat-shift": {
+              "first_difference_one_based": null,
+              "generation_time_us": 3322278,
+              "drafted": 66,
+              "accepted": 28,
+              "tokens_sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c"
+            },
+            "chat-coffee": {
+              "first_difference_one_based": null,
+              "generation_time_us": 3695633,
+              "drafted": 69,
+              "accepted": 18,
+              "tokens_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f"
+            },
+            "chat-draft": {
+              "first_difference_one_based": null,
+              "generation_time_us": 3243132,
+              "drafted": 67,
+              "accepted": 33,
+              "tokens_sha256": "0f81c6318cd95c329184b0e07252f459e1317a056e57a359cf49feb6667240de"
+            },
+            "chat-budget": {
+              "first_difference_one_based": 83,
+              "generation_time_us": 3679407,
+              "drafted": 71,
+              "accepted": 25,
+              "tokens_sha256": "b261076c1dd855d504f8f9996ec88f3bbfbb8113081101e7ab39dc15e27750e8"
+            },
+            "chat-bus-zh": {
+              "first_difference_one_based": null,
+              "generation_time_us": 3743106,
+              "drafted": 60,
+              "accepted": 15,
+              "tokens_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7"
+            },
+            "chat-reading-zh": {
+              "first_difference_one_based": 23,
+              "generation_time_us": 3734330,
+              "drafted": 65,
+              "accepted": 15,
+              "tokens_sha256": "5455802c609f003d0deba8575bae99dd03a8c29ea74f64490862d924de4850a5"
+            }
+          }
+        }
+      }
+    }
+  },
+  "qa": {
+    "claude_opus_5_5": "reviewed readout layout, candidate data boundaries, and costs",
+    "antigravity_gemini_4_neon_medium": "reviewed orientation and v3 folding",
+    "ax_code_qwen_4_max": "orientation and intercept review passed on retry",
+    "grok_4_7_build_fast": "HTTP 402"
+  }
+}
