@@ -1254,8 +1254,17 @@ fn decode_post_input_metal_preserves_fp16_rounding_boundaries() {
 
 #[test]
 fn fused_gated_delta_verify_bf16_128d_matches_portable_prework() {
+    assert_fused_gated_delta_verify_128d_matches_portable_prework(MlxDtype::Bfloat16);
+}
+
+#[test]
+fn fused_gated_delta_verify_fp16_128d_matches_portable_prework() {
+    assert_fused_gated_delta_verify_128d_matches_portable_prework(MlxDtype::Float16);
+}
+
+fn assert_fused_gated_delta_verify_128d_matches_portable_prework(dtype: MlxDtype) {
     for seq in [2, 4, 5, 8] {
-        let (cfg, qkv, weight, conv_state) = post_input_rounding_fixture(seq, MlxDtype::Bfloat16);
+        let (cfg, qkv, weight, conv_state) = post_input_rounding_fixture(seq, dtype);
         let heads = cfg.num_value_heads;
         let a_log = f32_array(&[-0.25, -0.125, 0.0], &[heads as i32]);
         let dt_bias = f32_array(&[0.0625, 0.0, -0.03125], &[heads as i32]);
@@ -1264,7 +1273,7 @@ fn fused_gated_delta_verify_bf16_128d_matches_portable_prework() {
             .collect();
         let a_raw = astype(
             &f32_array(&ab_data, &[1, seq as i32, heads as i32]),
-            MlxDtype::Bfloat16,
+            dtype,
             None,
         );
         let b_raw = astype(
@@ -1272,7 +1281,7 @@ fn fused_gated_delta_verify_bf16_128d_matches_portable_prework() {
                 &ab_data.iter().rev().copied().collect::<Vec<_>>(),
                 &[1, seq as i32, heads as i32],
             ),
-            MlxDtype::Bfloat16,
+            dtype,
             None,
         );
         let recurrent_state = f32_array(
@@ -1320,7 +1329,7 @@ fn fused_gated_delta_verify_bf16_128d_matches_portable_prework() {
             cfg.k_scale,
             1e-6,
         )
-        .expect("BF16 D128 checkpoint verifier must execute");
+        .expect("D128 checkpoint verifier must execute");
         let (no_checkpoint_y, no_checkpoint_state, no_checkpoint_conv) =
             gated_delta_fused_verify_no_checkpoint_from_qkv(
                 &cfg,
@@ -1336,7 +1345,7 @@ fn fused_gated_delta_verify_bf16_128d_matches_portable_prework() {
                 cfg.k_scale,
                 1e-6,
             )
-            .expect("BF16 D128 no-checkpoint verifier must execute");
+            .expect("D128 no-checkpoint verifier must execute");
         for (label, actual, expected) in [
             ("y", &y, &expected_y),
             ("state", &state, &expected_state),
@@ -1353,7 +1362,7 @@ fn fused_gated_delta_verify_bf16_128d_matches_portable_prework() {
             let expected = astype(&contiguous(expected, None), MlxDtype::Float32, None);
             mlx_sys::eval(&[&actual, &expected]);
             assert_close(
-                &format!("fused_bf16_portable_seq{seq}_{label}"),
+                &format!("fused_{dtype:?}_portable_seq{seq}_{label}"),
                 actual.data_f32(),
                 expected.data_f32(),
                 0.0,
