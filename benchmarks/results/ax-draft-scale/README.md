@@ -165,6 +165,76 @@ profile and missed one of the 12 fresh prompts. The MLX-trained
 learned-shortlist checkpoint matched both cohorts in the ordinary
 two-row margin-gated probe. [Raw outputs and parity audits](mlx-hybrid.json).
 
+### Recheck low-margin target logits
+
+The two-row verifier can re-run a single target row from the pre-round
+cache when a row that would emit a token has a small top-two logit gap.
+This checks target scores after verification. The earlier 1.0 neural
+proposal margin still controls whether a pair is attempted. N-gram
+proposals also use the target check.
+
+These runs use the same 96-token cap and two 12-prompt MLX cohorts on
+M2 Ultra. Each accepted pair produces two tokens, and each target
+recheck discards the tentative pair before committing the singleton.
+
+| Cohort | Hybrid checkpoint | Target gap | Decode tok/s | Rechecks | Exact vs direct |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Fresh | Direct reference | — | 33.13 | 0 | Reference |
+| Fresh | MLX | Off | 37.41 | 0 | 11/12 |
+| Fresh | MLX | 0.125 | 36.66 | 12 | 12/12 |
+| Fresh | NVFP4 | 0.125 | 37.82 | 6 | 11/12 |
+| Fresh | NVFP4 | 0.25 | 36.87 | 25 | 11/12 |
+| Original | Direct reference | — | 33.18 | 0 | Reference |
+| Original | MLX | 0.125 | 33.65 | 22 | 12/12 |
+| Original | NVFP4 | 0.125 | 35.23 | 23 | 12/12 |
+| Original | NVFP4 | 0.25 | 34.66 | 42 | 12/12 |
+
+The MLX checkpoint at 0.125 matched all 24 prompts, with a 10.6% gain
+on the fresh set and a 1.4% gain on the original set against their
+direct references. The threshold was explored on these cohorts. The
+transferred checkpoint still differs at output token 95 of
+`hybrid-code-cursor` at both thresholds. The check gives bounded
+parity evidence and adds a target forward on each recheck.
+
+The forced-recheck audit raised the threshold so all 66 attempted
+pairs in `hybrid-prose-handbook` fell back. Its 96 tokens matched the
+singleton shadow. The counter reports 227 evaluated rows across 95
+decode rounds, including both discarded rows per recheck.
+
+Append `--verify-margin 0.125` after `--ngram` to reproduce a gated
+run. [Raw runs](mlx-verify-margin.json) and
+[forced-recheck audit](mlx-forced-singleton-audit.jsonl).
+
+### Results by workload
+
+The fixed-shortlist replay measures code (10 prompts), math (9) and
+prose (9). The table averages the two CPU-rescored seeds' tokens per
+round. Prose here consists of single writing requests.
+
+| Target teacher | Code | Math | Prose |
+| --- | ---: | ---: | ---: |
+| MLX MXFP4 | 1.230 → 1.238 | 1.186 → 1.261 | 1.339 → 1.337 |
+| B200 NVFP4 | 1.214 → 1.298 | 1.230 → 1.486 | 1.303 → 1.446 |
+
+A separate MLX probe uses six multi-turn conversations, with two
+requesting Traditional Chinese. Each input has a user message, an
+assistant response and a follow-up user message. The same two-row
+verifier, draft margin 1.0, target gap 0.125 and n-gram route are
+used for both checkpoints. These are single passes with the same
+forced 96-token cap. One direct trace crosses an end-of-turn token
+at position 29.
+
+| Chat route | Decode tok/s | Accepted drafts | Exact vs direct |
+| --- | ---: | ---: | ---: |
+| Direct | 32.81 | 0 | Reference |
+| 138-prompt control hybrid | 32.53 | 78 | 4/6 |
+| 758-prompt fixed-shortlist hybrid | 32.57 | 77 | 5/6 |
+
+The expanded chat arm still differs at token 83 in `chat-budget`.
+The six-prompt test shows no meaningful speedup from the expanded
+training set. [Chat inputs](mlx-chat-prompts.jsonl) and
+[raw outputs](mlx-chat-runs.json).
+
 ## Reproduction
 
 Generate the same input records, then split off the added rows for MLX.
