@@ -3496,7 +3496,12 @@ impl MlxRunner {
         let flash_next_fixed_prefix_mxfp4 =
             crate::fastpath::flash_next_fixed_prefix_extension_enabled()
                 && artifacts.audited_qwen4_exp_mxfp4();
-        let ax_draft = ax_draft_decode::load_ax_draft(&cfg, &weights, speculation_disabled)?;
+        let ax_draft = ax_draft_decode::load_ax_draft(
+            &cfg,
+            &weights,
+            artifacts.root_dir(),
+            speculation_disabled,
+        )?;
         if ax_draft.is_some() && (prefix_cache.lock().enabled() || disk_prefix_cache.is_some()) {
             return Err(MlxRunnerError::UnsupportedFeature(
                 "AX Draft serving requires the native prefix cache to be disabled".into(),

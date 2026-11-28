@@ -43,6 +43,9 @@ parser.add_argument(
     help="use the experimental Accelerate scorer for the v3 AX Draft lane",
 )
 parser.add_argument("--ax-draft-suffix-table", type=Path, help="load frozen AX Draft suffix counts")
+parser.add_argument("--ax-draft-resident", type=Path, help="use a resident Qwen draft pack")
+parser.add_argument("--ax-draft-resident-width", type=int, choices=range(1, 5))
+parser.add_argument("--ax-draft-resident-policy", type=Path)
 args = parser.parse_args()
 lane = args.lane
 if args.direct_default_memory_prefix_budget and lane != "direct":
@@ -55,6 +58,10 @@ if args.ax_draft_cpu_proposal and lane != "ax-draft":
     parser.error("--ax-draft-cpu-proposal requires the ax-draft lane")
 if args.ax_draft_suffix_table is not None and lane != "ax-draft":
     parser.error("--ax-draft-suffix-table requires the ax-draft lane")
+if args.ax_draft_resident and (lane != "ax-draft" or args.ax_draft_suffix_table):
+    parser.error("--ax-draft-resident requires the ax-draft lane without a suffix table")
+if not args.ax_draft_resident and (args.ax_draft_resident_width or args.ax_draft_resident_policy):
+    parser.error("resident width and policy require --ax-draft-resident")
 if args.ax_draft_pipeline is not None:
     if lane != "ax-draft":
         parser.error("--ax-draft-pipeline requires the ax-draft lane")
@@ -117,6 +124,13 @@ if lane == "ax-draft":
     if args.ax_draft_suffix_table is not None:
         env["AX_DRAFT_EXPERIMENT_SUFFIX_TABLE"] = str(args.ax_draft_suffix_table.resolve())
         env["AX_MLX_MTP_VERIFY_QMM_MXFP4"] = "1"
+    if args.ax_draft_resident:
+        env["AX_DRAFT_EXPERIMENT_RESIDENT_DIR"] = str(args.ax_draft_resident.resolve())
+        env["AX_MLX_MTP_VERIFY_QMM_MXFP4"] = "1"
+        if args.ax_draft_resident_width:
+            env["AX_DRAFT_EXPERIMENT_RESIDENT_WIDTH"] = str(args.ax_draft_resident_width)
+        if args.ax_draft_resident_policy:
+            env["AX_DRAFT_EXPERIMENT_RESIDENT_POLICY"] = str(args.ax_draft_resident_policy.resolve())
 elif lane == "direct":
     env.update(
         AX_NO_SPEC="1",

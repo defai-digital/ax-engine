@@ -27,6 +27,8 @@ pub use crate::model::shared::AxDraftMxfp4Projection;
 #[cfg(target_os = "macos")]
 mod cpu_proposal;
 
+pub(crate) mod resident;
+mod resident_width;
 pub(crate) mod suffix;
 
 const TOP_K: i32 = 8;
@@ -210,6 +212,7 @@ pub struct AxDraft {
     verify_margin: Option<f32>,
     recheck_pair_tail: bool,
     pub(crate) suffix_table: Option<suffix::SuffixTable>,
+    pub(crate) resident: Option<resident::ResidentDraft>,
     selective_pair_config: Option<(u64, ModelConfig, AxDraftMxfp4Projection)>,
     vocabulary: MlxArray,
     context: MlxArray,
@@ -552,6 +555,7 @@ impl AxDraft {
             verify_margin: None,
             recheck_pair_tail: false,
             suffix_table: None,
+            resident: None,
             selective_pair_config: None,
         };
         try_eval(&[

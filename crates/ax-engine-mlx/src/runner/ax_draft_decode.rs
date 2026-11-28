@@ -5,6 +5,7 @@ use std::path::Path;
 use ax_engine_core::runner::RunnerRequestContext;
 use mlx_sys::{MlxArray, try_eval};
 
+use crate::ax_draft::resident::{ResidentDraft, ResidentState};
 use crate::ax_draft::suffix::{MAX_SUFFIX_DEPTH, SuffixHistory, SuffixTable};
 use crate::ax_draft::{AxDraft, AxDraftMxfp4Projection};
 use crate::generate::chunked_prefill_with_final_hidden;
@@ -22,11 +23,13 @@ pub(super) struct AxDraftRequest {
     hidden: MlxArray,
     ngram: NgramTable,
     suffix_history: Option<SuffixHistory>,
+    resident: Option<ResidentState>,
 }
 
 pub(super) fn load_ax_draft(
     config: &ModelConfig,
     weights: &ModelWeights,
+    target_root: &Path,
     speculation_disabled: bool,
 ) -> Result<Option<AxDraft>, MlxRunnerError> {
     let Some(directory) =
@@ -59,7 +62,35 @@ pub(super) fn load_ax_draft(
                 .map_err(MlxRunnerError::UnsupportedFeature)?,
         );
     }
+    let policy = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_POLICY");
+    if let Some(path) = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_DIR") {
+        if draft.suffix_table.is_some() {
+            return Err(MlxRunnerError::UnsupportedFeature(
+                "AX Draft resident and suffix-table routes require separate runs".into(),
+            ));
+        }
+        let width = std::env::var("AX_DRAFT_EXPERIMENT_RESIDENT_WIDTH")
+            .map_or(Ok(3), |value| value.parse::<usize>())
+            .map_err(|_| {
+                MlxRunnerError::UnsupportedFeature("invalid resident AX Draft width".into())
+            })?;
+        draft.resident = Some(
+            ResidentDraft::load(
+                target_root,
+                Path::new(&path),
+                config.vocab_size,
+                width,
+                policy.as_deref().map(Path::new),
+            )
+            .map_err(|err| MlxRunnerError::UnsupportedFeature(err.to_string()))?,
+        );
+    } else if policy.is_some() {
+        return Err(MlxRunnerError::UnsupportedFeature(
+            "AX Draft resident policy requires a resident model".into(),
+        ));
+    }
     tracing::info!(target: "ax_engine_mlx::runner", pair_tail_recheck,
+                   resident = draft.resident.is_some(),
                    suffix_table = draft.suffix_table.is_some(), "Experimental AX Draft loaded");
     Ok(Some(draft))
 }
@@ -109,11 +140,17 @@ impl MlxRunner {
             history.feed(&[anchor]);
             history
         });
+        let resident = draft
+            .resident
+            .as_ref()
+            .map(|small| small.prefill(prompt, chunk_size))
+            .transpose()?;
         state.ax_draft = Some(AxDraftRequest {
             anchor,
             hidden,
             ngram,
             suffix_history,
+            resident,
         });
         Ok(anchor)
     }
@@ -139,7 +176,7 @@ impl MlxRunner {
         let target = (&self.cfg, self.weights.as_ref());
         let _scope = crate::fastpath::scoped_qwen_linear_mtp_exact(true);
         let final_step = remaining <= 1;
-        let ngram = (!final_step)
+        let ngram = (!final_step && request.resident.is_none())
             .then(|| request.ngram.predict(1).into_iter().next())
             .flatten();
         let suffix = (|| {
@@ -170,31 +207,52 @@ impl MlxRunner {
                 }
             }
         });
-        let mut proposed_suffix = 0;
-        let round = if let Some((round, width)) = wide {
-            proposed_suffix = width;
-            round
-        } else if final_step {
-            draft.singleton(target, &mut state.cache, anchor, false)?
-        } else if let Some(proposal) = ngram {
-            draft.verify_proposed_pair(target, &mut state.cache, anchor, proposal, None)?
-        } else {
-            draft.decode_round(
-                target,
-                &mut state.cache,
-                &request.hidden,
-                anchor,
-                2,
-                2,
-                Some(draft.proposal_margin()),
-                None,
-            )?
-        };
+        let mut proposed_block = 0;
+        let round =
+            if let (Some(small), Some(small_state)) = (&draft.resident, &mut request.resident) {
+                let candidate = small.propose(
+                    small_state,
+                    anchor,
+                    expected_offset,
+                    remaining,
+                    terminal_ids,
+                )?;
+                let mut staged = state.cache.clone();
+                proposed_block = candidate.proposals.len();
+                let round = match candidate.proposals.as_slice() {
+                    [] => draft.singleton(target, &mut staged, anchor, false),
+                    [proposal] => {
+                        draft.verify_proposed_pair(target, &mut staged, anchor, *proposal, None)
+                    }
+                    block => draft.verify_relaxed_suffix(target, &mut staged, anchor, block),
+                }?;
+                candidate.commit(small_state, round.accepted)?;
+                state.cache = staged;
+                round
+            } else if let Some((round, width)) = wide {
+                proposed_block = width;
+                round
+            } else if final_step {
+                draft.singleton(target, &mut state.cache, anchor, false)?
+            } else if let Some(proposal) = ngram {
+                draft.verify_proposed_pair(target, &mut state.cache, anchor, proposal, None)?
+            } else {
+                draft.decode_round(
+                    target,
+                    &mut state.cache,
+                    &request.hidden,
+                    anchor,
+                    2,
+                    2,
+                    Some(draft.proposal_margin()),
+                    None,
+                )?
+            };
         request.hidden = round.next_hidden;
         let output = apply_decode_result(state, &round.tokens, terminal_ids);
         let accepted = round.accepted.min(output.len());
-        let proposed = proposed_suffix.max(usize::from(round.rows > 1));
-        let source = if ngram.is_some() || proposed_suffix > 0 {
+        let proposed = proposed_block.max(usize::from(round.rows > 1));
+        let source = if ngram.is_some() || (proposed_block > 0 && draft.resident.is_none()) {
             MtpDraftSource::Ngram
         } else {
             MtpDraftSource::Mtp

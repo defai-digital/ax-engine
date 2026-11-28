@@ -6,9 +6,8 @@ use ax_engine_core::NativeModelArtifacts;
 use std::fs::File;
 use std::io::{BufRead, BufReader, BufWriter, Write};
 
-#[path = "resident_width.rs"]
-mod resident_width;
-use resident_width::WidthModel;
+use super::resident::{lazy_draft, tokenizer_ids};
+use super::resident_width::WidthModel;
 
 type Model<'a> = (&'a ModelConfig, &'a ModelWeights);
 const QWEN_TERMINAL: [u32; 2] = [248044, 248046];
@@ -81,72 +80,6 @@ fn next_token(
         return Err("small draft probe exceeded KV capacity".into());
     }
     Ok(prediction.data_u32()[0])
-}
-
-fn lazy_draft(
-    (cfg, weights): Model<'_>,
-    cache: &mut MlxKVCache,
-    input: &[u32],
-    width: usize,
-    eos: &[u32],
-    policy: Option<(&WidthModel, usize)>,
-) -> Result<(Vec<u32>, Vec<MlxKVCache>), String> {
-    let mut token_ids = ids(input);
-    let mut input_len = input.len();
-    let mut predictions = Vec::with_capacity(width);
-    let mut snapshots = Vec::with_capacity(width);
-    let mut selected = width;
-    for step in 0..width {
-        let offset = cache.seq_len();
-        let (logits, _) = forward_all_positions_with_post_norm_ids(
-            cfg, weights, &token_ids, input_len, cache, offset, true,
-        );
-        let winners = argmax(&logits, None);
-        token_ids = if input_len == 1 {
-            winners
-        } else {
-            take(&winners, &ids(&[input_len as u32 - 1]), 0, None)
-        };
-        cache.advance(input_len);
-        if cache.hard_cap_exhausted() {
-            return Err("lazy small draft exceeded KV capacity".into());
-        }
-        snapshots.push(cache.clone());
-        predictions.push(token_ids.clone());
-        if step == 0
-            && let Some((policy, position)) = policy
-        {
-            let last = take(&logits, &ids(&[input_len as u32 - 1]), 0, None);
-            let row = astype(&last, MlxDtype::Float32, None);
-            let scores = topk_axis(&row, 2, -1, None);
-            let probs = mlx_sys::softmax_precise(&row, -1, None);
-            let probability = mlx_sys::max_axis(&probs, -1, false, None);
-            try_eval(&[&scores, &probability, &token_ids])?;
-            if eos.contains(&token_ids.data_u32()[0]) {
-                break;
-            }
-            let scores = scores.data_f32();
-            selected = policy.width(
-                (scores[0] - scores[1]).abs(),
-                probability.data_f32()[0],
-                position,
-                width,
-            );
-        }
-        if predictions.len() == selected {
-            break;
-        }
-        input_len = 1;
-    }
-    let mut ready: Vec<_> = predictions.iter().collect();
-    ready.extend(cache.collect_eval_refs());
-    try_eval(&ready)?;
-    let proposals = predictions
-        .iter()
-        .map(|token| token.data_u32()[0])
-        .take_while(|token| !eos.contains(token))
-        .collect();
-    Ok((proposals, snapshots))
 }
 
 fn direct(
@@ -261,34 +194,6 @@ fn speculate(
         stats.commit_us += commit_start.elapsed().as_micros();
     }
     Ok((output, total.elapsed().as_micros(), stats))
-}
-
-fn tokenizer_ids(
-    path: &Path,
-) -> Result<(serde_json::Value, HashMap<String, u32>), Box<dyn std::error::Error>> {
-    #[derive(Deserialize)]
-    struct TokenizerIds {
-        added_tokens: Vec<Added>,
-        model: Vocabulary,
-    }
-    #[derive(Deserialize)]
-    struct Added {
-        content: String,
-        id: u32,
-    }
-    #[derive(Deserialize)]
-    struct Vocabulary {
-        vocab: serde_json::Value,
-    }
-    let t: TokenizerIds =
-        serde_json::from_reader(BufReader::new(File::open(path.join("tokenizer.json"))?))?;
-    Ok((
-        t.model.vocab,
-        t.added_tokens
-            .into_iter()
-            .map(|item| (item.content, item.id))
-            .collect(),
-    ))
 }
 
 #[test]
