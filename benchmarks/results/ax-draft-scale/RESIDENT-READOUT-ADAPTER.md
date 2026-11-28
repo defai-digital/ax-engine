@@ -112,6 +112,7 @@ python "$bench/train_resident_adapter.py" "$small" "$captures" "$output" \
 Read the selected checkpoint name from `training.json` in the output
 directory. Add `--ax-draft-resident-adapter PATH` to the
 [resident MTP serving command](RESIDENT-MTP-TAIL.md#reproduce).
+The [request routing experiment](RESIDENT-PROMPT-GATE.md) selects this adapter or direct decode before prefill.
 The adapter requires the target's final hidden row, fixed width three
 and `--ax-draft-resident-readout-bits 6`. To compare three backbone
 proposals with the adapter, omit the MTP tail flag.
