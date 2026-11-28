@@ -286,6 +286,82 @@ pub struct AxDraftCacheDelta {
     rms_error: f64,
 }
 
+#[derive(Clone, Copy)]
+pub enum AxDraftCacheComponent {
+    Attention,
+    Convolution,
+    Recurrent,
+    Gdn,
+    All,
+}
+
+/// Build a disposable cache for an intervention at an aligned text prefix.
+/// The caller must ensure both caches describe the same committed token IDs.
+pub fn audit_mix_cache(
+    config: &ModelConfig,
+    base: &MlxKVCache,
+    donor: &MlxKVCache,
+    layers: std::ops::Range<usize>,
+    component: AxDraftCacheComponent,
+) -> Result<MlxKVCache, String> {
+    use AxDraftCacheComponent::{All, Attention, Convolution, Gdn, Recurrent};
+
+    if base.seq_len() != donor.seq_len()
+        || base.rope_offset != donor.rope_offset
+        || base.mrope_position_delta() != donor.mrope_position_delta()
+        || base.has_fa_pool()
+        || donor.has_fa_pool()
+        || base.audit_cache_layer_count() != config.layer_count
+        || donor.audit_cache_layer_count() != config.layer_count
+        || layers.start > layers.end
+        || layers.end > config.layer_count
+    {
+        return Err(
+            "AX Draft audit cache intervention requires aligned prefixes and layers".into(),
+        );
+    }
+    let mut mixed = base.clone();
+    for layer in layers {
+        if config.is_linear_attention_layer(layer) {
+            if matches!(component, Attention) {
+                continue;
+            }
+            let (base_conv, base_recurrent) = base.linear_state(layer);
+            let (donor_conv, donor_recurrent) = donor.linear_state(layer);
+            let (Some(base_conv), Some(base_recurrent), Some(donor_conv), Some(donor_recurrent)) =
+                (base_conv, base_recurrent, donor_conv, donor_recurrent)
+            else {
+                return Err(format!(
+                    "AX Draft audit is missing GDN state at layer {layer}"
+                ));
+            };
+            if base_conv.shape() != donor_conv.shape()
+                || base_conv.dtype() != donor_conv.dtype()
+                || base_recurrent.shape() != donor_recurrent.shape()
+                || base_recurrent.dtype() != donor_recurrent.dtype()
+            {
+                return Err(format!(
+                    "AX Draft audit has incompatible GDN state at layer {layer}"
+                ));
+            }
+            let conv = if matches!(component, Convolution | Gdn | All) {
+                donor_conv
+            } else {
+                base_conv
+            };
+            let recurrent = if matches!(component, Recurrent | Gdn | All) {
+                donor_recurrent
+            } else {
+                base_recurrent
+            };
+            mixed.set_linear_state(layer, conv.clone(), recurrent.clone());
+        } else if matches!(component, Attention | All) {
+            mixed.audit_copy_contiguous_attention_layer(donor, layer)?;
+        }
+    }
+    Ok(mixed)
+}
+
 /// Compare aligned logical cache contents in a diagnostic shadow decode.
 pub fn audit_cache_delta(
     config: &ModelConfig,

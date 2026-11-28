@@ -1,0 +1,310 @@
+{
+  "host": "Apple M2 Ultra",
+  "probe_sha256": "1ea068c25cd3165e155da6791154b40f2484edde1d232267b152e40a4e727ecb",
+  "target": "Qwen 3.8 27B AXQ MXFP4 b2c5354f",
+  "position_convention": "one-based output token",
+  "suites": {
+    "chat": {
+      "draft_sha256": "b63f1929be28e69091837ed4b71294b0a1fa730e9107caff1c964d60fa789ab4",
+      "probes": {
+        "chat-budget": {
+          "actual": 16556,
+          "direct_from_spec_cache": 16556,
+          "expected": 3487,
+          "first_divergent_row": 0,
+          "original_pair_rechecked": true,
+          "pair_from_direct_cache": [
+            3487
+          ],
+          "pair_proposal": 16556,
+          "position": 83,
+          "same_prefix_singleton_relation": "matches_verifier",
+          "serial_logit_margin": 0.0,
+          "spec_cache_logit_margin": 0.015625,
+          "tokens_match_previous_audit": true,
+          "tokens_sha256": "b261076c1dd855d504f8f9996ec88f3bbfbb8113081101e7ab39dc15e27750e8",
+          "cache_interventions": {
+            "all_layers": {
+              "direct_donor_margin": 0.0,
+              "direct_donor_token": 3487,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 16556
+            },
+            "attention": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 16556,
+              "speculative_donor_margin": 0.0,
+              "speculative_donor_token": 3487
+            },
+            "convolution": {
+              "direct_donor_margin": 0.0,
+              "direct_donor_token": 3487,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 16556
+            },
+            "early_convolution": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 16556,
+              "speculative_donor_margin": 0.0,
+              "speculative_donor_token": 3487
+            },
+            "early_layers": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 16556,
+              "speculative_donor_margin": 0.0,
+              "speculative_donor_token": 3487
+            },
+            "first_quarter_convolution": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 16556,
+              "speculative_donor_margin": 0.0,
+              "speculative_donor_token": 3487
+            },
+            "gdn": {
+              "direct_donor_margin": 0.0,
+              "direct_donor_token": 3487,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 16556
+            },
+            "last_quarter_convolution": {
+              "direct_donor_margin": 0.0,
+              "direct_donor_token": 3487,
+              "speculative_donor_margin": 0.0,
+              "speculative_donor_token": 3487
+            },
+            "late_convolution": {
+              "direct_donor_margin": 0.0,
+              "direct_donor_token": 3487,
+              "speculative_donor_margin": 0.0,
+              "speculative_donor_token": 3487
+            },
+            "late_layers": {
+              "direct_donor_margin": 0.0,
+              "direct_donor_token": 3487,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 16556
+            },
+            "recurrent": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 16556,
+              "speculative_donor_margin": 0.0,
+              "speculative_donor_token": 3487
+            },
+            "second_quarter_convolution": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 16556,
+              "speculative_donor_margin": 0.0,
+              "speculative_donor_token": 3487
+            },
+            "third_quarter_convolution": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 16556,
+              "speculative_donor_margin": 0.0,
+              "speculative_donor_token": 3487
+            }
+          }
+        },
+        "chat-reading-zh": {
+          "position": null,
+          "tokens_match_previous_audit": true,
+          "tokens_sha256": "5455802c609f003d0deba8575bae99dd03a8c29ea74f64490862d924de4850a5"
+        }
+      }
+    },
+    "code": {
+      "draft_sha256": "cb61810a39951d14d7dec6b8c36e0820ceb91dec0c9b2e560278bafa3f9e6f30",
+      "probes": {
+        "hybrid-code-cursor": {
+          "actual": 1144,
+          "direct_from_spec_cache": 1144,
+          "expected": 8900,
+          "first_divergent_row": 0,
+          "position": 95,
+          "same_prefix_singleton_relation": "matches_verifier",
+          "serial_logit_margin": 0.015625,
+          "spec_cache_logit_margin": 0.0,
+          "tokens_match_previous_audit": true,
+          "tokens_sha256": "6b3a08e7c253bd96c9aefaf2d6d265ca4b6e0014828d185801393082f875db57",
+          "cache_interventions": {
+            "all_layers": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 8900,
+              "speculative_donor_margin": 0.0,
+              "speculative_donor_token": 1144
+            },
+            "attention": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 8900,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 8900
+            },
+            "convolution": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 8900,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 8900
+            },
+            "early_convolution": {
+              "direct_donor_margin": 0.0,
+              "direct_donor_token": 1144,
+              "speculative_donor_margin": 0.0,
+              "speculative_donor_token": 1144
+            },
+            "early_layers": {
+              "direct_donor_margin": 0.0,
+              "direct_donor_token": 1144,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 8900
+            },
+            "first_quarter_convolution": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 8900,
+              "speculative_donor_margin": 0.03125,
+              "speculative_donor_token": 8900
+            },
+            "gdn": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 8900,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 8900
+            },
+            "last_quarter_convolution": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 8900,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 8900
+            },
+            "late_convolution": {
+              "direct_donor_margin": 0.03125,
+              "direct_donor_token": 8900,
+              "speculative_donor_margin": 0.0,
+              "speculative_donor_token": 1144
+            },
+            "late_layers": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 8900,
+              "speculative_donor_margin": 0.0,
+              "speculative_donor_token": 1144
+            },
+            "recurrent": {
+              "direct_donor_margin": 0.0,
+              "direct_donor_token": 1144,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 8900
+            },
+            "second_quarter_convolution": {
+              "direct_donor_margin": 0.0,
+              "direct_donor_token": 1144,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 8900
+            },
+            "third_quarter_convolution": {
+              "direct_donor_margin": 0.0,
+              "direct_donor_token": 1144,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 8900
+            }
+          }
+        },
+        "projection-code-3": {
+          "actual": 421,
+          "direct_from_spec_cache": 421,
+          "expected": 6483,
+          "first_divergent_row": 0,
+          "position": 117,
+          "same_prefix_singleton_relation": "matches_verifier",
+          "serial_logit_margin": 0.015625,
+          "spec_cache_logit_margin": 0.0,
+          "tokens_match_previous_audit": true,
+          "tokens_sha256": "5e5e9fd523158d2690a459a6b0fe4863ccf5f1f3d813db2d2f775dd718c3c468",
+          "cache_interventions": {
+            "all_layers": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 6483,
+              "speculative_donor_margin": 0.0,
+              "speculative_donor_token": 421
+            },
+            "attention": {
+              "direct_donor_margin": 0.0,
+              "direct_donor_token": 421,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 6483
+            },
+            "convolution": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 6483,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 6483
+            },
+            "early_convolution": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 6483,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 6483
+            },
+            "early_layers": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 6483,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 6483
+            },
+            "first_quarter_convolution": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 6483,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 6483
+            },
+            "gdn": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 6483,
+              "speculative_donor_margin": 0.0,
+              "speculative_donor_token": 421
+            },
+            "last_quarter_convolution": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 6483,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 6483
+            },
+            "late_convolution": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 6483,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 6483
+            },
+            "late_layers": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 6483,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 6483
+            },
+            "recurrent": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 6483,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 6483
+            },
+            "second_quarter_convolution": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 6483,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 6483
+            },
+            "third_quarter_convolution": {
+              "direct_donor_margin": 0.015625,
+              "direct_donor_token": 6483,
+              "speculative_donor_margin": 0.015625,
+              "speculative_donor_token": 6483
+            }
+          }
+        }
+      }
+    }
+  },
+  "qa": {
+    "claude_opus_5_5_xhigh": "Completed. Reviewed singleton controls, margin evidence, and proper causal interpretation.",
+    "antigravity": "Completed. Reviewed row alignment, donor storage, and propagation.",
+    "ax_code_qwen4_max": "Completed. Reviewed shared-prefix alignment, append ownership, and sufficiency.",
+    "grok_build": "HTTP 402. No review returned."
+  }
+}

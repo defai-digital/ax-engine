@@ -201,6 +201,41 @@ control, run `compare_dflash2.py direct` with
 `--direct-default-memory-prefix-budget`.
 [Audit, margin sweep and direct-reference receipts](late-tap-parity-audit.json).
 
+### Cache component intervention at the first divergent token
+
+The `--audit-cache-mix` probe finds the first differing standalone
+shadow token. When it is the first row of a round and the two original
+caches cause different singleton predictions, the intervention copies
+selected cache layers between those aligned prefixes in both directions.
+Each trial decodes the same anchor from a disposable clone and records
+the output ID and top-two margin. The all-layer swaps serve as controls
+against the original singleton predictions. The compared prefixes have
+identical token IDs up to the failing round.
+
+On `chat-budget` at output token 83, copying GDN convolution state
+from the direct cache restores the expected ID. Copying the speculative
+convolution state back also reproduces the divergence. Direct
+convolution state from layer indices 48 through 63 alone restores the
+expected ID in the speculative cache. The reverse swap over that range
+still predicts the expected ID. A full-attention-only swap or a
+GDN-recurrent-only swap preserves both original predictions.
+
+The two previously observed coding regressions use the 5e-5
+fine-tuned draft. Replacing either all convolution state or all
+full-attention state restores `hybrid-code-cursor` at token 95.
+Replacing all GDN state switches the token in both directions on
+`projection-code-3` at token 117. Several partial swaps restore the
+expected ID in that prompt. The interventions measure which stored
+state is sufficient to alter each output. Upstream operations may
+have contributed to the state difference in any of these cases.
+
+The probe reproduced all four earlier 128-token streams. The
+interventions are diagnostic and their timings are excluded from
+serving comparisons. To reproduce, replace `--audit` with
+`--audit-cache-mix` in the two-row run above. Use the
+[fine-tuned checkpoint](PAIR-RANKER-FINETUNE.md) for the coding inputs.
+[State interventions and singleton controls](cache-intervention-audit.json).
+
 ### NVFP4-trained checkpoints on MLX
 
 The B200 fixed-shortlist checkpoints load unchanged in the native MLX

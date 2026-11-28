@@ -9,8 +9,8 @@ use std::time::{Duration, Instant};
 use ax_engine_core::NativeModelArtifacts;
 use ax_engine_mlx::{
     ax_draft::{
-        AX_DRAFT_MAX_NGRAM_DEPTH, AxDraft, AxDraftFeatures, AxDraftMxfp4Projection, AxDraftTiming,
-        audit_cache_delta,
+        AX_DRAFT_MAX_NGRAM_DEPTH, AxDraft, AxDraftCacheComponent, AxDraftFeatures,
+        AxDraftMxfp4Projection, AxDraftTiming, audit_cache_delta, audit_mix_cache,
     },
     generate::{DEFAULT_PREFILL_CHUNK, chunked_prefill_with_final_hidden},
     kv_cache::MlxKVCache,
@@ -39,6 +39,7 @@ enum ProbeDetails {
     None,
     Profile,
     Audit(Option<usize>),
+    AuditCacheMix,
 }
 
 #[derive(Clone, Copy)]
@@ -141,14 +142,68 @@ fn audit_first_gdn_state(
     }))
 }
 
+fn audit_cache_interventions(
+    target: (&ModelConfig, &ModelWeights),
+    canonical: &MlxKVCache,
+    speculative: &MlxKVCache,
+    anchor: u32,
+) -> Result<serde_json::Value, String> {
+    use AxDraftCacheComponent::{All, Attention, Convolution, Gdn, Recurrent};
+
+    let end = target.0.layer_count;
+    let mid = end / 2;
+    let mut result = serde_json::Map::new();
+    for (name, layers, component) in [
+        ("attention", 0..end, Attention),
+        ("convolution", 0..end, Convolution),
+        ("recurrent", 0..end, Recurrent),
+        ("gdn", 0..end, Gdn),
+        ("early_layers", 0..mid, All),
+        ("late_layers", mid..end, All),
+        ("early_convolution", 0..mid, Convolution),
+        ("late_convolution", mid..end, Convolution),
+        ("first_quarter_convolution", 0..end / 4, Convolution),
+        ("second_quarter_convolution", end / 4..mid, Convolution),
+        ("third_quarter_convolution", mid..mid + end / 4, Convolution),
+        ("last_quarter_convolution", mid + end / 4..end, Convolution),
+        ("all_layers", 0..end, All),
+    ] {
+        let mut clean =
+            audit_mix_cache(target.0, canonical, speculative, layers.clone(), component)?;
+        let mut drifted = audit_mix_cache(target.0, speculative, canonical, layers, component)?;
+        let (from_speculative, clean_logits) = greedy_step(target, &mut clean, anchor)?;
+        let (from_direct, drifted_logits) = greedy_step(target, &mut drifted, anchor)?;
+        result.insert(
+            name.into(),
+            serde_json::json!({
+                "speculative_donor_token": from_speculative,
+                "direct_donor_token": from_direct,
+                "speculative_donor_margin": top_two_margin(&clean_logits)?,
+                "direct_donor_margin": top_two_margin(&drifted_logits)?,
+            }),
+        );
+    }
+    Ok(serde_json::Value::Object(result))
+}
+
+struct AuditedRound<'a> {
+    start: usize,
+    anchor: u32,
+    tokens: &'a [u32],
+    pair: Option<(&'a AxDraft, u32, bool)>,
+}
+
 fn audit_round(
     target: (&ModelConfig, &ModelWeights),
     serial: &mut MlxKVCache,
     mut before_verify: MlxKVCache,
-    start: usize,
-    round_anchor: u32,
-    tokens: &[u32],
-    pair: Option<(&AxDraft, u32, bool)>,
+    AuditedRound {
+        start,
+        anchor: round_anchor,
+        tokens,
+        pair,
+    }: AuditedRound<'_>,
+    mix_cache: bool,
 ) -> Result<Option<serde_json::Value>, String> {
     let mut direct_round_start = pair.map(|_| serial.clone());
     let inputs = std::iter::once(round_anchor).chain(tokens.iter().copied());
@@ -165,7 +220,8 @@ fn audit_round(
                 greedy_step(target, &mut before_verify, input)?;
             }
             let cache_delta = audit_cache_delta(target.0, &canonical_prefix, &before_verify);
-            let (from_spec_cache, cached_logits) = greedy_step(target, &mut before_verify, anchor)?;
+            let (from_spec_cache, cached_logits) =
+                greedy_step(target, &mut before_verify.clone(), anchor)?;
             let relation = if from_spec_cache == expected {
                 "matches_direct"
             } else if from_spec_cache == actual {
@@ -184,6 +240,24 @@ fn audit_round(
             match cache_delta {
                 Ok(delta) => difference["cache_delta"] = serde_json::json!(delta),
                 Err(error) => difference["cache_delta_error"] = serde_json::json!(error),
+            }
+            if mix_cache {
+                // Earlier emitted IDs matched the shadow. At row zero both
+                // caches are the real round-start states for that token prefix.
+                if index != 0 {
+                    difference["cache_interventions_skipped"] =
+                        serde_json::json!("later row requires a reconstructed speculative prefix");
+                } else if from_spec_cache == expected {
+                    difference["cache_interventions_skipped"] =
+                        serde_json::json!("singleton agrees on both original caches");
+                } else {
+                    difference["cache_interventions"] = audit_cache_interventions(
+                        target,
+                        &canonical_prefix,
+                        &before_verify,
+                        anchor,
+                    )?;
+                }
             }
             if let (Some((draft, proposal, rechecked)), Some(clean)) =
                 (pair, direct_round_start.as_mut())
@@ -217,7 +291,8 @@ fn probe(
     let verify_margin = draft.and_then(|(draft, _, _)| draft.verify_margin());
     let selective_mxfp4 = draft.and_then(|(draft, _, _)| draft.selective_mxfp4_profile());
     let profile = matches!(details, ProbeDetails::Profile);
-    let audit = matches!(details, ProbeDetails::Audit(_));
+    let mix_cache = matches!(details, ProbeDetails::AuditCacheMix);
+    let audit = mix_cache || matches!(details, ProbeDetails::Audit(_));
     let final_only = AxDraftFeatures::default();
     let features = draft.map_or(&final_only, |(draft, _, _)| draft.features());
     let mut report = BufWriter::new(File::create_new(output)?);
@@ -253,7 +328,7 @@ fn probe(
                 }
                 Some(layer)
             }
-            ProbeDetails::Audit(None) => {
+            ProbeDetails::Audit(None) | ProbeDetails::AuditCacheMix => {
                 (0..target.0.layer_count).find(|&layer| cache.linear_state(layer).0.is_some())
             }
             _ => None,
@@ -332,10 +407,13 @@ fn probe(
                     target,
                     canonical,
                     before,
-                    start_index,
-                    anchor,
-                    &tokens[start_index..],
-                    audited_pair,
+                    AuditedRound {
+                        start: start_index,
+                        anchor,
+                        tokens: &tokens[start_index..],
+                        pair: audited_pair,
+                    },
+                    mix_cache,
                 )?;
                 if audit_difference.is_some() {
                     // After the first token mismatch the two caches need not
@@ -456,6 +534,10 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
                 args.pop();
                 ProbeDetails::Audit(None)
             }
+            Some("--audit-cache-mix") => {
+                args.pop();
+                ProbeDetails::AuditCacheMix
+            }
             _ => ProbeDetails::None,
         }
     };
@@ -543,7 +625,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             }
             (model, prompts, output, max_tokens, Mode::Draft(Path::new(draft), rows, margin))
         }
-        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram | --ngram-confidence VALUE] [--ngram-depth TOKENS] [--verify-margin VALUE] [--selective-mxfp4 | --selective-mxfp4-stock-output]] [--profile | --audit | --audit-layer INDEX]".into()),
+        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram | --ngram-confidence VALUE] [--ngram-depth TOKENS] [--verify-margin VALUE] [--selective-mxfp4 | --selective-mxfp4-stock-output]] [--profile | --audit | --audit-layer INDEX | --audit-cache-mix]".into()),
     };
     if selective_mxfp4.is_some() && !matches!(&mode, Mode::Draft(_, 2, _)) {
         return Err(
@@ -569,6 +651,9 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     }
     if matches!(details, ProbeDetails::Audit(_)) && !matches!(&mode, Mode::Draft(..)) {
         return Err("--audit and --audit-layer require a draft probe".into());
+    }
+    if matches!(details, ProbeDetails::AuditCacheMix) && !matches!(&mode, Mode::Draft(_, 2, _)) {
+        return Err("--audit-cache-mix requires a two-row draft probe".into());
     }
     let max_tokens: usize = max_tokens.to_string_lossy().parse()?;
     if max_tokens < 5 {

@@ -5068,6 +5068,45 @@ impl MlxKVCache {
         (state.conv_state.as_ref(), state.recurrent_state.as_ref())
     }
 
+    pub(crate) fn audit_cache_layer_count(&self) -> usize {
+        self.layers.len()
+    }
+
+    /// Copy a plain contiguous attention layer for a same-prefix diagnostic.
+    pub(crate) fn audit_copy_contiguous_attention_layer(
+        &mut self,
+        source: &Self,
+        layer: usize,
+    ) -> Result<(), String> {
+        let compatible = |kv: &LayerKV| {
+            kv.rotating_window.is_none()
+                && kv.protected_prefix_ring.is_none()
+                && kv.capacity >= self.seq_len
+        };
+        match (&mut self.layers[layer], &source.layers[layer]) {
+            (
+                Some(FaLayerStorage::Contiguous(current)),
+                Some(FaLayerStorage::Contiguous(replacement)),
+            ) if compatible(current)
+                && compatible(replacement)
+                && current.n_kv_heads == replacement.n_kv_heads
+                && current.head_dim == replacement.head_dim
+                && current.capacity == replacement.capacity
+                && current.dtype == replacement.dtype =>
+            {
+                // The next ordinary append builds new K/V with slice_update
+                // at seq_len, then rebuilds its logical views.
+                current.clone_from(replacement);
+                current.last_k_view = None;
+                current.last_v_view = None;
+                Ok(())
+            }
+            _ => Err(format!(
+                "AX Draft audit requires plain contiguous KV at layer {layer}"
+            )),
+        }
+    }
+
     /// Replace only contiguous full-attention storage from a speculative
     /// branch while preserving this cache's logical length and linear state.
     ///
