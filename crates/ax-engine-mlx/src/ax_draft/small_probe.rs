@@ -1,10 +1,14 @@
 use super::*;
-use crate::generate::{DEFAULT_PREFILL_CHUNK, chunked_prefill_with_final_hidden};
+use crate::generate::{DEFAULT_PREFILL_CHUNK, chunked_prefill, chunked_prefill_with_final_hidden};
 use crate::model::forward_argmax;
 use crate::sampling::{MlxSamplingParams, MlxSamplingRequest, Xorshift64};
 use ax_engine_core::NativeModelArtifacts;
 use std::fs::File;
 use std::io::{BufRead, BufReader, BufWriter, Write};
+
+#[path = "resident_width.rs"]
+mod resident_width;
+use resident_width::WidthModel;
 
 type Model<'a> = (&'a ModelConfig, &'a ModelWeights);
 const QWEN_TERMINAL: [u32; 2] = [248044, 248046];
@@ -27,11 +31,25 @@ struct Stats {
     commit_us: u128,
     target_prefill_us: u128,
     small_prefill_us: u128,
+    widths: [usize; 5],
 }
 
 fn prefill((cfg, weights): Model<'_>, prompt: &[u32]) -> Result<(MlxKVCache, u32), String> {
     let mut cache = MlxKVCache::new(cfg.layer_count);
     let mut rng = Xorshift64::new(0);
+    if std::env::var_os("AX_DRAFT_SMALL_PLAIN_PREFILL").is_some() {
+        let anchor = chunked_prefill(
+            cfg,
+            weights,
+            prompt,
+            &mut cache,
+            DEFAULT_PREFILL_CHUNK,
+            MlxSamplingRequest::new(MlxSamplingParams::greedy(), prompt),
+            &mut rng,
+        );
+        try_eval(&cache.collect_eval_refs())?;
+        return Ok((cache, anchor));
+    }
     let (anchor, hidden) = chunked_prefill_with_final_hidden(
         cfg,
         weights,
@@ -71,12 +89,14 @@ fn lazy_draft(
     input: &[u32],
     width: usize,
     eos: &[u32],
+    policy: Option<(&WidthModel, usize)>,
 ) -> Result<(Vec<u32>, Vec<MlxKVCache>), String> {
     let mut token_ids = ids(input);
     let mut input_len = input.len();
     let mut predictions = Vec::with_capacity(width);
     let mut snapshots = Vec::with_capacity(width);
-    for _ in 0..width {
+    let mut selected = width;
+    for step in 0..width {
         let offset = cache.seq_len();
         let (logits, _) = forward_all_positions_with_post_norm_ids(
             cfg, weights, &token_ids, input_len, cache, offset, true,
@@ -93,6 +113,29 @@ fn lazy_draft(
         }
         snapshots.push(cache.clone());
         predictions.push(token_ids.clone());
+        if step == 0
+            && let Some((policy, position)) = policy
+        {
+            let last = take(&logits, &ids(&[input_len as u32 - 1]), 0, None);
+            let row = astype(&last, MlxDtype::Float32, None);
+            let scores = topk_axis(&row, 2, -1, None);
+            let probs = mlx_sys::softmax_precise(&row, -1, None);
+            let probability = mlx_sys::max_axis(&probs, -1, false, None);
+            try_eval(&[&scores, &probability, &token_ids])?;
+            if eos.contains(&token_ids.data_u32()[0]) {
+                break;
+            }
+            let scores = scores.data_f32();
+            selected = policy.width(
+                (scores[0] - scores[1]).abs(),
+                probability.data_f32()[0],
+                position,
+                width,
+            );
+        }
+        if predictions.len() == selected {
+            break;
+        }
         input_len = 1;
     }
     let mut ready: Vec<_> = predictions.iter().collect();
@@ -133,6 +176,7 @@ fn speculate(
     eos: &[u32],
     max_proposals: usize,
     lazy: bool,
+    policy: Option<&WidthModel>,
 ) -> Result<(Vec<u32>, u128, Stats), String> {
     let target_started = Instant::now();
     let (mut target_cache, mut anchor) = prefill(target, tokens)?;
@@ -156,7 +200,14 @@ fn speculate(
         let mut small_input = Vec::from_iter(pending.take());
         small_input.push(anchor);
         let (proposals, mut snapshots) = if lazy && width > 0 {
-            lazy_draft(small, &mut draft_cache, &small_input, width, eos)?
+            lazy_draft(
+                small,
+                &mut draft_cache,
+                &small_input,
+                width,
+                eos,
+                policy.map(|p| (p, output.len() - 1)),
+            )?
         } else {
             let mut snapshots = Vec::with_capacity(width);
             let mut proposals = Vec::with_capacity(width);
@@ -188,6 +239,7 @@ fn speculate(
             return Err("invalid target acceptance in small draft probe".into());
         }
         stats.rounds += 1;
+        stats.widths[proposals.len()] += 1;
         stats.proposed += proposals.len();
         stats.accepted += round.accepted;
         stats.rechecks += usize::from(round.verify_fallback || round.rechecked_tail);
@@ -266,6 +318,12 @@ fn small_resident_draft_native_decode() -> Result<(), Box<dyn std::error::Error>
         &QWEN_TERMINAL
     };
     let lazy = std::env::var_os("AX_DRAFT_SMALL_LAZY").is_some();
+    let policy = std::env::var_os("AX_DRAFT_SMALL_WIDTH_MODEL")
+        .map(|path| WidthModel::load(Path::new(&path)))
+        .transpose()?;
+    if policy.is_some() && !lazy {
+        return Err("resident width model requires the lazy draft schedule".into());
+    }
     let target_path = Path::new(&target_path);
     let small_path = Path::new(&small_path);
     if tokenizer_ids(target_path)? != tokenizer_ids(small_path)? {
@@ -311,6 +369,7 @@ fn small_resident_draft_native_decode() -> Result<(), Box<dyn std::error::Error>
                     eos,
                     width,
                     lazy,
+                    policy.as_ref(),
                 )?;
             }
             warm = true;
@@ -329,6 +388,7 @@ fn small_resident_draft_native_decode() -> Result<(), Box<dyn std::error::Error>
                 eos,
                 width,
                 lazy,
+                policy.as_ref(),
             )?;
             let first_diff = tokens
                 .iter()
@@ -338,7 +398,7 @@ fn small_resident_draft_native_decode() -> Result<(), Box<dyn std::error::Error>
                     (tokens.len() != reference.len()).then_some(tokens.len().min(reference.len()))
                 });
             arms.push(serde_json::json!({
-                "width": width, "lazy": lazy, "tokens": tokens, "elapsed_us": elapsed_us,
+                "width": width, "lazy": lazy, "adaptive": policy.is_some(), "tokens": tokens, "elapsed_us": elapsed_us,
                 "stats": stats, "first_different_index": first_diff
             }));
         }
