@@ -708,6 +708,116 @@ mod tests {
 
     #[test]
     #[ignore = "requires the pinned Qwen 3.8 27B MXFP4 pack, AX Draft checkpoint and Metal"]
+    fn oracle_verifier_width_at_fixed_prefixes() -> Result<(), Box<dyn std::error::Error>> {
+        let pack = std::env::var("AX_DRAFT_TEST_TARGET")?;
+        let checkpoint = std::env::var("AX_DRAFT_TEST_CHECKPOINT")?;
+        let prompts = std::env::var("AX_DRAFT_ORACLE_PROMPTS")?;
+        let output = std::env::var("AX_DRAFT_ORACLE_OUTPUT")?;
+        let prompts = BufReader::new(File::open(prompts)?)
+            .lines()
+            .map(|line| -> Result<Prompt, Box<dyn std::error::Error>> {
+                Ok(serde_json::from_str(&line?)?)
+            })
+            .collect::<Result<Vec<_>, _>>()?;
+        if prompts.is_empty() {
+            return Err("the width benchmark needs at least one prompt".into());
+        }
+
+        let artifacts = NativeModelArtifacts::from_dir(Path::new(&pack))?;
+        let cfg = ModelConfig::from_manifest(artifacts.manifest());
+        let weights = load_weights(&artifacts)?;
+        mlx_sys::enable_compile();
+        let target = (&cfg, &weights);
+        let draft = AxDraft::load(Path::new(&checkpoint), &cfg)?
+            .with_verify_margin(0.125)?
+            .with_selective_mxfp4_profile(target, AxDraftMxfp4Projection::BatchedAttentionOutput)?;
+        let mut report = BufWriter::new(File::create_new(output)?);
+        // Pair, triple and five-row trials with a known continuation, then
+        // equal-width controls rejecting at the first or last proposal.
+        let mut cases = [
+            (1, None),
+            (2, None),
+            (4, None),
+            (1, Some(0)),
+            (2, Some(0)),
+            (2, Some(1)),
+            (4, Some(0)),
+            (4, Some(3)),
+        ];
+        for prompt in prompts {
+            if prompt.input_ids.is_empty()
+                || prompt
+                    .input_ids
+                    .iter()
+                    .any(|&id| id as usize >= cfg.vocab_size)
+            {
+                return Err(format!("invalid oracle input for {}", prompt.id).into());
+            }
+            let (mut canonical, mut anchor, _) =
+                prefill(target, &prompt.input_ids, draft.features())?;
+            for sample in 0..=16 {
+                let mut next = canonical.clone();
+                let mut expected = [0; 5];
+                let mut input = anchor;
+                let mut singleton_seconds = 0.0;
+                for (row, expected_token) in expected.iter_mut().enumerate() {
+                    let start = Instant::now();
+                    input = greedy_step(target, &mut next, input)?.0;
+                    try_eval(&next.collect_eval_refs())?;
+                    if row == 0 {
+                        singleton_seconds = start.elapsed().as_secs_f64();
+                    }
+                    *expected_token = input;
+                }
+                let anchor_position = 1 + sample * expected.len();
+                if sample > 0 {
+                    serde_json::to_writer(
+                        &mut report,
+                        &serde_json::json!({
+                            "id": prompt.id, "anchor_position": anchor_position, "rows": 1,
+                            "wrong_at": null, "accepted": 0, "committed": 1,
+                            "matches_singleton": true, "rechecked": false,
+                            "seconds": singleton_seconds,
+                        }),
+                    )?;
+                    report.write_all(b"\n")?;
+                }
+                for (count, wrong_at) in cases {
+                    let mut proposed = expected[..count].to_vec();
+                    if let Some(index) = wrong_at {
+                        proposed[index] = ((proposed[index] as usize + 1) % cfg.vocab_size) as u32;
+                    }
+                    let mut trial = canonical.clone();
+                    let start = Instant::now();
+                    let result = draft.verify_ngram(target, &mut trial, anchor, &proposed, None)?;
+                    let seconds = start.elapsed().as_secs_f64();
+                    assert_eq!(trial.seq_len(), canonical.seq_len() + result.tokens.len());
+                    assert_eq!(result.tokens.len(), result.accepted + 1);
+                    if sample > 0 {
+                        serde_json::to_writer(
+                            &mut report,
+                            &serde_json::json!({
+                                "id": prompt.id, "anchor_position": anchor_position, "rows": count + 1,
+                                "wrong_at": wrong_at, "accepted": result.accepted,
+                                "committed": result.tokens.len(), "evaluated_rows": result.rows,
+                                "matches_singleton": result.tokens == expected[..result.tokens.len()],
+                                "rechecked": result.verify_fallback, "seconds": seconds,
+                            }),
+                        )?;
+                        report.write_all(b"\n")?;
+                    }
+                }
+                cases.rotate_left(1);
+                canonical = next;
+                anchor = input;
+            }
+            report.flush()?;
+        }
+        Ok(())
+    }
+
+    #[test]
+    #[ignore = "requires the pinned Qwen 3.8 27B MXFP4 pack, AX Draft checkpoint and Metal"]
     fn ngram_partial_commit_is_independent_of_rejected_suffix()
     -> Result<(), Box<dyn std::error::Error>> {
         let pack = std::env::var("AX_DRAFT_TEST_TARGET")?;
