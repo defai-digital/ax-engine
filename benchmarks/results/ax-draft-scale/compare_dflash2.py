@@ -19,6 +19,8 @@ parser.add_argument("--target", type=Path, required=True)
 parser.add_argument("--drafter", type=Path)
 parser.add_argument("--output-dir", type=Path, required=True)
 parser.add_argument("--only", nargs="+", metavar="PROMPT_ID")
+parser.add_argument("--prompts", type=Path, help="alternate JSONL with id and input_ids")
+parser.add_argument("--output-tokens", type=int, help="output budget for the alternate suite")
 parser.add_argument(
     "--ax-draft-pipeline",
     help="set layer scheduling for the AX Draft lane (off, layer, or block:N)",
@@ -38,8 +40,11 @@ if args.ax_draft_pipeline is not None:
         parser.error("--ax-draft-pipeline must be off, layer, or block:N with N >= 1")
 if lane != "direct" and args.drafter is None:
     parser.error("--drafter is required for speculative lanes")
+if (args.prompts is None) != (args.output_tokens is None):
+    parser.error("--prompts and --output-tokens must be supplied together")
+if args.output_tokens is not None and args.output_tokens < 3:
+    parser.error("--output-tokens must be at least 3")
 folder = args.output_dir
-folder.mkdir(parents=True, exist_ok=True)
 fixtures = Path(__file__).resolve().parent
 
 
@@ -48,15 +53,21 @@ def read(path, budget):
 
 
 prompts = (
-    read("mlx-long-code-prompts.jsonl", 256)
+    read(args.prompts.resolve(), args.output_tokens)
+    if args.prompts is not None
+    else read("mlx-long-code-prompts.jsonl", 256)
     + read("selective-projection-fresh-prompts.jsonl", 256)
     + read("mlx-chat-prompts.jsonl", 128)
 )
+ids = [row["id"] for row, _ in prompts]
+if not ids or len(set(ids)) != len(ids):
+    parser.error("expected nonempty prompts with unique IDs")
 if args.only:
     selected = set(args.only)
     prompts = [(row, budget) for row, budget in prompts if row["id"] in selected]
     if len(prompts) != len(selected):
         parser.error("unknown prompt ID in --only")
+folder.mkdir(parents=True, exist_ok=True)
 env = {key: value for key, value in os.environ.items() if not key.startswith("AX_")}
 env.update(
     RUST_LOG="info",

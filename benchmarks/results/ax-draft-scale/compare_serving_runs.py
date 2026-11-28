@@ -82,7 +82,17 @@ def stats(rows, ref):
     }
 
 
-def summarize(current, prior):
+def shared_exact_stats(ids, runs, ref, first, second, summary):
+    same = set(ids) - (
+        summary[first]["first_differences"].keys() | summary[second]["first_differences"].keys()
+    )
+    return {
+        lane: stats([row for row in runs[lane] if row["id"] in same], ref)
+        for lane in (first, second)
+    } if same else {}
+
+
+def summarize(current, prior, additional_drafts=()):
     cohort_ids = {}
     expected = []
     for cohort, file, budget in COHORTS:
@@ -93,6 +103,12 @@ def summarize(current, prior):
     runs = {lane: load_lane(current, lane, expected) for lane in ("direct", "ax-draft", "adaptive")}
     if prior is not None:
         runs["prior-ax-draft"] = load_lane(prior, "ax-draft", expected)
+    for name, folder in additional_drafts:
+        if not name or name in runs or name in {
+            "both_exact", "draft_changes_from_prior", "additional_both_exact"
+        }:
+            raise ValueError(f"invalid or duplicate AX Draft lane name: {name!r}")
+        runs[name] = load_lane(folder, "ax-draft", expected)
     ref = {row["id"]: row["tokens"] for row in runs["direct"]}
     summary = {}
     for cohort, ids in cohort_ids.items():
@@ -100,16 +116,18 @@ def summarize(current, prior):
             lane: stats([row for row in rows if row["id"] in ids], ref)
             for lane, rows in runs.items()
         }
-        current_draft = summary[cohort]["ax-draft"]
-        dflash = summary[cohort]["adaptive"]
-        same = set(ids) - (
-            current_draft["first_differences"].keys() | dflash["first_differences"].keys()
-        )
-        if same:
-            summary[cohort]["both_exact"] = {
-                lane: stats([row for row in runs[lane] if row["id"] in same], ref)
-                for lane in ("ax-draft", "adaptive")
-            }
+        exact = shared_exact_stats(ids, runs, ref, "ax-draft", "adaptive", summary[cohort])
+        if exact:
+            summary[cohort]["both_exact"] = exact
+        if additional_drafts:
+            paired = {}
+            for name, _ in additional_drafts:
+                exact = shared_exact_stats(
+                    ids, runs, ref, name, "adaptive", summary[cohort]
+                )
+                if exact:
+                    paired[name] = exact
+            summary[cohort]["additional_both_exact"] = paired
         if prior is not None:
             summary[cohort]["draft_changes_from_prior"] = {
                 row["id"]: difference
@@ -124,8 +142,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("current", type=Path)
     parser.add_argument("--prior", type=Path)
+    parser.add_argument(
+        "--additional-ax-draft", nargs=2, action="append", default=[], metavar=("NAME", "DIR"),
+        help="compare another AX Draft checkpoint against the same direct and DFlash2 streams",
+    )
     args = parser.parse_args()
-    print(json.dumps(summarize(args.current, args.prior), separators=(",", ":")))
+    extra = [(name, Path(folder)) for name, folder in args.additional_ax_draft]
+    print(json.dumps(summarize(args.current, args.prior, extra), separators=(",", ":")))
 
 
 if __name__ == "__main__":
