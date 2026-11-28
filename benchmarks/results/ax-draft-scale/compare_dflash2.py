@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""Record native MLX serving timings and exact tokens for direct and DFlash2 lanes."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import socket
+import subprocess
+import time
+import urllib.error
+import urllib.request
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("lane", choices=("direct", "adaptive"))
+parser.add_argument("--server", type=Path, required=True)
+parser.add_argument("--target", type=Path, required=True)
+parser.add_argument("--drafter", type=Path)
+parser.add_argument("--output-dir", type=Path, required=True)
+args = parser.parse_args()
+lane = args.lane
+if lane != "direct" and args.drafter is None:
+    parser.error("--drafter is required for DFlash2 lanes")
+folder = args.output_dir
+folder.mkdir(parents=True, exist_ok=True)
+fixtures = Path(__file__).resolve().parent
+
+
+def read(path, budget):
+    return [(row, budget) for row in map(json.loads, (fixtures / path).read_text().splitlines())]
+
+
+prompts = (
+    read("mlx-long-code-prompts.jsonl", 256)
+    + read("selective-projection-fresh-prompts.jsonl", 256)
+    + read("mlx-chat-prompts.jsonl", 128)
+)
+env = {key: value for key, value in os.environ.items() if not key.startswith("AX_")}
+env.update(RUST_LOG="info", AX_ENGINE_PREFIX_REUSE_DISABLED="1", AX_MLX_PREFIX_CACHE_DISK_DISABLED="1")
+if lane == "direct":
+    env.update(AX_MLX_DFLASH2="0", AX_MLX_QWEN_LINEAR_MTP_EXACT="1", AX_MLX_INVARIANT_MXFP4_QMV_FAST="1")
+else:
+    env.update(AX_MLX_DFLASH2="1", AX_MLX_DFLASH2_DIR=str(args.drafter.resolve()), AX_MLX_DFLASH2_HANDOFF="0")
+with socket.socket() as sock:
+    sock.bind(("127.0.0.1", 0))
+    port = sock.getsockname()[1]
+url = f"http://127.0.0.1:{port}"
+server = [
+    str(args.server.resolve()),
+    "--mlx",
+    "--model-id", "qwen3.8-27b:axq",
+    "--mlx-model-artifacts-dir", str(args.target.resolve()),
+    "--host", "127.0.0.1",
+    "--api-key", "",
+    "--port", str(port),
+    "--max-concurrent-requests", "1",
+    "--mlx-mtp-policy", "disabled" if lane == "direct" else "auto",
+]
+
+
+def run(prompt, budget):
+    body = json.dumps({
+        "model": "qwen3.8-27b:axq",
+        "input_tokens": prompt["input_ids"],
+        "max_output_tokens": budget,
+        "sampling": {"temperature": 0, "ignore_eos": True},
+    }).encode()
+    req = urllib.request.Request(
+        url + "/v1/generate/stream", data=body, headers={"Content-Type": "application/json"}
+    )
+    start = time.monotonic()
+    first = last = result = None
+    seen = []
+    try:
+        with urllib.request.urlopen(req, timeout=120) as response:
+            event = None
+            for line in response:
+                if line.startswith(b"event:"):
+                    event = line[6:].strip()
+                    continue
+                if not line.startswith(b"data:"):
+                    continue
+                now = time.monotonic()
+                payload = json.loads(line[5:].strip())
+                if event == b"error":
+                    raise RuntimeError(payload)
+                if event == b"step" and (delta := payload.get("delta_tokens")):
+                    seen.extend(delta)
+                    first = now if first is None else first
+                    last = now
+                if event == b"response":
+                    result = payload["response"]
+                    break
+    except urllib.error.HTTPError as err:
+        raise RuntimeError(err.read().decode()) from err
+    if result is None or result["prompt_tokens"] != prompt["input_ids"]:
+        raise RuntimeError(f"missing or different prompt tokens for {prompt['id']}")
+    if (
+        result["output_tokens"] != seen
+        or len(seen) != budget
+        or result["finish_reason"] != "max_output_tokens"
+    ):
+        raise RuntimeError(f"unexpected output for {prompt['id']}: {len(seen)} tokens")
+    performance = result["performance"]
+    if first is None or first >= last or performance["generation_token_count"] != budget - 1:
+        raise RuntimeError(f"incomplete decode timing for {prompt['id']}")
+    if bool(performance["mtp"]["active"]) != (lane == "adaptive"):
+        raise RuntimeError(f"unexpected speculation route for {prompt['id']}")
+    return {
+        "id": prompt["id"],
+        "request_id": result["request_id"],
+        "tokens": seen,
+        "finish_reason": result["finish_reason"],
+        "decode_seconds": last - first,
+        "ttft_seconds": first - start,
+        "performance": performance,
+        "step_count": result["step_count"],
+    }
+
+
+with (folder / f"{lane}.jsonl").open("x") as results, (folder / f"{lane}.log").open("w") as log:
+    process = subprocess.Popen(server, env=env, stdout=log, stderr=subprocess.STDOUT)
+    try:
+        for _ in range(300):
+            if process.poll() is not None:
+                raise RuntimeError(f"server exited {process.returncode}")
+            try:
+                with urllib.request.urlopen(url + "/health", timeout=1) as response:
+                    if json.load(response).get("status") == "ok":
+                        break
+            except OSError:
+                time.sleep(0.5)
+        else:
+            raise RuntimeError("server did not become ready")
+        run(prompts[0][0], 32)
+        for prompt, budget in prompts:
+            row = run(prompt, budget)
+            results.write(json.dumps(row, separators=(",", ":")) + "\n")
+            results.flush()
+            speed = (len(row["tokens"]) - 1) / row["decode_seconds"]
+            print(lane, row["id"], round(speed, 2), flush=True)
+    finally:
+        process.terminate()
+        try:
+            process.wait(timeout=15)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait()
