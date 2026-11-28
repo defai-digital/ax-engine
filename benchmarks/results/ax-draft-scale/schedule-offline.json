@@ -1,0 +1,943 @@
+{
+  "native-b200-0": {
+    "seed": 0,
+    "steps": 2500,
+    "parameters": 3090376,
+    "examples": 58149,
+    "first_batch_loss": 10.64905834197998,
+    "last_batch_loss": 1.0254411697387695,
+    "holdout_chain": {
+      "next_token_top1": 0.3481203007518797,
+      "next_token_top8": 0.5270676691729324,
+      "tokens": 2660,
+      "depths": {
+        "1": {
+          "rounds": 2022,
+          "tokens_per_round": 1.3155291790306627
+        },
+        "3": {
+          "rounds": 1886,
+          "tokens_per_round": 1.410392364793213
+        },
+        "7": {
+          "rounds": 1876,
+          "tokens_per_round": 1.4179104477611941
+        }
+      }
+    },
+    "holdout_oracle": {
+      "next_token_coverage": 0.7289473684210527,
+      "tokens": 2660,
+      "depths": {
+        "1": {
+          "rounds": 1565,
+          "tokens_per_round": 1.6996805111821087
+        },
+        "3": {
+          "rounds": 1035,
+          "tokens_per_round": 2.570048309178744
+        },
+        "7": {
+          "rounds": 818,
+          "tokens_per_round": 3.251833740831296
+        }
+      }
+    },
+    "by_domain": {
+      "code": {
+        "next_token_top1": 0.2631578947368421,
+        "next_token_top8": 0.45263157894736844,
+        "tokens": 950,
+        "depths": {
+          "1": {
+            "rounds": 768,
+            "tokens_per_round": 1.2369791666666667
+          },
+          "3": {
+            "rounds": 735,
+            "tokens_per_round": 1.2925170068027212
+          },
+          "7": {
+            "rounds": 732,
+            "tokens_per_round": 1.2978142076502732
+          }
+        }
+      },
+      "math": {
+        "next_token_top1": 0.408187134502924,
+        "next_token_top8": 0.5988304093567252,
+        "tokens": 855,
+        "depths": {
+          "1": {
+            "rounds": 622,
+            "tokens_per_round": 1.3745980707395498
+          },
+          "3": {
+            "rounds": 575,
+            "tokens_per_round": 1.4869565217391305
+          },
+          "7": {
+            "rounds": 574,
+            "tokens_per_round": 1.4895470383275262
+          }
+        }
+      },
+      "prose": {
+        "next_token_top1": 0.3824561403508772,
+        "next_token_top8": 0.5380116959064327,
+        "tokens": 855,
+        "depths": {
+          "1": {
+            "rounds": 632,
+            "tokens_per_round": 1.3528481012658229
+          },
+          "3": {
+            "rounds": 576,
+            "tokens_per_round": 1.484375
+          },
+          "7": {
+            "rounds": 570,
+            "tokens_per_round": 1.5
+          }
+        }
+      }
+    }
+  },
+  "native-b200-1": {
+    "seed": 1,
+    "steps": 2500,
+    "parameters": 3090376,
+    "examples": 58149,
+    "first_batch_loss": 10.53120231628418,
+    "last_batch_loss": 1.2077885866165161,
+    "holdout_chain": {
+      "next_token_top1": 0.3620300751879699,
+      "next_token_top8": 0.531578947368421,
+      "tokens": 2660,
+      "depths": {
+        "1": {
+          "rounds": 2008,
+          "tokens_per_round": 1.3247011952191234
+        },
+        "3": {
+          "rounds": 1859,
+          "tokens_per_round": 1.4308768154922
+        },
+        "7": {
+          "rounds": 1850,
+          "tokens_per_round": 1.4378378378378378
+        }
+      }
+    },
+    "holdout_oracle": {
+      "next_token_coverage": 0.7289473684210527,
+      "tokens": 2660,
+      "depths": {
+        "1": {
+          "rounds": 1565,
+          "tokens_per_round": 1.6996805111821087
+        },
+        "3": {
+          "rounds": 1035,
+          "tokens_per_round": 2.570048309178744
+        },
+        "7": {
+          "rounds": 818,
+          "tokens_per_round": 3.251833740831296
+        }
+      }
+    },
+    "by_domain": {
+      "code": {
+        "next_token_top1": 0.28210526315789475,
+        "next_token_top8": 0.4463157894736842,
+        "tokens": 950,
+        "depths": {
+          "1": {
+            "rounds": 761,
+            "tokens_per_round": 1.2483574244415243
+          },
+          "3": {
+            "rounds": 719,
+            "tokens_per_round": 1.321279554937413
+          },
+          "7": {
+            "rounds": 715,
+            "tokens_per_round": 1.3286713286713288
+          }
+        }
+      },
+      "math": {
+        "next_token_top1": 0.4444444444444444,
+        "next_token_top8": 0.6105263157894737,
+        "tokens": 855,
+        "depths": {
+          "1": {
+            "rounds": 605,
+            "tokens_per_round": 1.4132231404958677
+          },
+          "3": {
+            "rounds": 550,
+            "tokens_per_round": 1.5545454545454545
+          },
+          "7": {
+            "rounds": 550,
+            "tokens_per_round": 1.5545454545454545
+          }
+        }
+      },
+      "prose": {
+        "next_token_top1": 0.3684210526315789,
+        "next_token_top8": 0.5473684210526316,
+        "tokens": 855,
+        "depths": {
+          "1": {
+            "rounds": 642,
+            "tokens_per_round": 1.3317757009345794
+          },
+          "3": {
+            "rounds": 590,
+            "tokens_per_round": 1.4491525423728813
+          },
+          "7": {
+            "rounds": 585,
+            "tokens_per_round": 1.4615384615384615
+          }
+        }
+      }
+    }
+  },
+  "constant-10000-0": {
+    "seed": 0,
+    "steps": 10000,
+    "parameters": 3090376,
+    "examples": 58149,
+    "first_batch_loss": 10.64905834197998,
+    "last_batch_loss": 0.4941979944705963,
+    "holdout_chain": {
+      "next_token_top1": 0.3537593984962406,
+      "next_token_top8": 0.5296992481203008,
+      "tokens": 2660,
+      "depths": {
+        "1": {
+          "rounds": 2019,
+          "tokens_per_round": 1.3174839029222387
+        },
+        "3": {
+          "rounds": 1860,
+          "tokens_per_round": 1.4301075268817205
+        },
+        "7": {
+          "rounds": 1848,
+          "tokens_per_round": 1.4393939393939394
+        }
+      }
+    },
+    "holdout_oracle": {
+      "next_token_coverage": 0.7289473684210527,
+      "tokens": 2660,
+      "depths": {
+        "1": {
+          "rounds": 1565,
+          "tokens_per_round": 1.6996805111821087
+        },
+        "3": {
+          "rounds": 1035,
+          "tokens_per_round": 2.570048309178744
+        },
+        "7": {
+          "rounds": 818,
+          "tokens_per_round": 3.251833740831296
+        }
+      }
+    },
+    "by_domain": {
+      "code": {
+        "next_token_top1": 0.27473684210526317,
+        "next_token_top8": 0.4557894736842105,
+        "tokens": 950,
+        "depths": {
+          "1": {
+            "rounds": 766,
+            "tokens_per_round": 1.2402088772845954
+          },
+          "3": {
+            "rounds": 725,
+            "tokens_per_round": 1.3103448275862069
+          },
+          "7": {
+            "rounds": 722,
+            "tokens_per_round": 1.3157894736842106
+          }
+        }
+      },
+      "math": {
+        "next_token_top1": 0.4304093567251462,
+        "next_token_top8": 0.5976608187134503,
+        "tokens": 855,
+        "depths": {
+          "1": {
+            "rounds": 608,
+            "tokens_per_round": 1.40625
+          },
+          "3": {
+            "rounds": 550,
+            "tokens_per_round": 1.5545454545454545
+          },
+          "7": {
+            "rounds": 546,
+            "tokens_per_round": 1.565934065934066
+          }
+        }
+      },
+      "prose": {
+        "next_token_top1": 0.3649122807017544,
+        "next_token_top8": 0.543859649122807,
+        "tokens": 855,
+        "depths": {
+          "1": {
+            "rounds": 645,
+            "tokens_per_round": 1.3255813953488371
+          },
+          "3": {
+            "rounds": 585,
+            "tokens_per_round": 1.4615384615384615
+          },
+          "7": {
+            "rounds": 580,
+            "tokens_per_round": 1.4741379310344827
+          }
+        }
+      }
+    }
+  },
+  "constant-10000-1": {
+    "seed": 1,
+    "steps": 10000,
+    "parameters": 3090376,
+    "examples": 58149,
+    "first_batch_loss": 10.53120231628418,
+    "last_batch_loss": 0.3150639235973358,
+    "holdout_chain": {
+      "next_token_top1": 0.34849624060150375,
+      "next_token_top8": 0.5285714285714286,
+      "tokens": 2660,
+      "depths": {
+        "1": {
+          "rounds": 2030,
+          "tokens_per_round": 1.3103448275862069
+        },
+        "3": {
+          "rounds": 1875,
+          "tokens_per_round": 1.4186666666666667
+        },
+        "7": {
+          "rounds": 1864,
+          "tokens_per_round": 1.4270386266094421
+        }
+      }
+    },
+    "holdout_oracle": {
+      "next_token_coverage": 0.7289473684210527,
+      "tokens": 2660,
+      "depths": {
+        "1": {
+          "rounds": 1565,
+          "tokens_per_round": 1.6996805111821087
+        },
+        "3": {
+          "rounds": 1035,
+          "tokens_per_round": 2.570048309178744
+        },
+        "7": {
+          "rounds": 818,
+          "tokens_per_round": 3.251833740831296
+        }
+      }
+    },
+    "by_domain": {
+      "code": {
+        "next_token_top1": 0.26105263157894737,
+        "next_token_top8": 0.43894736842105264,
+        "tokens": 950,
+        "depths": {
+          "1": {
+            "rounds": 768,
+            "tokens_per_round": 1.2369791666666667
+          },
+          "3": {
+            "rounds": 733,
+            "tokens_per_round": 1.296043656207367
+          },
+          "7": {
+            "rounds": 730,
+            "tokens_per_round": 1.3013698630136987
+          }
+        }
+      },
+      "math": {
+        "next_token_top1": 0.4233918128654971,
+        "next_token_top8": 0.6093567251461989,
+        "tokens": 855,
+        "depths": {
+          "1": {
+            "rounds": 618,
+            "tokens_per_round": 1.383495145631068
+          },
+          "3": {
+            "rounds": 558,
+            "tokens_per_round": 1.532258064516129
+          },
+          "7": {
+            "rounds": 557,
+            "tokens_per_round": 1.5350089766606823
+          }
+        }
+      },
+      "prose": {
+        "next_token_top1": 0.3707602339181287,
+        "next_token_top8": 0.5473684210526316,
+        "tokens": 855,
+        "depths": {
+          "1": {
+            "rounds": 644,
+            "tokens_per_round": 1.3276397515527951
+          },
+          "3": {
+            "rounds": 584,
+            "tokens_per_round": 1.4640410958904109
+          },
+          "7": {
+            "rounds": 577,
+            "tokens_per_round": 1.4818024263431542
+          }
+        }
+      }
+    }
+  },
+  "cosine-10000-0": {
+    "seed": 0,
+    "steps": 10000,
+    "parameters": 3090376,
+    "examples": 58149,
+    "first_batch_loss": 10.64905834197998,
+    "last_batch_loss": 0.15152613818645477,
+    "holdout_chain": {
+      "next_token_top1": 0.374812030075188,
+      "next_token_top8": 0.5447368421052632,
+      "tokens": 2660,
+      "depths": {
+        "1": {
+          "rounds": 1996,
+          "tokens_per_round": 1.3326653306613228
+        },
+        "3": {
+          "rounds": 1824,
+          "tokens_per_round": 1.4583333333333333
+        },
+        "7": {
+          "rounds": 1808,
+          "tokens_per_round": 1.4712389380530972
+        }
+      }
+    },
+    "holdout_oracle": {
+      "next_token_coverage": 0.7289473684210527,
+      "tokens": 2660,
+      "depths": {
+        "1": {
+          "rounds": 1565,
+          "tokens_per_round": 1.6996805111821087
+        },
+        "3": {
+          "rounds": 1035,
+          "tokens_per_round": 2.570048309178744
+        },
+        "7": {
+          "rounds": 818,
+          "tokens_per_round": 3.251833740831296
+        }
+      }
+    },
+    "by_domain": {
+      "code": {
+        "next_token_top1": 0.28526315789473683,
+        "next_token_top8": 0.46842105263157896,
+        "tokens": 950,
+        "depths": {
+          "1": {
+            "rounds": 764,
+            "tokens_per_round": 1.243455497382199
+          },
+          "3": {
+            "rounds": 717,
+            "tokens_per_round": 1.3249651324965133
+          },
+          "7": {
+            "rounds": 713,
+            "tokens_per_round": 1.332398316970547
+          }
+        }
+      },
+      "math": {
+        "next_token_top1": 0.44678362573099417,
+        "next_token_top8": 0.6198830409356725,
+        "tokens": 855,
+        "depths": {
+          "1": {
+            "rounds": 607,
+            "tokens_per_round": 1.4085667215815485
+          },
+          "3": {
+            "rounds": 540,
+            "tokens_per_round": 1.5833333333333333
+          },
+          "7": {
+            "rounds": 536,
+            "tokens_per_round": 1.5951492537313432
+          }
+        }
+      },
+      "prose": {
+        "next_token_top1": 0.4023391812865497,
+        "next_token_top8": 0.5543859649122806,
+        "tokens": 855,
+        "depths": {
+          "1": {
+            "rounds": 625,
+            "tokens_per_round": 1.368
+          },
+          "3": {
+            "rounds": 567,
+            "tokens_per_round": 1.507936507936508
+          },
+          "7": {
+            "rounds": 559,
+            "tokens_per_round": 1.5295169946332736
+          }
+        }
+      }
+    }
+  },
+  "cosine-10000-1": {
+    "seed": 1,
+    "steps": 10000,
+    "parameters": 3090376,
+    "examples": 58149,
+    "first_batch_loss": 10.53120231628418,
+    "last_batch_loss": 0.15430322289466858,
+    "holdout_chain": {
+      "next_token_top1": 0.387593984962406,
+      "next_token_top8": 0.5477443609022556,
+      "tokens": 2660,
+      "depths": {
+        "1": {
+          "rounds": 1972,
+          "tokens_per_round": 1.3488843813387423
+        },
+        "3": {
+          "rounds": 1802,
+          "tokens_per_round": 1.4761376248612652
+        },
+        "7": {
+          "rounds": 1786,
+          "tokens_per_round": 1.4893617021276595
+        }
+      }
+    },
+    "holdout_oracle": {
+      "next_token_coverage": 0.7289473684210527,
+      "tokens": 2660,
+      "depths": {
+        "1": {
+          "rounds": 1565,
+          "tokens_per_round": 1.6996805111821087
+        },
+        "3": {
+          "rounds": 1035,
+          "tokens_per_round": 2.570048309178744
+        },
+        "7": {
+          "rounds": 818,
+          "tokens_per_round": 3.251833740831296
+        }
+      }
+    },
+    "by_domain": {
+      "code": {
+        "next_token_top1": 0.28526315789473683,
+        "next_token_top8": 0.4589473684210526,
+        "tokens": 950,
+        "depths": {
+          "1": {
+            "rounds": 759,
+            "tokens_per_round": 1.251646903820817
+          },
+          "3": {
+            "rounds": 717,
+            "tokens_per_round": 1.3249651324965133
+          },
+          "7": {
+            "rounds": 712,
+            "tokens_per_round": 1.3342696629213484
+          }
+        }
+      },
+      "math": {
+        "next_token_top1": 0.47251461988304094,
+        "next_token_top8": 0.6257309941520468,
+        "tokens": 855,
+        "depths": {
+          "1": {
+            "rounds": 593,
+            "tokens_per_round": 1.4418212478920742
+          },
+          "3": {
+            "rounds": 530,
+            "tokens_per_round": 1.6132075471698113
+          },
+          "7": {
+            "rounds": 529,
+            "tokens_per_round": 1.616257088846881
+          }
+        }
+      },
+      "prose": {
+        "next_token_top1": 0.41637426900584795,
+        "next_token_top8": 0.5684210526315789,
+        "tokens": 855,
+        "depths": {
+          "1": {
+            "rounds": 620,
+            "tokens_per_round": 1.3790322580645162
+          },
+          "3": {
+            "rounds": 555,
+            "tokens_per_round": 1.5405405405405406
+          },
+          "7": {
+            "rounds": 545,
+            "tokens_per_round": 1.5688073394495412
+          }
+        }
+      }
+    }
+  },
+  "cosine-2500-0": {
+    "seed": 0,
+    "steps": 2500,
+    "parameters": 3090376,
+    "examples": 58149,
+    "first_batch_loss": 10.64905834197998,
+    "last_batch_loss": 0.9548373222351074,
+    "holdout_chain": {
+      "next_token_top1": 0.3684210526315789,
+      "next_token_top8": 0.5447368421052632,
+      "tokens": 2660,
+      "depths": {
+        "1": {
+          "rounds": 1995,
+          "tokens_per_round": 1.3333333333333333
+        },
+        "3": {
+          "rounds": 1852,
+          "tokens_per_round": 1.4362850971922245
+        },
+        "7": {
+          "rounds": 1839,
+          "tokens_per_round": 1.4464382816748234
+        }
+      }
+    },
+    "holdout_oracle": {
+      "next_token_coverage": 0.7289473684210527,
+      "tokens": 2660,
+      "depths": {
+        "1": {
+          "rounds": 1565,
+          "tokens_per_round": 1.6996805111821087
+        },
+        "3": {
+          "rounds": 1035,
+          "tokens_per_round": 2.570048309178744
+        },
+        "7": {
+          "rounds": 818,
+          "tokens_per_round": 3.251833740831296
+        }
+      }
+    },
+    "by_domain": {
+      "code": {
+        "next_token_top1": 0.28421052631578947,
+        "next_token_top8": 0.4631578947368421,
+        "tokens": 950,
+        "depths": {
+          "1": {
+            "rounds": 754,
+            "tokens_per_round": 1.259946949602122
+          },
+          "3": {
+            "rounds": 715,
+            "tokens_per_round": 1.3286713286713288
+          },
+          "7": {
+            "rounds": 710,
+            "tokens_per_round": 1.3380281690140845
+          }
+        }
+      },
+      "math": {
+        "next_token_top1": 0.4444444444444444,
+        "next_token_top8": 0.6116959064327485,
+        "tokens": 855,
+        "depths": {
+          "1": {
+            "rounds": 606,
+            "tokens_per_round": 1.4108910891089108
+          },
+          "3": {
+            "rounds": 555,
+            "tokens_per_round": 1.5405405405405406
+          },
+          "7": {
+            "rounds": 554,
+            "tokens_per_round": 1.5433212996389891
+          }
+        }
+      },
+      "prose": {
+        "next_token_top1": 0.38596491228070173,
+        "next_token_top8": 0.5684210526315789,
+        "tokens": 855,
+        "depths": {
+          "1": {
+            "rounds": 635,
+            "tokens_per_round": 1.3464566929133859
+          },
+          "3": {
+            "rounds": 582,
+            "tokens_per_round": 1.4690721649484537
+          },
+          "7": {
+            "rounds": 575,
+            "tokens_per_round": 1.4869565217391305
+          }
+        }
+      }
+    }
+  },
+  "cosine-2500-1": {
+    "seed": 1,
+    "steps": 2500,
+    "parameters": 3090376,
+    "examples": 58149,
+    "first_batch_loss": 10.53120231628418,
+    "last_batch_loss": 0.8373634219169617,
+    "holdout_chain": {
+      "next_token_top1": 0.3838345864661654,
+      "next_token_top8": 0.5458646616541354,
+      "tokens": 2660,
+      "depths": {
+        "1": {
+          "rounds": 1968,
+          "tokens_per_round": 1.3516260162601625
+        },
+        "3": {
+          "rounds": 1820,
+          "tokens_per_round": 1.4615384615384615
+        },
+        "7": {
+          "rounds": 1811,
+          "tokens_per_round": 1.4688017669795692
+        }
+      }
+    },
+    "holdout_oracle": {
+      "next_token_coverage": 0.7289473684210527,
+      "tokens": 2660,
+      "depths": {
+        "1": {
+          "rounds": 1565,
+          "tokens_per_round": 1.6996805111821087
+        },
+        "3": {
+          "rounds": 1035,
+          "tokens_per_round": 2.570048309178744
+        },
+        "7": {
+          "rounds": 818,
+          "tokens_per_round": 3.251833740831296
+        }
+      }
+    },
+    "by_domain": {
+      "code": {
+        "next_token_top1": 0.3021052631578947,
+        "next_token_top8": 0.4610526315789474,
+        "tokens": 950,
+        "depths": {
+          "1": {
+            "rounds": 743,
+            "tokens_per_round": 1.278600269179004
+          },
+          "3": {
+            "rounds": 708,
+            "tokens_per_round": 1.3418079096045197
+          },
+          "7": {
+            "rounds": 704,
+            "tokens_per_round": 1.3494318181818181
+          }
+        }
+      },
+      "math": {
+        "next_token_top1": 0.45497076023391814,
+        "next_token_top8": 0.6152046783625731,
+        "tokens": 855,
+        "depths": {
+          "1": {
+            "rounds": 601,
+            "tokens_per_round": 1.4226289517470883
+          },
+          "3": {
+            "rounds": 548,
+            "tokens_per_round": 1.5602189781021898
+          },
+          "7": {
+            "rounds": 548,
+            "tokens_per_round": 1.5602189781021898
+          }
+        }
+      },
+      "prose": {
+        "next_token_top1": 0.40350877192982454,
+        "next_token_top8": 0.5707602339181287,
+        "tokens": 855,
+        "depths": {
+          "1": {
+            "rounds": 624,
+            "tokens_per_round": 1.3701923076923077
+          },
+          "3": {
+            "rounds": 564,
+            "tokens_per_round": 1.5159574468085106
+          },
+          "7": {
+            "rounds": 559,
+            "tokens_per_round": 1.5295169946332736
+          }
+        }
+      }
+    }
+  },
+  "reproduce-cosine-0": {
+    "seed": 0,
+    "steps": 2500,
+    "parameters": 3090376,
+    "examples": 58149,
+    "first_batch_loss": 10.64905834197998,
+    "last_batch_loss": 0.9548373222351074,
+    "holdout_chain": {
+      "next_token_top1": 0.3684210526315789,
+      "next_token_top8": 0.5447368421052632,
+      "tokens": 2660,
+      "depths": {
+        "1": {
+          "rounds": 1995,
+          "tokens_per_round": 1.3333333333333333
+        },
+        "3": {
+          "rounds": 1852,
+          "tokens_per_round": 1.4362850971922245
+        },
+        "7": {
+          "rounds": 1839,
+          "tokens_per_round": 1.4464382816748234
+        }
+      }
+    },
+    "holdout_oracle": {
+      "next_token_coverage": 0.7289473684210527,
+      "tokens": 2660,
+      "depths": {
+        "1": {
+          "rounds": 1565,
+          "tokens_per_round": 1.6996805111821087
+        },
+        "3": {
+          "rounds": 1035,
+          "tokens_per_round": 2.570048309178744
+        },
+        "7": {
+          "rounds": 818,
+          "tokens_per_round": 3.251833740831296
+        }
+      }
+    },
+    "learning_rate_schedule": {
+      "type": "cosine",
+      "initial": 0.001,
+      "after_last_step": 0.0001
+    },
+    "by_domain": {
+      "code": {
+        "next_token_top1": 0.28421052631578947,
+        "next_token_top8": 0.4631578947368421,
+        "tokens": 950,
+        "depths": {
+          "1": {
+            "rounds": 754,
+            "tokens_per_round": 1.259946949602122
+          },
+          "3": {
+            "rounds": 715,
+            "tokens_per_round": 1.3286713286713288
+          },
+          "7": {
+            "rounds": 710,
+            "tokens_per_round": 1.3380281690140845
+          }
+        }
+      },
+      "math": {
+        "next_token_top1": 0.4444444444444444,
+        "next_token_top8": 0.6116959064327485,
+        "tokens": 855,
+        "depths": {
+          "1": {
+            "rounds": 606,
+            "tokens_per_round": 1.4108910891089108
+          },
+          "3": {
+            "rounds": 555,
+            "tokens_per_round": 1.5405405405405406
+          },
+          "7": {
+            "rounds": 554,
+            "tokens_per_round": 1.5433212996389891
+          }
+        }
+      },
+      "prose": {
+        "next_token_top1": 0.38596491228070173,
+        "next_token_top8": 0.5684210526315789,
+        "tokens": 855,
+        "depths": {
+          "1": {
+            "rounds": 635,
+            "tokens_per_round": 1.3464566929133859
+          },
+          "3": {
+            "rounds": 582,
+            "tokens_per_round": 1.4690721649484537
+          },
+          "7": {
+            "rounds": 575,
+            "tokens_per_round": 1.4869565217391305
+          }
+        }
+      }
+    }
+  }
+}
