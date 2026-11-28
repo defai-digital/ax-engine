@@ -24,6 +24,9 @@ use crate::weights::ModelWeights;
 
 pub use crate::model::shared::AxDraftMxfp4Projection;
 
+#[cfg(target_os = "macos")]
+mod cpu_proposal;
+
 const TOP_K: i32 = 8;
 pub const AX_DRAFT_MAX_NGRAM_DEPTH: usize = 4;
 
@@ -202,6 +205,8 @@ pub struct AxDraft {
     parent: MlxArray,
     child: MlxArray,
     depth_adapter: Option<DepthAdapter>,
+    #[cfg(target_os = "macos")]
+    cpu_proposal: Option<cpu_proposal::CpuProposal>,
 }
 
 struct CausalVerifyOptions<'a> {
@@ -508,7 +513,8 @@ impl AxDraft {
         } else {
             None
         };
-        let model = Self {
+        #[allow(unused_mut)]
+        let mut model = Self {
             context,
             anchor: tensor("anchor.weight", &[classes + 1, width])?,
             mix,
@@ -519,6 +525,8 @@ impl AxDraft {
             parent: tensor("parent.weight", &[classes, config.rank])?,
             child: tensor("child", &[classes, config.rank])?,
             depth_adapter,
+            #[cfg(target_os = "macos")]
+            cpu_proposal: None,
             vocabulary: ids(&config.vocabulary),
             config,
             features,
@@ -539,6 +547,13 @@ impl AxDraft {
             &model.child,
             &model.vocabulary,
         ])?;
+        #[cfg(target_os = "macos")]
+        if model.depth_adapter.is_some()
+            && std::env::var_os("AX_DRAFT_EXPERIMENT_CPU_PROPOSAL")
+                .is_some_and(|value| value == "1")
+        {
+            model.cpu_proposal = Some(cpu_proposal::CpuProposal::new(&model)?);
+        }
         Ok(model)
     }
 
@@ -740,6 +755,14 @@ impl AxDraft {
         self.selective_mxfp4_profile().is_some()
     }
 
+    fn prepare_proposal_hidden(&self, hidden: MlxArray) -> MlxArray {
+        #[cfg(target_os = "macos")]
+        if self.cpu_proposal.is_some() {
+            return contiguous(&astype(&hidden, MlxDtype::Float32, None), None);
+        }
+        hidden
+    }
+
     pub(crate) fn singleton(
         &self,
         (cfg, weights): (&ModelConfig, &ModelWeights),
@@ -761,6 +784,7 @@ impl AxDraft {
                 std::env::var_os("AX_DRAFT_EXPERIMENT_SINGLETON_SUBMIT").is_some(),
             ))
         })?;
+        let next_hidden = self.prepare_proposal_hidden(next_hidden);
         let predicted = argmax(&logits, None);
         try_eval(&[&predicted, &next_hidden])?;
         direct.advance(1);
@@ -793,6 +817,33 @@ impl AxDraft {
             return Err("AX Draft requires a supported dense Qwen target".into());
         }
         let started = timing.as_ref().map(|_| Instant::now());
+        #[cfg(target_os = "macos")]
+        if let (Some(cpu), Some(minimum)) = (&self.cpu_proposal, minimum_margin)
+            && let Some(decision) = cpu.decide(
+                hidden,
+                self.class_ids
+                    .get(&anchor)
+                    .copied()
+                    .map_or(self.config.vocabulary.len(), |id| id as usize),
+                self.features.layers().len() + 1,
+                minimum,
+            )?
+        {
+            if let Some(class) = decision {
+                return self.verify_causal_block(
+                    target,
+                    cache,
+                    anchor,
+                    &ids(&[self.config.vocabulary[class]]),
+                    CausalVerifyOptions {
+                        minimum_margin: self.verify_margin,
+                        started,
+                        timing,
+                    },
+                );
+            }
+            return self.proposal_abstention(target, cache, anchor, started, timing);
+        }
         let scores = self.scores(hidden, anchor, 1);
         let proposal_token = || take(&self.vocabulary, &argmax(&scores, None), 0, None);
         let mut token = None;
@@ -809,15 +860,7 @@ impl AxDraft {
             let values = top.data_f32();
             let margin = (values[0] - values[1]).abs();
             if !margin.is_finite() || margin < minimum {
-                let direct_start = started.map(|_| Instant::now());
-                let round = self.singleton(target, cache, anchor, false)?;
-                if let (Some(timing), Some(started), Some(direct_start)) =
-                    (timing, started, direct_start)
-                {
-                    timing.proposal += direct_start.duration_since(started);
-                    timing.direct += direct_start.elapsed();
-                }
-                return Ok(round);
+                return self.proposal_abstention(target, cache, anchor, started, timing);
             }
         }
         let token = token.unwrap_or_else(proposal_token);
@@ -832,6 +875,23 @@ impl AxDraft {
                 timing,
             },
         )
+    }
+
+    fn proposal_abstention(
+        &self,
+        target: (&ModelConfig, &ModelWeights),
+        cache: &mut MlxKVCache,
+        anchor: u32,
+        started: Option<Instant>,
+        timing: Option<&mut AxDraftTiming>,
+    ) -> Result<AxDraftRound, String> {
+        let direct_start = started.map(|_| Instant::now());
+        let round = self.singleton(target, cache, anchor, false)?;
+        if let (Some(timing), Some(started), Some(direct_start)) = (timing, started, direct_start) {
+            timing.proposal += direct_start.duration_since(started);
+            timing.direct += direct_start.elapsed();
+        }
+        Ok(round)
     }
 
     /// Verify a causal pair with a single proposal from a request-local source.
@@ -966,7 +1026,8 @@ impl AxDraft {
         let predicted = argmax(&logits, None);
         let top = minimum_margin.map(|_| verifier_top_two(&logits, &predicted));
         let early_commit = rows == 2 && !relaxed && self.selective_pair_config.is_some();
-        let select_hidden = |row| take(&post_norm, &ids(&[row]), 1, None);
+        let select_hidden =
+            |row| self.prepare_proposal_hidden(take(&post_norm, &ids(&[row]), 1, None));
         let first_hidden = early_commit.then(|| select_hidden(0));
         let second_hidden = early_commit.then(|| select_hidden(1));
         if early_commit {

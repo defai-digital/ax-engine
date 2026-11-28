@@ -19,6 +19,8 @@
 
 #![allow(unsafe_code)]
 
+#[cfg(target_os = "macos")]
+pub mod accelerate;
 pub mod array;
 pub mod closure;
 pub mod error;
