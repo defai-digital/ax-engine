@@ -8,7 +8,7 @@ use std::time::{Duration, Instant};
 
 use ax_engine_core::NativeModelArtifacts;
 use ax_engine_mlx::{
-    ax_draft::{AxDraft, AxDraftTiming},
+    ax_draft::{AxDraft, AxDraftTiming, audit_cache_delta},
     generate::{DEFAULT_PREFILL_CHUNK, chunked_prefill_with_final_hidden},
     kv_cache::MlxKVCache,
     model::{ModelConfig, forward_all_positions_with_post_norm_greedy},
@@ -93,6 +93,7 @@ fn audit_round(
 ) -> Result<Option<serde_json::Value>, String> {
     let inputs = std::iter::once(round_anchor).chain(tokens.iter().copied());
     for (index, (anchor, &actual)) in inputs.zip(tokens).enumerate() {
+        let canonical_prefix = serial.clone();
         let (expected, logits) = greedy_step(target, serial, anchor)?;
         if expected != actual {
             // Reproduce the same prefix with a singleton forward from the actual
@@ -103,13 +104,19 @@ fn audit_round(
             {
                 greedy_step(target, &mut before_verify, input)?;
             }
+            let cache_delta = audit_cache_delta(target.0, &canonical_prefix, &before_verify);
             let (from_spec_cache, cached_logits) = greedy_step(target, &mut before_verify, anchor)?;
-            return Ok(Some(serde_json::json!({
+            let mut difference = serde_json::json!({
                 "position": start + index + 1, "expected": expected, "actual": actual,
                 "direct_from_spec_cache": from_spec_cache,
                 "serial_logit_margin": top_two_margin(&logits)?,
                 "spec_cache_logit_margin": top_two_margin(&cached_logits)?,
-            })));
+            });
+            match cache_delta {
+                Ok(delta) => difference["cache_delta"] = serde_json::json!(delta),
+                Err(error) => difference["cache_delta_error"] = serde_json::json!(error),
+            }
+            return Ok(Some(difference));
         }
     }
     Ok(None)

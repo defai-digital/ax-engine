@@ -6,11 +6,11 @@ use std::time::{Duration, Instant};
 
 use mlx_sys::ops::silu;
 use mlx_sys::{
-    MlxArray, MlxDtype, add, argmax, argpartition_axis, astype, concatenate, expand_dims,
-    load_safetensors, matmul, multiply, reshape, rms_norm, slice, slice_last_dim, take,
-    take_along_axis, topk_axis, transpose, try_eval, zeros,
+    MlxArray, MlxDtype, add, argmax, argpartition_axis, astype, concatenate, contiguous,
+    expand_dims, load_safetensors, matmul, multiply, reshape, rms_norm, slice, slice_last_dim,
+    take, take_along_axis, topk_axis, transpose, try_eval, zeros,
 };
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 use crate::dflash2_tree::{TreeLayout, accepted_path, build_tree_layout};
 use crate::kv_cache::MlxKVCache;
@@ -62,6 +62,98 @@ pub struct AxDraftTiming {
     pub verify: Duration,
     pub commit: Duration,
     pub direct: Duration,
+}
+
+#[derive(Serialize)]
+pub struct AxDraftCacheDelta {
+    layer: usize,
+    state: &'static str,
+    values: usize,
+    changed: usize,
+    nonfinite: usize,
+    max_abs: f32,
+    rms_error: f64,
+}
+
+/// Compare aligned logical cache contents in a diagnostic shadow decode.
+pub fn audit_cache_delta(
+    config: &ModelConfig,
+    canonical: &MlxKVCache,
+    speculative: &MlxKVCache,
+) -> Result<Vec<AxDraftCacheDelta>, String> {
+    if canonical.seq_len() != speculative.seq_len() {
+        return Err("AX Draft audit caches have different prefix lengths".into());
+    }
+    let mut deltas = Vec::new();
+    let mut compare = |layer, state, left: Option<&MlxArray>, right: Option<&MlxArray>| {
+        let (left, right) = match (left, right) {
+            (None, None) => return Ok(()),
+            (Some(left), Some(right)) if left.shape() == right.shape() => (left, right),
+            _ => {
+                return Err(format!(
+                    "AX Draft audit {state} differs in shape for layer {layer}"
+                ));
+            }
+        };
+        let left = contiguous(&astype(left, MlxDtype::Float32, None), None);
+        let right = contiguous(&astype(right, MlxDtype::Float32, None), None);
+        try_eval(&[&left, &right])?;
+        let values = left.data_f32();
+        let (mut changed, mut nonfinite, mut max_abs, mut square_sum) = (0, 0, 0_f32, 0_f64);
+        for (&a, &b) in values.iter().zip(right.data_f32()) {
+            if !a.is_finite() || !b.is_finite() {
+                nonfinite += 1;
+            } else if a != b {
+                changed += 1;
+                let delta = f64::from(a) - f64::from(b);
+                max_abs = max_abs.max(delta.abs().min(f64::from(f32::MAX)) as f32);
+                square_sum += delta * delta;
+            }
+        }
+        deltas.push(AxDraftCacheDelta {
+            layer,
+            state,
+            values: values.len(),
+            changed,
+            nonfinite,
+            max_abs,
+            rms_error: (square_sum / values.len().saturating_sub(nonfinite).max(1) as f64).sqrt(),
+        });
+        Ok(())
+    };
+    for layer in 0..config.layer_count {
+        let (left_conv, left_recurrent) = canonical.linear_state(layer);
+        let (right_conv, right_recurrent) = speculative.linear_state(layer);
+        if config.is_linear_attention_layer(layer)
+            && (left_conv.is_none() || left_recurrent.is_none())
+        {
+            return Err(format!(
+                "AX Draft audit is missing canonical GDN state for layer {layer}"
+            ));
+        }
+        compare(layer, "gdn_conv", left_conv, right_conv)?;
+        compare(layer, "gdn_recurrent", left_recurrent, right_recurrent)?;
+        let left_kv = canonical.peek_layer_full_kv(layer);
+        let right_kv = speculative.peek_layer_full_kv(layer);
+        if !config.is_linear_attention_layer(layer) && left_kv.is_none() {
+            return Err(format!(
+                "AX Draft audit is missing canonical KV state for layer {layer}"
+            ));
+        }
+        compare(
+            layer,
+            "key",
+            left_kv.as_ref().map(|pair| &pair.0),
+            right_kv.as_ref().map(|pair| &pair.0),
+        )?;
+        compare(
+            layer,
+            "value",
+            left_kv.as_ref().map(|pair| &pair.1),
+            right_kv.as_ref().map(|pair| &pair.1),
+        )?;
+    }
+    Ok(deltas)
 }
 
 fn ids(values: &[u32]) -> MlxArray {

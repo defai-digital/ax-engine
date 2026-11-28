@@ -112,6 +112,16 @@ support a speedup or an exact-output serving default.
 [Independent prompts](confidence-gate-fresh-prompts.jsonl) ·
 [Independent results](confidence-gate-fresh.json)
 
+The layer audit compares logical K/V and recurrent state at the same
+prefix length, before the divergent anchor. For both fresh failures
+it found differences in all 16 full-attention K/V layers and all 48
+recurrent GDN states. A singleton step from the speculative cache
+reproduced the divergent token in both cases. The direct top-two logit
+margin was 0.015625, while the speculative cache produced a tie. This
+records the state at the first output divergence. The layer that
+introduced the first state difference remains open.
+[Raw layer audit](confidence-gate-cache-audit.json)
+
 ## Reproduce
 
 ```sh
