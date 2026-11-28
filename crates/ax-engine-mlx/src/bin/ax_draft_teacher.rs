@@ -84,25 +84,35 @@ fn top_two_margin(logits: &MlxArray) -> Result<f32, String> {
     Ok((values[0] - values[1]).abs())
 }
 
-fn audit_first_gdn_conv(
+#[derive(Clone, Copy)]
+enum GdnState {
+    Convolution,
+    Recurrent,
+}
+
+fn audit_first_gdn_state(
     direct: &MlxKVCache,
     speculative: &MlxKVCache,
     layer: usize,
     output_tokens: usize,
+    state: GdnState,
 ) -> Result<Option<serde_json::Value>, String> {
     if direct.seq_len() != speculative.seq_len() {
         return Err("AX Draft GDN audit requires the same committed prefix length".into());
     }
     let cache_tokens = direct.seq_len();
-    let (direct, speculative) = match (
-        direct.linear_state(layer).0,
-        speculative.linear_state(layer).0,
-    ) {
+    let left = direct.linear_state(layer);
+    let right = speculative.linear_state(layer);
+    let states = match state {
+        GdnState::Convolution => (left.0, right.0),
+        GdnState::Recurrent => (left.1, right.1),
+    };
+    let (direct, speculative) = match states {
         (None, None) => return Ok(None),
         (Some(direct), Some(speculative)) if direct.shape() == speculative.shape() => {
             (direct, speculative)
         }
-        _ => return Err("AX Draft GDN audit found incompatible convolution states".into()),
+        _ => return Err("AX Draft GDN audit found incompatible states".into()),
     };
     let direct = contiguous(&astype(direct, MlxDtype::Float32, None), None);
     let speculative = contiguous(&astype(speculative, MlxDtype::Float32, None), None);
@@ -231,6 +241,8 @@ fn probe(
             .flatten();
         let mut first_gdn_conv_difference = None;
         let mut gdn_conv_checks = 0;
+        let mut first_gdn_recurrent_difference = None;
+        let mut gdn_recurrent_checks = 0;
         let mut audit_difference = None;
         let start = Instant::now();
         while tokens.len() < limit {
@@ -303,12 +315,30 @@ fn probe(
                     // After the first token mismatch the two caches need not
                     // describe the same accepted prefix.
                     serial = None;
-                } else if first_gdn_conv_difference.is_none()
-                    && let Some(layer) = first_gdn_layer
-                {
-                    gdn_conv_checks += 1;
-                    first_gdn_conv_difference =
-                        audit_first_gdn_conv(canonical, &cache, layer, tokens.len())?;
+                } else if let Some(layer) = first_gdn_layer {
+                    for (state, difference, checks) in [
+                        (
+                            GdnState::Convolution,
+                            &mut first_gdn_conv_difference,
+                            &mut gdn_conv_checks,
+                        ),
+                        (
+                            GdnState::Recurrent,
+                            &mut first_gdn_recurrent_difference,
+                            &mut gdn_recurrent_checks,
+                        ),
+                    ] {
+                        if difference.is_none() {
+                            *checks += 1;
+                            *difference = audit_first_gdn_state(
+                                canonical,
+                                &cache,
+                                layer,
+                                tokens.len(),
+                                state,
+                            )?;
+                        }
+                    }
                 }
             }
             rounds += 1;
@@ -352,6 +382,9 @@ fn probe(
             row["gdn_conv_checks"] = serde_json::json!(gdn_conv_checks);
             row["first_gdn_conv_difference"] =
                 first_gdn_conv_difference.unwrap_or(serde_json::Value::Null);
+            row["gdn_recurrent_checks"] = serde_json::json!(gdn_recurrent_checks);
+            row["first_gdn_recurrent_difference"] =
+                first_gdn_recurrent_difference.unwrap_or(serde_json::Value::Null);
         }
         serde_json::to_writer(&mut report, &row)?;
         report.write_all(b"\n")?;
