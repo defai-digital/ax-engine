@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Record native MLX serving timings and exact tokens for direct and DFlash2 lanes."""
+"""Record native MLX serving timings and exact tokens for three decode routes."""
 
 import argparse
 import json
@@ -12,15 +12,16 @@ import urllib.error
 import urllib.request
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("lane", choices=("direct", "adaptive"))
+parser.add_argument("lane", choices=("direct", "adaptive", "ax-draft"))
 parser.add_argument("--server", type=Path, required=True)
 parser.add_argument("--target", type=Path, required=True)
 parser.add_argument("--drafter", type=Path)
 parser.add_argument("--output-dir", type=Path, required=True)
+parser.add_argument("--only", nargs="+", metavar="PROMPT_ID")
 args = parser.parse_args()
 lane = args.lane
 if lane != "direct" and args.drafter is None:
-    parser.error("--drafter is required for DFlash2 lanes")
+    parser.error("--drafter is required for speculative lanes")
 folder = args.output_dir
 folder.mkdir(parents=True, exist_ok=True)
 fixtures = Path(__file__).resolve().parent
@@ -35,10 +36,26 @@ prompts = (
     + read("selective-projection-fresh-prompts.jsonl", 256)
     + read("mlx-chat-prompts.jsonl", 128)
 )
+if args.only:
+    selected = set(args.only)
+    prompts = [(row, budget) for row, budget in prompts if row["id"] in selected]
+    if len(prompts) != len(selected):
+        parser.error("unknown prompt ID in --only")
 env = {key: value for key, value in os.environ.items() if not key.startswith("AX_")}
-env.update(RUST_LOG="info", AX_ENGINE_PREFIX_REUSE_DISABLED="1", AX_MLX_PREFIX_CACHE_DISK_DISABLED="1")
-if lane == "direct":
-    env.update(AX_MLX_DFLASH2="0", AX_MLX_QWEN_LINEAR_MTP_EXACT="1", AX_MLX_INVARIANT_MXFP4_QMV_FAST="1")
+env.update(
+    RUST_LOG="info",
+    AX_ENGINE_PREFIX_REUSE_DISABLED="1",
+    AX_MLX_PREFIX_CACHE_DISK_DISABLED="1",
+    AX_MLX_PREFIX_CACHE_MAX_BYTES="0",
+)
+if lane == "ax-draft":
+    env.update(
+        AX_MLX_DFLASH2="0",
+        AX_MLX_INVARIANT_MXFP4_QMV_FAST="1",
+        AX_MLX_EXPERIMENTAL_AX_DRAFT_DIR=str(args.drafter.resolve()),
+    )
+elif lane == "direct":
+    env.update(AX_NO_SPEC="1", AX_MLX_DFLASH2="0", AX_MLX_QWEN_LINEAR_MTP_EXACT="1", AX_MLX_INVARIANT_MXFP4_QMV_FAST="1")
 else:
     env.update(AX_MLX_DFLASH2="1", AX_MLX_DFLASH2_DIR=str(args.drafter.resolve()), AX_MLX_DFLASH2_HANDOFF="0")
 with socket.socket() as sock:
@@ -54,7 +71,7 @@ server = [
     "--api-key", "",
     "--port", str(port),
     "--max-concurrent-requests", "1",
-    "--mlx-mtp-policy", "disabled" if lane == "direct" else "auto",
+    "--mlx-mtp-policy", "auto" if lane == "adaptive" else "disabled",
 ]
 
 
@@ -104,7 +121,7 @@ def run(prompt, budget):
     performance = result["performance"]
     if first is None or first >= last or performance["generation_token_count"] != budget - 1:
         raise RuntimeError(f"incomplete decode timing for {prompt['id']}")
-    if bool(performance["mtp"]["active"]) != (lane == "adaptive"):
+    if bool(performance["mtp"]["active"]) != (lane != "direct"):
         raise RuntimeError(f"unexpected speculation route for {prompt['id']}")
     return {
         "id": prompt["id"],

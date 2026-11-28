@@ -614,7 +614,7 @@ impl AxDraft {
         self.selective_mxfp4_profile().is_some()
     }
 
-    fn singleton(
+    pub(crate) fn singleton(
         &self,
         (cfg, weights): (&ModelConfig, &ModelWeights),
         cache: &mut MlxKVCache,

@@ -112,6 +112,7 @@ use crate::speculation_profile::speculation_profile_from_env;
 use crate::weights::{LayerWeights, QuantizedWeight};
 use crate::weights::{ModelWeights, load_weights};
 
+mod ax_draft_decode;
 mod dflash2_decode;
 mod grammar;
 mod manifest_validation;
@@ -667,6 +668,7 @@ struct RequestState {
     /// Request-local DFlash2 drafter state (ADR-045). `None` until a prefill
     /// under an eligible request captured hidden states.
     dflash2: Option<dflash2_decode::Dflash2RequestState>,
+    ax_draft: Option<ax_draft_decode::AxDraftRequest>,
     semantic_cut_tokens: Vec<u32>,
     semantic_partition_valid: bool,
     /// Canonical semantic boundary at which the last executed prefill item
@@ -1398,6 +1400,7 @@ impl RequestState {
             mtp_ngram_utility_hysteresis_remaining: 0,
             flash_next_mtp: FlashNextMtpRequestState::default(),
             dflash2: None,
+            ax_draft: None,
             semantic_cut_tokens: Vec::new(),
             semantic_partition_valid: true,
             semantic_checkpoint_cut: None,
@@ -1629,6 +1632,7 @@ pub struct MlxRunner {
     /// DFlash2 block drafter (ADR-045), from pinned discovery or an explicit
     /// directory matching this target. Greedy text requests only.
     dflash2: Option<Arc<crate::dflash2::Dflash2Weights>>,
+    ax_draft: Option<crate::ax_draft::AxDraft>,
     /// Chunk size used for warm-extend prefill (snapshot restore + suffix).
     /// MLA models force this to `MLA_DEFAULT_PREFILL_CHUNK` (16) so the
     /// SDPA shape sequence matches the cold-of-full equivalence path.
@@ -2433,6 +2437,7 @@ impl MlxRunner {
     /// Returns whether a drafter is now attached.
     pub fn attach_dflash2(&mut self, model_dir: &std::path::Path) -> bool {
         if !crate::fastpath::dflash2_enabled()
+            || self.ax_draft.is_some()
             || self.disable_ngram_acceleration
             || self.cfg.model_family != "qwen3_5"
             || self.cfg.linear_attention.is_none()
@@ -3491,6 +3496,17 @@ impl MlxRunner {
         let flash_next_fixed_prefix_mxfp4 =
             crate::fastpath::flash_next_fixed_prefix_extension_enabled()
                 && artifacts.audited_qwen4_exp_mxfp4();
+        let ax_draft = ax_draft_decode::load_ax_draft(&cfg, &weights, speculation_disabled)?;
+        if ax_draft.is_some() && (prefix_cache.lock().enabled() || disk_prefix_cache.is_some()) {
+            return Err(MlxRunnerError::UnsupportedFeature(
+                "AX Draft serving requires the native prefix cache to be disabled".into(),
+            ));
+        }
+        if ax_draft.is_some() && configured_live_sequences != Some(1) {
+            return Err(MlxRunnerError::UnsupportedFeature(
+                "AX Draft serving requires one concurrent request".into(),
+            ));
+        }
         Ok(Self {
             cfg,
             cfg_arc,
@@ -3553,6 +3569,7 @@ impl MlxRunner {
             checkpoint_write_errors: std::sync::atomic::AtomicU32::new(0),
             checkpoint_unsupported: std::sync::atomic::AtomicU32::new(0),
             dflash2: None,
+            ax_draft,
             weight_layout_telemetry,
             affine_quant_telemetry,
             embed_compile_cache: Mutex::new(HashMap::new()),
@@ -3737,6 +3754,9 @@ impl MlxRunner {
         ctx: Option<&RunnerRequestContext>,
         mtp_suspended: bool,
     ) -> bool {
+        if self.ax_draft.is_some() {
+            return false;
+        }
         // MTP is a request/session route, not a property of the target
         // weights. Keep strict MTP requests on their speculative path while
         // allowing the same package to use batched direct decode when MTP is
@@ -5246,7 +5266,7 @@ impl ExecutionRunner for MlxRunner {
     }
 
     fn mtp_active(&self) -> bool {
-        self.mtp_requested && self.has_mtp()
+        self.ax_draft.is_some() || (self.mtp_requested && self.has_mtp())
     }
 
     fn chunk_sensitive_prefill(&self) -> bool {
@@ -8726,6 +8746,22 @@ impl MlxRunner {
                             .decode_telemetry
                             .record_prefill_cache_only_continuation();
                         None
+                    } else if let Some(draft) = self.ax_draft.as_ref().filter(|_| {
+                        state.cache.seq_len() == 0
+                            && !state.cache.has_fa_pool()
+                            && ctx
+                                .is_some_and(|ctx| prefill_tokens.len() == ctx.prompt_len as usize)
+                            && ax_draft_decode::eligible(ctx, sampling, is_greedy)
+                    }) {
+                        match self.prefill_ax_draft(
+                            draft,
+                            &mut state,
+                            prefill_tokens,
+                            prefill_chunk_for_request,
+                        ) {
+                            Ok(token) => Some(token),
+                            Err(error) => return errored_item_run(item.request_id, error),
+                        }
                     } else if should_capture_qwen_mtp_prefill_history(
                         self.mtp_requested,
                         self.weights.mtp.is_some(),
@@ -9007,7 +9043,22 @@ impl MlxRunner {
                 if self.cfg.diffusion.is_some() {
                     state.cached_prefill_output_token = None;
                 }
-                let tokens = if generated_len == 0 {
+                let tokens = if generated_len > 0
+                    && state.ax_draft.is_some()
+                    && ax_draft_decode::eligible(ctx, sampling, is_greedy)
+                {
+                    match self.decode_ax_draft(
+                        &mut state,
+                        token_ids,
+                        // The scheduler counts the anchor, which is still outside KV.
+                        item.position_range.start.saturating_sub(1) as usize,
+                        final_by_max_output,
+                        terminal_token_ids,
+                    ) {
+                        Ok(tokens) => tokens,
+                        Err(error) => return errored_item_run(item.request_id, error),
+                    }
+                } else if generated_len == 0 {
                     if let Some(tok) = state.cached_prefill_output_token.take() {
                         self.initialize_generation_state(
                             &mut state,
@@ -9020,6 +9071,7 @@ impl MlxRunner {
                         );
                         vec![tok]
                     } else {
+                        state.ax_draft = None;
                         self.decode_one(
                             &mut state,
                             token_ids,
@@ -9033,6 +9085,7 @@ impl MlxRunner {
                         )
                     }
                 } else {
+                    state.ax_draft = None;
                     self.decode_one(
                         &mut state,
                         token_ids,
