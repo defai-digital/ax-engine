@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Warm-start an AX Draft first-token ranker on final-hidden MLX teacher rows."""
+"""Warm-start an AX Draft first-token ranker on MLX teacher rows."""
 
 import argparse
 import json
@@ -9,18 +9,19 @@ import mlx.core as mx
 import mlx.nn as nn
 import mlx.optimizers as optim
 import numpy as np
-from replay_pair_routing import load_draft, ngram_positions, read_lines
+from replay_pair_routing import load_draft, ngram_positions, read_lines, read_tap_layers
 from safetensors.numpy import save_file
 
 
 def teacher_recording(recording, config):
     metadata = json.loads((recording / "metadata.json").read_text())
+    taps = read_tap_layers(config)
     width = config["hidden_size"]
     shape = (metadata["rows"], width)
     state_path = recording / "states.f32"
     if (
-        metadata["version"] != 1
-        or metadata.get("tap_layers")
+        metadata["version"] != (2 if taps else 1)
+        or read_tap_layers(metadata) != taps
         or metadata["hidden_size"] != width
         or metadata["vocab_size"] != config["target_vocab_size"]
         or state_path.stat().st_size != shape[0] * width * 4
@@ -84,16 +85,20 @@ def training_rows(
     )
 
 
-def pair_features(parameters, hidden, anchor):
-    normalized = hidden * mx.rsqrt(mx.mean(mx.square(hidden), axis=-1, keepdims=True) + 1e-5)
+def pair_features(parameters, hidden, anchor, *, feature_blocks=1):
+    blocks = hidden.astype(mx.float32).reshape(
+        hidden.shape[0], feature_blocks, hidden.shape[-1] // feature_blocks
+    )
+    normalized = blocks * mx.rsqrt(mx.mean(mx.square(blocks), axis=-1, keepdims=True) + 1e-5)
+    normalized = normalized.reshape(hidden.shape)
     context = normalized @ parameters["context.weight"].T + parameters["anchor.weight"][anchor]
     shared = context + nn.silu(context @ parameters["mix.weight"].T + parameters["mix.bias"])
     depth_features = nn.silu(shared @ parameters["depth_down.weight"].T)
     return shared, depth_features
 
 
-def pair_logits(parameters, hidden, anchor):
-    shared, depth_features = pair_features(parameters, hidden, anchor)
+def pair_logits(parameters, hidden, anchor, *, feature_blocks=1):
+    shared, depth_features = pair_features(parameters, hidden, anchor, feature_blocks=feature_blocks)
     adapted = (depth_features * parameters["depth_gate"][0]) @ parameters["depth_up.weight"].T
     queries = nn.silu(shared + parameters["depth"][0] + adapted)
     return queries @ parameters["output.weight"].T + parameters["output.bias"]
@@ -109,6 +114,21 @@ def abstention_loss(logits, maximum_margin):
     top = mx.topk(logits, 2, axis=-1)
     gap = mx.abs(top[:, 0] - top[:, 1])
     return mx.mean(nn.relu(gap - maximum_margin))
+
+
+def add_teacher_taps(config, weights, recording):
+    metadata = json.loads((recording / "metadata.json").read_text())
+    taps = read_tap_layers(metadata)
+    if read_tap_layers(config) or not taps:
+        raise ValueError("tap warm-start requires a final-hidden draft and a tapped recording")
+    old_width = config["hidden_size"]
+    extra = old_width * len(taps)
+    if metadata["version"] != 2 or metadata["hidden_size"] != old_width + extra:
+        raise ValueError("tapped recording must retain the source final feature width")
+    # Keep the original projection on the final block at initialization.
+    context = np.pad(weights["context.weight"], ((0, 0), (extra, 0)))
+    expanded = {**weights, "context.weight": context}
+    return {**config, "tap_layers": taps, "hidden_size": old_width + extra}, expanded
 
 
 def expand_ranker_width(config, weights, width, seed):
@@ -152,6 +172,10 @@ def main():
     parser.add_argument("--rival-weight", type=float, default=0.0)
     parser.add_argument("--rival-margin", type=float, default=1.0)
     parser.add_argument(
+        "--tap-warm-start", action="store_true",
+        help="initialize context columns for the intermediate layers in the teacher recording",
+    )
+    parser.add_argument(
         "--expand-width", type=int,
         help="add trainable channels while preserving the source scorer at initialization",
     )
@@ -174,7 +198,10 @@ def main():
         parser.error("rival margin must be finite and nonnegative")
     if not np.isfinite(args.abstention_weight) or args.abstention_weight < 0:
         parser.error("abstention weight must be finite and nonnegative")
-    config, weights = load_draft(args.checkpoint)
+    config, weights = load_draft(args.checkpoint, allow_taps=True)
+    if args.tap_warm_start:
+        config, weights = add_teacher_taps(config, weights, args.recording)
+    feature_blocks = len(read_tap_layers(config)) + 1
     source_width = config["width"]
     if args.expand_width is not None:
         if args.expand_width <= source_width:
@@ -214,9 +241,12 @@ def main():
     optimizer.init(parameters)
 
     def loss(parameters, original, hidden, anchors, labels, outside_hidden, outside_anchors):
-        logits = pair_logits(parameters, hidden, anchors)
+        logits = pair_logits(parameters, hidden, anchors, feature_blocks=feature_blocks)
+        # Keep the same penalty per context coefficient when adding input columns.
         penalty = sum(
-            mx.mean(mx.square(value - original[name])) for name, value in parameters.items()
+            mx.mean(mx.square(value - original[name]))
+            * (feature_blocks if name == "context.weight" else 1)
+            for name, value in parameters.items()
         )
         objective = nn.losses.cross_entropy(logits, labels, reduction="mean")
         if args.rival_weight > 0:
@@ -226,7 +256,9 @@ def main():
                 logits, labels, args.rival_margin
             )
         if args.abstention_weight:
-            outside_logits = pair_logits(parameters, outside_hidden, outside_anchors)
+            outside_logits = pair_logits(
+                parameters, outside_hidden, outside_anchors, feature_blocks=feature_blocks
+            )
             objective = objective + args.abstention_weight * abstention_loss(
                 outside_logits, proposal_margin / 2
             )
@@ -266,7 +298,7 @@ def main():
         weights[name] = np.ascontiguousarray(np.array(array))
     args.output.mkdir()
     output_config = args.output / "config.json"
-    if args.expand_width is None:
+    if args.expand_width is None and not args.tap_warm_start:
         output_config.write_bytes((args.checkpoint / "config.json").read_bytes())
     else:
         output_config.write_text(json.dumps(config, indent=2) + "\n")
@@ -294,6 +326,8 @@ def main():
         report["ngram_miss_only"] = True
     if args.expand_width is not None:
         report.update(source_width=source_width, width=config["width"])
+    if feature_blocks > 1:
+        report["tap_layers"] = config["tap_layers"]
     (args.output / "training.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({k: v for k, v in report.items() if not k.endswith("_prompts")}))
 

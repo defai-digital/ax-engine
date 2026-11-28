@@ -1,0 +1,439 @@
+{
+  "host": "Apple M2 Ultra 192 GB",
+  "target": "Qwen 3.8 27B AXQ MXFP4 b2c5354f",
+  "probe_sha256": "44110e1bbe313bf4fd6d3cf616795a23d83bf47557229fc7349da0d971e3c23b",
+  "server_sha256": "6391635e47a2a1afac9c5708fcd40add5df60437cd79dd1d9879e930ddbf26a2",
+  "training": {
+    "tap_layers": [
+      55
+    ],
+    "max_teacher_tokens": 32,
+    "prompts": 96,
+    "prompt_file_sha256": "8fa6017c8e88b74e6dcbe1409a94b2be368a511658ad6e84982eeaf6ded304e4",
+    "recording_rows": 3072,
+    "source_checkpoint_sha256": "15fa34fedb543fd298afb859de535867e8a3572a8853e7ff7270b8b27580f48c",
+    "settings": {
+      "learning_rate": 0.0001,
+      "seed": 0,
+      "rival_weight": 1.0,
+      "rival_margin": 1.0
+    },
+    "arms": {
+      "final-80": {
+        "steps": 80,
+        "batch_size": 128,
+        "samples": 2163,
+        "first_batch_loss": 1.0332642793655396,
+        "mean_last_50_loss": 0.2497873142361641,
+        "weights_sha256": "6a40abebf98e86445e08e808dab00c8fbf59b6445e272ebaed4ffd9a790c8017"
+      },
+      "tap-80": {
+        "steps": 80,
+        "batch_size": 128,
+        "samples": 2163,
+        "first_batch_loss": 1.0332642793655396,
+        "mean_last_50_loss": 0.2738017453253269,
+        "weights_sha256": "b63f1929be28e69091837ed4b71294b0a1fa730e9107caff1c964d60fa789ab4"
+      },
+      "final-240": {
+        "steps": 240,
+        "batch_size": 128,
+        "samples": 2163,
+        "first_batch_loss": 1.0332642793655396,
+        "mean_last_50_loss": 0.03181402901187539,
+        "weights_sha256": "436098642466cf635b361980a491c9b7572bab60542a06a058cca3bbeb04a532"
+      },
+      "tap-240": {
+        "steps": 240,
+        "batch_size": 128,
+        "samples": 2163,
+        "first_batch_loss": 1.0332642793655396,
+        "mean_last_50_loss": 0.03418046690057963,
+        "weights_sha256": "03f295987fe8d463916975732971816de24f903263cdc039408076a7d1c189b4"
+      }
+    }
+  },
+  "replay": {
+    "source": {
+      "code_dev": {
+        "hits": 584,
+        "positions": 2040,
+        "ngram_miss_hits": 439,
+        "ngram_miss_positions": 1451,
+        "fixed_margin": {
+          "estimated_tps": 38.667399527703886,
+          "learned": 615,
+          "learned_accepted": 286,
+          "ngram": 352,
+          "ngram_accepted": 197,
+          "direct": 590
+        }
+      },
+      "code_followup": {
+        "hits": 569,
+        "positions": 1530,
+        "ngram_miss_hits": 427,
+        "ngram_miss_positions": 1150,
+        "fixed_margin": {
+          "estimated_tps": 39.321344262478014,
+          "learned": 497,
+          "learned_accepted": 264,
+          "ngram": 218,
+          "ngram_accepted": 120,
+          "direct": 431
+        }
+      },
+      "chat": {
+        "hits": 164,
+        "positions": 762,
+        "ngram_miss_hits": 130,
+        "ngram_miss_positions": 648,
+        "fixed_margin": {
+          "estimated_tps": 34.91476138244657,
+          "learned": 250,
+          "learned_accepted": 81,
+          "direct": 327,
+          "ngram": 68,
+          "ngram_accepted": 36
+        }
+      }
+    },
+    "final-80": {
+      "code_dev": {
+        "hits": 582,
+        "positions": 2040,
+        "ngram_miss_hits": 438,
+        "ngram_miss_positions": 1451,
+        "fixed_margin": {
+          "estimated_tps": 38.47285399397848,
+          "learned": 600,
+          "learned_accepted": 276,
+          "ngram": 351,
+          "ngram_accepted": 196,
+          "direct": 617
+        }
+      },
+      "code_followup": {
+        "hits": 568,
+        "positions": 1530,
+        "ngram_miss_hits": 422,
+        "ngram_miss_positions": 1150,
+        "fixed_margin": {
+          "estimated_tps": 39.33879968071726,
+          "learned": 505,
+          "learned_accepted": 267,
+          "direct": 418,
+          "ngram": 221,
+          "ngram_accepted": 119
+        }
+      },
+      "chat": {
+        "hits": 166,
+        "positions": 762,
+        "ngram_miss_hits": 133,
+        "ngram_miss_positions": 648,
+        "fixed_margin": {
+          "estimated_tps": 35.087249802504466,
+          "learned": 206,
+          "learned_accepted": 78,
+          "direct": 376,
+          "ngram": 66,
+          "ngram_accepted": 36
+        }
+      }
+    },
+    "tap-80": {
+      "code_dev": {
+        "hits": 584,
+        "positions": 2040,
+        "ngram_miss_hits": 437,
+        "ngram_miss_positions": 1451,
+        "fixed_margin": {
+          "estimated_tps": 38.60801649416676,
+          "learned": 599,
+          "learned_accepted": 281,
+          "direct": 612,
+          "ngram": 351,
+          "ngram_accepted": 197
+        }
+      },
+      "code_followup": {
+        "hits": 574,
+        "positions": 1530,
+        "ngram_miss_hits": 429,
+        "ngram_miss_positions": 1150,
+        "fixed_margin": {
+          "estimated_tps": 39.12471755980228,
+          "learned": 527,
+          "learned_accepted": 264,
+          "direct": 400,
+          "ngram": 221,
+          "ngram_accepted": 118
+        }
+      },
+      "chat": {
+        "hits": 157,
+        "positions": 762,
+        "ngram_miss_hits": 127,
+        "ngram_miss_positions": 648,
+        "fixed_margin": {
+          "estimated_tps": 35.398639331150925,
+          "learned": 187,
+          "learned_accepted": 82,
+          "direct": 390,
+          "ngram": 67,
+          "ngram_accepted": 36
+        }
+      }
+    },
+    "final-240": {
+      "code_dev": {
+        "hits": 585,
+        "positions": 2040,
+        "ngram_miss_hits": 436,
+        "ngram_miss_positions": 1451,
+        "fixed_margin": {
+          "estimated_tps": 38.62792932595977,
+          "learned": 652,
+          "learned_accepted": 289,
+          "ngram": 349,
+          "ngram_accepted": 197,
+          "direct": 553
+        }
+      },
+      "code_followup": {
+        "hits": 571,
+        "positions": 1530,
+        "ngram_miss_hits": 424,
+        "ngram_miss_positions": 1150,
+        "fixed_margin": {
+          "estimated_tps": 39.30950828506506,
+          "learned": 528,
+          "learned_accepted": 270,
+          "direct": 395,
+          "ngram": 219,
+          "ngram_accepted": 118
+        }
+      },
+      "chat": {
+        "hits": 163,
+        "positions": 762,
+        "ngram_miss_hits": 132,
+        "ngram_miss_positions": 648,
+        "fixed_margin": {
+          "estimated_tps": 35.12760035182508,
+          "learned": 254,
+          "learned_accepted": 86,
+          "direct": 320,
+          "ngram": 66,
+          "ngram_accepted": 36
+        }
+      }
+    },
+    "tap-240": {
+      "code_dev": {
+        "hits": 576,
+        "positions": 2040,
+        "ngram_miss_hits": 433,
+        "ngram_miss_positions": 1451,
+        "fixed_margin": {
+          "estimated_tps": 38.43255811787183,
+          "learned": 656,
+          "learned_accepted": 281,
+          "direct": 554,
+          "ngram": 352,
+          "ngram_accepted": 197
+        }
+      },
+      "code_followup": {
+        "hits": 575,
+        "positions": 1530,
+        "ngram_miss_hits": 431,
+        "ngram_miss_positions": 1150,
+        "fixed_margin": {
+          "estimated_tps": 39.31520666289291,
+          "learned": 538,
+          "learned_accepted": 272,
+          "direct": 379,
+          "ngram": 223,
+          "ngram_accepted": 118
+        }
+      },
+      "chat": {
+        "hits": 160,
+        "positions": 762,
+        "ngram_miss_hits": 127,
+        "ngram_miss_positions": 648,
+        "fixed_margin": {
+          "estimated_tps": 35.268076988688165,
+          "learned": 232,
+          "learned_accepted": 87,
+          "direct": 340,
+          "ngram": 68,
+          "ngram_accepted": 35
+        }
+      }
+    }
+  },
+  "native_chat": {
+    "tap-80": {
+      "exact": 4,
+      "server_tok_s": 35.50809379504915,
+      "stream_tok_s": 35.50764498369134,
+      "accepted": 110,
+      "prompts": {
+        "chat-shift": {
+          "generation_tokens": 127,
+          "generation_time_us": 3396260,
+          "stream_decode_seconds": 3.3962728749611415,
+          "drafted": 35,
+          "accepted": 21,
+          "first_difference_zero_based": null,
+          "output_tokens_sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c"
+        },
+        "chat-coffee": {
+          "generation_tokens": 127,
+          "generation_time_us": 3730126,
+          "stream_decode_seconds": 3.730232874979265,
+          "drafted": 28,
+          "accepted": 10,
+          "first_difference_zero_based": null,
+          "output_tokens_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f"
+        },
+        "chat-draft": {
+          "generation_tokens": 127,
+          "generation_time_us": 3276724,
+          "stream_decode_seconds": 3.276735249964986,
+          "drafted": 58,
+          "accepted": 31,
+          "first_difference_zero_based": null,
+          "output_tokens_sha256": "0f81c6318cd95c329184b0e07252f459e1317a056e57a359cf49feb6667240de"
+        },
+        "chat-budget": {
+          "generation_tokens": 127,
+          "generation_time_us": 3570568,
+          "stream_decode_seconds": 3.5705930829863064,
+          "drafted": 46,
+          "accepted": 22,
+          "first_difference_zero_based": 82,
+          "output_tokens_sha256": "b261076c1dd855d504f8f9996ec88f3bbfbb8113081101e7ab39dc15e27750e8"
+        },
+        "chat-bus-zh": {
+          "generation_tokens": 127,
+          "generation_time_us": 3730619,
+          "stream_decode_seconds": 3.7306926249875687,
+          "drafted": 41,
+          "accepted": 13,
+          "first_difference_zero_based": null,
+          "output_tokens_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7"
+        },
+        "chat-reading-zh": {
+          "generation_tokens": 127,
+          "generation_time_us": 3755599,
+          "stream_decode_seconds": 3.7556405420182273,
+          "drafted": 52,
+          "accepted": 13,
+          "first_difference_zero_based": 22,
+          "output_tokens_sha256": "5455802c609f003d0deba8575bae99dd03a8c29ea74f64490862d924de4850a5"
+        }
+      }
+    },
+    "final-80": {
+      "exact": 4,
+      "server_tok_s": 35.24351651112497,
+      "stream_tok_s": 35.24309731855473,
+      "accepted": 107,
+      "prompts": {
+        "chat-shift": {
+          "generation_tokens": 127,
+          "generation_time_us": 3501304,
+          "stream_decode_seconds": 3.5013630419853143,
+          "drafted": 38,
+          "accepted": 19,
+          "first_difference_zero_based": null,
+          "output_tokens_sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c"
+        },
+        "chat-coffee": {
+          "generation_tokens": 127,
+          "generation_time_us": 3697975,
+          "stream_decode_seconds": 3.6980007080128416,
+          "drafted": 24,
+          "accepted": 9,
+          "first_difference_zero_based": null,
+          "output_tokens_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f"
+        },
+        "chat-draft": {
+          "generation_tokens": 127,
+          "generation_time_us": 3238998,
+          "stream_decode_seconds": 3.2390372090158053,
+          "drafted": 57,
+          "accepted": 32,
+          "first_difference_zero_based": null,
+          "output_tokens_sha256": "0f81c6318cd95c329184b0e07252f459e1317a056e57a359cf49feb6667240de"
+        },
+        "chat-budget": {
+          "generation_tokens": 127,
+          "generation_time_us": 3570009,
+          "stream_decode_seconds": 3.5700701670139097,
+          "drafted": 51,
+          "accepted": 22,
+          "first_difference_zero_based": 82,
+          "output_tokens_sha256": "b261076c1dd855d504f8f9996ec88f3bbfbb8113081101e7ab39dc15e27750e8"
+        },
+        "chat-bus-zh": {
+          "generation_tokens": 127,
+          "generation_time_us": 3825301,
+          "stream_decode_seconds": 3.825310582993552,
+          "drafted": 54,
+          "accepted": 13,
+          "first_difference_zero_based": null,
+          "output_tokens_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7"
+        },
+        "chat-reading-zh": {
+          "generation_tokens": 127,
+          "generation_time_us": 3787411,
+          "stream_decode_seconds": 3.7874734579818323,
+          "drafted": 50,
+          "accepted": 12,
+          "first_difference_zero_based": 22,
+          "output_tokens_sha256": "5455802c609f003d0deba8575bae99dd03a8c29ea74f64490862d924de4850a5"
+        }
+      }
+    }
+  },
+  "matched_prior_chat": {
+    "direct": {
+      "server_tok_s": 36.02138081676165,
+      "exact": 6
+    },
+    "ax-draft": {
+      "server_tok_s": 35.222916454708994,
+      "exact": 5
+    },
+    "chat-specialist": {
+      "server_tok_s": 35.61365077777503,
+      "exact": 6
+    },
+    "adaptive": {
+      "server_tok_s": 37.0052909795961,
+      "exact": 4
+    }
+  },
+  "tap_80_training_repeat": {
+    "max_abs_weight_difference": 0.000015711411833763123,
+    "code": {
+      "matching_choices_and_gate_decisions": 3570,
+      "positions": 3570
+    },
+    "chat": {
+      "matching_choices_and_gate_decisions": 762,
+      "positions": 762
+    }
+  },
+  "qa": {
+    "claude_opus_5_5_xhigh": "Review completed. Preserved legacy null tap lists.",
+    "antigravity": "Partial review before timeout. Applied equal per-coefficient penalty and float32 scoring.",
+    "grok_build": "HTTP 402. No review returned.",
+    "ax_code_qwen4_max": "HTTP 403. No review returned."
+  }
+}

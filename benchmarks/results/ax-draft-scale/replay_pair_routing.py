@@ -3,6 +3,7 @@
 
 import argparse
 from collections import Counter, defaultdict
+from functools import partial
 import itertools
 import json
 from pathlib import Path
@@ -20,20 +21,45 @@ def read_lines(path):
     return [json.loads(line) for line in path.read_text().splitlines()]
 
 
-def load_draft(checkpoint):
+def read_tap_layers(layout):
+    taps = layout.get("tap_layers")
+    if taps is None:
+        return []
+    if (
+        not isinstance(taps, list)
+        or any(type(layer) is not int or layer < 0 for layer in taps)
+        or taps != sorted(set(taps))
+    ):
+        raise ValueError("AX Draft tap layers must be unique, increasing nonnegative indices")
+    return taps
+
+
+def load_draft(checkpoint, *, allow_taps=False):
     config = json.loads((checkpoint / "config.json").read_text())
-    if config["version"] != 3 or config.get("tap_layers"):
-        raise ValueError("replay expects a final-hidden, v3 depth-adapter checkpoint")
-    return config, load_file(checkpoint / "model.safetensors")
+    taps = read_tap_layers(config)
+    if config["version"] != 3 or (taps and not allow_taps):
+        raise ValueError("expected a v3 depth-adapter checkpoint in a supported feature layout")
+    weights = load_file(checkpoint / "model.safetensors")
+    width = config["hidden_size"]
+    if (
+        width <= 0
+        or width % (len(taps) + 1)
+        or weights["context.weight"].shape != (config["width"], width)
+    ):
+        raise ValueError("invalid AX Draft context projection shape")
+    return config, weights
 
 
-def draft_logits(states, ids, vocabulary, weights):
+def draft_logits(states, ids, vocabulary, weights, *, feature_blocks=1):
     lookup = {token: index for index, token in enumerate(vocabulary)}
     for start in range(0, len(ids), 64):
         end = start + 64
         anchors = [lookup.get(token, len(vocabulary)) for token in ids[start:end]]
-        hidden = np.asarray(states[start:end])
-        hidden = hidden / np.sqrt(np.mean(hidden * hidden, axis=-1, keepdims=True) + 1e-5)
+        hidden = np.asarray(states[start:end], dtype=np.float32)
+        blocks = hidden.reshape(len(hidden), feature_blocks, hidden.shape[-1] // feature_blocks)
+        hidden = (blocks / np.sqrt(np.mean(blocks * blocks, axis=-1, keepdims=True) + 1e-5)).reshape(
+            hidden.shape
+        )
         context = hidden @ weights["context.weight"].T + weights["anchor.weight"][anchors]
         shared = context + silu(context @ weights["mix.weight"].T + weights["mix.bias"])
         depth = silu(shared @ weights["depth_down.weight"].T) * weights["depth_gate"][0]
@@ -41,10 +67,10 @@ def draft_logits(states, ids, vocabulary, weights):
         yield silu(queries) @ weights["output.weight"].T + weights["output.bias"]
 
 
-def draft_scores(states, ids, vocabulary, weights):
+def draft_scores(states, ids, vocabulary, weights, *, feature_blocks=1):
     vocabulary = np.asarray(vocabulary)
     predictions = []
-    for scores in draft_logits(states, ids, vocabulary, weights):
+    for scores in draft_logits(states, ids, vocabulary, weights, feature_blocks=feature_blocks):
         best = np.argmax(scores, axis=-1)
         top = scores[np.arange(len(best)), best].copy()
         scores[np.arange(len(best)), best] = -np.inf
@@ -87,10 +113,17 @@ def ngram_positions(prompt, tokens):
             yield predictions
 
 
-def load(recording, prompt_file, vocabulary, weights, *, scorer=draft_scores):
+def load(recording, prompt_file, vocabulary, weights, *, scorer=draft_scores, tap_layers=()):
     metadata = json.loads((recording / "metadata.json").read_text())
-    if metadata["version"] != 1 or metadata.get("tap_layers"):
-        raise ValueError("replay expects final hidden rows")
+    if (
+        metadata["version"] != (2 if tap_layers else 1)
+        or read_tap_layers(metadata) != list(tap_layers)
+        or metadata["hidden_size"] != weights["context.weight"].shape[-1]
+        or metadata["hidden_size"] % (len(tap_layers) + 1)
+    ):
+        raise ValueError("teacher recording and draft have incompatible feature layouts")
+    if tap_layers:
+        scorer = partial(scorer, feature_blocks=len(tap_layers) + 1)
     records = read_lines(recording / "sequences.jsonl")
     inputs = {row["id"]: row["input_ids"] for row in read_lines(prompt_file)}
     if len(inputs) != len(records) or set(inputs) != {row["id"] for row in records}:
@@ -191,10 +224,11 @@ def main():
     parser.add_argument("chat_recording", type=Path)
     parser.add_argument("chat_prompts", type=Path)
     args = parser.parse_args()
-    config, weights = load_draft(args.checkpoint)
+    config, weights = load_draft(args.checkpoint, allow_taps=True)
     vocabulary = config["vocabulary"]
-    code = load(args.code_recording, args.code_prompts, vocabulary, weights)
-    chat = load(args.chat_recording, args.chat_prompts, vocabulary, weights)
+    tap_layers = read_tap_layers(config)
+    code = load(args.code_recording, args.code_prompts, vocabulary, weights, tap_layers=tap_layers)
+    chat = load(args.chat_recording, args.chat_prompts, vocabulary, weights, tap_layers=tap_layers)
     if len(code) <= 8 or not chat:
         raise ValueError("expected eight development coding requests plus evaluation requests")
     groups = {"code_dev": code[:8], "code_followup": code[8:], "chat": chat}

@@ -120,6 +120,42 @@ two-row probe command. Add `--audit` last to compare its cache with a
 single-row shadow decode. The n-gram table is only enabled when requested
 in the probe.
 
+### Warm-start from a late intermediate layer
+
+On M2 Ultra, add the post-layer state at zero-based layer 55 to the
+existing rival-loss checkpoint. Capture 32 greedy tokens for 24 prompts
+each from the scale code, math and prose groups and another 24 from the
+chat training set. In each ordered group select index `floor(i * N / 24)`
+for `i = 0..23` after excluding evaluation IDs and tokenized inputs.
+The code and chat evaluation recordings match the previous teacher
+continuations on all 20 prompts.
+
+Use `ax_draft_teacher ... --taps 55` for the tapped recordings and
+`combine_recordings.py` to retain their final block for the matched
+controls. Pass `--tap-warm-start` to `finetune_pair_ranker.py` for the
+tapped arm. Train both arms with seed 0, learning rate 0.0001,
+`--rival-weight 1`, and 80 or 240 steps. Both starts had identical
+first-batch loss on the same 2,163 eligible tokens. The tapped arm
+independently normalizes both feature blocks and starts with a zero
+projection for the intermediate block.
+
+At 80 steps the tap gained six first-token hits out of 1,530 scored
+positions on the coding follow-up and lost nine out of 762 in chat,
+relative to the matched final-only arm. Fixed-margin replay estimated
+35.40 tok/s for tapped chat and 35.09 for its matched control. Replay
+uses recorded features and excludes the cost of capturing them online.
+
+| Native route on the six chat prompts | Decode tok/s | Exact vs direct | Accepted drafts |
+| --- | ---: | ---: | ---: |
+| 80 steps, final block | 35.24 | 4/6 | 107 |
+| 80 steps, layer 55 and final block | 35.51 | 4/6 | 110 |
+| Prior chat specialist, same server binary | 35.61 | 6/6 | 116 |
+
+Both new arms first diverged at token indices 82 and 22 on the same two
+requests. The tapped arm fell short of the existing exact chat
+checkpoint in both throughput and parity. The native run covered only
+chat. [Replay and native measurements](late-tap-ranker-runs.json).
+
 ### NVFP4-trained checkpoints on MLX
 
 The B200 fixed-shortlist checkpoints load unchanged in the native MLX
