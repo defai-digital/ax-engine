@@ -498,6 +498,59 @@ DFlash2, corresponding to 14.24 extra decode seconds across
 the prior chat probes lose parity.
 [Same-build native timings and token checks](native-tail-recheck-runs.json).
 
+### Training for pair verification cost
+
+The optional `--routing-cost-weight` objective encourages a correct
+winner above the serving proposal margin and penalizes a wrong winner
+above that margin. The smooth hit term compares the gold score with
+the strongest wrong score. The miss term compares the strongest
+wrong score with the larger of the gold score and the second wrong
+score, so a close pair of wrong candidates has a lower estimated
+proposal cost. The miss-to-hit cost ratio is 0.30, consistent with
+the observed pair and singleton timings. The hardest-rival term
+continues to provide a ranking gradient on very difficult examples.
+
+Start from the original rival checkpoint and replay request-local
+n-grams over 400 training prompts from the code, math and chat
+groups. The matched arms train on 5,784 in-shortlist n-gram misses
+for 600 steps, seed 0 and learning rate 0.0001. The outside-shortlist
+arms have 2,667 additional rows. `--routing-include-outside` applies
+the same miss cost to those rows and weights the two pools by their
+counts. A separate arm combines the new objective with the earlier
+abstention penalty. The fixed-margin and margin-sweep results use
+the same target replay and include outside-shortlist outcomes.
+
+Across the 14 coding prompts, the original ranker sees 2,601
+positions where n-grams provide no candidate. Of those, 707 labels
+are outside the shortlist and another 603 rank below the first
+eight proposals. Only 153 of the 707 positions use an off-list
+token observed in the selected training rows. A static 512-token
+extension by training frequency covers 89 positions. A causal pool
+of the 32 most recent distinct off-list tokens covers 240 positions.
+These coverage counts assume an oracle selects the right token and
+do not measure a trained selector's acceptance or its cost.
+
+The prevalence-weighted cost arm improves fixed-margin code
+replay by 0.06 tok/s on development and 0.05 tok/s on follow-up
+versus the matched control. The abstention-only control is faster
+on development code. The results provide little evidence of a
+coding speed gain from this training change.
+
+| Native chat lane | Decode tok/s | Exact vs direct |
+| --- | ---: | ---: |
+| Matched hard control | 35.69 | 5/6 |
+| Abstention only | 36.42 | 5/6 |
+| Cost with abstention | 36.13 | 4/6 |
+| Cost with abstention and proposal margin 1.25 | 36.28 | 5/6 |
+| Existing specialist | 35.55 | 6/6 |
+
+These six-prompt runs use the same server binary as the native
+tail-recheck comparison with its tail option disabled. The tuned
+margin is selected on these same six replay inputs. The scored
+chat proposals improve under some settings, while the tested cost
+arms do not match the existing specialist's native parity.
+[Training, shortlist coverage and native checks](routing-cost-ranker-runs.json).
+
 ### NVFP4-trained checkpoints on MLX
 
 The B200 fixed-shortlist checkpoints load unchanged in the native MLX

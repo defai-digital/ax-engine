@@ -134,6 +134,25 @@ def abstention_loss(logits, maximum_margin):
     return mx.mean(nn.relu(gap - maximum_margin))
 
 
+def routing_cost_loss(logits, labels, margin, temperature, miss_cost):
+    """Estimate the reject cost minus acceptance savings on shortlisted labels."""
+    gold = mx.take_along_axis(logits, labels[:, None], axis=-1)
+    rivals = mx.where(mx.arange(logits.shape[-1]) == labels[:, None], -mx.inf, logits)
+    top_rivals = mx.topk(rivals, 2, axis=-1)
+    best = mx.max(top_rivals, axis=-1, keepdims=True)
+    second = mx.min(top_rivals, axis=-1, keepdims=True)
+    hit = mx.sigmoid((gold - best - margin) / temperature)
+    miss = mx.sigmoid((best - mx.maximum(gold, second) - margin) / temperature)
+    return mx.mean(miss_cost * miss - hit)
+
+
+def routing_outside_loss(logits, margin, temperature, miss_cost):
+    """Every attempted proposal is wrong when the gold token is off-list."""
+    top = mx.topk(logits, 2, axis=-1)
+    gap = mx.abs(top[:, 0] - top[:, 1])
+    return miss_cost * mx.mean(mx.sigmoid((gap - margin) / temperature))
+
+
 def add_teacher_taps(config, weights, recording):
     metadata = json.loads((recording / "metadata.json").read_text())
     taps = read_tap_layers(metadata)
@@ -195,6 +214,16 @@ def main():
     )
     parser.add_argument("--distillation-temperature", type=float, default=2.0)
     parser.add_argument(
+        "--routing-cost-weight", type=float, default=0.0,
+        help="optimize a smooth approximation of savings at the inference proposal margin",
+    )
+    parser.add_argument("--routing-miss-cost", type=float, default=0.30)
+    parser.add_argument("--routing-temperature", type=float, default=0.5)
+    parser.add_argument(
+        "--routing-include-outside", action="store_true",
+        help="include outside-shortlist rows at their prevalence in the training split",
+    )
+    parser.add_argument(
         "--tap-warm-start", action="store_true",
         help="initialize context columns for the intermediate layers in the teacher recording",
     )
@@ -223,6 +252,14 @@ def main():
         parser.error("distillation weight must be in [0, 1]")
     if not np.isfinite(args.distillation_temperature) or args.distillation_temperature <= 0:
         parser.error("distillation temperature must be positive and finite")
+    if not np.isfinite(args.routing_cost_weight) or args.routing_cost_weight < 0:
+        parser.error("routing cost weight must be finite and nonnegative")
+    if not np.isfinite(args.routing_miss_cost) or args.routing_miss_cost < 0:
+        parser.error("routing miss cost must be finite and nonnegative")
+    if not np.isfinite(args.routing_temperature) or args.routing_temperature <= 0:
+        parser.error("routing temperature must be positive and finite")
+    if args.routing_include_outside and not args.routing_cost_weight:
+        parser.error("--routing-include-outside requires a positive routing cost weight")
     if not np.isfinite(args.abstention_weight) or args.abstention_weight < 0:
         parser.error("abstention weight must be finite and nonnegative")
     config, weights = load_draft(args.checkpoint, allow_taps=True)
@@ -258,15 +295,21 @@ def main():
         scores = shortlist_teacher_scores(args.recording, config["vocabulary"], training[4], labels)
         teacher = mx.softmax(scores / temperature, axis=-1)
         mx.eval(teacher)
-    if args.abstention_weight:
-        proposal_margin = config.get("proposal_margin", 1.0)
-        if not np.isfinite(proposal_margin) or proposal_margin <= 0:
-            parser.error("abstention requires a positive, finite proposal margin")
+    proposal_margin = config.get("proposal_margin", 1.0)
+    if (args.abstention_weight or args.routing_cost_weight) and (
+        not np.isfinite(proposal_margin) or proposal_margin <= 0
+    ):
+        parser.error("routing or abstention loss requires a positive, finite proposal margin")
+    use_outside = bool(args.abstention_weight or args.routing_include_outside)
+    if use_outside:
         outside_hidden, outside_anchors, outside_labels, outside_ids = training_rows(
             args.recording, config, excluded, outside_shortlist=True, ngram_prompts=ngram_prompts
         )
     else:
         outside_ids = []
+    inside_fraction = (
+        labels.size / (labels.size + outside_labels.size) if args.routing_include_outside else 1.0
+    )
     # Depth rows beyond the first and the tree's transition weights retain
     # their prior values. The gradient for unused rows is zero.
     frozen = {"parent.weight", "child"}
@@ -296,13 +339,23 @@ def main():
                 (1.0 - args.distillation_weight) * objective
                 + args.distillation_weight * temperature**2 * soft_loss
             )
-        if args.abstention_weight:
+        if args.routing_cost_weight:
+            objective = objective + args.routing_cost_weight * inside_fraction * routing_cost_loss(
+                logits, labels, proposal_margin, args.routing_temperature, args.routing_miss_cost
+            )
+        if use_outside:
             outside_logits = pair_logits(
                 parameters, outside_hidden, outside_anchors, feature_blocks=feature_blocks
             )
+        if args.abstention_weight:
             objective = objective + args.abstention_weight * abstention_loss(
                 outside_logits, proposal_margin / 2
             )
+        if args.routing_include_outside:
+            outside_cost = routing_outside_loss(
+                outside_logits, proposal_margin, args.routing_temperature, args.routing_miss_cost
+            )
+            objective = objective + args.routing_cost_weight * (1 - inside_fraction) * outside_cost
         return objective + 0.1 * penalty
 
     value_and_grad = mx.value_and_grad(loss)
@@ -322,7 +375,7 @@ def main():
     outside_batch = (hidden[:0], anchors[:0])
     for _ in range(args.steps):
         rows = mx.array(rng.integers(0, labels.size, batch_size, dtype=np.int32))
-        if args.abstention_weight:
+        if use_outside:
             outside_rows = mx.array(
                 outside_rng.integers(0, outside_labels.size, batch_size, dtype=np.int32)
             )
@@ -369,6 +422,15 @@ def main():
             distillation_weight=args.distillation_weight,
             distillation_temperature=temperature,
         )
+    if args.routing_cost_weight:
+        report.update(
+            routing_cost_weight=args.routing_cost_weight,
+            routing_miss_cost=args.routing_miss_cost,
+            routing_temperature=args.routing_temperature,
+            routing_proposal_margin=proposal_margin,
+        )
+    if args.routing_include_outside:
+        report.update(routing_outside_samples=outside_labels.size)
     if ngram_prompts is not None:
         report["ngram_miss_only"] = True
     if args.expand_width is not None:
