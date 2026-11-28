@@ -195,7 +195,7 @@ fn probe(
     limit: usize,
     output: &Path,
     details: ProbeDetails,
-    use_ngram: bool,
+    ngram_confidence: Option<f32>,
 ) -> Result<(), Box<dyn std::error::Error>> {
     let verify_margin = draft.and_then(|(draft, _, _)| draft.verify_margin());
     let selective_mxfp4 = draft.and_then(|(draft, _, _)| draft.selective_mxfp4_profile());
@@ -210,11 +210,11 @@ fn probe(
         try_eval(&[&hidden])?;
         let prefill_time = prefill_start.elapsed();
         let mut tokens = vec![anchor];
-        let mut ngram = use_ngram.then(|| {
+        let mut ngram = ngram_confidence.map(|confidence| {
             let mut table = NgramTable::new();
             table.feed(&prompt.input_ids);
             table.feed(&[anchor]);
-            table
+            (table, confidence)
         });
         let mut verify_fallbacks = 0;
         let mut ngram_rounds = 0;
@@ -240,9 +240,12 @@ fn probe(
             let before_verify = serial.as_ref().map(|_| cache.clone());
             let mut audited_pair = None;
             if let Some((draft, rows, margin)) = draft.filter(|_| remaining > 1) {
-                let ngram_proposal = ngram
-                    .as_ref()
-                    .and_then(|table| table.predict(1).into_iter().next());
+                let ngram_proposal = ngram.as_ref().and_then(|(table, confidence)| {
+                    table
+                        .predict_with_confidence(1, 1, *confidence)
+                        .into_iter()
+                        .next()
+                });
                 let round = if let Some(proposal) = ngram_proposal {
                     let round = draft.verify_proposed_pair(
                         target,
@@ -283,7 +286,7 @@ fn probe(
                     direct_time += start.elapsed();
                 }
             }
-            if let Some(table) = &mut ngram {
+            if let Some((table, _)) = &mut ngram {
                 table.feed(&tokens[start_index..]);
             }
             if let (Some(canonical), Some(before)) = (serial.as_mut(), before_verify) {
@@ -337,9 +340,12 @@ fn probe(
                 row["selective_mxfp4_stock_output"] = serde_json::json!(true);
             }
         }
-        if use_ngram {
+        if let Some(confidence) = ngram_confidence {
             row["ngram_rounds"] = serde_json::json!(ngram_rounds);
             row["ngram_accepted"] = serde_json::json!(ngram_accepts);
+            if confidence > 0.0 {
+                row["ngram_confidence"] = serde_json::json!(confidence);
+            }
         }
         if audit {
             row["first_audit_difference"] = audit_difference.unwrap_or(serde_json::Value::Null);
@@ -399,10 +405,23 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     } else {
         None
     };
-    let use_ngram = args.last().is_some_and(|arg| arg == "--ngram");
-    if use_ngram {
+    let ngram_confidence = if args.last().is_some_and(|arg| arg == "--ngram") {
         args.pop();
-    }
+        Some(0.0)
+    } else if args.len() >= 2 && args[args.len() - 2] == "--ngram-confidence" {
+        let value: f32 = args
+            .pop()
+            .ok_or("missing n-gram confidence")?
+            .to_string_lossy()
+            .parse()?;
+        args.pop();
+        if !(0.0..=1.0).contains(&value) {
+            return Err("--ngram-confidence requires a finite value in [0, 1]".into());
+        }
+        Some(value)
+    } else {
+        None
+    };
     let margin = if args.len() == 8 && args[6] == "--min-margin" {
         let margin: f32 = args
             .pop()
@@ -432,7 +451,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             }
             (model, prompts, output, max_tokens, Mode::Draft(Path::new(draft), rows, margin))
         }
-        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram] [--verify-margin VALUE] [--selective-mxfp4 | --selective-mxfp4-stock-output]] [--profile | --audit]".into()),
+        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram | --ngram-confidence VALUE] [--verify-margin VALUE] [--selective-mxfp4 | --selective-mxfp4-stock-output]] [--profile | --audit]".into()),
     };
     if selective_mxfp4.is_some() && !matches!(&mode, Mode::Draft(_, 2, _)) {
         return Err(
@@ -443,8 +462,8 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     if verify_margin.is_some() && !matches!(&mode, Mode::Draft(_, 2, _)) {
         return Err("--verify-margin requires a two-row draft probe".into());
     }
-    if use_ngram && !matches!(&mode, Mode::Draft(_, 2, _)) {
-        return Err("--ngram requires a two-row draft probe".into());
+    if ngram_confidence.is_some() && !matches!(&mode, Mode::Draft(_, 2, _)) {
+        return Err("--ngram and --ngram-confidence require a two-row draft probe".into());
     }
     if matches!(details, ProbeDetails::Profile) && matches!(&mode, Mode::Capture) {
         return Err("--profile requires a decode probe".into());
@@ -485,7 +504,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     match mode {
         Mode::Capture => {}
         Mode::Direct => {
-            return probe(target, None, &prompts, max_tokens, output, details, false);
+            return probe(target, None, &prompts, max_tokens, output, details, None);
         }
         Mode::Draft(path, rows, margin) => {
             let draft = AxDraft::load(path, &cfg)?;
@@ -505,7 +524,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
                 max_tokens,
                 output,
                 details,
-                use_ngram,
+                ngram_confidence,
             );
         }
     }
