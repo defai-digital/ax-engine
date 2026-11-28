@@ -286,6 +286,37 @@ using either `--invariant-gdn-input-from 48` or
 `--selective-mxfp4-stock-output`.
 [Projection screens and graph checks](invariant-gdn-input-runs.json).
 
+### Two-row fused GDN Metal tiling
+
+The projection screen uses the real 16,480-output fused QKVZ+BA
+weights at layers 0, 48 and 62, with two input seeds in FP16 and
+BF16. It interleaves 25 blocking evaluations of each variant after
+three warmups. All 24 custom variants in each of the 12 configurations
+match singleton output bits. Halving the number of output rows per
+SIMD group from four to two with the same two SIMD groups per
+threadgroup reduces projection latency by 7.2% on average. Stock
+batched MLX remains faster in this screen and produces different
+output bits from the singleton. An independent check also compares
+the fused projection against four separate source projections.
+
+The runtime prototype changes only the 16,480-output projection
+in the experimental invariant GDN lane. With the layer-48 profile
+and the same tapped checkpoint, the six chat requests run at
+35.47, 35.42, 35.60 and 35.48 tok/s in old/new/new/old order.
+The runs reproduce every prior chat token and acceptance count.
+Excluding the first prompt of each launch, the two old runs are both
+35.22 tok/s and the new runs are 35.36 and 35.37 tok/s. The small
+warmed-probe gain leaves the serving gap open. The 14 coding probes
+at 256 tokens reproduce the original profile's outputs and acceptance
+counts, including its one divergence against native direct. The
+runtime returns to the original tile and the benchmark keeps the
+fused projection option.
+
+Reproduce the isolated comparison using
+`probe_invariant_ffn.py "$pack" --projection gdn_fused_input --layer 48 --rows 2 --dtype float16 --seed 129`.
+Repeat with the reported layer, dtype and seed combinations.
+[Projection timings and decode checks](fused-gdn-tiling-runs.json).
+
 ### NVFP4-trained checkpoints on MLX
 
 The B200 fixed-shortlist checkpoints load unchanged in the native MLX

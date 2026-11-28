@@ -14,6 +14,11 @@ parser.add_argument("pack", type=Path)
 parser.add_argument("--seed", type=int, default=81)
 parser.add_argument("--rows", type=int, choices=(2, 3, 4), default=3)
 parser.add_argument("--dtype", choices=("float16", "bfloat16"), default="bfloat16")
+parser.add_argument("--layer", type=int, default=0)
+parser.add_argument(
+    "--projection",
+    choices=("ffn_gate_up", "ffn_down", "gdn_qkvz", "gdn_output", "gdn_fused_input"),
+)
 parser.add_argument(
     "--kernel-source",
     type=Path,
@@ -26,7 +31,7 @@ shards = {}
 
 
 def load(name, part):
-    key = f"language_model.model.layers.0.{name}.{part}"
+    key = f"language_model.model.layers.{args.layer}.{name}.{part}"
     shard = weights[key]
     if shard not in shards:
         shards[shard] = mx.load(str(pack / shard))
@@ -41,6 +46,52 @@ def packed(a, b):
     return tuple(
         mx.concatenate((x, y), axis=0) for x, y in zip(projection(a), projection(b), strict=True)
     )
+
+
+def packed_gdn_input():
+    config = json.loads((pack / "config.json").read_text())["text_config"]
+    key_heads = config["linear_num_key_heads"]
+    key_width = config["linear_key_head_dim"]
+    value_heads = config["linear_num_value_heads"]
+    value_width = config["linear_value_head_dim"]
+    hidden = config["hidden_size"]
+    if key_heads <= 0 or value_heads % key_heads or hidden % 32:
+        raise ValueError("unsupported GDN head or MXFP4 group layout")
+    heads_per_key = value_heads // key_heads
+    values_per_key = heads_per_key * value_width
+    key_total = key_heads * key_width
+    qkv_total = 2 * key_total + value_heads * value_width
+    ba_base = qkv_total + value_heads * value_width
+    rows = []
+    for head in range(key_heads):
+        for base, width in (
+            (0, key_width),
+            (key_total, key_width),
+            (2 * key_total, values_per_key),
+            (qkv_total, values_per_key),
+        ):
+            start = base + head * width
+            rows.extend(range(start, start + width))
+    for head in range(key_heads):
+        for base in (ba_base, ba_base + value_heads):
+            start = base + head * heads_per_key
+            rows.extend(range(start, start + heads_per_key))
+    parts = [projection(f"linear_attn.in_proj_{name}") for name in ("qkv", "z", "b", "a")]
+    expected_rows = (qkv_total, value_heads * value_width, value_heads, value_heads)
+    for (weight, scales), width in zip(parts, expected_rows, strict=True):
+        if (
+            weight.shape != (width, hidden // 8)
+            or scales.shape != (width, hidden // 32)
+            or weight.dtype != mx.uint32
+            or scales.dtype != mx.uint8
+        ):
+            raise ValueError("unexpected GDN projection layout in the pack")
+    order = mx.array(rows, mx.int32)
+    fused = tuple(
+        mx.contiguous(mx.take(mx.concatenate(arrays, axis=0), order, axis=0))
+        for arrays in zip(*parts, strict=True)
+    )
+    return fused, parts, order
 
 
 original = (
@@ -113,6 +164,8 @@ def run(name, x, weight, scales):
             x, weight, scales, transpose=True, group_size=32, bits=4, mode="mxfp4"
         )
     kernel, group, m = kernels[name]
+    if n % (group * m):
+        raise ValueError(f"{name} requires complete output tiles for width {n}")
     return kernel(
         inputs=[x, weight, scales],
         template=[
@@ -134,17 +187,28 @@ def run(name, x, weight, scales):
 
 mx.random.seed(args.seed)
 report = {}
-for name, (weight, scales) in {
-    "ffn_gate_up": packed("mlp.gate_proj", "mlp.up_proj"),
-    "ffn_down": projection("mlp.down_proj"),
-    "gdn_qkvz": packed("linear_attn.in_proj_qkv", "linear_attn.in_proj_z"),
-    "gdn_output": projection("linear_attn.out_proj"),
-}.items():
+projections = {
+    "ffn_gate_up": lambda: packed("mlp.gate_proj", "mlp.up_proj"),
+    "ffn_down": lambda: projection("mlp.down_proj"),
+    "gdn_qkvz": lambda: packed("linear_attn.in_proj_qkv", "linear_attn.in_proj_z"),
+    "gdn_output": lambda: projection("linear_attn.out_proj"),
+}
+for name in (args.projection,) if args.projection else tuple(projections):
+    if name == "gdn_fused_input":
+        (weight, scales), parts, order = packed_gdn_input()
+    else:
+        weight, scales = projections[name]()
     x = mx.random.normal((args.rows, weight.shape[1] * 8)).astype(getattr(mx, args.dtype))
     mx.eval(x, weight, scales)
-    reference = mx.concatenate(
-        [run("stock", x[i : i + 1], weight, scales) for i in range(args.rows)]
-    )
+    reference_rows = []
+    for i in range(args.rows):
+        row = x[i : i + 1]
+        if name == "gdn_fused_input":
+            separate = mx.concatenate([run("stock", row, *part) for part in parts], axis=-1)
+            reference_rows.append(mx.take(separate, order, axis=-1))
+        else:
+            reference_rows.append(run("stock", row, weight, scales))
+    reference = mx.concatenate(reference_rows)
     batched_reference = run("stock", x, weight, scales)
     mx.eval(reference)
     mx.eval(batched_reference)
