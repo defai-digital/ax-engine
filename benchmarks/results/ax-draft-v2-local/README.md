@@ -103,8 +103,14 @@ each pass. The ungated two-row repeat measured 30.33 tok/s and matched
 3/4. A gate threshold that suppressed all draft rounds matched 4/4 at
 32.12 tok/s, which includes scoring and dispatch overhead. The few
 percent spread in these runs is small relative to the sample size.
-Wider validation is required for any speed or parity claim beyond these
-four prompts. [Raw follow-up runs](confidence-gate.json)
+On a separate 12-prompt cohort (four prompts each for code, math and
+prose, 96 output tokens per request), the same gate ran at 32.90 tok/s
+against direct greedy at 33.40 tok/s and matched 10/12 outputs. The gate
+accepted 73 of 220 proposals across the cohort. The larger run does not
+support a speedup or an exact-output serving default.
+[Raw follow-up runs](confidence-gate.json) ·
+[Independent prompts](confidence-gate-fresh-prompts.jsonl) ·
+[Independent results](confidence-gate-fresh.json)
 
 ## Reproduce
 
