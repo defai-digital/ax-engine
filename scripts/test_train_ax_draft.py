@@ -15,6 +15,24 @@ except ModuleNotFoundError as error:
 
 
 class AxDraftTrainingTests(unittest.TestCase):
+    def test_smaller_depth_decay_reduces_the_gradient_on_later_positions(self):
+        torch.manual_seed(17)
+        model = AxDraft(4, 8, 3, 4, 2)
+        hidden = torch.ones(4, 4)
+        anchors = torch.zeros(4, dtype=torch.long)
+        labels = torch.tensor([[1, 2, 3]] * 4)
+        relative_gradients = []
+        for decay in (0.8, 0.35):
+            gradient, = torch.autograd.grad(model.loss(hidden, anchors, labels, depth_decay=decay), model.depth)
+            relative_gradients.append(gradient[-1].norm() / gradient[0].norm())
+            masked = labels.clone()
+            masked[:, -1] = -100
+            masked_gradient, = torch.autograd.grad(
+                model.loss(hidden, anchors, masked, depth_decay=decay), model.depth
+            )
+            torch.testing.assert_close(masked_gradient[-1], torch.zeros_like(masked_gradient[-1]))
+        self.assertLess(relative_gradients[1], relative_gradients[0])
+
     def test_feature_blocks_are_normalized_independently(self):
         model = AxDraft(4, 8, 2, 4, 2, feature_blocks=2)
         features = torch.tensor([[1., -1., 10., -10.]])

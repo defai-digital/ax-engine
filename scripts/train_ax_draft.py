@@ -46,9 +46,9 @@ class AxDraft(nn.Module):
         edges = (parents @ children.transpose(-1, -2)) * self.rank_scale
         return vocabulary[classes], scores, edges
 
-    def loss(self, hidden, anchors, labels, align_candidates=False):
+    def loss(self, hidden, anchors, labels, align_candidates=False, depth_decay=0.8):
         base = self.block(hidden, anchors)
-        weights = 0.8 ** torch.arange(labels.shape[1], device=hidden.device)
+        weights = depth_decay ** torch.arange(labels.shape[1], device=hidden.device)
         parallel = F.cross_entropy(base.transpose(1, 2), labels, reduction="none")
         valid = labels != -100
         edge = (self.parent(labels[:, :-1].clamp_min(0)) @ self.child.T) * self.rank_scale
@@ -212,6 +212,8 @@ def main():
                         help="use only the final target row in a multi-layer recording")
     parser.add_argument("--align-candidates", action="store_true",
                         help="train against the top-eight proposal and low-rank reranking rule")
+    parser.add_argument("--depth-decay", type=float, default=0.8,
+                        help="loss weight multiplier per successive draft position")
     parser.add_argument("--coverage-only", action="store_true",
                         help="write the held-out oracle sweep to OUTPUT as JSON instead of training")
     parser.add_argument("--steps", type=int, default=100)
@@ -223,6 +225,8 @@ def main():
         parser.error("use depth 2–7 and positive width, rank, step and batch counts")
     if args.vocab < 4:
         parser.error("the shortlist must allow at least four tokens")
+    if not 0 < args.depth_decay <= 1:
+        parser.error("--depth-decay must be in (0, 1]")
     if args.output.exists():
         parser.error(f"output already exists: {args.output}")
 
@@ -272,7 +276,7 @@ def main():
     for step in range(args.steps):
         batch = torch.randint(len(labels), (args.batch_size,), device=device)
         loss = draft.loss(hidden[batch], anchors[batch], labels[batch],
-                          args.align_candidates and step >= warmup_steps)
+                          args.align_candidates and step >= warmup_steps, args.depth_decay)
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         nn.utils.clip_grad_norm_(draft.parameters(), 1.0)
@@ -282,7 +286,7 @@ def main():
     final_loss = float(loss.detach())
     if not np.isfinite(final_loss):
         raise RuntimeError("training ended with a non-finite loss")
-    holdout_chain = heldout_chain(draft, evaluation, states, vocabulary, device)
+    holdout_chain = heldout_chain(draft.eval(), evaluation, states, vocabulary, device)
 
     model = {name: value.detach().cpu().contiguous() for name, value in draft.state_dict().items()}
     config = {
@@ -301,6 +305,7 @@ def main():
         "valid_labels": int((labels != -100).sum().item()),
         "align_candidates": args.align_candidates,
         "candidate_alignment_warmup_steps": warmup_steps,
+        "depth_decay": args.depth_decay,
         "holdout_oracle": coverage(evaluation, set(vocabulary), (1, 3, 7)),
         "holdout_chain": holdout_chain,
     }
