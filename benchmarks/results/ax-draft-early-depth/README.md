@@ -36,6 +36,26 @@ The MLX-trained and NVFP4-trained 0.35 checkpoints also matched the
 SGLang CPU selector, respectively 1,162 and 490 proposal token IDs.
 NVFP4 figures above describe offline chain replay on B200 recordings.
 
+## Native MLX decode
+
+The 12-prompt M2 Ultra cohort is the same held-out subset used in
+the preceding multi-layer study. The gate uses the existing 1.0
+margin threshold for both checkpoints. The second pair reverses the
+measurement order.
+
+| Pass | Route | Decode tok/s | Accepted drafts | Exact versus direct |
+| --- | --- | ---: | ---: | ---: |
+| 1 | Direct | 33.29 | 0 | Reference |
+| 1 | 0.80 gated pair | 33.11 | 102 | 12/12 |
+| 1 | 0.35 gated pair | 33.57 | 129 | 12/12 |
+| 1 | 0.35 ungated pair | 31.57 | 173 | 11/12 |
+| 2 | Direct | 33.56 | 0 | Reference |
+| 2 | 0.35 gated pair | 33.42 | 129 | 12/12 |
+
+The new gated checkpoint accepts 26.5% more drafts on this cohort.
+The two paired results are near the direct rate. The ungated route
+still diverges on one prompt. [Raw runs](online.json)
+
 ## Reproduce
 
 ```sh
