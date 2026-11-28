@@ -5,8 +5,8 @@ use std::path::Path;
 use ax_engine_core::runner::RunnerRequestContext;
 use mlx_sys::{MlxArray, try_eval};
 
-use crate::ax_draft::resident::{ResidentDraft, ResidentState};
-use crate::ax_draft::suffix::{MAX_SUFFIX_DEPTH, SuffixHistory, SuffixTable};
+use crate::ax_draft::resident::{MAX_RESIDENT_DEPTH, ResidentDraft, ResidentState};
+use crate::ax_draft::suffix::{SuffixHistory, SuffixTable};
 use crate::ax_draft::{AxDraft, AxDraftMxfp4Projection};
 use crate::generate::chunked_prefill_with_final_hidden;
 use crate::model::ModelConfig;
@@ -63,6 +63,7 @@ pub(super) fn load_ax_draft(
         );
     }
     let policy = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_POLICY");
+    let shortlist = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_SHORTLIST");
     if let Some(path) = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_DIR") {
         if draft.suffix_table.is_some() {
             return Err(MlxRunnerError::UnsupportedFeature(
@@ -81,12 +82,13 @@ pub(super) fn load_ax_draft(
                 config.vocab_size,
                 width,
                 policy.as_deref().map(Path::new),
+                shortlist.as_deref().map(Path::new),
             )
             .map_err(|err| MlxRunnerError::UnsupportedFeature(err.to_string()))?,
         );
-    } else if policy.is_some() {
+    } else if policy.is_some() || shortlist.is_some() {
         return Err(MlxRunnerError::UnsupportedFeature(
-            "AX Draft resident policy requires a resident model".into(),
+            "AX Draft resident policy and shortlist require a resident model".into(),
         ));
     }
     tracing::info!(target: "ax_engine_mlx::runner", pair_tail_recheck,
@@ -224,7 +226,7 @@ impl MlxRunner {
                     [proposal] => {
                         draft.verify_proposed_pair(target, &mut staged, anchor, *proposal, None)
                     }
-                    block => draft.verify_relaxed_suffix(target, &mut staged, anchor, block),
+                    block => draft.verify_relaxed_resident(target, &mut staged, anchor, block),
                 }?;
                 candidate.commit(small_state, round.accepted)?;
                 state.cache = staged;
@@ -260,7 +262,7 @@ impl MlxRunner {
         state.mtp_telemetry.record_step(
             proposed,
             accepted,
-            &[source; MAX_SUFFIX_DEPTH][..proposed],
+            &[source; MAX_RESIDENT_DEPTH][..proposed],
             None,
             accepted,
         );

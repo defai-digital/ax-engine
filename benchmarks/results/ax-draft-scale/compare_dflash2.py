@@ -44,8 +44,11 @@ parser.add_argument(
 )
 parser.add_argument("--ax-draft-suffix-table", type=Path, help="load frozen AX Draft suffix counts")
 parser.add_argument("--ax-draft-resident", type=Path, help="use a resident Qwen draft pack")
-parser.add_argument("--ax-draft-resident-width", type=int, choices=range(1, 5))
+parser.add_argument("--ax-draft-resident-width", type=int, choices=range(1, 9))
 parser.add_argument("--ax-draft-resident-policy", type=Path)
+parser.add_argument(
+    "--ax-draft-resident-shortlist", type=Path, help="token IDs for guesses after the first",
+)
 args = parser.parse_args()
 lane = args.lane
 if args.direct_default_memory_prefix_budget and lane != "direct":
@@ -60,8 +63,14 @@ if args.ax_draft_suffix_table is not None and lane != "ax-draft":
     parser.error("--ax-draft-suffix-table requires the ax-draft lane")
 if args.ax_draft_resident and (lane != "ax-draft" or args.ax_draft_suffix_table):
     parser.error("--ax-draft-resident requires the ax-draft lane without a suffix table")
-if not args.ax_draft_resident and (args.ax_draft_resident_width or args.ax_draft_resident_policy):
-    parser.error("resident width and policy require --ax-draft-resident")
+if not args.ax_draft_resident and (
+    args.ax_draft_resident_width
+    or args.ax_draft_resident_policy
+    or args.ax_draft_resident_shortlist
+):
+    parser.error("resident width, policy and shortlist require --ax-draft-resident")
+if args.ax_draft_resident_policy and (args.ax_draft_resident_width or 3) > 4:
+    parser.error("resident policies support at most four proposals")
 if args.ax_draft_pipeline is not None:
     if lane != "ax-draft":
         parser.error("--ax-draft-pipeline requires the ax-draft lane")
@@ -130,7 +139,11 @@ if lane == "ax-draft":
         if args.ax_draft_resident_width:
             env["AX_DRAFT_EXPERIMENT_RESIDENT_WIDTH"] = str(args.ax_draft_resident_width)
         if args.ax_draft_resident_policy:
-            env["AX_DRAFT_EXPERIMENT_RESIDENT_POLICY"] = str(args.ax_draft_resident_policy.resolve())
+            policy_path = args.ax_draft_resident_policy.resolve()
+            env["AX_DRAFT_EXPERIMENT_RESIDENT_POLICY"] = str(policy_path)
+        if args.ax_draft_resident_shortlist:
+            shortlist_path = args.ax_draft_resident_shortlist.resolve()
+            env["AX_DRAFT_EXPERIMENT_RESIDENT_SHORTLIST"] = str(shortlist_path)
 elif lane == "direct":
     env.update(
         AX_NO_SPEC="1",

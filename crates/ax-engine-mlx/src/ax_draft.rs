@@ -1001,6 +1001,19 @@ impl AxDraft {
         if !(2..=suffix::MAX_SUFFIX_DEPTH).contains(&proposals.len()) {
             return Err("AX Draft received an unsupported suffix width".into());
         }
+        self.verify_relaxed_resident(target, cache, anchor, proposals)
+    }
+
+    pub(crate) fn verify_relaxed_resident(
+        &self,
+        target: (&ModelConfig, &ModelWeights),
+        cache: &mut MlxKVCache,
+        anchor: u32,
+        proposals: &[u32],
+    ) -> Result<AxDraftRound, String> {
+        if !(2..=resident::MAX_RESIDENT_DEPTH).contains(&proposals.len()) {
+            return Err("AX Draft received an unsupported resident width".into());
+        }
         self.verify_causal_block(
             target,
             cache,

@@ -3,13 +3,63 @@
 use super::resident_width::WidthModel;
 use super::*;
 use crate::generate::chunked_prefill;
+use crate::model::forward_ids_with_draft_readout;
 use crate::sampling::{MlxSamplingParams, MlxSamplingRequest, Xorshift64};
+use crate::weights::QuantizedWeight;
 use ax_engine_core::NativeModelArtifacts;
 use std::fs::File;
 use std::io::BufReader;
 
 type Model<'a> = (&'a ModelConfig, &'a ModelWeights);
+pub(crate) const MAX_RESIDENT_DEPTH: usize = 8;
 
+struct DraftReadout {
+    tokens: MlxArray,
+    weight: QuantizedWeight,
+}
+
+impl DraftReadout {
+    fn load(
+        path: &Path,
+        head: &QuantizedWeight,
+        vocab: usize,
+    ) -> Result<Self, Box<dyn std::error::Error>> {
+        let mut tokens: Vec<u32> = serde_json::from_reader(BufReader::new(File::open(path)?))?;
+        if tokens.len() < 2
+            || tokens.iter().any(|&t| t as usize >= vocab)
+            || head.linear_bias.is_some()
+        {
+            return Err("invalid or unsupported resident AX Draft shortlist".into());
+        }
+        tokens.sort_unstable();
+        if tokens.windows(2).any(|pair| pair[0] == pair[1]) {
+            return Err("resident AX Draft shortlist contains duplicate IDs".into());
+        }
+        let tokens = ids(&tokens);
+        let gather = |array: &MlxArray| contiguous(&take(array, &tokens, 0, None), None);
+        let weight = QuantizedWeight {
+            weight: gather(&head.weight),
+            scales: head.scales.as_ref().map(gather),
+            biases: head.biases.as_ref().map(gather),
+            group_size: head.group_size,
+            bits: head.bits,
+            mode: head.mode.clone(),
+            linear_bias: None,
+            decode_weight_t: None,
+            decode_q2_weight: None,
+            decode_q2_scales: None,
+            decode_q2_biases: None,
+            weight_t_view: Default::default(),
+        };
+        let mut ready = vec![&tokens, &weight.weight];
+        ready.extend(weight.scales.as_ref());
+        ready.extend(weight.biases.as_ref());
+        try_eval(&ready)?;
+        Ok(Self { tokens, weight })
+    }
+}
+
+#[cfg(test)]
 pub(super) fn lazy_draft(
     (cfg, weights): Model<'_>,
     cache: &mut MlxKVCache,
@@ -18,6 +68,18 @@ pub(super) fn lazy_draft(
     eos: &[u32],
     policy: Option<(&WidthModel, usize)>,
 ) -> Result<(Vec<u32>, Vec<MlxKVCache>), String> {
+    lazy_draft_with_readout((cfg, weights), cache, input, width, eos, policy, None)
+}
+
+fn lazy_draft_with_readout(
+    (cfg, weights): Model<'_>,
+    cache: &mut MlxKVCache,
+    input: &[u32],
+    width: usize,
+    eos: &[u32],
+    policy: Option<(&WidthModel, usize)>,
+    readout: Option<&DraftReadout>,
+) -> Result<(Vec<u32>, Vec<MlxKVCache>), String> {
     let mut token_ids = ids(input);
     let mut input_len = input.len();
     let mut predictions = Vec::with_capacity(width);
@@ -25,11 +87,21 @@ pub(super) fn lazy_draft(
     let mut selected = width;
     for step in 0..width {
         let offset = cache.seq_len();
-        let (logits, _) = forward_all_positions_with_post_norm_ids(
-            cfg, weights, &token_ids, input_len, cache, offset, true,
+        let tail = readout.filter(|_| step > 0);
+        let (logits, _) = forward_ids_with_draft_readout(
+            cfg,
+            weights,
+            &token_ids,
+            input_len,
+            cache,
+            offset,
+            true,
+            tail.map(|head| &head.weight),
         );
         let winners = argmax(&logits, None);
-        token_ids = if input_len == 1 {
+        token_ids = if let Some(head) = tail {
+            take(&head.tokens, &winners, 0, None)
+        } else if input_len == 1 {
             winners
         } else {
             take(&winners, &ids(&[input_len as u32 - 1]), 0, None)
@@ -109,6 +181,7 @@ pub(crate) struct ResidentDraft {
     weights: ModelWeights,
     width: usize,
     policy: Option<WidthModel>,
+    readout: Option<DraftReadout>,
 }
 
 pub(crate) struct ResidentState {
@@ -129,9 +202,12 @@ impl ResidentDraft {
         target_vocab: usize,
         width: usize,
         policy: Option<&Path>,
+        shortlist: Option<&Path>,
     ) -> Result<Self, Box<dyn std::error::Error>> {
-        if !(1..=suffix::MAX_SUFFIX_DEPTH).contains(&width) {
-            return Err("resident AX Draft width must be between one and four".into());
+        if !(1..=MAX_RESIDENT_DEPTH).contains(&width) || (policy.is_some() && width > 4) {
+            return Err(
+                "resident AX Draft width must be between one and eight (four with a policy)".into(),
+            );
         }
         let artifacts = NativeModelArtifacts::from_dir(small)?;
         let cfg = ModelConfig::from_manifest(artifacts.manifest());
@@ -142,11 +218,15 @@ impl ResidentDraft {
         if !model_takes_tree(&cfg, &weights) {
             return Err("resident AX Draft requires a dense Qwen drafter".into());
         }
+        let readout = shortlist
+            .map(|path| DraftReadout::load(path, &weights.lm_head, cfg.vocab_size))
+            .transpose()?;
         Ok(Self {
             cfg,
             weights,
             width,
             policy: policy.map(WidthModel::load).transpose()?,
+            readout,
         })
     }
 
@@ -192,13 +272,14 @@ impl ResidentDraft {
         input.push(anchor);
         let mut staged = state.cache.clone();
         let width = self.width.min(remaining.saturating_sub(1));
-        let (proposals, snapshots) = lazy_draft(
+        let (proposals, snapshots) = lazy_draft_with_readout(
             (&self.cfg, &self.weights),
             &mut staged,
             &input,
             width,
             eos,
             self.policy.as_ref().map(|p| (p, offset - state.origin)),
+            self.readout.as_ref(),
         )?;
         Ok(ResidentRound {
             proposals,
