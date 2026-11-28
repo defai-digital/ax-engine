@@ -113,11 +113,15 @@ def main():
     parser.add_argument("recording", type=Path)
     parser.add_argument("checkpoints", type=Path, nargs="+")
     parser.add_argument("--measured-cohort", choices=("code", "chat"))
+    parser.add_argument("--costs", type=Path, help="receipt with a named measured cost table")
+    parser.add_argument("--cost-arm", default="baseline")
     args = parser.parse_args()
     timing = None
+    if args.costs and not args.measured_cohort:
+        parser.error("--costs requires --measured-cohort")
     if args.measured_cohort:
-        receipt = Path(__file__).with_name("oracle-verifier-width-runs.json")
-        timing = json.loads(receipt.read_text())["baseline"][args.measured_cohort]
+        receipt = args.costs or Path(__file__).with_name("oracle-verifier-width-runs.json")
+        timing = json.loads(receipt.read_text())[args.cost_arm][args.measured_cohort]
     result = {}
     for checkpoint in args.checkpoints:
         result[checkpoint.name] = summarize(list(predictions(checkpoint, args.recording)), timing)

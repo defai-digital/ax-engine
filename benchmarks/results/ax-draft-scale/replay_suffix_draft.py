@@ -51,14 +51,15 @@ def trial_cost(timing, depth, accepted):
     rows = depth + 1
     if accepted == depth:
         return timing[f"{rows}-known"]["mean_ms"]
+    observed = timing.get(f"{rows}-alter-{accepted}")
+    if observed is not None:
+        return observed["mean_ms"]
     first = timing[f"{rows}-alter-0"]["mean_ms"]
-    if accepted == 0:
-        return first
     last = timing[f"{rows}-alter-{depth - 1}"]["mean_ms"]
     return first + (last - first) * accepted / (depth - 1)
 
 
-def rows_for_replay(fixtures, recording, checkpoint, context_lengths):
+def rows_for_replay(fixtures, recording, checkpoint, context_lengths, depths=(4, 2)):
     prompts = {row["id"]: row["input_ids"] for file in fixtures for row in read_lines(file)}
     teacher = read_lines(recording / "sequences.jsonl")
     for record, (tokens, draft, gap, _) in zip(
@@ -67,7 +68,7 @@ def rows_for_replay(fixtures, recording, checkpoint, context_lengths):
         tokens = tokens.tolist()
         prompt = prompts[record["id"]]
         ngrams = list(ngram_positions(prompt, tokens))
-        suffixes = list(suffix_positions(prompt, tokens, context_lengths, (4, 2)))
+        suffixes = list(suffix_positions(prompt, tokens, context_lengths, depths))
         if len(ngrams) != len(suffixes) or len(suffixes) != len(tokens) - 1:
             raise ValueError(f"misaligned trace for {record['id']}")
         yield record["id"], tokens[1:], draft[:, 0].tolist(), gap.tolist(), ngrams, suffixes
@@ -114,7 +115,7 @@ def run_policy(traces, timing, depth, support, fraction):
     }
 
 
-def oracle_bound(traces, timing, depth, shortlist=None):
+def oracle_bound(traces, timing, depth, shortlist=None, supported=(1, 2, 4)):
     elapsed = outputs = 0
     selected = Counter()
     for _, actual, draft, gap, ngrams, suffixes in traces:
@@ -130,7 +131,7 @@ def oracle_bound(traces, timing, depth, shortlist=None):
             for (width, _), (candidate, _, _) in suffixes[position].items():
                 if width <= depth:
                     actions.update(
-                        candidate[:length] for length in (1, 2, 4) if length <= min(width, usable)
+                        candidate[:length] for length in supported if length <= min(width, usable)
                     )
             matches = {
                 len(action)
@@ -138,7 +139,7 @@ def oracle_bound(traces, timing, depth, shortlist=None):
                 if hit_count(action, actual[position:]) == len(action)
             }
             if shortlist is not None:
-                for width in (1, 2, 4):
+                for width in supported:
                     if width <= min(depth, usable) and all(
                         token in shortlist for token in actual[position : position + width]
                     ):
@@ -165,9 +166,16 @@ def main():
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("code_recording", type=Path)
     parser.add_argument("chat_recording", type=Path)
+    parser.add_argument("--costs", type=Path, help="receipt with a named measured cost table")
+    parser.add_argument("--cost-arm", default="baseline")
     args = parser.parse_args()
     directory = Path(__file__).resolve().parent
-    timing = json.loads((directory / "oracle-verifier-width-runs.json").read_text())["baseline"]
+    costs_file = args.costs or (directory / "oracle-verifier-width-runs.json")
+    timing = json.loads(costs_file.read_text())[args.cost_arm]
+    suffix_depths = (
+        (4, 3, 2) if all("4-known" in timing[cohort] for cohort in ("code", "chat")) else (4, 2)
+    )
+    supported = (1, *sorted(suffix_depths))
     config, _ = load_draft(args.checkpoint)
     shortlist = set(config["vocabulary"])
     code = list(
@@ -179,6 +187,7 @@ def main():
             args.code_recording,
             args.checkpoint,
             (12, 8, 6, 4, 2),
+            suffix_depths,
         )
     )
     chat = list(
@@ -187,12 +196,13 @@ def main():
             args.chat_recording,
             args.checkpoint,
             (12, 8, 6, 4, 2),
+            suffix_depths,
         )
     )
     results = {}
     settings = [(0, 1, 0.0)] + [
         (depth, support, fraction)
-        for depth in (2, 4)
+        for depth in sorted(suffix_depths)
         for support in (1, 2)
         for fraction in (0.0, 0.75, 1.0)
     ]
@@ -207,9 +217,13 @@ def main():
                 f"{depth}:{support}:{fraction}": run_policy(traces, costs, depth, support, fraction)
                 for depth, support, fraction in settings
             },
-            "oracles": {str(depth): oracle_bound(traces, costs, depth) for depth in (0, 2, 4)},
+            "oracles": {
+                str(depth): oracle_bound(traces, costs, depth, supported=supported)
+                for depth in (0, *sorted(suffix_depths))
+            },
             "perfect_shortlist": {
-                str(depth): oracle_bound(traces, costs, depth, shortlist) for depth in (1, 2, 4)
+                str(depth): oracle_bound(traces, costs, depth, shortlist, supported)
+                for depth in supported
             },
         }
     print(json.dumps(results, indent=2))
