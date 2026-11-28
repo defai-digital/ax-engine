@@ -130,6 +130,7 @@ fn probe(
     details: ProbeDetails,
     use_ngram: bool,
 ) -> Result<(), Box<dyn std::error::Error>> {
+    let verify_margin = draft.and_then(|(draft, _, _)| draft.verify_margin());
     let profile = matches!(details, ProbeDetails::Profile);
     let audit = matches!(details, ProbeDetails::Audit);
     let final_only = AxDraftFeatures::default();
@@ -147,6 +148,7 @@ fn probe(
             table.feed(&[anchor]);
             table
         });
+        let mut verify_fallbacks = 0;
         let mut ngram_rounds = 0;
         let mut ngram_accepts = 0;
         let mut rounds = 0;
@@ -190,6 +192,7 @@ fn probe(
                         profile.then_some(&mut timing),
                     )?
                 };
+                verify_fallbacks += usize::from(round.verify_fallback);
                 tokens.extend(round.tokens);
                 hidden = round.next_hidden;
                 accepted += round.accepted;
@@ -238,6 +241,10 @@ fn probe(
         if let Some((_, _, Some(margin))) = draft {
             row["minimum_margin"] = serde_json::json!(margin);
         }
+        if let Some(minimum) = verify_margin {
+            row["verify_margin"] = serde_json::json!(minimum);
+            row["verify_fallbacks"] = serde_json::json!(verify_fallbacks);
+        }
         if use_ngram {
             row["ngram_rounds"] = serde_json::json!(ngram_rounds);
             row["ngram_accepted"] = serde_json::json!(ngram_accepts);
@@ -273,6 +280,20 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     if !matches!(details, ProbeDetails::None) {
         args.pop();
     }
+    let verify_margin = if args.len() >= 2 && args[args.len() - 2] == "--verify-margin" {
+        let value: f32 = args
+            .pop()
+            .ok_or("missing verifier margin")?
+            .to_string_lossy()
+            .parse()?;
+        args.pop();
+        if !value.is_finite() || value < 0.0 {
+            return Err("--verify-margin requires a finite nonnegative value".into());
+        }
+        Some(value)
+    } else {
+        None
+    };
     let use_ngram = args.last().is_some_and(|arg| arg == "--ngram");
     if use_ngram {
         args.pop();
@@ -306,8 +327,11 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             }
             (model, prompts, output, max_tokens, Mode::Draft(Path::new(draft), rows, margin))
         }
-        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram]] [--profile | --audit]".into()),
+        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram] [--verify-margin VALUE]] [--profile | --audit]".into()),
     };
+    if verify_margin.is_some() && !matches!(&mode, Mode::Draft(_, 2, _)) {
+        return Err("--verify-margin requires a two-row draft probe".into());
+    }
     if use_ngram && !matches!(&mode, Mode::Draft(_, 2, _)) {
         return Err("--ngram requires a two-row draft probe".into());
     }
@@ -349,9 +373,15 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let target = (&cfg, &weights);
     match mode {
         Mode::Capture => {}
-        Mode::Direct => return probe(target, None, &prompts, max_tokens, output, details, false),
+        Mode::Direct => {
+            return probe(target, None, &prompts, max_tokens, output, details, false);
+        }
         Mode::Draft(path, rows, margin) => {
             let draft = AxDraft::load(path, &cfg)?;
+            let draft = match verify_margin {
+                Some(minimum) => draft.with_verify_margin(minimum)?,
+                None => draft,
+            };
             return probe(
                 target,
                 Some((&draft, rows, margin)),

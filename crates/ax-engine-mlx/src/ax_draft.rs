@@ -179,6 +179,7 @@ pub struct AxDraft {
     config: Config,
     features: AxDraftFeatures,
     class_ids: HashMap<u32, u32>,
+    verify_margin: Option<f32>,
     vocabulary: MlxArray,
     context: MlxArray,
     anchor: MlxArray,
@@ -191,11 +192,27 @@ pub struct AxDraft {
     child: MlxArray,
 }
 
+fn verifier_top_two(logits: &MlxArray) -> MlxArray {
+    contiguous(
+        &astype(&topk_axis(logits, 2, -1, None), MlxDtype::Float32, None),
+        None,
+    )
+}
+
+fn needs_singleton(scores: &[f32], accepted: usize, minimum: f32) -> bool {
+    // Check the rows that would emit a token, including exact ties at zero.
+    scores.chunks_exact(2).take(accepted + 1).any(|pair| {
+        let margin = (pair[0] - pair[1]).abs();
+        !margin.is_finite() || margin <= minimum
+    })
+}
+
 pub struct AxDraftRound {
     pub tokens: Vec<u32>,
     pub next_hidden: MlxArray,
     pub rows: usize,
     pub accepted: usize,
+    pub verify_fallback: bool,
 }
 
 #[derive(Default)]
@@ -363,6 +380,7 @@ impl AxDraft {
             config,
             features,
             class_ids,
+            verify_margin: None,
         };
         try_eval(&[
             &model.context,
@@ -452,6 +470,55 @@ impl AxDraft {
         )
     }
 
+    /// Re-run a singleton target forward when the pair verifier has a close result.
+    pub fn with_verify_margin(mut self, minimum: f32) -> Result<Self, String> {
+        if !minimum.is_finite() || minimum < 0.0 {
+            return Err("AX Draft verifier margin must be finite and nonnegative".into());
+        }
+        self.verify_margin = Some(minimum);
+        Ok(self)
+    }
+
+    pub fn verify_margin(&self) -> Option<f32> {
+        self.verify_margin
+    }
+
+    fn singleton(
+        &self,
+        (cfg, weights): (&ModelConfig, &ModelWeights),
+        cache: &mut MlxKVCache,
+        anchor: u32,
+        verify_fallback: bool,
+    ) -> Result<AxDraftRound, String> {
+        let _verify = crate::fastpath::scoped_qwen_linear_mtp_target_verify(false);
+        let _qmm = crate::model::shared::verify_qmm::QwenMtpVerifyQmmGuard::arm(false);
+        let offset = cache.seq_len();
+        let mut direct = cache.clone();
+        let (logits, next_hidden) = self.features.capture(|| {
+            Ok(forward_all_positions_with_post_norm_greedy(
+                cfg,
+                weights,
+                &[anchor],
+                &mut direct,
+                offset,
+            ))
+        })?;
+        let predicted = argmax(&logits, None);
+        try_eval(&[&predicted, &next_hidden])?;
+        direct.advance(1);
+        if direct.hard_cap_exhausted() {
+            return Err("AX Draft fallback exceeded the KV capacity".into());
+        }
+        *cache = direct;
+        Ok(AxDraftRound {
+            tokens: vec![predicted.data_u32()[0]],
+            next_hidden,
+            rows: 1 + 2 * usize::from(verify_fallback),
+            accepted: 0,
+            verify_fallback,
+        })
+    }
+
     fn decode_two_rows(
         &self,
         target: (&ModelConfig, &ModelWeights),
@@ -474,37 +541,15 @@ impl AxDraft {
             let values = top.data_f32();
             let margin = (values[0] - values[1]).abs();
             if !margin.is_finite() || margin < minimum {
-                let offset = cache.seq_len();
                 let direct_start = started.map(|_| Instant::now());
-                let mut direct = cache.clone();
-                let (logits, next_hidden) = self.features.capture(|| {
-                    Ok(forward_all_positions_with_post_norm_greedy(
-                        cfg,
-                        weights,
-                        &[anchor],
-                        &mut direct,
-                        offset,
-                    ))
-                })?;
-                let predicted = argmax(&logits, None);
-                try_eval(&[&predicted, &next_hidden])?;
-                direct.advance(1);
-                if direct.hard_cap_exhausted() {
-                    return Err("AX Draft fallback exceeded the KV capacity".into());
-                }
-                *cache = direct;
+                let round = self.singleton(target, cache, anchor, false)?;
                 if let (Some(timing), Some(started), Some(direct_start)) =
                     (timing, started, direct_start)
                 {
                     timing.proposal += direct_start.duration_since(started);
                     timing.direct += direct_start.elapsed();
                 }
-                return Ok(AxDraftRound {
-                    tokens: vec![predicted.data_u32()[0]],
-                    next_hidden,
-                    rows: 1,
-                    accepted: 0,
-                });
+                return Ok(round);
             }
         }
         let token = take(&self.vocabulary, &argmax(&scores, None), 0, None);
@@ -555,8 +600,8 @@ impl AxDraft {
         let offset = cache.seq_len();
         let mut verified = cache.clone();
         verified.begin_linear_prefix_capture(1);
-        let _verify = crate::fastpath::scoped_qwen_linear_mtp_target_verify(true);
-        let _qmm = crate::model::shared::verify_qmm::QwenMtpVerifyQmmGuard::arm(true);
+        let verify_guard = crate::fastpath::scoped_qwen_linear_mtp_target_verify(true);
+        let qmm_guard = crate::model::shared::verify_qmm::QwenMtpVerifyQmmGuard::arm(true);
         let (logits, post_norm) = self.features.capture(|| {
             Ok(forward_all_positions_with_post_norm_ids(
                 cfg,
@@ -573,13 +618,36 @@ impl AxDraft {
             return Err("AX Draft exceeded the KV capacity".into());
         }
         let predicted = argmax(&logits, None);
-        try_eval(&[&predicted, &block])?;
+        let top = self.verify_margin.map(|_| verifier_top_two(&logits));
+        if let Some(top) = &top {
+            try_eval(&[&predicted, &block, top])?;
+        } else {
+            try_eval(&[&predicted, &block])?;
+        }
         let clock = clock.map(|(proposal, verify)| (proposal, verify.elapsed(), Instant::now()));
         let (accepted, tokens) = ax_engine_core::speculation::greedy_verify(
             &block.data_u32()[1..],
             predicted.data_u32(),
         )
         .map_err(|error| error.to_string())?;
+        if let (Some(minimum), Some(top)) = (self.verify_margin, top.as_ref()) {
+            let scores = top.data_f32();
+            if needs_singleton(scores, accepted, minimum) {
+                drop(verified);
+                drop(qmm_guard);
+                drop(verify_guard);
+                let direct_start = timing.as_ref().map(|_| Instant::now());
+                let round = self.singleton(target, cache, anchor, true)?;
+                if let (Some(timing), Some((proposal, verify, _)), Some(direct_start)) =
+                    (timing, clock, direct_start)
+                {
+                    timing.proposal += proposal;
+                    timing.verify += verify;
+                    timing.direct += direct_start.elapsed();
+                }
+                return Ok(round);
+            }
+        }
         if accepted == 0 {
             let restored = verified.restore_linear_prefix_checkpoint()
                 || weights
@@ -617,6 +685,7 @@ impl AxDraft {
             next_hidden,
             rows: 2,
             accepted,
+            verify_fallback: false,
         })
     }
 
@@ -639,6 +708,9 @@ impl AxDraft {
         }
         if minimum_margin.is_some_and(|margin| rows != 2 || margin < 0.0 || !margin.is_finite()) {
             return Err("AX Draft margin requires two rows and a finite nonnegative value".into());
+        }
+        if self.verify_margin.is_some() && rows != 2 {
+            return Err("AX Draft verifier margin requires two rows".into());
         }
         if rows == 2 {
             return self.decode_two_rows(target, cache, hidden, anchor, minimum_margin, timing);
@@ -711,6 +783,40 @@ impl AxDraft {
             next_hidden,
             rows: rows as usize,
             accepted,
+            verify_fallback: false,
         })
+    }
+}
+
+#[cfg(test)]
+mod verify_margin_tests {
+    use super::{MlxArray, needs_singleton, reshape, try_eval, verifier_top_two};
+
+    #[test]
+    fn top_two_is_contiguous_across_f32_rows() -> Result<(), String> {
+        let logits = reshape(
+            &MlxArray::from_f32_slice(&[3.0, 0.0, 1.0, 2.0, 0.25, 0.125, 0.0, -1.0]),
+            &[2, 4],
+            None,
+        );
+        let top = verifier_top_two(&logits);
+        try_eval(&[&top])?;
+        assert!(!needs_singleton(top.data_f32(), 0, 0.125));
+        assert!(needs_singleton(top.data_f32(), 1, 0.125));
+        Ok(())
+    }
+
+    #[test]
+    fn checks_only_rows_that_supply_output_tokens() {
+        let scores = [3.0, 1.0, 0.25, 0.125];
+        assert!(!needs_singleton(&scores, 0, 0.125));
+        assert!(needs_singleton(&scores, 1, 0.125));
+        assert!(!needs_singleton(&scores, 1, 0.0625));
+    }
+
+    #[test]
+    fn rechecks_ties_and_nonfinite_margins() {
+        assert!(needs_singleton(&[1.0, 1.0, 1.0, 0.0], 0, 0.0));
+        assert!(needs_singleton(&[f32::INFINITY, 0.0, 1.0, 0.0], 0, 0.0));
     }
 }
