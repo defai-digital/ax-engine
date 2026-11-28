@@ -1655,5 +1655,643 @@
         }
       }
     }
+  },
+  "native_serving": {
+    "clean_revision": "b45486a81",
+    "server_sha256": "b5e6b57addea2e7362c96c802c19e091cc9623f95828e8586132281f1ed1cfa7",
+    "suites": {
+      "chat": {
+        "direct": {
+          "decode_tok_s": 35.94167373865479,
+          "exact_vs_direct": 6,
+          "same_tokens_as_gpu": 6,
+          "same_mtp_counters_as_gpu": 0,
+          "prompts": {
+            "chat-shift": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": false,
+              "tokens_sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+              "generation_time_us": 3523890,
+              "generation_token_count": 127,
+              "accepted": 0,
+              "drafted": 0
+            },
+            "chat-coffee": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": false,
+              "tokens_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+              "generation_time_us": 3534657,
+              "generation_token_count": 127,
+              "accepted": 0,
+              "drafted": 0
+            },
+            "chat-draft": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": false,
+              "tokens_sha256": "0f81c6318cd95c329184b0e07252f459e1317a056e57a359cf49feb6667240de",
+              "generation_time_us": 3535290,
+              "generation_token_count": 127,
+              "accepted": 0,
+              "drafted": 0
+            },
+            "chat-budget": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": false,
+              "tokens_sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d",
+              "generation_time_us": 3537638,
+              "generation_token_count": 127,
+              "accepted": 0,
+              "drafted": 0
+            },
+            "chat-bus-zh": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": false,
+              "tokens_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+              "generation_time_us": 3535124,
+              "generation_token_count": 127,
+              "accepted": 0,
+              "drafted": 0
+            },
+            "chat-reading-zh": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": false,
+              "tokens_sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c",
+              "generation_time_us": 3534417,
+              "generation_token_count": 127,
+              "accepted": 0,
+              "drafted": 0
+            }
+          }
+        },
+        "gpu": {
+          "decode_tok_s": 35.629796871816055,
+          "exact_vs_direct": 6,
+          "same_tokens_as_gpu": 6,
+          "same_mtp_counters_as_gpu": 6,
+          "prompts": {
+            "chat-shift": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+              "generation_time_us": 3417106,
+              "generation_token_count": 127,
+              "accepted": 21,
+              "drafted": 40
+            },
+            "chat-coffee": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+              "generation_time_us": 3610122,
+              "generation_token_count": 127,
+              "accepted": 12,
+              "drafted": 24
+            },
+            "chat-draft": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "0f81c6318cd95c329184b0e07252f459e1317a056e57a359cf49feb6667240de",
+              "generation_time_us": 3184125,
+              "generation_token_count": 127,
+              "accepted": 33,
+              "drafted": 54
+            },
+            "chat-budget": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d",
+              "generation_time_us": 3557166,
+              "generation_token_count": 127,
+              "accepted": 22,
+              "drafted": 47
+            },
+            "chat-bus-zh": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+              "generation_time_us": 3859954,
+              "generation_token_count": 127,
+              "accepted": 14,
+              "drafted": 67
+            },
+            "chat-reading-zh": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c",
+              "generation_time_us": 3758121,
+              "generation_token_count": 127,
+              "accepted": 14,
+              "drafted": 53
+            }
+          }
+        },
+        "cpu": {
+          "decode_tok_s": 35.81932113925184,
+          "exact_vs_direct": 6,
+          "same_tokens_as_gpu": 6,
+          "same_mtp_counters_as_gpu": 6,
+          "prompts": {
+            "chat-shift": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+              "generation_time_us": 3403848,
+              "generation_token_count": 127,
+              "accepted": 21,
+              "drafted": 40
+            },
+            "chat-coffee": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+              "generation_time_us": 3585443,
+              "generation_token_count": 127,
+              "accepted": 12,
+              "drafted": 24
+            },
+            "chat-draft": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "0f81c6318cd95c329184b0e07252f459e1317a056e57a359cf49feb6667240de",
+              "generation_time_us": 3178791,
+              "generation_token_count": 127,
+              "accepted": 33,
+              "drafted": 54
+            },
+            "chat-budget": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d",
+              "generation_time_us": 3530916,
+              "generation_token_count": 127,
+              "accepted": 22,
+              "drafted": 47
+            },
+            "chat-bus-zh": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+              "generation_time_us": 3841272,
+              "generation_token_count": 127,
+              "accepted": 14,
+              "drafted": 67
+            },
+            "chat-reading-zh": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c",
+              "generation_time_us": 3733165,
+              "generation_token_count": 127,
+              "accepted": 14,
+              "drafted": 53
+            }
+          }
+        },
+        "cpu-repeat": {
+          "decode_tok_s": 35.880569687388416,
+          "exact_vs_direct": 6,
+          "same_tokens_as_gpu": 6,
+          "same_mtp_counters_as_gpu": 6,
+          "prompts": {
+            "chat-shift": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+              "generation_time_us": 3396815,
+              "generation_token_count": 127,
+              "accepted": 21,
+              "drafted": 40
+            },
+            "chat-coffee": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+              "generation_time_us": 3583098,
+              "generation_token_count": 127,
+              "accepted": 12,
+              "drafted": 24
+            },
+            "chat-draft": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "0f81c6318cd95c329184b0e07252f459e1317a056e57a359cf49feb6667240de",
+              "generation_time_us": 3171669,
+              "generation_token_count": 127,
+              "accepted": 33,
+              "drafted": 54
+            },
+            "chat-budget": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d",
+              "generation_time_us": 3521526,
+              "generation_token_count": 127,
+              "accepted": 22,
+              "drafted": 47
+            },
+            "chat-bus-zh": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+              "generation_time_us": 3836266,
+              "generation_token_count": 127,
+              "accepted": 14,
+              "drafted": 67
+            },
+            "chat-reading-zh": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c",
+              "generation_time_us": 3727747,
+              "generation_token_count": 127,
+              "accepted": 14,
+              "drafted": 53
+            }
+          }
+        },
+        "gpu-repeat": {
+          "decode_tok_s": 35.5628402855108,
+          "exact_vs_direct": 6,
+          "same_tokens_as_gpu": 6,
+          "same_mtp_counters_as_gpu": 6,
+          "prompts": {
+            "chat-shift": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+              "generation_time_us": 3418888,
+              "generation_token_count": 127,
+              "accepted": 21,
+              "drafted": 40
+            },
+            "chat-coffee": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+              "generation_time_us": 3614177,
+              "generation_token_count": 127,
+              "accepted": 12,
+              "drafted": 24
+            },
+            "chat-draft": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "0f81c6318cd95c329184b0e07252f459e1317a056e57a359cf49feb6667240de",
+              "generation_time_us": 3194468,
+              "generation_token_count": 127,
+              "accepted": 33,
+              "drafted": 54
+            },
+            "chat-budget": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d",
+              "generation_time_us": 3546492,
+              "generation_token_count": 127,
+              "accepted": 22,
+              "drafted": 47
+            },
+            "chat-bus-zh": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+              "generation_time_us": 3882126,
+              "generation_token_count": 127,
+              "accepted": 14,
+              "drafted": 67
+            },
+            "chat-reading-zh": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c",
+              "generation_time_us": 3770709,
+              "generation_token_count": 127,
+              "accepted": 14,
+              "drafted": 53
+            }
+          }
+        }
+      },
+      "code": {
+        "direct": {
+          "decode_tok_s": 35.88126172868743,
+          "exact_vs_direct": 4,
+          "same_tokens_as_gpu": 4,
+          "same_mtp_counters_as_gpu": 0,
+          "prompts": {
+            "tap-test-code-heap": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": false,
+              "tokens_sha256": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+              "generation_time_us": 7101727,
+              "generation_token_count": 255,
+              "accepted": 0,
+              "drafted": 0
+            },
+            "tap-test-code-uri": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": false,
+              "tokens_sha256": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf",
+              "generation_time_us": 7107423,
+              "generation_token_count": 255,
+              "accepted": 0,
+              "drafted": 0
+            },
+            "tap-test-code-join": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": false,
+              "tokens_sha256": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+              "generation_time_us": 7108126,
+              "generation_token_count": 255,
+              "accepted": 0,
+              "drafted": 0
+            },
+            "tap-test-code-break": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": false,
+              "tokens_sha256": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+              "generation_time_us": 7109818,
+              "generation_token_count": 255,
+              "accepted": 0,
+              "drafted": 0
+            }
+          }
+        },
+        "gpu": {
+          "decode_tok_s": 38.40151365213341,
+          "exact_vs_direct": 4,
+          "same_tokens_as_gpu": 4,
+          "same_mtp_counters_as_gpu": 4,
+          "prompts": {
+            "tap-test-code-heap": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+              "generation_time_us": 6672527,
+              "generation_token_count": 255,
+              "accepted": 63,
+              "drafted": 128
+            },
+            "tap-test-code-uri": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf",
+              "generation_time_us": 6942607,
+              "generation_token_count": 255,
+              "accepted": 48,
+              "drafted": 105
+            },
+            "tap-test-code-join": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+              "generation_time_us": 6120851,
+              "generation_token_count": 255,
+              "accepted": 74,
+              "drafted": 135
+            },
+            "tap-test-code-break": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+              "generation_time_us": 6825468,
+              "generation_token_count": 255,
+              "accepted": 48,
+              "drafted": 102
+            }
+          }
+        },
+        "cpu": {
+          "decode_tok_s": 38.72269765089894,
+          "exact_vs_direct": 4,
+          "same_tokens_as_gpu": 4,
+          "same_mtp_counters_as_gpu": 4,
+          "prompts": {
+            "tap-test-code-heap": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+              "generation_time_us": 6623114,
+              "generation_token_count": 255,
+              "accepted": 63,
+              "drafted": 128
+            },
+            "tap-test-code-uri": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf",
+              "generation_time_us": 6877996,
+              "generation_token_count": 255,
+              "accepted": 48,
+              "drafted": 105
+            },
+            "tap-test-code-join": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+              "generation_time_us": 6084312,
+              "generation_token_count": 255,
+              "accepted": 74,
+              "drafted": 135
+            },
+            "tap-test-code-break": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+              "generation_time_us": 6755718,
+              "generation_token_count": 255,
+              "accepted": 48,
+              "drafted": 102
+            }
+          }
+        },
+        "cpu-repeat": {
+          "decode_tok_s": 38.756821010513434,
+          "exact_vs_direct": 4,
+          "same_tokens_as_gpu": 4,
+          "same_mtp_counters_as_gpu": 4,
+          "prompts": {
+            "tap-test-code-heap": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+              "generation_time_us": 6618904,
+              "generation_token_count": 255,
+              "accepted": 63,
+              "drafted": 128
+            },
+            "tap-test-code-uri": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf",
+              "generation_time_us": 6872907,
+              "generation_token_count": 255,
+              "accepted": 48,
+              "drafted": 105
+            },
+            "tap-test-code-join": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+              "generation_time_us": 6080728,
+              "generation_token_count": 255,
+              "accepted": 74,
+              "drafted": 135
+            },
+            "tap-test-code-break": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+              "generation_time_us": 6745409,
+              "generation_token_count": 255,
+              "accepted": 48,
+              "drafted": 102
+            }
+          }
+        },
+        "gpu-repeat": {
+          "decode_tok_s": 38.43135564572439,
+          "exact_vs_direct": 4,
+          "same_tokens_as_gpu": 4,
+          "same_mtp_counters_as_gpu": 4,
+          "prompts": {
+            "tap-test-code-heap": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+              "generation_time_us": 6665135,
+              "generation_token_count": 255,
+              "accepted": 63,
+              "drafted": 128
+            },
+            "tap-test-code-uri": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf",
+              "generation_time_us": 6929020,
+              "generation_token_count": 255,
+              "accepted": 48,
+              "drafted": 105
+            },
+            "tap-test-code-join": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+              "generation_time_us": 6126041,
+              "generation_token_count": 255,
+              "accepted": 74,
+              "drafted": 135
+            },
+            "tap-test-code-break": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": true,
+              "tokens_sha256": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+              "generation_time_us": 6820632,
+              "generation_token_count": 255,
+              "accepted": 48,
+              "drafted": 102
+            }
+          }
+        },
+        "dflash2": {
+          "decode_tok_s": 44.72994231547704,
+          "exact_vs_direct": 4,
+          "same_tokens_as_gpu": 4,
+          "same_mtp_counters_as_gpu": 0,
+          "prompts": {
+            "tap-test-code-heap": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": false,
+              "tokens_sha256": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+              "generation_time_us": 5584035,
+              "generation_token_count": 255,
+              "accepted": 170,
+              "drafted": 269
+            },
+            "tap-test-code-uri": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": false,
+              "tokens_sha256": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf",
+              "generation_time_us": 7006600,
+              "generation_token_count": 255,
+              "accepted": 146,
+              "drafted": 327
+            },
+            "tap-test-code-join": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": false,
+              "tokens_sha256": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+              "generation_time_us": 4582001,
+              "generation_token_count": 255,
+              "accepted": 192,
+              "drafted": 247
+            },
+            "tap-test-code-break": {
+              "first_difference_vs_direct_one_based": null,
+              "same_tokens_as_gpu": true,
+              "same_mtp_counters_as_gpu": false,
+              "tokens_sha256": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+              "generation_time_us": 5630881,
+              "generation_token_count": 255,
+              "accepted": 174,
+              "drafted": 267
+            }
+          }
+        }
+      }
+    }
   }
 }

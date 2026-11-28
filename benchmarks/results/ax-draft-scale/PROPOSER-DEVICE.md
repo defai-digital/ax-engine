@@ -88,6 +88,27 @@ arbitrary checkpoints or inputs. Claude Code Opus 5.5, Antigravity, and
 AX Code Qwen 4 Max reviewed the numeric route and comparison scope.
 Grok Build returned HTTP 402.
 
+## Native serving confirmation
+
+A clean server build at `b45486a81` repeated four code and six original
+chat requests, with fresh zero-prefix-budget direct greedy streams.
+Each speculative arm uses a fresh process and an untimed warmup.
+The code screen uses the rival-only checkpoint and chat uses the
+specialist checkpoint. The DFlash2 code lane uses the same server
+binary, target and prompts in a separate launch after the repeats.
+
+| Cohort | Direct | Metal | CPU | CPU repeat | Metal repeat | DFlash2 | AX Draft exact | DFlash2 exact |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Code | 35.88 | 38.40 | 38.72 | 38.76 | 38.43 | 44.73 | 4/4 | 4/4 |
+| Chat | 35.94 | 35.63 | 35.82 | 35.88 | 35.56 | — | 6/6 | — |
+
+Rates are SDK decode tokens per second. Both CPU repeats match the
+fresh direct streams and all Metal speculation counters on these ten
+requests. The CPU lane is faster than either Metal AX Draft launch,
+while the best CPU chat run remains just below direct decode. DFlash2
+is 5.97 tok/s faster than the best CPU code run on the
+same four prompts.
+
 ## Reproduce
 
 Isolated scoring:
