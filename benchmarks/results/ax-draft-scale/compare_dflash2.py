@@ -21,6 +21,7 @@ parser.add_argument("--output-dir", type=Path, required=True)
 parser.add_argument("--only", nargs="+", metavar="PROMPT_ID")
 parser.add_argument("--prompts", type=Path, help="alternate JSONL with id and input_ids")
 parser.add_argument("--output-tokens", type=int, help="output budget for the alternate suite")
+parser.add_argument("--respect-eos", action="store_true", help="end a request at a target EOS")
 parser.add_argument(
     "--direct-default-memory-prefix-budget", action="store_true",
     help="use the runner's default memory prefix-cache budget for a direct-reference control",
@@ -145,7 +146,7 @@ def run(prompt, budget):
         "model": "qwen3.8-27b:axq",
         "input_tokens": prompt["input_ids"],
         "max_output_tokens": budget,
-        "sampling": {"temperature": 0, "ignore_eos": True},
+        "sampling": {"temperature": 0, "ignore_eos": not args.respect_eos},
     }).encode()
     req = urllib.request.Request(
         url + "/v1/generate/stream", data=body, headers={"Content-Type": "application/json"}
@@ -177,14 +178,16 @@ def run(prompt, budget):
         raise RuntimeError(err.read().decode()) from err
     if result is None or result["prompt_tokens"] != prompt["input_ids"]:
         raise RuntimeError(f"missing or different prompt tokens for {prompt['id']}")
-    if (
-        result["output_tokens"] != seen
-        or len(seen) != budget
-        or result["finish_reason"] != "max_output_tokens"
-    ):
+    if result["finish_reason"] == "max_output_tokens":
+        expected_length = len(seen) == budget
+    else:
+        expected_length = (
+            args.respect_eos and result["finish_reason"] == "stop" and 2 <= len(seen) <= budget
+        )
+    if result["output_tokens"] != seen or not expected_length:
         raise RuntimeError(f"unexpected output for {prompt['id']}: {len(seen)} tokens")
     performance = result["performance"]
-    if first is None or first >= last or performance["generation_token_count"] != budget - 1:
+    if first is None or first >= last or performance["generation_token_count"] != len(seen) - 1:
         raise RuntimeError(f"incomplete decode timing for {prompt['id']}")
     if bool(performance["mtp"]["active"]) != (lane != "direct"):
         raise RuntimeError(f"unexpected speculation route for {prompt['id']}")
