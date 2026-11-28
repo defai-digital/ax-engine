@@ -18,8 +18,9 @@ from torch.nn import functional as F
 class AxDraft(nn.Module):
     """Parallel future queries with a low-rank, parent-dependent token score."""
 
-    def __init__(self, hidden, width, depth, vocab, rank):
+    def __init__(self, hidden, width, depth, vocab, rank, feature_blocks=1):
         super().__init__()
+        self.feature_blocks = feature_blocks
         self.context = nn.Linear(hidden, width, bias=False)
         self.anchor = nn.Embedding(vocab + 1, width, padding_idx=vocab)
         self.mix = nn.Linear(width, width)
@@ -31,7 +32,8 @@ class AxDraft(nn.Module):
         self.rank_scale = rank**-0.5
 
     def block(self, hidden, anchors):
-        hidden = F.rms_norm(hidden, (hidden.shape[-1],), eps=1e-5)
+        feature_rows = hidden.unflatten(-1, (self.feature_blocks, hidden.shape[-1] // self.feature_blocks))
+        hidden = F.rms_norm(feature_rows, (feature_rows.shape[-1],), eps=1e-5).flatten(1)
         shared = self.context(hidden) + self.anchor(anchors)
         shared = shared + F.silu(self.mix(shared))
         return self.output(F.silu(shared[:, None, :] + self.depth))
@@ -89,8 +91,13 @@ def greedy_candidates(scores, candidates, parent, child, rank_scale):
 
 def read_recording(root):
     meta = json.loads((root / "metadata.json").read_text())
-    if meta["version"] != 1:
+    taps = meta.get("tap_layers", [])
+    if (meta["version"], bool(taps)) not in {(1, False), (2, True)}:
         raise ValueError("unsupported teacher recording format")
+    if (not isinstance(taps, list) or any(type(tap) is not int or tap < 0 for tap in taps)
+            or taps != sorted(set(taps))
+            or meta["hidden_size"] <= 0 or meta["hidden_size"] % (len(taps) + 1)):
+        raise ValueError("invalid teacher feature layout")
     records = [json.loads(line) for line in (root / "sequences.jsonl").read_text().splitlines()]
     identifiers = [row["id"] for row in records]
     if len(set(identifiers)) != len(identifiers):
@@ -201,6 +208,8 @@ def main():
     parser.add_argument("--depth", type=int, default=4)
     parser.add_argument("--rank", type=int, default=16)
     parser.add_argument("--vocab", type=int, default=4096)
+    parser.add_argument("--final-only", action="store_true",
+                        help="use only the final target row in a multi-layer recording")
     parser.add_argument("--align-candidates", action="store_true",
                         help="train against the top-eight proposal and low-rank reranking rule")
     parser.add_argument("--coverage-only", action="store_true",
@@ -218,6 +227,10 @@ def main():
         parser.error(f"output already exists: {args.output}")
 
     meta, records, states = read_recording(args.recording)
+    taps = meta.get("tap_layers", [])
+    if args.final_only and taps:
+        states = states[:, -(states.shape[1] // (len(taps) + 1)):]
+        taps = []
     holdout = set(args.holdout)
     if not holdout < {row["id"] for row in records}:
         parser.error("holdout IDs must exist and leave at least one training prompt")
@@ -249,7 +262,8 @@ def main():
     hidden, anchors, labels = (
         torch.as_tensor(value, device=device) for value in (hidden, anchors, labels)
     )
-    draft = AxDraft(meta["hidden_size"], args.width, args.depth, len(vocabulary), args.rank)
+    draft = AxDraft(states.shape[1], args.width, args.depth, len(vocabulary), args.rank,
+                    feature_blocks=len(taps) + 1)
     draft.to(device)
     optimizer = torch.optim.AdamW(draft.parameters(), lr=1e-3)
     first_loss = None
@@ -272,9 +286,11 @@ def main():
     model = {name: value.detach().cpu().contiguous() for name, value in draft.state_dict().items()}
     config = {
         "model_type": "ax_draft", "architectures": ["AxDraftBlockModel"],
-        "version": 1, "hidden_size": meta["hidden_size"], "target_vocab_size": meta["vocab_size"],
+        "version": 2 if taps else 1, "hidden_size": states.shape[1], "target_vocab_size": meta["vocab_size"],
         "width": args.width, "depth": args.depth, "rank": args.rank, "vocabulary": vocabulary,
     }
+    if taps:
+        config["tap_layers"] = taps
     summary = {
         "seed": args.seed, "device": str(device), "steps": args.steps, "examples": len(labels),
         "train_prompts": [row["id"] for row in train], "holdout_prompts": sorted(holdout),

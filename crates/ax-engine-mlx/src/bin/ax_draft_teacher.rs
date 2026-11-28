@@ -8,14 +8,14 @@ use std::time::{Duration, Instant};
 
 use ax_engine_core::NativeModelArtifacts;
 use ax_engine_mlx::{
-    ax_draft::{AxDraft, AxDraftTiming, audit_cache_delta},
+    ax_draft::{AxDraft, AxDraftFeatures, AxDraftTiming, audit_cache_delta},
     generate::{DEFAULT_PREFILL_CHUNK, chunked_prefill_with_final_hidden},
     kv_cache::MlxKVCache,
     model::{ModelConfig, forward_all_positions_with_post_norm_greedy},
     sampling::{MlxSamplingParams, MlxSamplingRequest, Xorshift64},
     weights::{ModelWeights, load_weights},
 };
-use mlx_sys::{MlxArray, MlxDtype, argmax, astype, slice, topk_axis, try_eval};
+use mlx_sys::{MlxArray, MlxDtype, argmax, astype, topk_axis, try_eval};
 use serde::Deserialize;
 
 #[derive(Deserialize)]
@@ -37,28 +37,26 @@ enum ProbeDetails {
     Audit,
 }
 
-fn prefill(target: (&ModelConfig, &ModelWeights), prompt: &[u32]) -> (MlxKVCache, u32, MlxArray) {
+fn prefill(
+    target: (&ModelConfig, &ModelWeights),
+    prompt: &[u32],
+    features: &AxDraftFeatures,
+) -> Result<(MlxKVCache, u32, MlxArray), String> {
     let (cfg, weights) = target;
     let mut cache = MlxKVCache::new(cfg.layer_count);
     let mut rng = Xorshift64::new(0);
-    let (anchor, hidden) = chunked_prefill_with_final_hidden(
-        cfg,
-        weights,
-        prompt,
-        &mut cache,
-        DEFAULT_PREFILL_CHUNK,
-        MlxSamplingRequest::new(MlxSamplingParams::greedy(), prompt),
-        &mut rng,
-    );
-    let last = hidden.shape()[1] - 1;
-    let hidden = slice(
-        &hidden,
-        &[0, last, 0],
-        &[1, last + 1, cfg.hidden_size as i32],
-        &[1, 1, 1],
-        None,
-    );
-    (cache, anchor, hidden)
+    let (anchor, hidden) = features.capture_last(prompt.len(), || {
+        Ok(chunked_prefill_with_final_hidden(
+            cfg,
+            weights,
+            prompt,
+            &mut cache,
+            DEFAULT_PREFILL_CHUNK,
+            MlxSamplingRequest::new(MlxSamplingParams::greedy(), prompt),
+            &mut rng,
+        ))
+    })?;
+    Ok((cache, anchor, hidden))
 }
 
 fn greedy_step(
@@ -132,10 +130,12 @@ fn probe(
 ) -> Result<(), Box<dyn std::error::Error>> {
     let profile = matches!(details, ProbeDetails::Profile);
     let audit = matches!(details, ProbeDetails::Audit);
+    let final_only = AxDraftFeatures::default();
+    let features = draft.map_or(&final_only, |(draft, _, _)| draft.features());
     let mut report = BufWriter::new(File::create_new(output)?);
     for prompt in prompts {
         let prefill_start = Instant::now();
-        let (mut cache, anchor, mut hidden) = prefill(target, &prompt.input_ids);
+        let (mut cache, anchor, mut hidden) = prefill(target, &prompt.input_ids, features)?;
         try_eval(&[&hidden])?;
         let prefill_time = prefill_start.elapsed();
         let mut tokens = vec![anchor];
@@ -221,6 +221,17 @@ fn probe(
 
 fn run() -> Result<(), Box<dyn std::error::Error>> {
     let mut args: Vec<_> = std::env::args_os().skip(1).collect();
+    let tap_layers = if args.len() == 6 && args[4] == "--taps" {
+        let layers = args[5]
+            .to_string_lossy()
+            .split(',')
+            .map(str::parse)
+            .collect::<Result<Vec<usize>, _>>()?;
+        args.truncate(4);
+        layers
+    } else {
+        Vec::new()
+    };
     let details = match args.last().and_then(|arg| arg.to_str()) {
         Some("--profile") => ProbeDetails::Profile,
         Some("--audit") => ProbeDetails::Audit,
@@ -258,7 +269,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             }
             (model, prompts, output, max_tokens, Mode::Draft(Path::new(draft), rows, margin))
         }
-        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE]] [--profile | --audit]".into()),
+        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE]] [--profile | --audit]".into()),
     };
     if matches!(details, ProbeDetails::Profile) && matches!(&mode, Mode::Capture) {
         return Err("--profile requires a decode probe".into());
@@ -279,6 +290,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let model = Path::new(model);
     let artifacts = NativeModelArtifacts::from_dir(model)?;
     let cfg = ModelConfig::from_manifest(artifacts.manifest());
+    let features = AxDraftFeatures::new(tap_layers, &cfg)?;
     if prompts.is_empty()
         || prompts.iter().any(|prompt| {
             prompt.input_ids.is_empty()
@@ -314,14 +326,15 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let mut states = BufWriter::new(File::create(output.join("states.f32"))?);
     let mut sequences = BufWriter::new(File::create(output.join("sequences.jsonl"))?);
     let mut row = 0usize;
+    let feature_size = cfg.hidden_size * (features.layers().len() + 1);
     for prompt in prompts {
-        let (mut cache, mut anchor, mut hidden) = prefill(target, &prompt.input_ids);
+        let (mut cache, mut anchor, mut hidden) = prefill(target, &prompt.input_ids, &features)?;
         let mut tokens = Vec::with_capacity(max_tokens);
         for index in 0..max_tokens {
             let state = astype(&hidden, MlxDtype::Float32, None);
             try_eval(&[&state])?;
             let values = state.data_f32();
-            if values.len() != cfg.hidden_size || values.iter().any(|value| !value.is_finite()) {
+            if values.len() != feature_size || values.iter().any(|value| !value.is_finite()) {
                 return Err(format!("invalid hidden row for {} at {index}", prompt.id).into());
             }
             for value in values {
@@ -330,13 +343,15 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             tokens.push(anchor);
             if index + 1 < max_tokens {
                 let offset = cache.seq_len();
-                let (logits, next_hidden) = forward_all_positions_with_post_norm_greedy(
-                    &cfg,
-                    &weights,
-                    &[anchor],
-                    &mut cache,
-                    offset,
-                );
+                let (logits, next_hidden) = features.capture(|| {
+                    Ok(forward_all_positions_with_post_norm_greedy(
+                        &cfg,
+                        &weights,
+                        &[anchor],
+                        &mut cache,
+                        offset,
+                    ))
+                })?;
                 cache.advance(1);
                 let predicted = argmax(&logits, None);
                 try_eval(&[&predicted, &next_hidden])?;
@@ -357,7 +372,8 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     fs::write(
         output.join("metadata.json"),
         serde_json::to_vec(&serde_json::json!({
-            "version": 1, "hidden_size": cfg.hidden_size, "rows": row,
+            "version": if features.layers().is_empty() { 1 } else { 2 },
+            "hidden_size": feature_size, "rows": row, "tap_layers": features.layers(),
             "vocab_size": cfg.vocab_size,
         }))?,
     )?;

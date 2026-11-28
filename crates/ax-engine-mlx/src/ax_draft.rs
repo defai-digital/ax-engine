@@ -15,6 +15,7 @@ use serde::{Deserialize, Serialize};
 use crate::dflash2_tree::{TreeLayout, accepted_path, build_tree_layout};
 use crate::kv_cache::MlxKVCache;
 use crate::model::draft_tree::{commit_tree_path, forward_tree_verify, model_takes_tree};
+use crate::model::layer_capture;
 use crate::model::{
     ModelConfig, forward_all_positions_with_post_norm_greedy,
     forward_all_positions_with_post_norm_ids, replay_linear_attention_mtp_prefix,
@@ -32,10 +33,151 @@ struct Config {
     depth: i32,
     rank: i32,
     vocabulary: Vec<u32>,
+    #[serde(default)]
+    tap_layers: Vec<usize>,
+}
+
+/// Intermediate post-layer rows followed by the final post-norm row.
+#[derive(Clone, Default)]
+pub struct AxDraftFeatures(Vec<usize>);
+
+impl AxDraftFeatures {
+    pub fn new(layers: Vec<usize>, target: &ModelConfig) -> Result<Self, String> {
+        if layers.windows(2).any(|pair| pair[0] >= pair[1])
+            || layers.iter().any(|&layer| layer >= target.layer_count)
+        {
+            return Err("AX Draft taps must be unique, increasing target layer indices".into());
+        }
+        Ok(Self(layers))
+    }
+
+    pub fn layers(&self) -> &[usize] {
+        &self.0
+    }
+
+    pub fn capture<T>(
+        &self,
+        forward: impl FnOnce() -> Result<(T, MlxArray), String>,
+    ) -> Result<(T, MlxArray), String> {
+        if self.0.is_empty() {
+            return forward();
+        }
+        let _guard = layer_capture::capture_layers(&self.0);
+        let (value, final_hidden) = forward()?;
+        let features = layer_capture::take().ok_or("AX Draft target omitted a required tap")?;
+        Ok((value, self.pack(features, final_hidden)?))
+    }
+
+    pub fn capture_last<T>(
+        &self,
+        expected_rows: usize,
+        forward: impl FnOnce() -> Result<(T, MlxArray), String>,
+    ) -> Result<(T, MlxArray), String> {
+        let last = |array: &MlxArray| {
+            let shape = array.shape();
+            slice(array, &[0, shape[1] - 1, 0], &shape, &[1, 1, 1], None)
+        };
+        if self.0.is_empty() {
+            let (value, hidden) = forward()?;
+            return Ok((value, last(&hidden)));
+        }
+        // Count every layer's rows to reject stale taps from earlier chunks.
+        let _guard = layer_capture::capture_layers_accumulating(&self.0, 1);
+        let (value, final_hidden) = forward()?;
+        let (features, rows) =
+            layer_capture::take_accumulated().ok_or("AX Draft target omitted prefill tap rows")?;
+        if usize::try_from(rows).ok() != Some(expected_rows) {
+            return Err("AX Draft tap rows do not cover the complete prefill".into());
+        }
+        Ok((value, self.pack(features, last(&final_hidden))?))
+    }
+
+    fn pack(
+        &self,
+        mut features: Vec<MlxArray>,
+        final_hidden: MlxArray,
+    ) -> Result<MlxArray, String> {
+        if features.len() != self.0.len()
+            || features
+                .iter()
+                .any(|feature| feature.shape() != final_hidden.shape())
+        {
+            return Err("AX Draft tap and final hidden rows have different dimensions".into());
+        }
+        features.push(final_hidden);
+        let arrays: Vec<_> = features.iter().collect();
+        Ok(concatenate(&arrays, 2, None))
+    }
+}
+
+#[cfg(test)]
+mod feature_tests {
+    use super::*;
+
+    fn rows(values: &[f32]) -> MlxArray {
+        MlxArray::from_raw_data(
+            values.as_ptr().cast(),
+            std::mem::size_of_val(values),
+            &[1, values.len() as i32, 1],
+            MlxDtype::Float32,
+        )
+    }
+
+    #[test]
+    fn last_prefill_row_keeps_tap_order_across_chunks() -> Result<(), String> {
+        let features = AxDraftFeatures(vec![2, 5]);
+        let (_, hidden) = features.capture_last(3, || {
+            layer_capture::observe(2, &rows(&[1., 2.]));
+            layer_capture::observe(5, &rows(&[3., 4.]));
+            layer_capture::observe(2, &rows(&[5.]));
+            layer_capture::observe(5, &rows(&[6.]));
+            Ok(((), rows(&[7., 8., 9.])))
+        })?;
+        try_eval(&[&hidden])?;
+        assert_eq!(hidden.shape(), vec![1, 1, 3]);
+        assert_eq!(hidden.data_f32(), &[5., 6., 9.]);
+        Ok(())
+    }
+
+    #[test]
+    fn missing_tap_does_not_fall_back_to_unrelated_features() {
+        let features = AxDraftFeatures(vec![2, 5]);
+        let result = features.capture(|| {
+            layer_capture::observe(2, &rows(&[1.]));
+            Ok(((), rows(&[2.])))
+        });
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn verify_rows_keep_their_features_on_the_same_paths() -> Result<(), String> {
+        let features = AxDraftFeatures(vec![2, 5]);
+        let (_, hidden) = features.capture(|| {
+            layer_capture::observe(2, &rows(&[1., 2.]));
+            layer_capture::observe(5, &rows(&[3., 4.]));
+            Ok(((), rows(&[5., 6.])))
+        })?;
+        let accepted = take(&hidden, &ids(&[1]), 1, None);
+        try_eval(&[&accepted])?;
+        assert_eq!(accepted.shape(), vec![1, 1, 3]);
+        assert_eq!(accepted.data_f32(), &[2., 4., 6.]);
+        Ok(())
+    }
+
+    #[test]
+    fn rejects_prefill_taps_left_by_an_earlier_chunk() {
+        let features = AxDraftFeatures(vec![2]);
+        let result = features.capture_last(3, || {
+            layer_capture::observe(2, &rows(&[1., 2.]));
+            Ok(((), rows(&[3., 4., 5.])))
+        });
+        assert!(result.is_err());
+    }
 }
 
 pub struct AxDraft {
     config: Config,
+    features: AxDraftFeatures,
     class_ids: HashMap<u32, u32>,
     vocabulary: MlxArray,
     context: MlxArray,
@@ -169,6 +311,7 @@ impl AxDraft {
     pub fn load(directory: &Path, target: &ModelConfig) -> Result<Self, String> {
         let raw = std::fs::read(directory.join("config.json")).map_err(|e| e.to_string())?;
         let config: Config = serde_json::from_slice(&raw).map_err(|e| e.to_string())?;
+        let features = AxDraftFeatures::new(config.tap_layers.clone(), target)?;
         let classes = i32::try_from(config.vocabulary.len()).map_err(|e| e.to_string())?;
         let class_ids: HashMap<_, _> = config
             .vocabulary
@@ -176,8 +319,11 @@ impl AxDraft {
             .enumerate()
             .map(|(index, &id)| (id, index as u32))
             .collect();
-        if config.version != 1
-            || config.hidden_size as usize != target.hidden_size
+        if !matches!(
+            (config.version, features.layers().is_empty()),
+            (1, true) | (2, false)
+        ) || target.hidden_size.checked_mul(features.layers().len() + 1)
+            != usize::try_from(config.hidden_size).ok()
             || config.target_vocab_size != target.vocab_size
             || !(2..=7).contains(&config.depth)
             || config.width <= 0
@@ -215,6 +361,7 @@ impl AxDraft {
             child: tensor("child", &[classes, config.rank])?,
             vocabulary: ids(&config.vocabulary),
             config,
+            features,
             class_ids,
         };
         try_eval(&[
@@ -232,15 +379,24 @@ impl AxDraft {
         Ok(model)
     }
 
+    pub fn features(&self) -> &AxDraftFeatures {
+        &self.features
+    }
+
     fn scores(&self, hidden: &MlxArray, anchor: u32, depth: &MlxArray) -> MlxArray {
         let classes = self.config.vocabulary.len() as u32;
         let anchor_class = self.class_ids.get(&anchor).copied().unwrap_or(classes);
+        let blocks = (self.features.layers().len() + 1) as i32;
         let hidden = reshape(
             &astype(hidden, MlxDtype::Float32, None),
+            &[blocks, self.config.hidden_size / blocks],
+            None,
+        );
+        let normalized = reshape(
+            &rms_norm(&hidden, None, 1e-5, None),
             &[1, self.config.hidden_size],
             None,
         );
-        let normalized = rms_norm(&hidden, None, 1e-5, None);
         let context = add(
             &matmul(&normalized, &self.context, None),
             &take(&self.anchor, &ids(&[anchor_class]), 0, None),
@@ -321,13 +477,15 @@ impl AxDraft {
                 let offset = cache.seq_len();
                 let direct_start = started.map(|_| Instant::now());
                 let mut direct = cache.clone();
-                let (logits, next_hidden) = forward_all_positions_with_post_norm_greedy(
-                    cfg,
-                    weights,
-                    &[anchor],
-                    &mut direct,
-                    offset,
-                );
+                let (logits, next_hidden) = self.features.capture(|| {
+                    Ok(forward_all_positions_with_post_norm_greedy(
+                        cfg,
+                        weights,
+                        &[anchor],
+                        &mut direct,
+                        offset,
+                    ))
+                })?;
                 let predicted = argmax(&logits, None);
                 try_eval(&[&predicted, &next_hidden])?;
                 direct.advance(1);
@@ -363,15 +521,17 @@ impl AxDraft {
         verified.begin_linear_prefix_capture(1);
         let _verify = crate::fastpath::scoped_qwen_linear_mtp_target_verify(true);
         let _qmm = crate::model::shared::verify_qmm::QwenMtpVerifyQmmGuard::arm(true);
-        let (logits, post_norm) = forward_all_positions_with_post_norm_ids(
-            cfg,
-            weights,
-            &block,
-            2,
-            &mut verified,
-            offset,
-            true,
-        );
+        let (logits, post_norm) = self.features.capture(|| {
+            Ok(forward_all_positions_with_post_norm_ids(
+                cfg,
+                weights,
+                &block,
+                2,
+                &mut verified,
+                offset,
+                true,
+            ))
+        })?;
         verified.advance(2);
         if verified.hard_cap_exhausted() {
             return Err("AX Draft exceeded the KV capacity".into());
@@ -467,8 +627,12 @@ impl AxDraft {
         let (cfg, weights) = target;
         let _verify = crate::fastpath::scoped_qwen_linear_mtp_target_verify(true);
         let _qmm = crate::model::shared::verify_qmm::QwenMtpVerifyQmmGuard::arm(true);
-        let forward = forward_tree_verify(cfg, weights, &tree, &mut verified, offset)
-            .ok_or("target declined the AX Draft tree")?;
+        let (forward, features) = self.features.capture(|| {
+            let forward = forward_tree_verify(cfg, weights, &tree, &mut verified, offset)
+                .ok_or("target declined the AX Draft tree")?;
+            let post_norm = forward.post_norm.clone();
+            Ok((forward, post_norm))
+        })?;
         verified.advance(rows as usize);
         if verified.hard_cap_exhausted() {
             return Err("AX Draft exceeded the KV capacity".into());
@@ -492,7 +656,7 @@ impl AxDraft {
         if !commit_tree_path(cfg, weights, cache, &mut verified, &forward, offset, path) {
             return Err("AX Draft could not commit the verified prefix".into());
         }
-        let next_hidden = take(&forward.post_norm, &ids(&[path[accepted] as u32]), 1, None);
+        let next_hidden = take(&features, &ids(&[path[accepted] as u32]), 1, None);
         let mut ready = verified.collect_eval_refs();
         ready.push(&next_hidden);
         try_eval(&ready)?;

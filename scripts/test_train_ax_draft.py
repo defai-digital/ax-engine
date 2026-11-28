@@ -1,10 +1,13 @@
+import json
+from pathlib import Path
+import tempfile
 import unittest
 
 import numpy as np
 
 try:
     import torch
-    from train_ax_draft import AxDraft, coverage, training_examples
+    from train_ax_draft import AxDraft, coverage, read_recording, training_examples
 except ModuleNotFoundError as error:
     if error.name not in {"torch", "safetensors"}:
         raise
@@ -12,6 +15,34 @@ except ModuleNotFoundError as error:
 
 
 class AxDraftTrainingTests(unittest.TestCase):
+    def test_feature_blocks_are_normalized_independently(self):
+        model = AxDraft(4, 8, 2, 4, 2, feature_blocks=2)
+        features = torch.tensor([[1., -1., 10., -10.]])
+        normalized = []
+        hook = model.context.register_forward_pre_hook(lambda _module, args: normalized.append(args[0]))
+        try:
+            model.block(features, torch.tensor([0]))
+        finally:
+            hook.remove()
+        torch.testing.assert_close(normalized[0], torch.tensor([[1., -1., 1., -1.]]),
+                                   rtol=1e-5, atol=1e-5)
+        self.assertEqual(model.block(torch.empty(0, 4), torch.empty(0, dtype=torch.long)).shape,
+                         (0, 2, 4))
+
+    def test_tapped_recording_requires_distinct_ordered_layer_ids(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            meta = {"version": 2, "rows": 2, "hidden_size": 6, "vocab_size": 8}
+            (root / "sequences.jsonl").write_text('{"id":"sample","row":0,"tokens":[1,2]}\n')
+            np.zeros((2, 6), dtype="<f4").tofile(root / "states.f32")
+            for taps in ([4, 8], [4, 4], [8, 4]):
+                (root / "metadata.json").write_text(json.dumps(meta | {"tap_layers": taps}))
+                if taps == [4, 8]:
+                    self.assertEqual(read_recording(root)[2].shape, (2, 6))
+                else:
+                    with self.assertRaisesRegex(ValueError, "invalid teacher feature layout"):
+                        read_recording(root)
+
     def test_a_missing_label_masks_its_suffix_and_keeps_other_windows(self):
         states = np.zeros((5, 2), dtype=np.float32)
         records = [{"row": 0, "tokens": [8, 1, 9, 2, 3]}]
