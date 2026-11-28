@@ -85,6 +85,86 @@ this cohort and its decode rate was near the control in both orders.
 This is a diagnostic run on M2 Ultra.
 [Raw tokens and timings](mlx-online.json).
 
+### Request-local n-gram proposals
+
+The MLX probe can try a next-token candidate from the existing AX Engine
+n-gram table. The table starts with the current request's prompt and
+first target token. Each round feeds only target-verified output into
+this table. A table hit uses the existing causal two-row verifier and
+skips the AX Draft projection for that round. Misses use the selected
+AX Draft checkpoint and its usual logit margin.
+
+On the original 12 prompts, the hybrid used the seed-0 expanded fixed
+checkpoint and accepted 212 proposals, 79 of them from the n-gram table.
+It reached 35.18 tok/s against a nearby direct repeat of 33.26 tok/s and
+matched 12/12 outputs. Suppressing the neural branch produced 34.02 tok/s
+and matched 11/12. A second, distinct
+[12-prompt input set](hybrid-holdout.jsonl) tests each route at the same
+96-token limit and with predictors frozen.
+
+| Route on the second prompt set | Decode tok/s | Accepted drafts | Exact vs direct |
+| --- | ---: | ---: | ---: |
+| Direct | 33.10 | 0 | Reference |
+| Expanded learned shortlist | 35.16 | 205 | 12/12 |
+| Expanded fixed shortlist with n-gram | 37.57 | 278 | 11/12 |
+
+The hybrid's first difference on the new set is at token 92 of
+`hybrid-prose-handbook`. The observed gain describes this native
+diagnostic route. Its output mismatch leaves the greedy parity gate open.
+The new set uses four prompts each for code, math and prose, with two
+prose prompts requesting Traditional Chinese output. None share an ID or
+token array with the 786 training and held-out inputs in the scale study.
+
+To run the same route, append `--ngram` after `--min-margin 1.0` in the
+two-row probe command. Add `--audit` last to compare its cache with a
+single-row shadow decode. The n-gram table is only enabled when requested
+in the probe.
+
+### NVFP4-trained checkpoints on MLX
+
+The B200 fixed-shortlist checkpoints load unchanged in the native MLX
+probe. On the canonical MLX recordings, they score 35.23% and 34.40%
+first-token top-1, and 1.416 and 1.397 tokens per round for seeds 0 and 1.
+The source teacher uses 96-token continuations for all added prompts.
+Backend, trace length, and training-window count differ from the native
+MLX training experiment, so the transfer does not isolate those effects.
+
+| Cohort | Route | Decode tok/s | Accepted drafts | Exact vs direct |
+| --- | --- | ---: | ---: | ---: |
+| Original | Direct | 33.19 | 0 | Reference |
+| Original | NVFP4 checkpoint | 35.39 | 226 | 11/12 |
+| Original | NVFP4 checkpoint with n-gram | 36.31 | 263 | 11/12 |
+| Fresh | Direct | 33.20 | 0 | Reference |
+| Fresh | NVFP4 checkpoint | 35.70 | 266 | 10/12 |
+| Fresh | NVFP4 checkpoint with n-gram | 38.78 | 305 | 11/12 |
+
+The causal audit localizes the fresh MLX-trained hybrid's mismatch at
+token 92. The serial reference chose ID 9077 with a logit margin of
+0.03125. A singleton step from the speculative cache at the same prefix
+also chose 9077, with a margin of 0.015625. The two-row route chose
+ID 25. Disabling the MXFP4 verify QMM did not change this result. The
+existing exact recurrent setting matched the serial output on the
+audited prompt, both with and without the QMM override.
+
+In full-cohort reruns, both direct and hybrid commands used
+`AX_MLX_QWEN_LINEAR_MTP_EXACT=1` and `AX_MLX_MTP_VERIFY_QMM_MXFP4=0`.
+The recurrent setting resolves the audited discrepancy and different
+mismatches remain elsewhere in the cohort.
+
+| Cohort | Route | Decode tok/s | Exact vs direct |
+| --- | --- | ---: | ---: |
+| Original | Direct | 32.50 | 12/12 |
+| Original | MLX checkpoint with n-gram | 35.57 | 11/12 |
+| Original | NVFP4 checkpoint with n-gram | 37.71 | 12/12 |
+| Fresh | Direct | 32.23 | 12/12 |
+| Fresh | MLX checkpoint with n-gram | 38.20 | 11/12 |
+| Fresh | NVFP4 checkpoint with n-gram | 39.30 | 11/12 |
+
+The faster hybrid checkpoint matched all 12 original prompts with this
+profile and missed one of the 12 fresh prompts. The MLX-trained
+learned-shortlist checkpoint matched both cohorts in the ordinary
+two-row margin-gated probe. [Raw outputs and parity audits](mlx-hybrid.json).
+
 ## Reproduction
 
 Generate the same input records, then split off the added rows for MLX.
