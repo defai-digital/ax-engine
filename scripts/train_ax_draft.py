@@ -248,6 +248,8 @@ def main():
     parser.add_argument("--depth-adapter", action="store_true",
                         help="train a rank-64 residual with one gate per draft position")
     parser.add_argument("--steps", type=int, default=100)
+    parser.add_argument("--cosine-lr", action="store_true",
+                        help="decay AdamW learning rate from 1e-3 toward 1e-4 over training")
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--seed", type=int, default=0)
@@ -256,8 +258,8 @@ def main():
         parser.error("use depth 2–7 and positive width, rank, step and batch counts")
     if args.vocab < 4:
         parser.error("the shortlist must allow at least four tokens")
-    if args.coverage_only and (args.vocabulary_from or args.depth_adapter):
-        parser.error("--vocabulary-from and --depth-adapter require training")
+    if args.coverage_only and (args.vocabulary_from or args.depth_adapter or args.cosine_lr):
+        parser.error("--vocabulary-from, --depth-adapter and --cosine-lr require training")
     if not 0 < args.depth_decay <= 1:
         parser.error("--depth-decay must be in (0, 1]")
     if args.output.exists():
@@ -310,6 +312,8 @@ def main():
                     feature_blocks=len(taps) + 1, depth_adapter=args.depth_adapter)
     draft.to(device)
     optimizer = torch.optim.AdamW(draft.parameters(), lr=1e-3)
+    scheduler = (torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, args.steps, eta_min=1e-4)
+                 if args.cosine_lr else None)
     first_loss = None
     warmup_steps = args.steps // 4 if args.align_candidates else 0
     for step in range(args.steps):
@@ -320,6 +324,8 @@ def main():
         loss.backward()
         nn.utils.clip_grad_norm_(draft.parameters(), 1.0)
         optimizer.step()
+        if scheduler is not None:
+            scheduler.step()
         if first_loss is None:
             first_loss = float(loss.detach())
     final_loss = float(loss.detach())
@@ -351,6 +357,11 @@ def main():
     }
     if args.vocabulary_from:
         summary["fixed_vocabulary"] = True
+    if scheduler is not None:
+        summary["learning_rate_schedule"] = {
+            "type": "cosine", "initial": scheduler.base_lrs[0],
+            "after_last_step": scheduler.get_last_lr()[0],
+        }
     args.output.mkdir()
     save_file(model, args.output / "model.safetensors")
     (args.output / "config.json").write_text(json.dumps(config, indent=2) + "\n")
