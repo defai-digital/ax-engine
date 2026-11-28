@@ -697,8 +697,9 @@ impl AxDraft {
         let offset = cache.seq_len();
         let mut verified = cache.clone();
         verified.begin_linear_prefix_capture(1);
-        let verify_guard = crate::fastpath::scoped_qwen_linear_mtp_target_verify(true);
-        let qmm_guard = crate::model::shared::verify_qmm::QwenMtpVerifyQmmGuard::arm(true);
+        let relaxed = !crate::fastpath::qwen_linear_mtp_exact_enabled();
+        let verify_guard = crate::fastpath::scoped_qwen_linear_mtp_target_verify(relaxed);
+        let qmm_guard = crate::model::shared::verify_qmm::QwenMtpVerifyQmmGuard::arm(relaxed);
         let (logits, post_norm) = self.features.capture(|| {
             Ok(forward_all_positions_with_post_norm_ids(
                 cfg,
