@@ -3345,3 +3345,29 @@ fn ax_draft_batched_attention_output_also_skips_its_projection() {
     assert!(ax_draft_selective_mxfp4_skips(batched, 5120, 16480));
     assert!(!ax_draft_selective_mxfp4_skips(batched, 5120, 12288));
 }
+
+#[test]
+fn ax_draft_invariant_gdn_input_preserves_other_projection_choices() {
+    use super::{
+        AxDraftMxfp4Projection, ax_draft_gdn_input_invariant_active,
+        ax_draft_selective_mxfp4_skips, with_ax_draft_gdn_input_layer,
+        with_ax_draft_selective_mxfp4,
+    };
+
+    let profile = AxDraftMxfp4Projection::InvariantGdnInput { first_layer: 48 };
+    with_ax_draft_selective_mxfp4(profile, || {
+        with_ax_draft_gdn_input_layer(47, || {
+            assert!(ax_draft_selective_mxfp4_skips(profile, 5120, 16480));
+        });
+        with_ax_draft_gdn_input_layer(48, || {
+            assert!(ax_draft_gdn_input_invariant_active());
+            assert!(!ax_draft_selective_mxfp4_skips(profile, 5120, 16384));
+            assert!(!ax_draft_selective_mxfp4_skips(profile, 5120, 16480));
+            assert!(ax_draft_selective_mxfp4_skips(profile, 5120, 96));
+            assert!(ax_draft_selective_mxfp4_skips(profile, 5120, 34816));
+            assert!(ax_draft_selective_mxfp4_skips(profile, 6144, 5120));
+        });
+        assert!(!ax_draft_gdn_input_invariant_active());
+        assert!(ax_draft_selective_mxfp4_skips(profile, 5120, 16480));
+    });
+}

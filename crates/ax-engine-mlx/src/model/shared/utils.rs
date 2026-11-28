@@ -29,6 +29,8 @@ pub(crate) enum ProjectionBatchPolicy {
 
 thread_local! {
     static AX_DRAFT_SELECTIVE_MXFP4: Cell<Option<AxDraftMxfp4Projection>> = const { Cell::new(None) };
+    static AX_DRAFT_GDN_INPUT_INVARIANT: Cell<bool> = const { Cell::new(false) };
+    static AX_DRAFT_GDN_INPUT_GRAPHS: Cell<[u64; 2]> = const { Cell::new([0; 2]) };
     static QWEN_PREFILL_DEQUANT_DENSE_FAMILY: Cell<bool> = const { Cell::new(false) };
     static PREFILL_DEQUANT_DENSE_T: RefCell<HashMap<usize, MlxArray>> =
         RefCell::new(HashMap::new());
@@ -44,6 +46,7 @@ thread_local! {
 pub enum AxDraftMxfp4Projection {
     Selective,
     BatchedAttentionOutput,
+    InvariantGdnInput { first_layer: usize },
 }
 
 pub(crate) fn with_ax_draft_selective_mxfp4<T>(
@@ -64,17 +67,49 @@ pub(crate) fn ax_draft_selective_mxfp4_active() -> bool {
     AX_DRAFT_SELECTIVE_MXFP4.get().is_some()
 }
 
+pub(crate) fn ax_draft_gdn_input_invariant_active() -> bool {
+    AX_DRAFT_GDN_INPUT_INVARIANT.get()
+}
+
+pub(crate) fn ax_draft_gdn_input_graphs() -> [u64; 2] {
+    AX_DRAFT_GDN_INPUT_GRAPHS.get()
+}
+
+pub(crate) fn with_ax_draft_gdn_input_layer<T>(layer: usize, forward: impl FnOnce() -> T) -> T {
+    if !matches!(
+        AX_DRAFT_SELECTIVE_MXFP4.get(),
+        Some(AxDraftMxfp4Projection::InvariantGdnInput { first_layer }) if layer >= first_layer
+    ) {
+        return forward();
+    }
+    struct Restore(bool);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            AX_DRAFT_GDN_INPUT_INVARIANT.set(self.0);
+        }
+    }
+    let _restore = Restore(AX_DRAFT_GDN_INPUT_INVARIANT.replace(true));
+    forward()
+}
+
 // Qwen 3.8 27B FFN and GDN input projections use the batched path in this probe.
 fn ax_draft_selective_mxfp4_skips(
     profile: AxDraftMxfp4Projection,
     input: i32,
     output: i32,
 ) -> bool {
+    if matches!(profile, AxDraftMxfp4Projection::InvariantGdnInput { .. })
+        && AX_DRAFT_GDN_INPUT_INVARIANT.get()
+        && matches!((input, output), (5120, 16384 | 16480))
+    {
+        // Keep the existing fused QKVZ+BA matmul. When QKVZ is
+        // projected separately, the smaller BA projection stays batched.
+        return false;
+    }
     matches!(
         (input, output),
         (17408, 5120) | (5120, 48 | 96 | 16384 | 16480 | 17408 | 34816)
-    ) || (profile == AxDraftMxfp4Projection::BatchedAttentionOutput
-        && (input, output) == (6144, 5120))
+    ) || (profile != AxDraftMxfp4Projection::Selective && (input, output) == (6144, 5120))
 }
 
 /// Mark the current Qwen3.5 / Qwen3-Next layer so `qw` may dequant+dense.
@@ -1680,7 +1715,7 @@ fn invariant_mxfp4_qmv_fast_impl(x: &MlxArray, qw: &QuantizedWeight) -> Option<M
             true,
         )
     });
-    kernel
+    let out = kernel
         .try_apply_with_template(
             &[&x_contig, &qw.weight, scales],
             &[KernelOutputSpec {
@@ -1726,7 +1761,19 @@ fn invariant_mxfp4_qmv_fast_impl(x: &MlxArray, qw: &QuantizedWeight) -> Option<M
             None,
         )
         .ok()?
-        .pop()
+        .pop()?;
+    if ax_draft_gdn_input_invariant_active()
+        && let Some(index) = match (input_dim, out_dim) {
+            (5120, 16384) => Some(0),
+            (5120, 16480) => Some(1),
+            _ => None,
+        }
+    {
+        let mut counts = AX_DRAFT_GDN_INPUT_GRAPHS.get();
+        counts[index] += 1;
+        AX_DRAFT_GDN_INPUT_GRAPHS.set(counts);
+    }
+    Some(out)
 }
 
 /// `AX_MLX_INVARIANT_QMV_TRACE=1`: log each distinct (leading, K, N, bits,

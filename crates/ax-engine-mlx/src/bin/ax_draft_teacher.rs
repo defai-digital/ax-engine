@@ -470,8 +470,16 @@ fn probe(
         }
         if let Some(profile) = selective_mxfp4 {
             row["selective_mxfp4"] = serde_json::json!(true);
-            if profile == AxDraftMxfp4Projection::BatchedAttentionOutput {
+            if profile != AxDraftMxfp4Projection::Selective {
                 row["selective_mxfp4_stock_output"] = serde_json::json!(true);
+            }
+            if let AxDraftMxfp4Projection::InvariantGdnInput { first_layer } = profile {
+                row["invariant_gdn_input_from_layer"] = serde_json::json!(first_layer);
+                if let Some((draft, _, _)) = draft {
+                    let [qkvz, qkvz_ba] = draft.invariant_gdn_input_graphs();
+                    row["invariant_gdn_input_graphs"] =
+                        serde_json::json!({"qkvz": qkvz, "qkvz_ba": qkvz_ba});
+                }
             }
         }
         if let Some(policy) = ngram_probe {
@@ -541,16 +549,27 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             _ => ProbeDetails::None,
         }
     };
-    let selective_mxfp4 = match args.last().and_then(|arg| arg.to_str()) {
-        Some("--selective-mxfp4") => Some(AxDraftMxfp4Projection::Selective),
-        Some("--selective-mxfp4-stock-output") => {
-            Some(AxDraftMxfp4Projection::BatchedAttentionOutput)
+    let selective_mxfp4 = if args.len() >= 2 && args[args.len() - 2] == "--invariant-gdn-input-from"
+    {
+        let first_layer = args[args.len() - 1]
+            .to_string_lossy()
+            .parse()
+            .map_err(|_| "--invariant-gdn-input-from requires a nonnegative layer index")?;
+        args.truncate(args.len() - 2);
+        Some(AxDraftMxfp4Projection::InvariantGdnInput { first_layer })
+    } else {
+        let profile = match args.last().and_then(|arg| arg.to_str()) {
+            Some("--selective-mxfp4") => Some(AxDraftMxfp4Projection::Selective),
+            Some("--selective-mxfp4-stock-output") => {
+                Some(AxDraftMxfp4Projection::BatchedAttentionOutput)
+            }
+            _ => None,
+        };
+        if profile.is_some() {
+            args.pop();
         }
-        _ => None,
+        profile
     };
-    if selective_mxfp4.is_some() {
-        args.pop();
-    }
     let verify_margin = if args.len() >= 2 && args[args.len() - 2] == "--verify-margin" {
         let value: f32 = args
             .pop()
@@ -625,13 +644,10 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             }
             (model, prompts, output, max_tokens, Mode::Draft(Path::new(draft), rows, margin))
         }
-        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram | --ngram-confidence VALUE] [--ngram-depth TOKENS] [--verify-margin VALUE] [--selective-mxfp4 | --selective-mxfp4-stock-output]] [--profile | --audit | --audit-layer INDEX | --audit-cache-mix]".into()),
+        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram | --ngram-confidence VALUE] [--ngram-depth TOKENS] [--verify-margin VALUE] [--selective-mxfp4 | --selective-mxfp4-stock-output | --invariant-gdn-input-from INDEX]] [--profile | --audit | --audit-layer INDEX | --audit-cache-mix]".into()),
     };
     if selective_mxfp4.is_some() && !matches!(&mode, Mode::Draft(_, 2, _)) {
-        return Err(
-            "--selective-mxfp4 and --selective-mxfp4-stock-output require a two-row draft probe"
-                .into(),
-        );
+        return Err("selective MXFP4 projection profiles require a two-row draft probe".into());
     }
     if verify_margin.is_some() && !matches!(&mode, Mode::Draft(_, 2, _)) {
         return Err("--verify-margin requires a two-row draft probe".into());

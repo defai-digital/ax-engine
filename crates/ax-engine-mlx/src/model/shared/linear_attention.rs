@@ -23,7 +23,7 @@ use super::super::profile::{
     record_linear_attention_direct_cpp_post_input_profile_blocked,
     record_linear_attention_profile_layer,
 };
-use super::utils::qw;
+use super::utils::{ax_draft_gdn_input_invariant_active, qw, with_ax_draft_gdn_input_layer};
 use crate::batched_linear_state::BatchedLinearState;
 use crate::fastpath;
 use crate::kv_cache::MlxKVCache;
@@ -356,8 +356,9 @@ fn linear_attention_forward_inner(
     }
 
     let profile_started = Instant::now();
-    let (qkv, z, a, b) =
-        linear_attention_inputs(cfg, linear_cfg, linear_w, x, seq, profile_enabled);
+    let (qkv, z, a, b) = with_ax_draft_gdn_input_layer(layer_idx, || {
+        linear_attention_inputs(cfg, linear_cfg, linear_w, x, seq, profile_enabled)
+    });
     if cache.linear_prefix_capture_after().is_some() {
         // oMLX's Qwen verifier avoids a partial-accept backbone replay by
         // retaining these already-computed projections and replaying only the
@@ -2043,6 +2044,13 @@ fn compiled_fused_qkvz_ba_qmm_unpack(
         )
     };
     let input_refs: Vec<&MlxArray> = input_store.iter().collect();
+    // This graph is normally shared by every GDN layer. A partial AX Draft
+    // scope requires separate compiled matmuls within the same model.
+    let compile_id = if ax_draft_gdn_input_invariant_active() {
+        compile_id ^ 0x6178_5f67_646e_5f69
+    } else {
+        compile_id
+    };
     crate::per_layer_compile::apply_layer_dense_ffn_prefill_min(
         model_identity ^ compile_id,
         SHARED_VERIFY_COMPILE_LAYER,

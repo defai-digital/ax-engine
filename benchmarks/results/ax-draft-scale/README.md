@@ -236,6 +236,56 @@ serving comparisons. To reproduce, replace `--audit` with
 [fine-tuned checkpoint](PAIR-RANKER-FINETUNE.md) for the coding inputs.
 [State interventions and singleton controls](cache-intervention-audit.json).
 
+### Invariant GDN input projection
+
+The `--invariant-gdn-input-from INDEX` probe enables the existing
+row-invariant MXFP4 projection for packed QKVZ or fused QKVZ+BA
+in selected GDN layers. The target is the same 64-layer Qwen 3.8
+27B pack. The two arms start at layer 48 and layer 0. These arms
+keep the stock selective verifier's batched attention output,
+feed-forward projections and separate BA projection. A separate
+cache key distinguishes the fused graphs below and above the chosen
+layer. The instrumented replay observed a 16,480-output QKVZ+BA
+Metal graph in both arms and reproduced their tokens. A compiled
+graph may execute many times after its construction.
+
+| Projection policy | Chat exact vs standalone / native | Code exact vs standalone / native | Chat probe tok/s | Code probe tok/s |
+| --- | ---: | ---: | ---: | ---: |
+| Stock selective | 1/2 / 0/2 | 0/2 / 0/2 | 32.26 | 39.61 |
+| Invariant from layer 48 | 2/2 / 1/2 | 1/2 / 1/2 | 34.40 | 38.69 |
+| Invariant from layer 0 | 2/2 / 1/2 | 2/2 / 2/2 | 33.93 | 37.24 |
+| Stock selective repeat | 1/2 / 0/2 | 0/2 / 0/2 | 34.61 | 39.46 |
+
+These are single-pass, 128-token regression screens on the same
+binary with the tapped chat and 5e-5 coding checkpoints. The chat
+baseline repeat shows the scale of measurement variation. The
+native reference uses zero memory prefix-cache budget. The remaining
+native chat difference is the previously isolated token 23 of
+`chat-reading-zh`. The results establish a useful parity intervention
+on the screened cases. Serving throughput requires a separate
+same-setting native benchmark.
+
+On the full probe sets, the layer-48 profile matches the zero-budget
+native reference on 5/6 chats, up from 4/6 for the stock profile
+with the same tapped draft. It matches 13/14 code prompts with the
+rival-loss draft. The same-binary stock rerun matches the reference
+on the affected `tap-test-code-break` request, where the layer-48
+arm first differs at output token 64. The profile stays in the probe.
+The native serving benchmark has no comparable speed improvement
+from this profile.
+
+A separate Metal check reconstructed the 16,480 packed rows from
+the four GDN input weight tensors at layers 0, 48 and 62.
+On two fixed inputs per layer and dtype, the paired kernel matched
+separate stock singletons bit-for-bit in both QKVZ and BA for FP16
+and BF16. This check holds the inputs fixed at each projection.
+
+Reproduce with the same settings as the verifier margin experiment,
+using either `--invariant-gdn-input-from 48` or
+`--invariant-gdn-input-from 0` in place of
+`--selective-mxfp4-stock-output`.
+[Projection screens and graph checks](invariant-gdn-input-runs.json).
+
 ### NVFP4-trained checkpoints on MLX
 
 The B200 fixed-shortlist checkpoints load unchanged in the native MLX

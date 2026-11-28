@@ -77,7 +77,9 @@ pub(crate) use utils::{
     scale_hidden, set_qwen_prefill_dequant_dense_family, shape_element_count,
     squeeze_switch_singleton,
 };
-pub(crate) use utils::{scale_hidden_pub, with_ax_draft_selective_mxfp4};
+pub(crate) use utils::{
+    ax_draft_gdn_input_graphs, scale_hidden_pub, with_ax_draft_selective_mxfp4,
+};
 
 // Additional re-exports used by test code (via `use super::*` in #[cfg(test)] mod).
 #[cfg(test)]

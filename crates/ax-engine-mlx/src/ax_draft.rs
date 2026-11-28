@@ -654,6 +654,11 @@ impl AxDraft {
         (target, weights): (&ModelConfig, &ModelWeights),
         profile: AxDraftMxfp4Projection,
     ) -> Result<Self, String> {
+        if let AxDraftMxfp4Projection::InvariantGdnInput { first_layer } = profile
+            && first_layer >= target.layer_count
+        {
+            return Err("invariant GDN input first layer must be within the target".into());
+        }
         if target.model_family != "qwen3_5"
             || target.hidden_size != 5120
             || target.layer_count != 64
@@ -678,6 +683,18 @@ impl AxDraft {
         {
             return Err("selective MXFP4 requires the exact and invariant MXFP4 profiles".into());
         }
+        if let AxDraftMxfp4Projection::InvariantGdnInput { first_layer } = profile
+            && !weights.layers[first_layer..]
+                .iter()
+                .filter_map(|layer| layer.linear_attn.as_ref())
+                .filter_map(|linear| linear.in_proj_qkvz.as_ref())
+                .any(|input| input.is_mxfp4_quantized() && input.weight.shape() == [16384, 640])
+        {
+            return Err(
+                "invariant GDN input requires a packed MXFP4 QKVZ layer in the selected range"
+                    .into(),
+            );
+        }
         self.selective_pair_config = Some((
             target.compile_cache_identity,
             target.fork_compile_identity(),
@@ -688,6 +705,12 @@ impl AxDraft {
 
     pub fn verify_margin(&self) -> Option<f32> {
         self.verify_margin
+    }
+
+    /// Constructed Metal graph nodes on this thread, in QKVZ and QKVZ+BA order.
+    /// Replays of a compiled graph are counted only when the graph is created.
+    pub fn invariant_gdn_input_graphs(&self) -> [u64; 2] {
+        crate::model::shared::ax_draft_gdn_input_graphs()
     }
 
     pub(crate) fn proposal_margin(&self) -> f32 {
