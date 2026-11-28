@@ -1,0 +1,5321 @@
+{
+  "host": "Apple M2 Ultra",
+  "mlx": "0.32.4",
+  "width_prompts_sha256": "dfcdb509d1417b52369bc0ce3e7d06a040626bab21805578c1f076931baec17c",
+  "native_width_profiles": {
+    "binary_sha256": "ed11f2fb805d434b9cba59d698605e032d92e829f7ebf300cdfb5c0b6d785cc1",
+    "cases": {
+      "selective": {
+        "trials": 720,
+        "metrics": {
+          "1-known": {
+            "trials": 48,
+            "mean_ms": 30.437279479166666,
+            "median_ms": 30.4512705,
+            "matches": 48,
+            "full_accepts": 48,
+            "rechecks": 0,
+            "committed_mean": 1
+          },
+          "3-known": {
+            "trials": 48,
+            "mean_ms": 49.402543395833334,
+            "median_ms": 49.428687499999995,
+            "matches": 48,
+            "full_accepts": 48,
+            "rechecks": 0,
+            "committed_mean": 3
+          },
+          "4-known": {
+            "trials": 48,
+            "mean_ms": 61.289553,
+            "median_ms": 61.360125000000004,
+            "matches": 48,
+            "full_accepts": 48,
+            "rechecks": 0,
+            "committed_mean": 4
+          },
+          "5-known": {
+            "trials": 48,
+            "mean_ms": 87.09584985416667,
+            "median_ms": 87.1786045,
+            "matches": 48,
+            "full_accepts": 48,
+            "rechecks": 0,
+            "committed_mean": 5
+          },
+          "2-alter-0": {
+            "trials": 48,
+            "mean_ms": 34.57329691666666,
+            "median_ms": 34.575375,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 1
+          },
+          "3-alter-0": {
+            "trials": 48,
+            "mean_ms": 49.420935729166665,
+            "median_ms": 49.43683300000001,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 1
+          },
+          "3-alter-1": {
+            "trials": 48,
+            "mean_ms": 51.03263891666667,
+            "median_ms": 51.025479000000004,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 2
+          },
+          "4-alter-0": {
+            "trials": 48,
+            "mean_ms": 61.290158,
+            "median_ms": 61.385270500000004,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 1
+          },
+          "4-alter-1": {
+            "trials": 48,
+            "mean_ms": 62.895737,
+            "median_ms": 62.9447495,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 2
+          },
+          "4-alter-2": {
+            "trials": 48,
+            "mean_ms": 62.8483420625,
+            "median_ms": 62.93872900000001,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 3
+          },
+          "5-alter-0": {
+            "trials": 48,
+            "mean_ms": 87.20858329166667,
+            "median_ms": 87.31841650000001,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 1
+          },
+          "5-alter-1": {
+            "trials": 48,
+            "mean_ms": 88.68087589583334,
+            "median_ms": 88.822062,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 2
+          },
+          "5-alter-2": {
+            "trials": 48,
+            "mean_ms": 88.667467,
+            "median_ms": 88.728667,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 3
+          },
+          "5-alter-3": {
+            "trials": 48,
+            "mean_ms": 88.7075834375,
+            "median_ms": 88.771771,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 4
+          },
+          "2-known": {
+            "trials": 48,
+            "mean_ms": 34.570941,
+            "median_ms": 34.5478755,
+            "matches": 48,
+            "full_accepts": 48,
+            "rechecks": 0,
+            "committed_mean": 2
+          }
+        },
+        "mismatches": [],
+        "raw_sha256": "a47b3aac9870ef2a8177ff6d96bd5b51c1b1b0208501b470daaec3162511a5df"
+      },
+      "stock-exact": {
+        "trials": 720,
+        "metrics": {
+          "1-known": {
+            "trials": 48,
+            "mean_ms": 30.464273354166668,
+            "median_ms": 30.4585205,
+            "matches": 48,
+            "full_accepts": 48,
+            "rechecks": 0,
+            "committed_mean": 1
+          },
+          "3-known": {
+            "trials": 48,
+            "mean_ms": 49.428856875,
+            "median_ms": 49.4290625,
+            "matches": 48,
+            "full_accepts": 48,
+            "rechecks": 0,
+            "committed_mean": 3
+          },
+          "4-known": {
+            "trials": 48,
+            "mean_ms": 61.313042520833335,
+            "median_ms": 61.354479,
+            "matches": 48,
+            "full_accepts": 48,
+            "rechecks": 0,
+            "committed_mean": 4
+          },
+          "5-known": {
+            "trials": 48,
+            "mean_ms": 87.12611547916667,
+            "median_ms": 87.230209,
+            "matches": 48,
+            "full_accepts": 48,
+            "rechecks": 0,
+            "committed_mean": 5
+          },
+          "2-alter-0": {
+            "trials": 48,
+            "mean_ms": 48.785691791666665,
+            "median_ms": 48.779416499999996,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 1
+          },
+          "3-alter-0": {
+            "trials": 48,
+            "mean_ms": 49.463040916666664,
+            "median_ms": 49.485146,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 1
+          },
+          "3-alter-1": {
+            "trials": 48,
+            "mean_ms": 51.03069535416667,
+            "median_ms": 51.040437499999996,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 2
+          },
+          "4-alter-0": {
+            "trials": 48,
+            "mean_ms": 61.316675375,
+            "median_ms": 61.360333,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 1
+          },
+          "4-alter-1": {
+            "trials": 48,
+            "mean_ms": 62.925544208333335,
+            "median_ms": 62.955062,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 2
+          },
+          "4-alter-2": {
+            "trials": 48,
+            "mean_ms": 62.98584547916666,
+            "median_ms": 63.0510625,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 3
+          },
+          "5-alter-0": {
+            "trials": 48,
+            "mean_ms": 87.23544360416666,
+            "median_ms": 87.2474165,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 1
+          },
+          "5-alter-1": {
+            "trials": 48,
+            "mean_ms": 88.65626822916667,
+            "median_ms": 88.7007295,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 2
+          },
+          "5-alter-2": {
+            "trials": 48,
+            "mean_ms": 88.64734552083333,
+            "median_ms": 88.7502915,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 3
+          },
+          "5-alter-3": {
+            "trials": 48,
+            "mean_ms": 88.75054339583333,
+            "median_ms": 88.8618335,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 4
+          },
+          "2-known": {
+            "trials": 48,
+            "mean_ms": 48.76811889583333,
+            "median_ms": 48.7893955,
+            "matches": 48,
+            "full_accepts": 48,
+            "rechecks": 0,
+            "committed_mean": 2
+          }
+        },
+        "mismatches": [],
+        "raw_sha256": "e8711cec757f2bfa000e2403d6a3a03865176f36071bb6fae78e7cbdac94e195"
+      },
+      "stock-relaxed": {
+        "trials": 720,
+        "metrics": {
+          "1-known": {
+            "trials": 48,
+            "mean_ms": 30.1883020625,
+            "median_ms": 30.176375,
+            "matches": 48,
+            "full_accepts": 48,
+            "rechecks": 0,
+            "committed_mean": 1
+          },
+          "3-known": {
+            "trials": 48,
+            "mean_ms": 46.147940958333336,
+            "median_ms": 45.747958000000004,
+            "matches": 48,
+            "full_accepts": 48,
+            "rechecks": 0,
+            "committed_mean": 3
+          },
+          "4-known": {
+            "trials": 48,
+            "mean_ms": 50.111536479166666,
+            "median_ms": 49.919521,
+            "matches": 48,
+            "full_accepts": 48,
+            "rechecks": 0,
+            "committed_mean": 4
+          },
+          "5-known": {
+            "trials": 48,
+            "mean_ms": 59.923658875,
+            "median_ms": 59.086729000000005,
+            "matches": 48,
+            "full_accepts": 48,
+            "rechecks": 0,
+            "committed_mean": 5
+          },
+          "2-alter-0": {
+            "trials": 48,
+            "mean_ms": 36.834425375,
+            "median_ms": 36.824583,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 1
+          },
+          "3-alter-0": {
+            "trials": 48,
+            "mean_ms": 47.47933852083333,
+            "median_ms": 47.4127505,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 1
+          },
+          "3-alter-1": {
+            "trials": 48,
+            "mean_ms": 47.3541761875,
+            "median_ms": 47.348083,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 2
+          },
+          "4-alter-0": {
+            "trials": 48,
+            "mean_ms": 51.4980069375,
+            "median_ms": 51.492771,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 1
+          },
+          "4-alter-1": {
+            "trials": 48,
+            "mean_ms": 51.64616572916667,
+            "median_ms": 51.4944585,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 2
+          },
+          "4-alter-2": {
+            "trials": 48,
+            "mean_ms": 51.513758625,
+            "median_ms": 51.482229499999995,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 3
+          },
+          "5-alter-0": {
+            "trials": 48,
+            "mean_ms": 60.514429604166665,
+            "median_ms": 60.5668745,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 1
+          },
+          "5-alter-1": {
+            "trials": 48,
+            "mean_ms": 60.71968745833333,
+            "median_ms": 60.5870415,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 2
+          },
+          "5-alter-2": {
+            "trials": 48,
+            "mean_ms": 60.55069104166667,
+            "median_ms": 60.558521,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 3
+          },
+          "5-alter-3": {
+            "trials": 48,
+            "mean_ms": 60.6453125,
+            "median_ms": 60.634583500000005,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 4
+          },
+          "2-known": {
+            "trials": 48,
+            "mean_ms": 35.71040204166667,
+            "median_ms": 35.305063000000004,
+            "matches": 48,
+            "full_accepts": 48,
+            "rechecks": 0,
+            "committed_mean": 2
+          }
+        },
+        "mismatches": [],
+        "raw_sha256": "d627351c0a56718abac16bc06696858b7a135ca15f1d11e7873611db4e40adf9"
+      },
+      "selective-repeat": {
+        "trials": 720,
+        "metrics": {
+          "1-known": {
+            "trials": 48,
+            "mean_ms": 30.473567604166668,
+            "median_ms": 30.432521,
+            "matches": 48,
+            "full_accepts": 48,
+            "rechecks": 0,
+            "committed_mean": 1
+          },
+          "3-known": {
+            "trials": 48,
+            "mean_ms": 49.41930729166667,
+            "median_ms": 49.381395999999995,
+            "matches": 48,
+            "full_accepts": 48,
+            "rechecks": 0,
+            "committed_mean": 3
+          },
+          "4-known": {
+            "trials": 48,
+            "mean_ms": 61.278412208333336,
+            "median_ms": 61.372083,
+            "matches": 48,
+            "full_accepts": 48,
+            "rechecks": 0,
+            "committed_mean": 4
+          },
+          "5-known": {
+            "trials": 48,
+            "mean_ms": 87.09092197916667,
+            "median_ms": 87.156,
+            "matches": 48,
+            "full_accepts": 48,
+            "rechecks": 0,
+            "committed_mean": 5
+          },
+          "2-alter-0": {
+            "trials": 48,
+            "mean_ms": 34.591940916666665,
+            "median_ms": 34.5681455,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 1
+          },
+          "3-alter-0": {
+            "trials": 48,
+            "mean_ms": 49.41071364583333,
+            "median_ms": 49.3998755,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 1
+          },
+          "3-alter-1": {
+            "trials": 48,
+            "mean_ms": 51.06499470833333,
+            "median_ms": 51.0444375,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 2
+          },
+          "4-alter-0": {
+            "trials": 48,
+            "mean_ms": 61.27792891666667,
+            "median_ms": 61.392646,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 1
+          },
+          "4-alter-1": {
+            "trials": 48,
+            "mean_ms": 62.900670291666664,
+            "median_ms": 62.9705,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 2
+          },
+          "4-alter-2": {
+            "trials": 48,
+            "mean_ms": 62.846080791666665,
+            "median_ms": 62.930479000000005,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 3
+          },
+          "5-alter-0": {
+            "trials": 48,
+            "mean_ms": 87.2390094375,
+            "median_ms": 87.371396,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 1
+          },
+          "5-alter-1": {
+            "trials": 48,
+            "mean_ms": 88.65172652083334,
+            "median_ms": 88.7298335,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 2
+          },
+          "5-alter-2": {
+            "trials": 48,
+            "mean_ms": 88.74741402083333,
+            "median_ms": 88.883625,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 3
+          },
+          "5-alter-3": {
+            "trials": 48,
+            "mean_ms": 88.78617795833333,
+            "median_ms": 88.86331200000001,
+            "matches": 48,
+            "full_accepts": 0,
+            "rechecks": 0,
+            "committed_mean": 4
+          },
+          "2-known": {
+            "trials": 48,
+            "mean_ms": 34.5818176875,
+            "median_ms": 34.5681455,
+            "matches": 48,
+            "full_accepts": 48,
+            "rechecks": 0,
+            "committed_mean": 2
+          }
+        },
+        "mismatches": [],
+        "raw_sha256": "7a78e5baf0364e5385bd8eae0001e5ac86fbb23c083866236594bdb80926308e"
+      }
+    }
+  },
+  "models": {
+    "seed42": {
+      "device": "Device(gpu, 0)",
+      "seed": 42,
+      "depth": 4,
+      "native_timing_profile_sha256": "ad6019f0a4252f3f837486aa21376b7b4d1992e48d860e114e9690c39302f61b",
+      "steps": 1800,
+      "training_requests": 1006,
+      "training_prompts_sha256": "735288513ba0283918e81b01adbd49d000ff0e3e34cb35511e4fcb4417c7af20",
+      "first_scorer_sha256": "df11e067f6fc3d55ee40cad45025ad79b27316414f5bb930acfa0733a44912e9",
+      "arms": {
+        "all": {
+          "fresh_code_native_cost_profiles": {
+            "selective": {
+              "one_draft": {
+                "estimated_tps": 44.012013837357266,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "calibrated_router": {
+                "estimated_tps": 43.74526460771485,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 51.246023959216586,
+                "perfect_block": 65.10012300906034
+              }
+            },
+            "stock-exact": {
+              "one_draft": {
+                "estimated_tps": 33.234877818212844,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "calibrated_router": {
+                "estimated_tps": 37.68564176606189,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 167,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 32,
+                    "full_accepts": 29,
+                    "accepted": 29
+                  },
+                  "2": {
+                    "rounds": 545,
+                    "full_accepts": 179,
+                    "accepted": 525
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 46.458653583508145,
+                "perfect_block": 65.03633030109731
+              }
+            },
+            "stock-relaxed": {
+              "one_draft": {
+                "estimated_tps": 42.58867875920488,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "calibrated_router": {
+                "estimated_tps": 42.71959645819227,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 188,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 651,
+                    "full_accepts": 418,
+                    "accepted": 418
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 11,
+                    "full_accepts": 8,
+                    "accepted": 30
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 54.03848948401624,
+                "perfect_block": 83.1260396548348
+              }
+            },
+            "selective-repeat": {
+              "one_draft": {
+                "estimated_tps": 43.98812054402767,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "calibrated_router": {
+                "estimated_tps": 43.72165998529623,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 51.218621448563944,
+                "perfect_block": 65.11089356801936
+              }
+            }
+          },
+          "loss": [
+            7.7765878438949585,
+            4.95924870967865,
+            3.7366448044776917,
+            3.0814331555366516,
+            2.5263533711433412,
+            2.192017294168472,
+            1.8814292466640472,
+            1.5896623289585115,
+            1.4223117637634277,
+            1.2319395571947098,
+            1.0642755502462387,
+            0.9839584308862687,
+            0.854011138677597,
+            0.7916507369279862,
+            0.700356571674347,
+            0.6163287708163261,
+            0.5626404812932014,
+            0.5401958191394806
+          ],
+          "weights_sha256": "7aeb6b2004199c82f0f06b8f4f0f53e28871d36e5a835224ce24046e9528f586",
+          "median_proposer_ms_by_width": {
+            "1": 0.395729,
+            "2": 0.498938,
+            "3": 0.5891040000000001,
+            "4": 0.6645415
+          },
+          "development_gate_and_width": [
+            4.0,
+            2
+          ],
+          "development_width_gate_rates": {
+            "2:0.25": 32.3582788528126,
+            "2:0.5": 33.36736351805983,
+            "2:0.75": 34.14963271720503,
+            "2:1.0": 34.84597703231077,
+            "2:1.25": 35.371998717391186,
+            "2:1.5": 35.74966092270184,
+            "2:2.0": 36.60880956784834,
+            "2:3.0": 37.69265970946129,
+            "2:4.0": 38.11838842205312,
+            "3:0.25": 29.131606060869686,
+            "3:0.5": 30.958410172761607,
+            "3:0.75": 32.39933473415924,
+            "3:1.0": 33.68313106678165,
+            "3:1.25": 34.57981633293023,
+            "3:1.5": 35.050467645877845,
+            "3:2.0": 36.25165786242274,
+            "3:3.0": 37.54995295708088,
+            "3:4.0": 38.068668683681004,
+            "4:0.25": 24.504467253860987,
+            "4:0.5": 27.918734123008623,
+            "4:0.75": 30.37402865544035,
+            "4:1.0": 32.28200600235997,
+            "4:1.25": 33.562569373022946,
+            "4:1.5": 34.22138916944491,
+            "4:2.0": 35.91738133033359,
+            "4:3.0": 37.4469833659923,
+            "4:4.0": 37.97020230215079
+          },
+          "verifier_cost_sensitivity": {
+            "0.0": {
+              "code_dev": {
+                "calibrated_router": {
+                  "estimated_tps": 38.675556755871234,
+                  "width_trials": {
+                    "0": 511,
+                    "1": 1028,
+                    "2": 0,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 43.293337113552475,
+                  "perfect_block": 63.34257996006736
+                }
+              },
+              "code_followup": {
+                "calibrated_router": {
+                  "estimated_tps": 39.22156205047573,
+                  "width_trials": {
+                    "0": 358,
+                    "1": 776,
+                    "2": 0,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 44.573131894216026,
+                  "perfect_block": 63.34257996006736
+                }
+              },
+              "fresh_code": {
+                "calibrated_router": {
+                  "estimated_tps": 43.267010647559616,
+                  "width_trials": {
+                    "0": 189,
+                    "1": 673,
+                    "2": 0,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 50.338115494734,
+                  "perfect_block": 63.235768235458934
+                }
+              },
+              "chat": {
+                "calibrated_router": {
+                  "estimated_tps": 35.250325040258964,
+                  "width_trials": {
+                    "0": 311,
+                    "1": 323,
+                    "2": 0,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 38.95466885427407,
+                  "perfect_block": 62.30383959675898
+                }
+              }
+            },
+            "0.25": {
+              "code_dev": {
+                "calibrated_router": {
+                  "estimated_tps": 38.6708509355808,
+                  "width_trials": {
+                    "0": 512,
+                    "1": 1026,
+                    "2": 1,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 43.74364078137922,
+                  "perfect_block": 71.10486448571667
+                }
+              },
+              "code_followup": {
+                "calibrated_router": {
+                  "estimated_tps": 39.27547804808964,
+                  "width_trials": {
+                    "0": 358,
+                    "1": 769,
+                    "2": 3,
+                    "3": 1,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 45.212997399942516,
+                  "perfect_block": 71.10486448571666
+                }
+              },
+              "fresh_code": {
+                "calibrated_router": {
+                  "estimated_tps": 43.285713454388585,
+                  "width_trials": {
+                    "0": 189,
+                    "1": 670,
+                    "2": 2,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 52.279615455147166,
+                  "perfect_block": 70.97970672744127
+                }
+              },
+              "chat": {
+                "calibrated_router": {
+                  "estimated_tps": 35.250325040258964,
+                  "width_trials": {
+                    "0": 311,
+                    "1": 323,
+                    "2": 0,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 39.142950881874505,
+                  "perfect_block": 69.44316149071018
+                }
+              }
+            },
+            "0.5": {
+              "code_dev": {
+                "calibrated_router": {
+                  "estimated_tps": 38.79269463947742,
+                  "width_trials": {
+                    "0": 509,
+                    "1": 1009,
+                    "2": 10,
+                    "3": 3,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 44.21597089763941,
+                  "perfect_block": 81.16921711888594
+                }
+              },
+              "code_followup": {
+                "calibrated_router": {
+                  "estimated_tps": 39.572761248933375,
+                  "width_trials": {
+                    "0": 355,
+                    "1": 746,
+                    "2": 11,
+                    "3": 7,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 45.88180678565225,
+                  "perfect_block": 81.16921711888594
+                }
+              },
+              "fresh_code": {
+                "calibrated_router": {
+                  "estimated_tps": 44.58606286657861,
+                  "width_trials": {
+                    "0": 184,
+                    "1": 595,
+                    "2": 41,
+                    "3": 5,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 54.511530764556404,
+                  "perfect_block": 81.14785048629821
+                }
+              },
+              "chat": {
+                "calibrated_router": {
+                  "estimated_tps": 35.27619898786841,
+                  "width_trials": {
+                    "0": 311,
+                    "1": 319,
+                    "2": 3,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 39.340998205482045,
+                  "perfect_block": 78.53886644664223
+                }
+              }
+            },
+            "0.75": {
+              "code_dev": {
+                "calibrated_router": {
+                  "estimated_tps": 39.55684818666418,
+                  "width_trials": {
+                    "0": 504,
+                    "1": 832,
+                    "2": 129,
+                    "3": 22,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 44.728346936432736,
+                  "perfect_block": 102.66535910439777
+                }
+              },
+              "code_followup": {
+                "calibrated_router": {
+                  "estimated_tps": 40.39709621441058,
+                  "width_trials": {
+                    "0": 350,
+                    "1": 606,
+                    "2": 106,
+                    "3": 21,
+                    "4": 2
+                  }
+                },
+                "oracle": {
+                  "learned_block": 46.623594063789724,
+                  "perfect_block": 102.66535910439777
+                }
+              },
+              "fresh_code": {
+                "calibrated_router": {
+                  "estimated_tps": 48.228452798459806,
+                  "width_trials": {
+                    "0": 174,
+                    "1": 376,
+                    "2": 140,
+                    "3": 57,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 57.11485852989241,
+                  "perfect_block": 101.92820372246746
+                }
+              },
+              "chat": {
+                "calibrated_router": {
+                  "estimated_tps": 35.492739311058514,
+                  "width_trials": {
+                    "0": 308,
+                    "1": 277,
+                    "2": 36,
+                    "3": 4,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 39.57268058135983,
+                  "perfect_block": 96.86000889148669
+                }
+              }
+            },
+            "1.0": {
+              "code_dev": {
+                "calibrated_router": {
+                  "estimated_tps": 41.15200283276733,
+                  "width_trials": {
+                    "0": 502,
+                    "1": 5,
+                    "2": 4,
+                    "3": 3,
+                    "4": 935
+                  }
+                },
+                "oracle": {
+                  "learned_block": 45.34660476921684,
+                  "perfect_block": 141.1042996400882
+                }
+              },
+              "code_followup": {
+                "calibrated_router": {
+                  "estimated_tps": 42.58386899874877,
+                  "width_trials": {
+                    "0": 340,
+                    "1": 5,
+                    "2": 2,
+                    "3": 4,
+                    "4": 695
+                  }
+                },
+                "oracle": {
+                  "learned_block": 47.53697828482038,
+                  "perfect_block": 141.1042996400882
+                }
+              },
+              "fresh_code": {
+                "calibrated_router": {
+                  "estimated_tps": 55.219789588769984,
+                  "width_trials": {
+                    "0": 165,
+                    "1": 1,
+                    "2": 3,
+                    "3": 2,
+                    "4": 506
+                  }
+                },
+                "oracle": {
+                  "learned_block": 60.42719886263388,
+                  "perfect_block": 138.30457138779843
+                }
+              },
+              "chat": {
+                "calibrated_router": {
+                  "estimated_tps": 36.40467327642433,
+                  "width_trials": {
+                    "0": 309,
+                    "1": 5,
+                    "2": 4,
+                    "3": 1,
+                    "4": 296
+                  }
+                },
+                "oracle": {
+                  "learned_block": 39.82417066669939,
+                  "perfect_block": 130.24097583250088
+                }
+              }
+            }
+          },
+          "cohorts": {
+            "code_dev": {
+              "requests": 8,
+              "prefix_hit_counts": {
+                "1": [
+                  810,
+                  2032
+                ],
+                "2": [
+                  173,
+                  2024
+                ],
+                "3": [
+                  62,
+                  2016
+                ],
+                "4": [
+                  26,
+                  2008
+                ]
+              },
+              "one_draft": {
+                "estimated_tps": 38.878249500306765,
+                "tokens": 2040,
+                "widths": {
+                  "0": {
+                    "rounds": 511,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 1028,
+                    "full_accepts": 501,
+                    "accepted": 501
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block": {
+                "estimated_tps": 38.11838842205312,
+                "tokens": 2040,
+                "widths": {
+                  "0": {
+                    "rounds": 505,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 873,
+                    "full_accepts": 418,
+                    "accepted": 418
+                  },
+                  "2": {
+                    "rounds": 127,
+                    "full_accepts": 48,
+                    "accepted": 117
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block_free": {
+                "estimated_tps": 38.309852535283795,
+                "tokens": 2040,
+                "widths": {
+                  "0": {
+                    "rounds": 505,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 873,
+                    "full_accepts": 418,
+                    "accepted": 418
+                  },
+                  "2": {
+                    "rounds": 127,
+                    "full_accepts": 48,
+                    "accepted": 117
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 43.293337113552475,
+                "perfect_block": 63.34257996006736
+              }
+            },
+            "code_followup": {
+              "requests": 6,
+              "prefix_hit_counts": {
+                "1": [
+                  648,
+                  1524
+                ],
+                "2": [
+                  182,
+                  1518
+                ],
+                "3": [
+                  65,
+                  1512
+                ],
+                "4": [
+                  39,
+                  1506
+                ]
+              },
+              "one_draft": {
+                "estimated_tps": 39.43105804493381,
+                "tokens": 1530,
+                "widths": {
+                  "0": {
+                    "rounds": 358,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 776,
+                    "full_accepts": 396,
+                    "accepted": 396
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block": {
+                "estimated_tps": 38.8817102386021,
+                "tokens": 1530,
+                "widths": {
+                  "0": {
+                    "rounds": 351,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 650,
+                    "full_accepts": 308,
+                    "accepted": 308
+                  },
+                  "2": {
+                    "rounds": 99,
+                    "full_accepts": 54,
+                    "accepted": 122
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block_free": {
+                "estimated_tps": 39.080335557785276,
+                "tokens": 1530,
+                "widths": {
+                  "0": {
+                    "rounds": 351,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 650,
+                    "full_accepts": 308,
+                    "accepted": 308
+                  },
+                  "2": {
+                    "rounds": 99,
+                    "full_accepts": 54,
+                    "accepted": 122
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 44.573131894216026,
+                "perfect_block": 63.34257996006736
+              }
+            },
+            "fresh_code": {
+              "requests": 12,
+              "prefix_hit_counts": {
+                "1": [
+                  753,
+                  1286
+                ],
+                "2": [
+                  365,
+                  1274
+                ],
+                "3": [
+                  184,
+                  1262
+                ],
+                "4": [
+                  87,
+                  1250
+                ]
+              },
+              "one_draft": {
+                "estimated_tps": 43.527941785191146,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block": {
+                "estimated_tps": 43.127481775424066,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 173,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 418,
+                    "full_accepts": 248,
+                    "accepted": 248
+                  },
+                  "2": {
+                    "rounds": 189,
+                    "full_accepts": 125,
+                    "accepted": 270
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block_free": {
+                "estimated_tps": 43.359455883604,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 173,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 418,
+                    "full_accepts": 248,
+                    "accepted": 248
+                  },
+                  "2": {
+                    "rounds": 189,
+                    "full_accepts": 125,
+                    "accepted": 270
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 50.338115494734,
+                "perfect_block": 63.235768235458934
+              }
+            },
+            "chat": {
+              "requests": 6,
+              "prefix_hit_counts": {
+                "1": [
+                  206,
+                  756
+                ],
+                "2": [
+                  35,
+                  750
+                ],
+                "3": [
+                  7,
+                  744
+                ],
+                "4": [
+                  3,
+                  738
+                ]
+              },
+              "one_draft": {
+                "estimated_tps": 35.39027367159072,
+                "tokens": 762,
+                "widths": {
+                  "0": {
+                    "rounds": 311,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 323,
+                    "full_accepts": 128,
+                    "accepted": 128
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block": {
+                "estimated_tps": 34.609835663380444,
+                "tokens": 762,
+                "widths": {
+                  "0": {
+                    "rounds": 309,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 275,
+                    "full_accepts": 109,
+                    "accepted": 109
+                  },
+                  "2": {
+                    "rounds": 43,
+                    "full_accepts": 9,
+                    "accepted": 26
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block_free": {
+                "estimated_tps": 34.74260590736255,
+                "tokens": 762,
+                "widths": {
+                  "0": {
+                    "rounds": 309,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 275,
+                    "full_accepts": 109,
+                    "accepted": 109
+                  },
+                  "2": {
+                    "rounds": 43,
+                    "full_accepts": 9,
+                    "accepted": 26
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 38.95466885427407,
+                "perfect_block": 62.30383959675898
+              }
+            }
+          }
+        },
+        "reachable": {
+          "fresh_code_native_cost_profiles": {
+            "selective": {
+              "one_draft": {
+                "estimated_tps": 44.012013837357266,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "calibrated_router": {
+                "estimated_tps": 43.746641540082166,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 51.34929718755178,
+                "perfect_block": 65.10012300906034
+              }
+            },
+            "stock-exact": {
+              "one_draft": {
+                "estimated_tps": 33.234877818212844,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "calibrated_router": {
+                "estimated_tps": 37.56147217357947,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 167,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 26,
+                    "full_accepts": 22,
+                    "accepted": 22
+                  },
+                  "2": {
+                    "rounds": 553,
+                    "full_accepts": 178,
+                    "accepted": 530
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 46.537311046716624,
+                "perfect_block": 65.03633030109731
+              }
+            },
+            "stock-relaxed": {
+              "one_draft": {
+                "estimated_tps": 42.58867875920488,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "calibrated_router": {
+                "estimated_tps": 42.609066209060934,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 658,
+                    "full_accepts": 424,
+                    "accepted": 424
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 7,
+                    "full_accepts": 6,
+                    "accepted": 20
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 54.166417752336855,
+                "perfect_block": 83.1260396548348
+              }
+            },
+            "selective-repeat": {
+              "one_draft": {
+                "estimated_tps": 43.98812054402767,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "calibrated_router": {
+                "estimated_tps": 43.723035432075974,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 51.32232037838775,
+                "perfect_block": 65.11089356801936
+              }
+            }
+          },
+          "loss": [
+            6.456536016464233,
+            4.110183413028717,
+            3.0963692712783812,
+            2.5702734279632566,
+            2.1147214233875276,
+            1.8368966138362885,
+            1.5745838820934295,
+            1.3580476850271226,
+            1.2043228167295457,
+            1.0498928254842759,
+            0.9159370160102844,
+            0.8512619215250016,
+            0.7500063878297806,
+            0.6821523904800415,
+            0.6147645929455757,
+            0.5371954599022866,
+            0.49084461241960525,
+            0.47980124413967135
+          ],
+          "weights_sha256": "e0cc5b7cdbdcf2f35fc4d139ce46939a5fcff34d0bfe2023e1c2be22524cc9ce",
+          "median_proposer_ms_by_width": {
+            "1": 0.3978335,
+            "2": 0.495146,
+            "3": 0.588625,
+            "4": 0.66525
+          },
+          "development_gate_and_width": [
+            4.0,
+            3
+          ],
+          "development_width_gate_rates": {
+            "2:0.25": 32.25006821316626,
+            "2:0.5": 33.40833765578453,
+            "2:0.75": 34.284882574600154,
+            "2:1.0": 34.93973019017521,
+            "2:1.25": 35.51782903616025,
+            "2:1.5": 36.10763405419431,
+            "2:2.0": 36.93621991407955,
+            "2:3.0": 37.93890429392961,
+            "2:4.0": 38.33758653788596,
+            "3:0.25": 28.961088019088788,
+            "3:0.5": 31.03935018731634,
+            "3:0.75": 32.62012988290419,
+            "3:1.0": 33.675745938639224,
+            "3:1.25": 34.48680666588707,
+            "3:1.5": 35.31462716026802,
+            "3:2.0": 36.59984689831155,
+            "3:3.0": 37.84384701388208,
+            "3:4.0": 38.34516706558101,
+            "4:0.25": 24.509144286292653,
+            "4:0.5": 27.9495595508925,
+            "4:0.75": 30.638465676590407,
+            "4:1.0": 32.34666941534121,
+            "4:1.25": 33.487575800714104,
+            "4:1.5": 34.61640972891411,
+            "4:2.0": 36.21672048173161,
+            "4:3.0": 37.66794359467003,
+            "4:4.0": 38.24527087847324
+          },
+          "verifier_cost_sensitivity": {
+            "0.0": {
+              "code_dev": {
+                "calibrated_router": {
+                  "estimated_tps": 38.67660392249562,
+                  "width_trials": {
+                    "0": 511,
+                    "1": 1028,
+                    "2": 0,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 43.432569511207575,
+                  "perfect_block": 63.34257996006736
+                }
+              },
+              "code_followup": {
+                "calibrated_router": {
+                  "estimated_tps": 39.22264425693181,
+                  "width_trials": {
+                    "0": 358,
+                    "1": 776,
+                    "2": 0,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 44.37115268388773,
+                  "perfect_block": 63.34257996006736
+                }
+              },
+              "fresh_code": {
+                "calibrated_router": {
+                  "estimated_tps": 43.268357636856194,
+                  "width_trials": {
+                    "0": 189,
+                    "1": 673,
+                    "2": 0,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 50.44250167441652,
+                  "perfect_block": 63.235768235458934
+                }
+              },
+              "chat": {
+                "calibrated_router": {
+                  "estimated_tps": 35.2510489638635,
+                  "width_trials": {
+                    "0": 311,
+                    "1": 323,
+                    "2": 0,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 38.95466885427407,
+                  "perfect_block": 62.30383959675898
+                }
+              }
+            },
+            "0.25": {
+              "code_dev": {
+                "calibrated_router": {
+                  "estimated_tps": 38.69043927615611,
+                  "width_trials": {
+                    "0": 511,
+                    "1": 1022,
+                    "2": 3,
+                    "3": 1,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 43.887105106754696,
+                  "perfect_block": 71.10486448571667
+                }
+              },
+              "code_followup": {
+                "calibrated_router": {
+                  "estimated_tps": 39.30255510512227,
+                  "width_trials": {
+                    "0": 358,
+                    "1": 766,
+                    "2": 0,
+                    "3": 5,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 44.90821887691245,
+                  "perfect_block": 71.10486448571666
+                }
+              },
+              "fresh_code": {
+                "calibrated_router": {
+                  "estimated_tps": 43.30144548633515,
+                  "width_trials": {
+                    "0": 189,
+                    "1": 671,
+                    "2": 1,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 52.398566410798516,
+                  "perfect_block": 70.97970672744127
+                }
+              },
+              "chat": {
+                "calibrated_router": {
+                  "estimated_tps": 35.2510489638635,
+                  "width_trials": {
+                    "0": 311,
+                    "1": 323,
+                    "2": 0,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 39.157628206973015,
+                  "perfect_block": 69.44316149071018
+                }
+              }
+            },
+            "0.5": {
+              "code_dev": {
+                "calibrated_router": {
+                  "estimated_tps": 38.82211832274467,
+                  "width_trials": {
+                    "0": 511,
+                    "1": 1002,
+                    "2": 9,
+                    "3": 7,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 44.3620929509373,
+                  "perfect_block": 81.16921711888594
+                }
+              },
+              "code_followup": {
+                "calibrated_router": {
+                  "estimated_tps": 39.55232367585719,
+                  "width_trials": {
+                    "0": 355,
+                    "1": 744,
+                    "2": 12,
+                    "3": 8,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 45.46856608750075,
+                  "perfect_block": 81.16921711888594
+                }
+              },
+              "fresh_code": {
+                "calibrated_router": {
+                  "estimated_tps": 44.341287747538075,
+                  "width_trials": {
+                    "0": 185,
+                    "1": 605,
+                    "2": 36,
+                    "3": 5,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 54.64805562454891,
+                  "perfect_block": 81.14785048629821
+                }
+              },
+              "chat": {
+                "calibrated_router": {
+                  "estimated_tps": 35.32942593230185,
+                  "width_trials": {
+                    "0": 310,
+                    "1": 319,
+                    "2": 3,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 39.37861345558428,
+                  "perfect_block": 78.53886644664223
+                }
+              }
+            },
+            "0.75": {
+              "code_dev": {
+                "calibrated_router": {
+                  "estimated_tps": 39.423352856758285,
+                  "width_trials": {
+                    "0": 507,
+                    "1": 845,
+                    "2": 115,
+                    "3": 26,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 44.88756398833729,
+                  "perfect_block": 102.66535910439777
+                }
+              },
+              "code_followup": {
+                "calibrated_router": {
+                  "estimated_tps": 40.34211731328514,
+                  "width_trials": {
+                    "0": 346,
+                    "1": 614,
+                    "2": 105,
+                    "3": 17,
+                    "4": 4
+                  }
+                },
+                "oracle": {
+                  "learned_block": 46.09871613248456,
+                  "perfect_block": 102.66535910439777
+                }
+              },
+              "fresh_code": {
+                "calibrated_router": {
+                  "estimated_tps": 47.45128460113618,
+                  "width_trials": {
+                    "0": 174,
+                    "1": 390,
+                    "2": 142,
+                    "3": 54,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 57.27207733034736,
+                  "perfect_block": 101.92820372246746
+                }
+              },
+              "chat": {
+                "calibrated_router": {
+                  "estimated_tps": 35.435994658995625,
+                  "width_trials": {
+                    "0": 310,
+                    "1": 273,
+                    "2": 40,
+                    "3": 3,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 39.64459426505941,
+                  "perfect_block": 96.86000889148669
+                }
+              }
+            },
+            "1.0": {
+              "code_dev": {
+                "calibrated_router": {
+                  "estimated_tps": 41.243454328806834,
+                  "width_trials": {
+                    "0": 495,
+                    "1": 5,
+                    "2": 4,
+                    "3": 3,
+                    "4": 938
+                  }
+                },
+                "oracle": {
+                  "learned_block": 45.52539621299758,
+                  "perfect_block": 141.1042996400882
+                }
+              },
+              "code_followup": {
+                "calibrated_router": {
+                  "estimated_tps": 42.17702693232478,
+                  "width_trials": {
+                    "0": 341,
+                    "1": 5,
+                    "2": 2,
+                    "3": 4,
+                    "4": 704
+                  }
+                },
+                "oracle": {
+                  "learned_block": 46.911181292269944,
+                  "perfect_block": 141.1042996400882
+                }
+              },
+              "fresh_code": {
+                "calibrated_router": {
+                  "estimated_tps": 55.22132782637785,
+                  "width_trials": {
+                    "0": 165,
+                    "1": 1,
+                    "2": 2,
+                    "3": 2,
+                    "4": 507
+                  }
+                },
+                "oracle": {
+                  "learned_block": 60.5401329062508,
+                  "perfect_block": 138.30457138779843
+                }
+              },
+              "chat": {
+                "calibrated_router": {
+                  "estimated_tps": 36.55353051182296,
+                  "width_trials": {
+                    "0": 309,
+                    "1": 5,
+                    "2": 4,
+                    "3": 1,
+                    "4": 294
+                  }
+                },
+                "oracle": {
+                  "learned_block": 39.93194048171285,
+                  "perfect_block": 130.24097583250088
+                }
+              }
+            }
+          },
+          "cohorts": {
+            "code_dev": {
+              "requests": 8,
+              "prefix_hit_counts": {
+                "1": [
+                  810,
+                  2032
+                ],
+                "2": [
+                  179,
+                  2024
+                ],
+                "3": [
+                  60,
+                  2016
+                ],
+                "4": [
+                  26,
+                  2008
+                ]
+              },
+              "one_draft": {
+                "estimated_tps": 38.878249500306765,
+                "tokens": 2040,
+                "widths": {
+                  "0": {
+                    "rounds": 511,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 1028,
+                    "full_accepts": 501,
+                    "accepted": 501
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block": {
+                "estimated_tps": 38.34516706558101,
+                "tokens": 2040,
+                "widths": {
+                  "0": {
+                    "rounds": 508,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 896,
+                    "full_accepts": 415,
+                    "accepted": 415
+                  },
+                  "2": {
+                    "rounds": 82,
+                    "full_accepts": 35,
+                    "accepted": 83
+                  },
+                  "3": {
+                    "rounds": 17,
+                    "full_accepts": 12,
+                    "accepted": 39
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block_free": {
+                "estimated_tps": 38.53693723747021,
+                "tokens": 2040,
+                "widths": {
+                  "0": {
+                    "rounds": 508,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 896,
+                    "full_accepts": 415,
+                    "accepted": 415
+                  },
+                  "2": {
+                    "rounds": 82,
+                    "full_accepts": 35,
+                    "accepted": 83
+                  },
+                  "3": {
+                    "rounds": 17,
+                    "full_accepts": 12,
+                    "accepted": 39
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 43.432569511207575,
+                "perfect_block": 63.34257996006736
+              }
+            },
+            "code_followup": {
+              "requests": 6,
+              "prefix_hit_counts": {
+                "1": [
+                  648,
+                  1524
+                ],
+                "2": [
+                  169,
+                  1518
+                ],
+                "3": [
+                  59,
+                  1512
+                ],
+                "4": [
+                  38,
+                  1506
+                ]
+              },
+              "one_draft": {
+                "estimated_tps": 39.43105804493381,
+                "tokens": 1530,
+                "widths": {
+                  "0": {
+                    "rounds": 358,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 776,
+                    "full_accepts": 396,
+                    "accepted": 396
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block": {
+                "estimated_tps": 39.047768503598206,
+                "tokens": 1530,
+                "widths": {
+                  "0": {
+                    "rounds": 349,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 663,
+                    "full_accepts": 320,
+                    "accepted": 320
+                  },
+                  "2": {
+                    "rounds": 68,
+                    "full_accepts": 34,
+                    "accepted": 80
+                  },
+                  "3": {
+                    "rounds": 16,
+                    "full_accepts": 9,
+                    "accepted": 34
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block_free": {
+                "estimated_tps": 39.24651431546933,
+                "tokens": 1530,
+                "widths": {
+                  "0": {
+                    "rounds": 349,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 663,
+                    "full_accepts": 320,
+                    "accepted": 320
+                  },
+                  "2": {
+                    "rounds": 68,
+                    "full_accepts": 34,
+                    "accepted": 80
+                  },
+                  "3": {
+                    "rounds": 16,
+                    "full_accepts": 9,
+                    "accepted": 34
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 44.37115268388773,
+                "perfect_block": 63.34257996006736
+              }
+            },
+            "fresh_code": {
+              "requests": 12,
+              "prefix_hit_counts": {
+                "1": [
+                  753,
+                  1286
+                ],
+                "2": [
+                  360,
+                  1274
+                ],
+                "3": [
+                  186,
+                  1262
+                ],
+                "4": [
+                  83,
+                  1250
+                ]
+              },
+              "one_draft": {
+                "estimated_tps": 43.527941785191146,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block": {
+                "estimated_tps": 43.51979729759231,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 173,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 418,
+                    "full_accepts": 255,
+                    "accepted": 255
+                  },
+                  "2": {
+                    "rounds": 133,
+                    "full_accepts": 88,
+                    "accepted": 193
+                  },
+                  "3": {
+                    "rounds": 41,
+                    "full_accepts": 26,
+                    "accepted": 85
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block_free": {
+                "estimated_tps": 43.75123960253475,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 173,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 418,
+                    "full_accepts": 255,
+                    "accepted": 255
+                  },
+                  "2": {
+                    "rounds": 133,
+                    "full_accepts": 88,
+                    "accepted": 193
+                  },
+                  "3": {
+                    "rounds": 41,
+                    "full_accepts": 26,
+                    "accepted": 85
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 50.44250167441652,
+                "perfect_block": 63.235768235458934
+              }
+            },
+            "chat": {
+              "requests": 6,
+              "prefix_hit_counts": {
+                "1": [
+                  206,
+                  756
+                ],
+                "2": [
+                  38,
+                  750
+                ],
+                "3": [
+                  9,
+                  744
+                ],
+                "4": [
+                  4,
+                  738
+                ]
+              },
+              "one_draft": {
+                "estimated_tps": 35.39027367159072,
+                "tokens": 762,
+                "widths": {
+                  "0": {
+                    "rounds": 311,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 323,
+                    "full_accepts": 128,
+                    "accepted": 128
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block": {
+                "estimated_tps": 34.99969615524895,
+                "tokens": 762,
+                "widths": {
+                  "0": {
+                    "rounds": 309,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 292,
+                    "full_accepts": 114,
+                    "accepted": 114
+                  },
+                  "2": {
+                    "rounds": 25,
+                    "full_accepts": 7,
+                    "accepted": 18
+                  },
+                  "3": {
+                    "rounds": 1,
+                    "full_accepts": 1,
+                    "accepted": 3
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block_free": {
+                "estimated_tps": 35.13477240215943,
+                "tokens": 762,
+                "widths": {
+                  "0": {
+                    "rounds": 309,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 292,
+                    "full_accepts": 114,
+                    "accepted": 114
+                  },
+                  "2": {
+                    "rounds": 25,
+                    "full_accepts": 7,
+                    "accepted": 18
+                  },
+                  "3": {
+                    "rounds": 1,
+                    "full_accepts": 1,
+                    "accepted": 3
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 38.95466885427407,
+                "perfect_block": 62.30383959675898
+              }
+            }
+          }
+        }
+      }
+    },
+    "seed43": {
+      "device": "Device(gpu, 0)",
+      "seed": 43,
+      "depth": 4,
+      "native_timing_profile_sha256": "ad6019f0a4252f3f837486aa21376b7b4d1992e48d860e114e9690c39302f61b",
+      "steps": 1800,
+      "training_requests": 1006,
+      "training_prompts_sha256": "735288513ba0283918e81b01adbd49d000ff0e3e34cb35511e4fcb4417c7af20",
+      "first_scorer_sha256": "df11e067f6fc3d55ee40cad45025ad79b27316414f5bb930acfa0733a44912e9",
+      "arms": {
+        "all": {
+          "fresh_code_native_cost_profiles": {
+            "selective": {
+              "one_draft": {
+                "estimated_tps": 44.012013837357266,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "calibrated_router": {
+                "estimated_tps": 43.749518484033075,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 51.48022216591344,
+                "perfect_block": 65.10012300906034
+              }
+            },
+            "stock-exact": {
+              "one_draft": {
+                "estimated_tps": 33.234877818212844,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "calibrated_router": {
+                "estimated_tps": 37.565395977002524,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 166,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 10,
+                    "full_accepts": 10,
+                    "accepted": 10
+                  },
+                  "2": {
+                    "rounds": 569,
+                    "full_accepts": 179,
+                    "accepted": 543
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 46.65326032999261,
+                "perfect_block": 65.03633030109731
+              }
+            },
+            "stock-relaxed": {
+              "one_draft": {
+                "estimated_tps": 42.58867875920488,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "calibrated_router": {
+                "estimated_tps": 43.06424286340608,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 634,
+                    "full_accepts": 404,
+                    "accepted": 404
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 18,
+                    "full_accepts": 17,
+                    "accepted": 53
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 54.38970910607326,
+                "perfect_block": 83.1260396548348
+              }
+            },
+            "selective-repeat": {
+              "one_draft": {
+                "estimated_tps": 43.98812054402767,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "calibrated_router": {
+                "estimated_tps": 43.725909271909416,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 51.453212747267344,
+                "perfect_block": 65.11089356801936
+              }
+            }
+          },
+          "loss": [
+            7.634896922111511,
+            4.905572562217713,
+            3.8067501640319823,
+            3.051491553783417,
+            2.600112988948822,
+            2.1379543852806093,
+            1.9125164866447448,
+            1.6094451010227204,
+            1.3876773667335511,
+            1.235114371776581,
+            1.0654227948188781,
+            0.977885439991951,
+            0.8516779029369355,
+            0.7912004941701889,
+            0.6993946135044098,
+            0.6429048013687134,
+            0.5597040534019471,
+            0.5271157136559487
+          ],
+          "weights_sha256": "f861a26284d07606516794fdb28f2a1d945ff69a3665ce52771c8dcecc23ff55",
+          "median_proposer_ms_by_width": {
+            "1": 0.39627100000000004,
+            "2": 0.493104,
+            "3": 0.5843130000000001,
+            "4": 0.660771
+          },
+          "development_gate_and_width": [
+            4.0,
+            3
+          ],
+          "development_width_gate_rates": {
+            "2:0.25": 32.465199797625516,
+            "2:0.5": 33.44809464259571,
+            "2:0.75": 34.22644879987791,
+            "2:1.0": 34.93170135397433,
+            "2:1.25": 35.478169183911284,
+            "2:1.5": 35.96703483378809,
+            "2:2.0": 36.82343358722156,
+            "2:3.0": 37.67470401672659,
+            "2:4.0": 38.20651046792551,
+            "3:0.25": 29.192253324408068,
+            "3:0.5": 30.936430506760495,
+            "3:0.75": 32.30835469703453,
+            "3:1.0": 33.3616288922728,
+            "3:1.25": 34.31952730533823,
+            "3:1.5": 35.05715364034277,
+            "3:2.0": 36.3074717726968,
+            "3:3.0": 37.46860972674795,
+            "3:4.0": 38.207556858049486,
+            "4:0.25": 24.72086520615563,
+            "4:0.5": 27.814978544633142,
+            "4:0.75": 30.167800750445295,
+            "4:1.0": 31.90543912468515,
+            "4:1.25": 33.32133727723601,
+            "4:1.5": 34.25553983253264,
+            "4:2.0": 35.78580607536506,
+            "4:3.0": 37.29572206500153,
+            "4:4.0": 38.0787756267455
+          },
+          "verifier_cost_sensitivity": {
+            "0.0": {
+              "code_dev": {
+                "calibrated_router": {
+                  "estimated_tps": 38.67879182860018,
+                  "width_trials": {
+                    "0": 511,
+                    "1": 1028,
+                    "2": 0,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 43.42278514411703,
+                  "perfect_block": 63.34257996006736
+                }
+              },
+              "code_followup": {
+                "calibrated_router": {
+                  "estimated_tps": 39.22490537740085,
+                  "width_trials": {
+                    "0": 358,
+                    "1": 776,
+                    "2": 0,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 44.44370475442333,
+                  "perfect_block": 63.34257996006736
+                }
+              },
+              "fresh_code": {
+                "calibrated_router": {
+                  "estimated_tps": 43.271172015166215,
+                  "width_trials": {
+                    "0": 189,
+                    "1": 673,
+                    "2": 0,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 50.55484835920372,
+                  "perfect_block": 63.235768235458934
+                }
+              },
+              "chat": {
+                "calibrated_router": {
+                  "estimated_tps": 35.25256146898105,
+                  "width_trials": {
+                    "0": 311,
+                    "1": 323,
+                    "2": 0,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 38.9603222165714,
+                  "perfect_block": 62.30383959675898
+                }
+              }
+            },
+            "0.25": {
+              "code_dev": {
+                "calibrated_router": {
+                  "estimated_tps": 38.7104995261518,
+                  "width_trials": {
+                    "0": 510,
+                    "1": 1025,
+                    "2": 2,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 43.903267880405124,
+                  "perfect_block": 71.10486448571667
+                }
+              },
+              "code_followup": {
+                "calibrated_router": {
+                  "estimated_tps": 39.27784795041301,
+                  "width_trials": {
+                    "0": 358,
+                    "1": 767,
+                    "2": 1,
+                    "3": 4,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 45.01574257002495,
+                  "perfect_block": 71.10486448571666
+                }
+              },
+              "fresh_code": {
+                "calibrated_router": {
+                  "estimated_tps": 43.33739854044059,
+                  "width_trials": {
+                    "0": 189,
+                    "1": 669,
+                    "2": 2,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 52.58551191133324,
+                  "perfect_block": 70.97970672744127
+                }
+              },
+              "chat": {
+                "calibrated_router": {
+                  "estimated_tps": 35.25256146898105,
+                  "width_trials": {
+                    "0": 311,
+                    "1": 323,
+                    "2": 0,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 39.15762820697301,
+                  "perfect_block": 69.44316149071018
+                }
+              }
+            },
+            "0.5": {
+              "code_dev": {
+                "calibrated_router": {
+                  "estimated_tps": 38.86823270727814,
+                  "width_trials": {
+                    "0": 511,
+                    "1": 1000,
+                    "2": 7,
+                    "3": 9,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 44.418670997077726,
+                  "perfect_block": 81.16921711888594
+                }
+              },
+              "code_followup": {
+                "calibrated_router": {
+                  "estimated_tps": 39.58298098384769,
+                  "width_trials": {
+                    "0": 356,
+                    "1": 742,
+                    "2": 10,
+                    "3": 10,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 45.61288267946093,
+                  "perfect_block": 81.16921711888594
+                }
+              },
+              "fresh_code": {
+                "calibrated_router": {
+                  "estimated_tps": 44.79396274949788,
+                  "width_trials": {
+                    "0": 184,
+                    "1": 576,
+                    "2": 47,
+                    "3": 11,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 54.90049066817008,
+                  "perfect_block": 81.14785048629821
+                }
+              },
+              "chat": {
+                "calibrated_router": {
+                  "estimated_tps": 35.239330596081416,
+                  "width_trials": {
+                    "0": 311,
+                    "1": 322,
+                    "2": 1,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 39.38034794625751,
+                  "perfect_block": 78.53886644664223
+                }
+              }
+            },
+            "0.75": {
+              "code_dev": {
+                "calibrated_router": {
+                  "estimated_tps": 39.34270485286905,
+                  "width_trials": {
+                    "0": 509,
+                    "1": 815,
+                    "2": 138,
+                    "3": 31,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 44.99161985569067,
+                  "perfect_block": 102.66535910439777
+                }
+              },
+              "code_followup": {
+                "calibrated_router": {
+                  "estimated_tps": 39.8391340776354,
+                  "width_trials": {
+                    "0": 352,
+                    "1": 602,
+                    "2": 119,
+                    "3": 21,
+                    "4": 4
+                  }
+                },
+                "oracle": {
+                  "learned_block": 46.278191880711844,
+                  "perfect_block": 102.66535910439777
+                }
+              },
+              "fresh_code": {
+                "calibrated_router": {
+                  "estimated_tps": 48.44541242033186,
+                  "width_trials": {
+                    "0": 177,
+                    "1": 347,
+                    "2": 136,
+                    "3": 80,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 57.57638736343888,
+                  "perfect_block": 101.92820372246746
+                }
+              },
+              "chat": {
+                "calibrated_router": {
+                  "estimated_tps": 35.4434573575302,
+                  "width_trials": {
+                    "0": 309,
+                    "1": 267,
+                    "2": 44,
+                    "3": 5,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 39.66706027481632,
+                  "perfect_block": 96.86000889148669
+                }
+              }
+            },
+            "1.0": {
+              "code_dev": {
+                "calibrated_router": {
+                  "estimated_tps": 41.28110028537042,
+                  "width_trials": {
+                    "0": 495,
+                    "1": 5,
+                    "2": 4,
+                    "3": 3,
+                    "4": 937
+                  }
+                },
+                "oracle": {
+                  "learned_block": 45.69611112794304,
+                  "perfect_block": 141.1042996400882
+                }
+              },
+              "code_followup": {
+                "calibrated_router": {
+                  "estimated_tps": 42.20890098507952,
+                  "width_trials": {
+                    "0": 347,
+                    "1": 3,
+                    "2": 3,
+                    "3": 3,
+                    "4": 700
+                  }
+                },
+                "oracle": {
+                  "learned_block": 47.12266697190437,
+                  "perfect_block": 141.1042996400882
+                }
+              },
+              "fresh_code": {
+                "calibrated_router": {
+                  "estimated_tps": 56.0017004045022,
+                  "width_trials": {
+                    "0": 160,
+                    "1": 1,
+                    "2": 4,
+                    "3": 2,
+                    "4": 500
+                  }
+                },
+                "oracle": {
+                  "learned_block": 60.956286205390676,
+                  "perfect_block": 138.30457138779843
+                }
+              },
+              "chat": {
+                "calibrated_router": {
+                  "estimated_tps": 36.49365537253906,
+                  "width_trials": {
+                    "0": 310,
+                    "1": 5,
+                    "2": 4,
+                    "3": 1,
+                    "4": 294
+                  }
+                },
+                "oracle": {
+                  "learned_block": 39.97635941877224,
+                  "perfect_block": 130.24097583250088
+                }
+              }
+            }
+          },
+          "cohorts": {
+            "code_dev": {
+              "requests": 8,
+              "prefix_hit_counts": {
+                "1": [
+                  810,
+                  2032
+                ],
+                "2": [
+                  189,
+                  2024
+                ],
+                "3": [
+                  71,
+                  2016
+                ],
+                "4": [
+                  35,
+                  2008
+                ]
+              },
+              "one_draft": {
+                "estimated_tps": 38.878249500306765,
+                "tokens": 2040,
+                "widths": {
+                  "0": {
+                    "rounds": 511,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 1028,
+                    "full_accepts": 501,
+                    "accepted": 501
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block": {
+                "estimated_tps": 38.207556858049486,
+                "tokens": 2040,
+                "widths": {
+                  "0": {
+                    "rounds": 507,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 908,
+                    "full_accepts": 431,
+                    "accepted": 431
+                  },
+                  "2": {
+                    "rounds": 67,
+                    "full_accepts": 19,
+                    "accepted": 49
+                  },
+                  "3": {
+                    "rounds": 26,
+                    "full_accepts": 14,
+                    "accepted": 52
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block_free": {
+                "estimated_tps": 38.39700987294712,
+                "tokens": 2040,
+                "widths": {
+                  "0": {
+                    "rounds": 507,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 908,
+                    "full_accepts": 431,
+                    "accepted": 431
+                  },
+                  "2": {
+                    "rounds": 67,
+                    "full_accepts": 19,
+                    "accepted": 49
+                  },
+                  "3": {
+                    "rounds": 26,
+                    "full_accepts": 14,
+                    "accepted": 52
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 43.42278514411703,
+                "perfect_block": 63.34257996006736
+              }
+            },
+            "code_followup": {
+              "requests": 6,
+              "prefix_hit_counts": {
+                "1": [
+                  648,
+                  1524
+                ],
+                "2": [
+                  173,
+                  1518
+                ],
+                "3": [
+                  61,
+                  1512
+                ],
+                "4": [
+                  39,
+                  1506
+                ]
+              },
+              "one_draft": {
+                "estimated_tps": 39.43105804493381,
+                "tokens": 1530,
+                "widths": {
+                  "0": {
+                    "rounds": 358,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 776,
+                    "full_accepts": 396,
+                    "accepted": 396
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block": {
+                "estimated_tps": 38.837424316678224,
+                "tokens": 1530,
+                "widths": {
+                  "0": {
+                    "rounds": 351,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 662,
+                    "full_accepts": 323,
+                    "accepted": 323
+                  },
+                  "2": {
+                    "rounds": 63,
+                    "full_accepts": 25,
+                    "accepted": 63
+                  },
+                  "3": {
+                    "rounds": 23,
+                    "full_accepts": 11,
+                    "accepted": 45
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block_free": {
+                "estimated_tps": 39.03213770603558,
+                "tokens": 1530,
+                "widths": {
+                  "0": {
+                    "rounds": 351,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 662,
+                    "full_accepts": 323,
+                    "accepted": 323
+                  },
+                  "2": {
+                    "rounds": 63,
+                    "full_accepts": 25,
+                    "accepted": 63
+                  },
+                  "3": {
+                    "rounds": 23,
+                    "full_accepts": 11,
+                    "accepted": 45
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 44.44370475442333,
+                "perfect_block": 63.34257996006736
+              }
+            },
+            "fresh_code": {
+              "requests": 12,
+              "prefix_hit_counts": {
+                "1": [
+                  753,
+                  1286
+                ],
+                "2": [
+                  362,
+                  1274
+                ],
+                "3": [
+                  183,
+                  1262
+                ],
+                "4": [
+                  84,
+                  1250
+                ]
+              },
+              "one_draft": {
+                "estimated_tps": 43.527941785191146,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block": {
+                "estimated_tps": 43.022895457895224,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 173,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 401,
+                    "full_accepts": 246,
+                    "accepted": 246
+                  },
+                  "2": {
+                    "rounds": 126,
+                    "full_accepts": 80,
+                    "accepted": 175
+                  },
+                  "3": {
+                    "rounds": 62,
+                    "full_accepts": 35,
+                    "accepted": 115
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block_free": {
+                "estimated_tps": 43.24506513854089,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 173,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 401,
+                    "full_accepts": 246,
+                    "accepted": 246
+                  },
+                  "2": {
+                    "rounds": 126,
+                    "full_accepts": 80,
+                    "accepted": 175
+                  },
+                  "3": {
+                    "rounds": 62,
+                    "full_accepts": 35,
+                    "accepted": 115
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 50.55484835920372,
+                "perfect_block": 63.235768235458934
+              }
+            },
+            "chat": {
+              "requests": 6,
+              "prefix_hit_counts": {
+                "1": [
+                  206,
+                  756
+                ],
+                "2": [
+                  45,
+                  750
+                ],
+                "3": [
+                  10,
+                  744
+                ],
+                "4": [
+                  4,
+                  738
+                ]
+              },
+              "one_draft": {
+                "estimated_tps": 35.39027367159072,
+                "tokens": 762,
+                "widths": {
+                  "0": {
+                    "rounds": 311,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 323,
+                    "full_accepts": 128,
+                    "accepted": 128
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block": {
+                "estimated_tps": 34.672237732894295,
+                "tokens": 762,
+                "widths": {
+                  "0": {
+                    "rounds": 309,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 283,
+                    "full_accepts": 112,
+                    "accepted": 112
+                  },
+                  "2": {
+                    "rounds": 34,
+                    "full_accepts": 5,
+                    "accepted": 18
+                  },
+                  "3": {
+                    "rounds": 2,
+                    "full_accepts": 1,
+                    "accepted": 4
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block_free": {
+                "estimated_tps": 34.80376276745289,
+                "tokens": 762,
+                "widths": {
+                  "0": {
+                    "rounds": 309,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 283,
+                    "full_accepts": 112,
+                    "accepted": 112
+                  },
+                  "2": {
+                    "rounds": 34,
+                    "full_accepts": 5,
+                    "accepted": 18
+                  },
+                  "3": {
+                    "rounds": 2,
+                    "full_accepts": 1,
+                    "accepted": 4
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 38.9603222165714,
+                "perfect_block": 62.30383959675898
+              }
+            }
+          }
+        },
+        "reachable": {
+          "fresh_code_native_cost_profiles": {
+            "selective": {
+              "one_draft": {
+                "estimated_tps": 44.012013837357266,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "calibrated_router": {
+                "estimated_tps": 43.74941638131252,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 51.526356956398566,
+                "perfect_block": 65.10012300906034
+              }
+            },
+            "stock-exact": {
+              "one_draft": {
+                "estimated_tps": 33.234877818212844,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "calibrated_router": {
+                "estimated_tps": 37.533746971002586,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 167,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 12,
+                    "full_accepts": 12,
+                    "accepted": 12
+                  },
+                  "2": {
+                    "rounds": 567,
+                    "full_accepts": 178,
+                    "accepted": 540
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 46.68392441296503,
+                "perfect_block": 65.03633030109731
+              }
+            },
+            "stock-relaxed": {
+              "one_draft": {
+                "estimated_tps": 42.58867875920488,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "calibrated_router": {
+                "estimated_tps": 42.92415981213235,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 638,
+                    "full_accepts": 405,
+                    "accepted": 405
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 17,
+                    "full_accepts": 15,
+                    "accepted": 49
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 54.677614881981604,
+                "perfect_block": 83.1260396548348
+              }
+            },
+            "selective-repeat": {
+              "one_draft": {
+                "estimated_tps": 43.98812054402767,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "calibrated_router": {
+                "estimated_tps": 43.725807279357454,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 51.49971156585167,
+                "perfect_block": 65.11089356801936
+              }
+            }
+          },
+          "loss": [
+            6.3095062375068665,
+            4.0980713748931885,
+            3.194065070152283,
+            2.581524688005447,
+            2.207280683517456,
+            1.8160038554668427,
+            1.6375918698310852,
+            1.3936767554283143,
+            1.1945661115646362,
+            1.0807610636949538,
+            0.940144350528717,
+            0.8617637312412262,
+            0.7478812247514725,
+            0.6992567011713982,
+            0.6240058234333992,
+            0.5645895799994469,
+            0.5016071593761444,
+            0.47569545537233354
+          ],
+          "weights_sha256": "5772f6c6269b1c40e163961c8f2690a45537d6b47012f7d58f639d51a749fe0c",
+          "median_proposer_ms_by_width": {
+            "1": 0.3940005,
+            "2": 0.4924795,
+            "3": 0.5830204999999999,
+            "4": 0.658604
+          },
+          "development_gate_and_width": [
+            4.0,
+            2
+          ],
+          "development_width_gate_rates": {
+            "2:0.25": 32.41565248193896,
+            "2:0.5": 33.31663023332631,
+            "2:0.75": 34.16574170973135,
+            "2:1.0": 34.912967134970714,
+            "2:1.25": 35.589590483457236,
+            "2:1.5": 36.070140190969035,
+            "2:2.0": 36.82221811494935,
+            "2:3.0": 37.75232599361787,
+            "2:4.0": 38.250150019150425,
+            "3:0.25": 29.03720715630254,
+            "3:0.5": 30.783673268780536,
+            "3:0.75": 32.2614548385382,
+            "3:1.0": 33.55506229318999,
+            "3:1.25": 34.551535940843095,
+            "3:1.5": 35.30007683126588,
+            "3:2.0": 36.37332494155866,
+            "3:3.0": 37.64225455794976,
+            "3:4.0": 38.233434490970005,
+            "4:0.25": 24.663193043039044,
+            "4:0.5": 27.905203700962744,
+            "4:0.75": 30.33294459802229,
+            "4:1.0": 32.20156949248479,
+            "4:1.25": 33.54872665495776,
+            "4:1.5": 34.52238838722047,
+            "4:2.0": 35.92891650284193,
+            "4:3.0": 37.43503001609164,
+            "4:4.0": 38.14739805866108
+          },
+          "verifier_cost_sensitivity": {
+            "0.0": {
+              "code_dev": {
+                "calibrated_router": {
+                  "estimated_tps": 38.67871418051576,
+                  "width_trials": {
+                    "0": 511,
+                    "1": 1028,
+                    "2": 0,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 43.441575648579374,
+                  "perfect_block": 63.34257996006736
+                }
+              },
+              "code_followup": {
+                "calibrated_router": {
+                  "estimated_tps": 39.22482513087914,
+                  "width_trials": {
+                    "0": 358,
+                    "1": 776,
+                    "2": 0,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 44.463870683269626,
+                  "perfect_block": 63.34257996006736
+                }
+              },
+              "fresh_code": {
+                "calibrated_router": {
+                  "estimated_tps": 43.27107213296908,
+                  "width_trials": {
+                    "0": 189,
+                    "1": 673,
+                    "2": 0,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 50.60831582198494,
+                  "perfect_block": 63.235768235458934
+                }
+              },
+              "chat": {
+                "calibrated_router": {
+                  "estimated_tps": 35.25250779136821,
+                  "width_trials": {
+                    "0": 311,
+                    "1": 323,
+                    "2": 0,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 38.99169044748421,
+                  "perfect_block": 62.30383959675898
+                }
+              }
+            },
+            "0.25": {
+              "code_dev": {
+                "calibrated_router": {
+                  "estimated_tps": 38.69918539004567,
+                  "width_trials": {
+                    "0": 509,
+                    "1": 1025,
+                    "2": 3,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 43.90831535511775,
+                  "perfect_block": 71.10486448571667
+                }
+              },
+              "code_followup": {
+                "calibrated_router": {
+                  "estimated_tps": 39.317862897821485,
+                  "width_trials": {
+                    "0": 356,
+                    "1": 767,
+                    "2": 5,
+                    "3": 1,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 45.069915123280516,
+                  "perfect_block": 71.10486448571666
+                }
+              },
+              "fresh_code": {
+                "calibrated_router": {
+                  "estimated_tps": 43.31268201050744,
+                  "width_trials": {
+                    "0": 189,
+                    "1": 668,
+                    "2": 2,
+                    "3": 1,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 52.69337545666224,
+                  "perfect_block": 70.97970672744127
+                }
+              },
+              "chat": {
+                "calibrated_router": {
+                  "estimated_tps": 35.25250779136821,
+                  "width_trials": {
+                    "0": 311,
+                    "1": 323,
+                    "2": 0,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 39.18630744662481,
+                  "perfect_block": 69.44316149071018
+                }
+              }
+            },
+            "0.5": {
+              "code_dev": {
+                "calibrated_router": {
+                  "estimated_tps": 38.836271273279564,
+                  "width_trials": {
+                    "0": 511,
+                    "1": 996,
+                    "2": 17,
+                    "3": 4,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 44.40573040672668,
+                  "perfect_block": 81.16921711888594
+                }
+              },
+              "code_followup": {
+                "calibrated_router": {
+                  "estimated_tps": 39.575591471070545,
+                  "width_trials": {
+                    "0": 356,
+                    "1": 738,
+                    "2": 18,
+                    "3": 6,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 45.70293374519242,
+                  "perfect_block": 81.16921711888594
+                }
+              },
+              "fresh_code": {
+                "calibrated_router": {
+                  "estimated_tps": 44.80885338823508,
+                  "width_trials": {
+                    "0": 184,
+                    "1": 571,
+                    "2": 51,
+                    "3": 11,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 55.12089065335789,
+                  "perfect_block": 81.14785048629821
+                }
+              },
+              "chat": {
+                "calibrated_router": {
+                  "estimated_tps": 35.330886646128356,
+                  "width_trials": {
+                    "0": 310,
+                    "1": 319,
+                    "2": 3,
+                    "3": 0,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 39.39488206594846,
+                  "perfect_block": 78.53886644664223
+                }
+              }
+            },
+            "0.75": {
+              "code_dev": {
+                "calibrated_router": {
+                  "estimated_tps": 39.30614908042456,
+                  "width_trials": {
+                    "0": 507,
+                    "1": 802,
+                    "2": 161,
+                    "3": 23,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 44.962369305791526,
+                  "perfect_block": 102.66535910439777
+                }
+              },
+              "code_followup": {
+                "calibrated_router": {
+                  "estimated_tps": 40.12739993485844,
+                  "width_trials": {
+                    "0": 350,
+                    "1": 565,
+                    "2": 153,
+                    "3": 19,
+                    "4": 1
+                  }
+                },
+                "oracle": {
+                  "learned_block": 46.406390283106525,
+                  "perfect_block": 102.66535910439777
+                }
+              },
+              "fresh_code": {
+                "calibrated_router": {
+                  "estimated_tps": 48.46880588894363,
+                  "width_trials": {
+                    "0": 174,
+                    "1": 355,
+                    "2": 149,
+                    "3": 63,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 57.91679152180597,
+                  "perfect_block": 101.92820372246746
+                }
+              },
+              "chat": {
+                "calibrated_router": {
+                  "estimated_tps": 35.40327041544665,
+                  "width_trials": {
+                    "0": 307,
+                    "1": 262,
+                    "2": 53,
+                    "3": 3,
+                    "4": 0
+                  }
+                },
+                "oracle": {
+                  "learned_block": 39.688158328860496,
+                  "perfect_block": 96.86000889148669
+                }
+              }
+            },
+            "1.0": {
+              "code_dev": {
+                "calibrated_router": {
+                  "estimated_tps": 41.27670760836997,
+                  "width_trials": {
+                    "0": 493,
+                    "1": 5,
+                    "2": 4,
+                    "3": 3,
+                    "4": 939
+                  }
+                },
+                "oracle": {
+                  "learned_block": 45.659869016403064,
+                  "perfect_block": 141.1042996400882
+                }
+              },
+              "code_followup": {
+                "calibrated_router": {
+                  "estimated_tps": 42.451481646256646,
+                  "width_trials": {
+                    "0": 345,
+                    "1": 4,
+                    "2": 3,
+                    "3": 3,
+                    "4": 695
+                  }
+                },
+                "oracle": {
+                  "learned_block": 47.284957411724,
+                  "perfect_block": 141.1042996400882
+                }
+              },
+              "fresh_code": {
+                "calibrated_router": {
+                  "estimated_tps": 56.29814077912166,
+                  "width_trials": {
+                    "0": 164,
+                    "1": 1,
+                    "2": 3,
+                    "3": 2,
+                    "4": 494
+                  }
+                },
+                "oracle": {
+                  "learned_block": 61.4229283174119,
+                  "perfect_block": 138.30457138779843
+                }
+              },
+              "chat": {
+                "calibrated_router": {
+                  "estimated_tps": 36.485747286406315,
+                  "width_trials": {
+                    "0": 309,
+                    "1": 5,
+                    "2": 4,
+                    "3": 1,
+                    "4": 295
+                  }
+                },
+                "oracle": {
+                  "learned_block": 40.0060269843547,
+                  "perfect_block": 130.24097583250088
+                }
+              }
+            }
+          },
+          "cohorts": {
+            "code_dev": {
+              "requests": 8,
+              "prefix_hit_counts": {
+                "1": [
+                  810,
+                  2032
+                ],
+                "2": [
+                  193,
+                  2024
+                ],
+                "3": [
+                  57,
+                  2016
+                ],
+                "4": [
+                  31,
+                  2008
+                ]
+              },
+              "one_draft": {
+                "estimated_tps": 38.878249500306765,
+                "tokens": 2040,
+                "widths": {
+                  "0": {
+                    "rounds": 511,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 1028,
+                    "full_accepts": 501,
+                    "accepted": 501
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block": {
+                "estimated_tps": 38.250150019150425,
+                "tokens": 2040,
+                "widths": {
+                  "0": {
+                    "rounds": 507,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 889,
+                    "full_accepts": 419,
+                    "accepted": 419
+                  },
+                  "2": {
+                    "rounds": 111,
+                    "full_accepts": 48,
+                    "accepted": 114
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block_free": {
+                "estimated_tps": 38.439909725519165,
+                "tokens": 2040,
+                "widths": {
+                  "0": {
+                    "rounds": 507,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 889,
+                    "full_accepts": 419,
+                    "accepted": 419
+                  },
+                  "2": {
+                    "rounds": 111,
+                    "full_accepts": 48,
+                    "accepted": 114
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 43.441575648579374,
+                "perfect_block": 63.34257996006736
+              }
+            },
+            "code_followup": {
+              "requests": 6,
+              "prefix_hit_counts": {
+                "1": [
+                  648,
+                  1524
+                ],
+                "2": [
+                  183,
+                  1518
+                ],
+                "3": [
+                  67,
+                  1512
+                ],
+                "4": [
+                  38,
+                  1506
+                ]
+              },
+              "one_draft": {
+                "estimated_tps": 39.43105804493381,
+                "tokens": 1530,
+                "widths": {
+                  "0": {
+                    "rounds": 358,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 776,
+                    "full_accepts": 396,
+                    "accepted": 396
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block": {
+                "estimated_tps": 38.96350143476489,
+                "tokens": 1530,
+                "widths": {
+                  "0": {
+                    "rounds": 351,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 668,
+                    "full_accepts": 329,
+                    "accepted": 329
+                  },
+                  "2": {
+                    "rounds": 85,
+                    "full_accepts": 45,
+                    "accepted": 97
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block_free": {
+                "estimated_tps": 39.16088739264291,
+                "tokens": 1530,
+                "widths": {
+                  "0": {
+                    "rounds": 351,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 668,
+                    "full_accepts": 329,
+                    "accepted": 329
+                  },
+                  "2": {
+                    "rounds": 85,
+                    "full_accepts": 45,
+                    "accepted": 97
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 44.463870683269626,
+                "perfect_block": 63.34257996006736
+              }
+            },
+            "fresh_code": {
+              "requests": 12,
+              "prefix_hit_counts": {
+                "1": [
+                  753,
+                  1286
+                ],
+                "2": [
+                  364,
+                  1274
+                ],
+                "3": [
+                  195,
+                  1262
+                ],
+                "4": [
+                  93,
+                  1250
+                ]
+              },
+              "one_draft": {
+                "estimated_tps": 43.527941785191146,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 189,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 673,
+                    "full_accepts": 436,
+                    "accepted": 436
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block": {
+                "estimated_tps": 43.58445134850559,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 174,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 414,
+                    "full_accepts": 249,
+                    "accepted": 249
+                  },
+                  "2": {
+                    "rounds": 185,
+                    "full_accepts": 132,
+                    "accepted": 276
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block_free": {
+                "estimated_tps": 43.81530300120345,
+                "tokens": 1298,
+                "widths": {
+                  "0": {
+                    "rounds": 174,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 414,
+                    "full_accepts": 249,
+                    "accepted": 249
+                  },
+                  "2": {
+                    "rounds": 185,
+                    "full_accepts": 132,
+                    "accepted": 276
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 50.60831582198494,
+                "perfect_block": 63.235768235458934
+              }
+            },
+            "chat": {
+              "requests": 6,
+              "prefix_hit_counts": {
+                "1": [
+                  206,
+                  756
+                ],
+                "2": [
+                  43,
+                  750
+                ],
+                "3": [
+                  9,
+                  744
+                ],
+                "4": [
+                  3,
+                  738
+                ]
+              },
+              "one_draft": {
+                "estimated_tps": 35.39027367159072,
+                "tokens": 762,
+                "widths": {
+                  "0": {
+                    "rounds": 311,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 323,
+                    "full_accepts": 128,
+                    "accepted": 128
+                  },
+                  "2": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block": {
+                "estimated_tps": 34.8947672289047,
+                "tokens": 762,
+                "widths": {
+                  "0": {
+                    "rounds": 308,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 288,
+                    "full_accepts": 113,
+                    "accepted": 113
+                  },
+                  "2": {
+                    "rounds": 31,
+                    "full_accepts": 9,
+                    "accepted": 22
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "selected_block_free": {
+                "estimated_tps": 35.028041532788635,
+                "tokens": 762,
+                "widths": {
+                  "0": {
+                    "rounds": 308,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "1": {
+                    "rounds": 288,
+                    "full_accepts": 113,
+                    "accepted": 113
+                  },
+                  "2": {
+                    "rounds": 31,
+                    "full_accepts": 9,
+                    "accepted": 22
+                  },
+                  "3": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  },
+                  "4": {
+                    "rounds": 0,
+                    "full_accepts": 0,
+                    "accepted": 0
+                  }
+                }
+              },
+              "oracle": {
+                "learned_block": 38.99169044748421,
+                "perfect_block": 62.30383959675898
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "mixed_cost_replay": {
+    "all": {
+      "one_draft": {
+        "estimated_tps": 44.012013837357266,
+        "tokens": 1298,
+        "widths": {
+          "0": {
+            "rounds": 189,
+            "full_accepts": 0,
+            "accepted": 0
+          },
+          "1": {
+            "rounds": 673,
+            "full_accepts": 436,
+            "accepted": 436
+          },
+          "2": {
+            "rounds": 0,
+            "full_accepts": 0,
+            "accepted": 0
+          },
+          "3": {
+            "rounds": 0,
+            "full_accepts": 0,
+            "accepted": 0
+          },
+          "4": {
+            "rounds": 0,
+            "full_accepts": 0,
+            "accepted": 0
+          }
+        }
+      },
+      "calibrated_router": {
+        "estimated_tps": 43.890267594724214,
+        "tokens": 1298,
+        "widths": {
+          "0": {
+            "rounds": 189,
+            "full_accepts": 0,
+            "accepted": 0
+          },
+          "1": {
+            "rounds": 663,
+            "full_accepts": 428,
+            "accepted": 428
+          },
+          "2": {
+            "rounds": 0,
+            "full_accepts": 0,
+            "accepted": 0
+          },
+          "3": {
+            "rounds": 5,
+            "full_accepts": 3,
+            "accepted": 13
+          },
+          "4": {
+            "rounds": 0,
+            "full_accepts": 0,
+            "accepted": 0
+          }
+        }
+      },
+      "oracle": {
+        "learned_block": 54.43195217990656,
+        "perfect_block": 83.1260396548348
+      }
+    },
+    "reachable": {
+      "one_draft": {
+        "estimated_tps": 44.012013837357266,
+        "tokens": 1298,
+        "widths": {
+          "0": {
+            "rounds": 189,
+            "full_accepts": 0,
+            "accepted": 0
+          },
+          "1": {
+            "rounds": 673,
+            "full_accepts": 436,
+            "accepted": 436
+          },
+          "2": {
+            "rounds": 0,
+            "full_accepts": 0,
+            "accepted": 0
+          },
+          "3": {
+            "rounds": 0,
+            "full_accepts": 0,
+            "accepted": 0
+          },
+          "4": {
+            "rounds": 0,
+            "full_accepts": 0,
+            "accepted": 0
+          }
+        }
+      },
+      "calibrated_router": {
+        "estimated_tps": 43.8613816310957,
+        "tokens": 1298,
+        "widths": {
+          "0": {
+            "rounds": 189,
+            "full_accepts": 0,
+            "accepted": 0
+          },
+          "1": {
+            "rounds": 665,
+            "full_accepts": 430,
+            "accepted": 430
+          },
+          "2": {
+            "rounds": 0,
+            "full_accepts": 0,
+            "accepted": 0
+          },
+          "3": {
+            "rounds": 4,
+            "full_accepts": 2,
+            "accepted": 10
+          },
+          "4": {
+            "rounds": 0,
+            "full_accepts": 0,
+            "accepted": 0
+          }
+        }
+      },
+      "oracle": {
+        "learned_block": 54.546647377636674,
+        "perfect_block": 83.1260396548348
+      }
+    }
+  },
+  "repeat_checks": {
+    "byte_identical_weights_seed42": 2,
+    "exact_prefix_hits_seed42": true,
+    "matches_expanded_width_cost_repeat": true
+  },
+  "qa": {
+    "claude_opus_5_5": "reviewed prefix boundaries and causal input alignment",
+    "antigravity_gemini_4_neon_medium": "reviewed replay, probability router and cost sensitivity",
+    "ax_code_qwen_4_max": "reviewed boundaries, post-EOS masking, and measurement",
+    "grok_4_7_build_fast": "HTTP 402"
+  }
+}

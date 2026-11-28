@@ -1003,9 +1003,16 @@ mod tests {
         let weights = load_weights(&artifacts)?;
         mlx_sys::enable_compile();
         let target = (&cfg, &weights);
-        let draft = AxDraft::load(Path::new(&checkpoint), &cfg)?
-            .with_verify_margin(0.125)?
-            .with_selective_mxfp4_profile(target, AxDraftMxfp4Projection::BatchedAttentionOutput)?;
+        let profile = std::env::var("AX_DRAFT_ORACLE_PROFILE").ok();
+        let draft = AxDraft::load(Path::new(&checkpoint), &cfg)?.with_verify_margin(0.125)?;
+        let draft = match profile.as_deref() {
+            None | Some("selective") => draft.with_selective_mxfp4_profile(
+                target,
+                AxDraftMxfp4Projection::BatchedAttentionOutput,
+            )?,
+            Some("stock") => draft,
+            Some(value) => return Err(format!("unknown verifier profile {value}").into()),
+        };
         let mut report = BufWriter::new(File::create_new(output)?);
         // Sweep causal widths with a known continuation and controls that
         // reject at each draft position. This also prices partial commits.
