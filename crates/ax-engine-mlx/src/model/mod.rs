@@ -2338,6 +2338,17 @@ pub fn forward_all_positions_with_post_norm_greedy(
     cache: &mut MlxKVCache,
     token_offset: usize,
 ) -> (MlxArray, MlxArray) {
+    forward_greedy_with_hidden_and_schedule(cfg, weights, token_ids, cache, token_offset, false)
+}
+
+pub(crate) fn forward_greedy_with_hidden_and_schedule(
+    cfg: &ModelConfig,
+    weights: &ModelWeights,
+    token_ids: &[u32],
+    cache: &mut MlxKVCache,
+    token_offset: usize,
+    schedule_layers: bool,
+) -> (MlxArray, MlxArray) {
     if cfg.model_family == "qwen4_exp" {
         let output = qwen4_exp_forward_with_cache(
             cfg,
@@ -2421,6 +2432,9 @@ pub fn forward_all_positions_with_post_norm_greedy(
             pli,
             Some(&masks[li]),
         );
+        if schedule_layers && crate::fastpath::pipeline_hint_should_fire(li, weights.layers.len()) {
+            async_eval(&[&hidden]);
+        }
     }
     let seq_i = seq as i32;
     let normed = rms_norm(&hidden, Some(weights.final_norm()), cfg.rms_norm_eps, None);

@@ -17,8 +17,8 @@ use crate::kv_cache::MlxKVCache;
 use crate::model::draft_tree::{commit_tree_path, forward_tree_verify, model_takes_tree};
 use crate::model::layer_capture;
 use crate::model::{
-    ModelConfig, forward_all_positions_with_post_norm_greedy,
-    forward_all_positions_with_post_norm_ids, replay_linear_attention_mtp_prefix,
+    ModelConfig, forward_all_positions_with_post_norm_ids, forward_greedy_with_hidden_and_schedule,
+    replay_linear_attention_mtp_prefix,
 };
 use crate::weights::ModelWeights;
 
@@ -640,12 +640,13 @@ impl AxDraft {
         let offset = cache.seq_len();
         let mut direct = cache.clone();
         let (logits, next_hidden) = self.features.capture(|| {
-            Ok(forward_all_positions_with_post_norm_greedy(
+            Ok(forward_greedy_with_hidden_and_schedule(
                 cfg,
                 weights,
                 &[anchor],
                 &mut direct,
                 offset,
+                std::env::var_os("AX_DRAFT_EXPERIMENT_SINGLETON_SUBMIT").is_some(),
             ))
         })?;
         let predicted = argmax(&logits, None);

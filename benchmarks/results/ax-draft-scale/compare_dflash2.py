@@ -23,8 +23,14 @@ parser.add_argument(
     "--ax-draft-pipeline",
     help="set layer scheduling for the AX Draft lane (off, layer, or block:N)",
 )
+parser.add_argument(
+    "--ax-draft-singleton-submit", action="store_true",
+    help="apply the layer scheduling policy to AX Draft singleton forwards as well",
+)
 args = parser.parse_args()
 lane = args.lane
+if args.ax_draft_singleton_submit and lane != "ax-draft":
+    parser.error("--ax-draft-singleton-submit requires the ax-draft lane")
 if args.ax_draft_pipeline is not None:
     if lane != "ax-draft":
         parser.error("--ax-draft-pipeline requires the ax-draft lane")
@@ -66,6 +72,8 @@ if lane == "ax-draft":
     )
     if args.ax_draft_pipeline is not None:
         env["AX_MLX_PIPELINE_GRANULARITY"] = args.ax_draft_pipeline
+    if args.ax_draft_singleton_submit:
+        env["AX_DRAFT_EXPERIMENT_SINGLETON_SUBMIT"] = "1"
 elif lane == "direct":
     env.update(
         AX_NO_SPEC="1",
