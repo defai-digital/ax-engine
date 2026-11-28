@@ -88,6 +88,8 @@ Claude Code Opus 5.5 xhigh, Antigravity and AX Code Qwen 4 Max reviewed the cali
 
 [Per-request score, token hash, timing, calibration and phase receipts](resident-prompt-gate-runs.json).
 
+[History-copy serving, fresh executable coding tasks and the retrained resident readout](RESIDENT-HISTORY-COPY.md).
+
 ## Reproduce
 
 Use the captures and rank-32 adapter from the [resident readout experiment](RESIDENT-READOUT-ADAPTER.md). The teacher directory includes the tokenized prompts, aligned sequences, and target states. The resident capture contains the corresponding sequences and small hidden rows.
