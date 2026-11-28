@@ -37,7 +37,7 @@ enum Mode<'a> {
 enum ProbeDetails {
     None,
     Profile,
-    Audit,
+    Audit(Option<usize>),
 }
 
 fn prefill(
@@ -210,7 +210,7 @@ fn probe(
     let verify_margin = draft.and_then(|(draft, _, _)| draft.verify_margin());
     let selective_mxfp4 = draft.and_then(|(draft, _, _)| draft.selective_mxfp4_profile());
     let profile = matches!(details, ProbeDetails::Profile);
-    let audit = matches!(details, ProbeDetails::Audit);
+    let audit = matches!(details, ProbeDetails::Audit(_));
     let final_only = AxDraftFeatures::default();
     let features = draft.map_or(&final_only, |(draft, _, _)| draft.features());
     let mut report = BufWriter::new(File::create_new(output)?);
@@ -236,9 +236,18 @@ fn probe(
         let mut direct_time = Duration::ZERO;
         let mut draft_rounds = 0;
         let mut serial = audit.then(|| cache.clone());
-        let first_gdn_layer = audit
-            .then(|| (0..target.0.layer_count).find(|&layer| cache.linear_state(layer).0.is_some()))
-            .flatten();
+        let gdn_layer = match details {
+            ProbeDetails::Audit(Some(layer)) => {
+                if cache.linear_state(layer).0.is_none() {
+                    return Err(format!("no GDN state captured at layer {layer}").into());
+                }
+                Some(layer)
+            }
+            ProbeDetails::Audit(None) => {
+                (0..target.0.layer_count).find(|&layer| cache.linear_state(layer).0.is_some())
+            }
+            _ => None,
+        };
         let mut first_gdn_conv_difference = None;
         let mut gdn_conv_checks = 0;
         let mut first_gdn_recurrent_difference = None;
@@ -315,7 +324,7 @@ fn probe(
                     // After the first token mismatch the two caches need not
                     // describe the same accepted prefix.
                     serial = None;
-                } else if let Some(layer) = first_gdn_layer {
+                } else if let Some(layer) = gdn_layer {
                     for (state, difference, checks) in [
                         (
                             GdnState::Convolution,
@@ -378,6 +387,7 @@ fn probe(
             }
         }
         if audit {
+            row["gdn_audited_layer"] = serde_json::json!(gdn_layer);
             row["first_audit_difference"] = audit_difference.unwrap_or(serde_json::Value::Null);
             row["gdn_conv_checks"] = serde_json::json!(gdn_conv_checks);
             row["first_gdn_conv_difference"] =
@@ -406,14 +416,26 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     } else {
         Vec::new()
     };
-    let details = match args.last().and_then(|arg| arg.to_str()) {
-        Some("--profile") => ProbeDetails::Profile,
-        Some("--audit") => ProbeDetails::Audit,
-        _ => ProbeDetails::None,
+    let details = if args.len() >= 2 && args[args.len() - 2] == "--audit-layer" {
+        let layer = args[args.len() - 1]
+            .to_string_lossy()
+            .parse()
+            .map_err(|_| "--audit-layer requires a nonnegative transformer layer index")?;
+        args.truncate(args.len() - 2);
+        ProbeDetails::Audit(Some(layer))
+    } else {
+        match args.last().and_then(|arg| arg.to_str()) {
+            Some("--profile") => {
+                args.pop();
+                ProbeDetails::Profile
+            }
+            Some("--audit") => {
+                args.pop();
+                ProbeDetails::Audit(None)
+            }
+            _ => ProbeDetails::None,
+        }
     };
-    if !matches!(details, ProbeDetails::None) {
-        args.pop();
-    }
     let selective_mxfp4 = match args.last().and_then(|arg| arg.to_str()) {
         Some("--selective-mxfp4") => Some(AxDraftMxfp4Projection::Selective),
         Some("--selective-mxfp4-stock-output") => {
@@ -484,7 +506,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             }
             (model, prompts, output, max_tokens, Mode::Draft(Path::new(draft), rows, margin))
         }
-        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram | --ngram-confidence VALUE] [--verify-margin VALUE] [--selective-mxfp4 | --selective-mxfp4-stock-output]] [--profile | --audit]".into()),
+        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram | --ngram-confidence VALUE] [--verify-margin VALUE] [--selective-mxfp4 | --selective-mxfp4-stock-output]] [--profile | --audit | --audit-layer INDEX]".into()),
     };
     if selective_mxfp4.is_some() && !matches!(&mode, Mode::Draft(_, 2, _)) {
         return Err(
@@ -501,8 +523,8 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     if matches!(details, ProbeDetails::Profile) && matches!(&mode, Mode::Capture) {
         return Err("--profile requires a decode probe".into());
     }
-    if matches!(details, ProbeDetails::Audit) && !matches!(&mode, Mode::Draft(..)) {
-        return Err("--audit requires a draft probe".into());
+    if matches!(details, ProbeDetails::Audit(_)) && !matches!(&mode, Mode::Draft(..)) {
+        return Err("--audit and --audit-layer require a draft probe".into());
     }
     let max_tokens: usize = max_tokens.to_string_lossy().parse()?;
     if max_tokens < 5 {
@@ -517,6 +539,15 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let model = Path::new(model);
     let artifacts = NativeModelArtifacts::from_dir(model)?;
     let cfg = ModelConfig::from_manifest(artifacts.manifest());
+    if let ProbeDetails::Audit(Some(layer)) = details
+        && layer >= cfg.layer_count
+    {
+        return Err(format!(
+            "--audit-layer {layer} is out of range for a target with {} layers",
+            cfg.layer_count
+        )
+        .into());
+    }
     let features = AxDraftFeatures::new(tap_layers, &cfg)?;
     if prompts.is_empty()
         || prompts.iter().any(|prompt| {
@@ -530,6 +561,14 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         return Err("expected nonempty prompts with valid target token IDs".into());
     }
     let weights = load_weights(&artifacts)?;
+    if let ProbeDetails::Audit(Some(layer)) = details
+        && weights
+            .layers
+            .get(layer)
+            .is_none_or(|layer| layer.linear_attn.is_none())
+    {
+        return Err(format!("--audit-layer {layer} does not select a GDN layer").into());
+    }
     mlx_sys::enable_compile();
 
     let output = Path::new(output);
