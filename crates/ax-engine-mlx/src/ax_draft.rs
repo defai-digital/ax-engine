@@ -190,6 +190,19 @@ pub struct AxDraft {
     output_bias: MlxArray,
     parent: MlxArray,
     child: MlxArray,
+    depth_adapter: Option<DepthAdapter>,
+}
+
+struct PairOptions<'a> {
+    minimum_margin: Option<f32>,
+    started: Option<Instant>,
+    timing: Option<&'a mut AxDraftTiming>,
+}
+
+struct DepthAdapter {
+    down: MlxArray,
+    gate: MlxArray,
+    up: MlxArray,
 }
 
 fn verifier_top_two(logits: &MlxArray) -> MlxArray {
@@ -213,6 +226,7 @@ pub struct AxDraftRound {
     pub rows: usize,
     pub accepted: usize,
     pub verify_fallback: bool,
+    pub pair_proposal: Option<u32>,
 }
 
 #[derive(Default)]
@@ -338,7 +352,7 @@ impl AxDraft {
             .collect();
         if !matches!(
             (config.version, features.layers().is_empty()),
-            (1, true) | (2, false)
+            (1, true) | (2, false) | (3, _)
         ) || target.hidden_size.checked_mul(features.layers().len() + 1)
             != usize::try_from(config.hidden_size).ok()
             || config.target_vocab_size != target.vocab_size
@@ -366,6 +380,15 @@ impl AxDraft {
         );
         let mix = transpose(&tensor("mix.weight", &[width, width])?, &[1, 0], None);
         let output = transpose(&tensor("output.weight", &[classes, width])?, &[1, 0], None);
+        let depth_adapter = if config.version == 3 {
+            let down = transpose(&tensor("depth_down.weight", &[64, width])?, &[1, 0], None);
+            let gate = tensor("depth_gate", &[config.depth, 64])?;
+            let up = transpose(&tensor("depth_up.weight", &[width, 64])?, &[1, 0], None);
+            try_eval(&[&down, &gate, &up])?;
+            Some(DepthAdapter { down, gate, up })
+        } else {
+            None
+        };
         let model = Self {
             context,
             anchor: tensor("anchor.weight", &[classes + 1, width])?,
@@ -376,6 +399,7 @@ impl AxDraft {
             output_bias: tensor("output.bias", &[classes])?,
             parent: tensor("parent.weight", &[classes, config.rank])?,
             child: tensor("child", &[classes, config.rank])?,
+            depth_adapter,
             vocabulary: ids(&config.vocabulary),
             config,
             features,
@@ -401,7 +425,20 @@ impl AxDraft {
         &self.features
     }
 
-    fn scores(&self, hidden: &MlxArray, anchor: u32, depth: &MlxArray) -> MlxArray {
+    fn scores(&self, hidden: &MlxArray, anchor: u32, rows: i32) -> MlxArray {
+        let prefix;
+        let depth = if rows == self.config.depth {
+            &self.depth
+        } else {
+            prefix = slice(
+                &self.depth,
+                &[0, 0],
+                &[rows, self.config.width],
+                &[1, 1],
+                None,
+            );
+            &prefix
+        };
         let classes = self.config.vocabulary.len() as u32;
         let anchor_class = self.class_ids.get(&anchor).copied().unwrap_or(classes);
         let blocks = (self.features.layers().len() + 1) as i32;
@@ -425,7 +462,14 @@ impl AxDraft {
             None,
         );
         let shared = add(&context, &residual, None);
-        let queries = silu(&add(&shared, depth, None), None);
+        let mut queries = add(&shared, depth, None);
+        if let Some(adapter) = &self.depth_adapter {
+            let gate = slice(&adapter.gate, &[0, 0], &[rows, 64], &[1, 1], None);
+            let bottleneck = silu(&matmul(&shared, &adapter.down, None), None);
+            let residual = matmul(&multiply(&bottleneck, &gate, None), &adapter.up, None);
+            queries = add(&queries, &residual, None);
+        }
+        let queries = silu(&queries, None);
         add(
             &matmul(&queries, &self.output, None),
             &self.output_bias,
@@ -435,7 +479,7 @@ impl AxDraft {
 
     fn proposal(&self, hidden: &MlxArray, anchor: u32, rows: i32) -> Option<TreeLayout> {
         let classes = self.config.vocabulary.len() as i32;
-        let base = self.scores(hidden, anchor, &self.depth);
+        let base = self.scores(hidden, anchor, self.config.depth);
         let top_k = TOP_K.min(classes);
         let partition = argpartition_axis(&base, classes - top_k, 1, None);
         let shortlisted = slice_last_dim(&partition, classes - top_k, classes, None);
@@ -516,6 +560,7 @@ impl AxDraft {
             rows: 1 + 2 * usize::from(verify_fallback),
             accepted: 0,
             verify_fallback,
+            pair_proposal: None,
         })
     }
 
@@ -533,8 +578,7 @@ impl AxDraft {
             return Err("AX Draft requires a supported dense Qwen target".into());
         }
         let started = timing.as_ref().map(|_| Instant::now());
-        let depth = slice(&self.depth, &[0, 0], &[1, self.config.width], &[1, 1], None);
-        let scores = self.scores(hidden, anchor, &depth);
+        let scores = self.scores(hidden, anchor, 1);
         if let Some(minimum) = minimum_margin {
             let top = topk_axis(&scores, 2, -1, None);
             try_eval(&[&top])?;
@@ -553,7 +597,17 @@ impl AxDraft {
             }
         }
         let token = take(&self.vocabulary, &argmax(&scores, None), 0, None);
-        self.verify_pair(target, cache, anchor, &token, started, timing)
+        self.verify_pair(
+            target,
+            cache,
+            anchor,
+            &token,
+            PairOptions {
+                minimum_margin: self.verify_margin,
+                started,
+                timing,
+            },
+        )
     }
 
     /// Verify a causal pair with a single proposal from a request-local source.
@@ -563,6 +617,36 @@ impl AxDraft {
         cache: &mut MlxKVCache,
         anchor: u32,
         proposal: u32,
+        timing: Option<&mut AxDraftTiming>,
+    ) -> Result<AxDraftRound, String> {
+        self.verify_proposed_pair_with_margin(
+            target,
+            cache,
+            anchor,
+            proposal,
+            self.verify_margin,
+            timing,
+        )
+    }
+
+    /// Run the pair verifier without the margin fallback for a cache audit.
+    pub fn audit_proposed_pair(
+        &self,
+        target: (&ModelConfig, &ModelWeights),
+        cache: &mut MlxKVCache,
+        anchor: u32,
+        proposal: u32,
+    ) -> Result<AxDraftRound, String> {
+        self.verify_proposed_pair_with_margin(target, cache, anchor, proposal, None, None)
+    }
+
+    fn verify_proposed_pair_with_margin(
+        &self,
+        target: (&ModelConfig, &ModelWeights),
+        cache: &mut MlxKVCache,
+        anchor: u32,
+        proposal: u32,
+        minimum_margin: Option<f32>,
         timing: Option<&mut AxDraftTiming>,
     ) -> Result<AxDraftRound, String> {
         let (cfg, weights) = target;
@@ -576,7 +660,17 @@ impl AxDraft {
             return Err("AX Draft pair contains an out-of-range token".into());
         }
         let started = timing.as_ref().map(|_| Instant::now());
-        self.verify_pair(target, cache, anchor, &ids(&[proposal]), started, timing)
+        self.verify_pair(
+            target,
+            cache,
+            anchor,
+            &ids(&[proposal]),
+            PairOptions {
+                minimum_margin,
+                started,
+                timing,
+            },
+        )
     }
 
     fn verify_pair(
@@ -585,8 +679,11 @@ impl AxDraft {
         cache: &mut MlxKVCache,
         anchor: u32,
         token: &MlxArray,
-        started: Option<Instant>,
-        timing: Option<&mut AxDraftTiming>,
+        PairOptions {
+            minimum_margin,
+            started,
+            timing,
+        }: PairOptions<'_>,
     ) -> Result<AxDraftRound, String> {
         let (cfg, weights) = target;
         let block = concatenate(&[&ids(&[anchor]), token], 0, None);
@@ -618,26 +715,26 @@ impl AxDraft {
             return Err("AX Draft exceeded the KV capacity".into());
         }
         let predicted = argmax(&logits, None);
-        let top = self.verify_margin.map(|_| verifier_top_two(&logits));
+        let top = minimum_margin.map(|_| verifier_top_two(&logits));
         if let Some(top) = &top {
             try_eval(&[&predicted, &block, top])?;
         } else {
             try_eval(&[&predicted, &block])?;
         }
         let clock = clock.map(|(proposal, verify)| (proposal, verify.elapsed(), Instant::now()));
-        let (accepted, tokens) = ax_engine_core::speculation::greedy_verify(
-            &block.data_u32()[1..],
-            predicted.data_u32(),
-        )
-        .map_err(|error| error.to_string())?;
-        if let (Some(minimum), Some(top)) = (self.verify_margin, top.as_ref()) {
+        let proposals = &block.data_u32()[1..];
+        let (accepted, tokens) =
+            ax_engine_core::speculation::greedy_verify(proposals, predicted.data_u32())
+                .map_err(|error| error.to_string())?;
+        if let (Some(minimum), Some(top)) = (minimum_margin, top.as_ref()) {
             let scores = top.data_f32();
             if needs_singleton(scores, accepted, minimum) {
                 drop(verified);
                 drop(qmm_guard);
                 drop(verify_guard);
                 let direct_start = timing.as_ref().map(|_| Instant::now());
-                let round = self.singleton(target, cache, anchor, true)?;
+                let mut round = self.singleton(target, cache, anchor, true)?;
+                round.pair_proposal = proposals.first().copied();
                 if let (Some(timing), Some((proposal, verify, _)), Some(direct_start)) =
                     (timing, clock, direct_start)
                 {
@@ -686,6 +783,7 @@ impl AxDraft {
             rows: 2,
             accepted,
             verify_fallback: false,
+            pair_proposal: proposals.first().copied(),
         })
     }
 
@@ -784,6 +882,7 @@ impl AxDraft {
             rows: rows as usize,
             accepted,
             verify_fallback: false,
+            pair_proposal: None,
         })
     }
 }

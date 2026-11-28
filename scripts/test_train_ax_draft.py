@@ -15,6 +15,20 @@ except ModuleNotFoundError as error:
 
 
 class AxDraftTrainingTests(unittest.TestCase):
+    def test_depth_adapter_is_initially_identity_and_has_trainable_residual(self):
+        hidden = torch.tensor([[1., 2., -1., 3.]])
+        anchors = torch.tensor([1])
+        torch.manual_seed(5)
+        control = AxDraft(4, 8, 3, 6, 2)
+        expected_random = torch.rand(8)
+        torch.manual_seed(5)
+        adapted = AxDraft(4, 8, 3, 6, 2, depth_adapter=True)
+        torch.testing.assert_close(torch.rand(8), expected_random, rtol=0, atol=0)
+        torch.testing.assert_close(adapted.block(hidden, anchors), control.block(hidden, anchors),
+                                   rtol=0, atol=0)
+        adapted.block(hidden, anchors).sum().backward()
+        self.assertGreater(adapted.depth_up.weight.grad.norm().item(), 0.0)
+
     def test_fixed_shortlist_preserves_class_order_and_checks_token_ids(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "config.json"

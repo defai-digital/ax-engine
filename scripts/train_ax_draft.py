@@ -18,7 +18,7 @@ from torch.nn import functional as F
 class AxDraft(nn.Module):
     """Parallel future queries with a low-rank, parent-dependent token score."""
 
-    def __init__(self, hidden, width, depth, vocab, rank, feature_blocks=1):
+    def __init__(self, hidden, width, depth, vocab, rank, feature_blocks=1, depth_adapter=False):
         super().__init__()
         self.feature_blocks = feature_blocks
         self.context = nn.Linear(hidden, width, bias=False)
@@ -30,13 +30,26 @@ class AxDraft(nn.Module):
         self.parent = nn.Embedding(vocab, rank)
         self.child = nn.Parameter(torch.zeros(vocab, rank))
         self.rank_scale = rank**-0.5
+        self.depth_adapter = depth_adapter
+        if depth_adapter:
+            # Keep the base initialization and CPU minibatch stream paired.
+            with torch.random.fork_rng(devices=[]):
+                self.depth_down = nn.Linear(width, 64, bias=False)
+                self.depth_gate = nn.Parameter(torch.empty(depth, 64))
+                nn.init.normal_(self.depth_gate, mean=1.0, std=0.05)
+                self.depth_up = nn.Linear(64, width, bias=False)
+                nn.init.zeros_(self.depth_up.weight)
 
     def block(self, hidden, anchors):
         feature_rows = hidden.unflatten(-1, (self.feature_blocks, hidden.shape[-1] // self.feature_blocks))
         hidden = F.rms_norm(feature_rows, (feature_rows.shape[-1],), eps=1e-5).flatten(1)
         shared = self.context(hidden) + self.anchor(anchors)
         shared = shared + F.silu(self.mix(shared))
-        return self.output(F.silu(shared[:, None, :] + self.depth))
+        queries = shared[:, None, :] + self.depth
+        if self.depth_adapter:
+            gated = F.silu(self.depth_down(shared))[:, None, :] * self.depth_gate
+            queries = queries + self.depth_up(gated)
+        return self.output(F.silu(queries))
 
     def lattice(self, hidden, anchors, vocabulary, top_k=8):
         """Batched proposal tensors for a tree verifier, all on the input device."""
@@ -232,6 +245,8 @@ def main():
                         help="loss weight multiplier per successive draft position")
     parser.add_argument("--coverage-only", action="store_true",
                         help="write the held-out oracle sweep to OUTPUT as JSON instead of training")
+    parser.add_argument("--depth-adapter", action="store_true",
+                        help="train a rank-64 residual with one gate per draft position")
     parser.add_argument("--steps", type=int, default=100)
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
@@ -241,8 +256,8 @@ def main():
         parser.error("use depth 2–7 and positive width, rank, step and batch counts")
     if args.vocab < 4:
         parser.error("the shortlist must allow at least four tokens")
-    if args.coverage_only and args.vocabulary_from:
-        parser.error("--vocabulary-from is for training with an existing shortlist")
+    if args.coverage_only and (args.vocabulary_from or args.depth_adapter):
+        parser.error("--vocabulary-from and --depth-adapter require training")
     if not 0 < args.depth_decay <= 1:
         parser.error("--depth-decay must be in (0, 1]")
     if args.output.exists():
@@ -292,7 +307,7 @@ def main():
         torch.as_tensor(value, device=device) for value in (hidden, anchors, labels)
     )
     draft = AxDraft(states.shape[1], args.width, args.depth, len(vocabulary), args.rank,
-                    feature_blocks=len(taps) + 1)
+                    feature_blocks=len(taps) + 1, depth_adapter=args.depth_adapter)
     draft.to(device)
     optimizer = torch.optim.AdamW(draft.parameters(), lr=1e-3)
     first_loss = None
@@ -315,7 +330,8 @@ def main():
     model = {name: value.detach().cpu().contiguous() for name, value in draft.state_dict().items()}
     config = {
         "model_type": "ax_draft", "architectures": ["AxDraftBlockModel"],
-        "version": 2 if taps else 1, "hidden_size": states.shape[1], "target_vocab_size": meta["vocab_size"],
+        "version": 3 if args.depth_adapter else (2 if taps else 1),
+        "hidden_size": states.shape[1], "target_vocab_size": meta["vocab_size"],
         "width": args.width, "depth": args.depth, "rank": args.rank, "vocabulary": vocabulary,
     }
     if taps:

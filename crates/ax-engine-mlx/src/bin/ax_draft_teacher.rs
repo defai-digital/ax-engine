@@ -89,7 +89,9 @@ fn audit_round(
     start: usize,
     round_anchor: u32,
     tokens: &[u32],
+    pair: Option<(&AxDraft, u32, bool)>,
 ) -> Result<Option<serde_json::Value>, String> {
+    let mut direct_round_start = pair.map(|_| serial.clone());
     let inputs = std::iter::once(round_anchor).chain(tokens.iter().copied());
     for (index, (anchor, &actual)) in inputs.zip(tokens).enumerate() {
         let canonical_prefix = serial.clone();
@@ -105,15 +107,38 @@ fn audit_round(
             }
             let cache_delta = audit_cache_delta(target.0, &canonical_prefix, &before_verify);
             let (from_spec_cache, cached_logits) = greedy_step(target, &mut before_verify, anchor)?;
+            let relation = if from_spec_cache == expected {
+                "matches_direct"
+            } else if from_spec_cache == actual {
+                "matches_verifier"
+            } else {
+                "matches_neither"
+            };
             let mut difference = serde_json::json!({
                 "position": start + index + 1, "expected": expected, "actual": actual,
                 "direct_from_spec_cache": from_spec_cache,
+                "first_divergent_row": index,
+                "same_prefix_singleton_relation": relation,
                 "serial_logit_margin": top_two_margin(&logits)?,
                 "spec_cache_logit_margin": top_two_margin(&cached_logits)?,
             });
             match cache_delta {
                 Ok(delta) => difference["cache_delta"] = serde_json::json!(delta),
                 Err(error) => difference["cache_delta_error"] = serde_json::json!(error),
+            }
+            if let (Some((draft, proposal, rechecked)), Some(clean)) =
+                (pair, direct_round_start.as_mut())
+            {
+                difference["pair_proposal"] = serde_json::json!(proposal);
+                difference["original_pair_rechecked"] = serde_json::json!(rechecked);
+                match draft.audit_proposed_pair(target, clean, round_anchor, proposal) {
+                    Ok(result) => {
+                        difference["pair_from_direct_cache"] = serde_json::json!(result.tokens);
+                    }
+                    Err(error) => {
+                        difference["pair_from_direct_cache_error"] = serde_json::json!(error)
+                    }
+                }
             }
             return Ok(Some(difference));
         }
@@ -165,6 +190,7 @@ fn probe(
             let remaining = limit - tokens.len();
             let start_index = tokens.len();
             let before_verify = serial.as_ref().map(|_| cache.clone());
+            let mut audited_pair = None;
             if let Some((draft, rows, margin)) = draft.filter(|_| remaining > 1) {
                 let ngram_proposal = ngram
                     .as_ref()
@@ -193,6 +219,9 @@ fn probe(
                     )?
                 };
                 verify_fallbacks += usize::from(round.verify_fallback);
+                audited_pair = round
+                    .pair_proposal
+                    .map(|token| (draft, token, round.verify_fallback));
                 tokens.extend(round.tokens);
                 hidden = round.next_hidden;
                 accepted += round.accepted;
@@ -217,6 +246,7 @@ fn probe(
                     start_index,
                     anchor,
                     &tokens[start_index..],
+                    audited_pair,
                 )?;
                 if audit_difference.is_some() {
                     serial = None;
