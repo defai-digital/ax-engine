@@ -9,7 +9,8 @@ use std::time::{Duration, Instant};
 use ax_engine_core::NativeModelArtifacts;
 use ax_engine_mlx::{
     ax_draft::{
-        AxDraft, AxDraftFeatures, AxDraftMxfp4Projection, AxDraftTiming, audit_cache_delta,
+        AX_DRAFT_MAX_NGRAM_DEPTH, AxDraft, AxDraftFeatures, AxDraftMxfp4Projection, AxDraftTiming,
+        audit_cache_delta,
     },
     generate::{DEFAULT_PREFILL_CHUNK, chunked_prefill_with_final_hidden},
     kv_cache::MlxKVCache,
@@ -38,6 +39,12 @@ enum ProbeDetails {
     None,
     Profile,
     Audit(Option<usize>),
+}
+
+#[derive(Clone, Copy)]
+struct NgramProbe {
+    confidence: f32,
+    depth: usize,
 }
 
 fn prefill(
@@ -205,7 +212,7 @@ fn probe(
     limit: usize,
     output: &Path,
     details: ProbeDetails,
-    ngram_confidence: Option<f32>,
+    ngram_probe: Option<NgramProbe>,
 ) -> Result<(), Box<dyn std::error::Error>> {
     let verify_margin = draft.and_then(|(draft, _, _)| draft.verify_margin());
     let selective_mxfp4 = draft.and_then(|(draft, _, _)| draft.selective_mxfp4_profile());
@@ -220,15 +227,18 @@ fn probe(
         try_eval(&[&hidden])?;
         let prefill_time = prefill_start.elapsed();
         let mut tokens = vec![anchor];
-        let mut ngram = ngram_confidence.map(|confidence| {
+        let mut ngram = ngram_probe.map(|policy| {
             let mut table = NgramTable::new();
             table.feed(&prompt.input_ids);
             table.feed(&[anchor]);
-            (table, confidence)
+            (table, policy)
         });
         let mut verify_fallbacks = 0;
         let mut ngram_rounds = 0;
         let mut ngram_accepts = 0;
+        let mut ngram_proposals = 0;
+        let mut ngram_multi_rounds = 0;
+        let mut ngram_partial_prefix_rounds = 0;
         let mut rounds = 0;
         let mut accepted = 0;
         let mut verified_rows = 0;
@@ -261,22 +271,29 @@ fn probe(
             let before_verify = serial.as_ref().map(|_| cache.clone());
             let mut audited_pair = None;
             if let Some((draft, rows, margin)) = draft.filter(|_| remaining > 1) {
-                let ngram_proposal = ngram.as_ref().and_then(|(table, confidence)| {
-                    table
-                        .predict_with_confidence(1, 1, *confidence)
-                        .into_iter()
-                        .next()
-                });
-                let round = if let Some(proposal) = ngram_proposal {
-                    let round = draft.verify_proposed_pair(
+                let ngram_proposals_this_round =
+                    ngram.as_ref().map_or_else(Vec::new, |(table, policy)| {
+                        table.predict_with_confidence(
+                            policy.depth.min(remaining - 1),
+                            1,
+                            policy.confidence,
+                        )
+                    });
+                let round = if !ngram_proposals_this_round.is_empty() {
+                    let round = draft.verify_ngram(
                         target,
                         &mut cache,
                         anchor,
-                        proposal,
+                        &ngram_proposals_this_round,
                         profile.then_some(&mut timing),
                     )?;
                     ngram_rounds += 1;
                     ngram_accepts += round.accepted;
+                    let proposed = ngram_proposals_this_round.len();
+                    ngram_proposals += proposed;
+                    ngram_multi_rounds += usize::from(proposed > 1);
+                    ngram_partial_prefix_rounds +=
+                        usize::from(round.accepted > 0 && round.accepted < proposed);
                     round
                 } else {
                     draft.decode_round(
@@ -379,11 +396,17 @@ fn probe(
                 row["selective_mxfp4_stock_output"] = serde_json::json!(true);
             }
         }
-        if let Some(confidence) = ngram_confidence {
+        if let Some(policy) = ngram_probe {
             row["ngram_rounds"] = serde_json::json!(ngram_rounds);
             row["ngram_accepted"] = serde_json::json!(ngram_accepts);
-            if confidence > 0.0 {
-                row["ngram_confidence"] = serde_json::json!(confidence);
+            if policy.confidence > 0.0 {
+                row["ngram_confidence"] = serde_json::json!(policy.confidence);
+            }
+            if policy.depth > 1 {
+                row["ngram_depth"] = serde_json::json!(policy.depth);
+                row["ngram_proposed"] = serde_json::json!(ngram_proposals);
+                row["ngram_multi_rounds"] = serde_json::json!(ngram_multi_rounds);
+                row["ngram_partial_prefix_rounds"] = serde_json::json!(ngram_partial_prefix_rounds);
             }
         }
         if audit {
@@ -460,6 +483,20 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     } else {
         None
     };
+    let ngram_depth = if args.len() >= 2 && args[args.len() - 2] == "--ngram-depth" {
+        let depth = args[args.len() - 1]
+            .to_string_lossy()
+            .parse::<usize>()
+            .ok()
+            .filter(|depth| (1..=AX_DRAFT_MAX_NGRAM_DEPTH).contains(depth))
+            .ok_or_else(|| {
+                format!("--ngram-depth must be between 1 and {AX_DRAFT_MAX_NGRAM_DEPTH}")
+            })?;
+        args.truncate(args.len() - 2);
+        Some(depth)
+    } else {
+        None
+    };
     let ngram_confidence = if args.last().is_some_and(|arg| arg == "--ngram") {
         args.pop();
         Some(0.0)
@@ -506,7 +543,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             }
             (model, prompts, output, max_tokens, Mode::Draft(Path::new(draft), rows, margin))
         }
-        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram | --ngram-confidence VALUE] [--verify-margin VALUE] [--selective-mxfp4 | --selective-mxfp4-stock-output]] [--profile | --audit | --audit-layer INDEX]".into()),
+        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram | --ngram-confidence VALUE] [--ngram-depth TOKENS] [--verify-margin VALUE] [--selective-mxfp4 | --selective-mxfp4-stock-output]] [--profile | --audit | --audit-layer INDEX]".into()),
     };
     if selective_mxfp4.is_some() && !matches!(&mode, Mode::Draft(_, 2, _)) {
         return Err(
@@ -520,6 +557,13 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     if ngram_confidence.is_some() && !matches!(&mode, Mode::Draft(_, 2, _)) {
         return Err("--ngram and --ngram-confidence require a two-row draft probe".into());
     }
+    if ngram_depth.is_some() && ngram_confidence.is_none() {
+        return Err("--ngram-depth requires --ngram or --ngram-confidence".into());
+    }
+    let ngram_probe = ngram_confidence.map(|confidence| NgramProbe {
+        confidence,
+        depth: ngram_depth.unwrap_or(1),
+    });
     if matches!(details, ProbeDetails::Profile) && matches!(&mode, Mode::Capture) {
         return Err("--profile requires a decode probe".into());
     }
@@ -596,7 +640,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
                 max_tokens,
                 output,
                 details,
-                ngram_confidence,
+                ngram_probe,
             );
         }
     }
@@ -656,6 +700,97 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         }))?,
     )?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    #[ignore = "requires the pinned Qwen 3.8 27B MXFP4 pack, AX Draft checkpoint and Metal"]
+    fn ngram_partial_commit_is_independent_of_rejected_suffix()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let pack = std::env::var("AX_DRAFT_TEST_TARGET")?;
+        let checkpoint = std::env::var("AX_DRAFT_TEST_CHECKPOINT")?;
+        let artifacts = NativeModelArtifacts::from_dir(Path::new(&pack))?;
+        let cfg = ModelConfig::from_manifest(artifacts.manifest());
+        let weights = load_weights(&artifacts)?;
+        mlx_sys::enable_compile();
+        let target = (&cfg, &weights);
+        let draft = AxDraft::load(Path::new(&checkpoint), &cfg)?
+            .with_selective_mxfp4_profile(target, AxDraftMxfp4Projection::BatchedAttentionOutput)?;
+        let prompt: Prompt = serde_json::from_str(
+            include_str!("../../../../benchmarks/results/ax-draft-scale/hybrid-holdout.jsonl")
+                .lines()
+                .next()
+                .unwrap(),
+        )?;
+        let (base, anchor, _) = prefill(target, &prompt.input_ids, draft.features())?;
+        let mut direct = base.clone();
+        let (first, _) = greedy_step(target, &mut direct, anchor)?;
+        let (second, _) = greedy_step(target, &mut direct, first)?;
+        let (correction, _) = greedy_step(target, &mut direct, second)?;
+        let alternative = |offset| ((correction as usize + offset) % cfg.vocab_size) as u32;
+
+        let mut left = base.clone();
+        let mut right = base.clone();
+        let left_round = draft.verify_ngram(
+            target,
+            &mut left,
+            anchor,
+            &[first, second, alternative(1), alternative(2)],
+            None,
+        )?;
+        let right_round = draft.verify_ngram(
+            target,
+            &mut right,
+            anchor,
+            &[first, second, alternative(3), alternative(4)],
+            None,
+        )?;
+        for (round, cache) in [(&left_round, &left), (&right_round, &right)] {
+            assert_eq!(round.rows, 5);
+            assert_eq!(round.accepted, 2);
+            assert_eq!(round.tokens, [first, second, correction]);
+            assert_eq!(cache.seq_len(), base.seq_len() + 3);
+        }
+        assert_eq!(
+            left_round.next_hidden.shape(),
+            right_round.next_hidden.shape()
+        );
+        let left_hidden = contiguous(
+            &astype(&left_round.next_hidden, MlxDtype::Float32, None),
+            None,
+        );
+        let right_hidden = contiguous(
+            &astype(&right_round.next_hidden, MlxDtype::Float32, None),
+            None,
+        );
+        try_eval(&[&left_hidden, &right_hidden])?;
+        assert_eq!(left_hidden.data_f32(), right_hidden.data_f32());
+        let deltas = audit_cache_delta(&cfg, &left, &right)?;
+        assert!(!deltas.is_empty());
+        for delta in deltas {
+            let delta = serde_json::to_value(delta)?;
+            assert_eq!(delta["changed"], 0, "{delta}");
+            assert_eq!(delta["nonfinite"], 0, "{delta}");
+        }
+        assert_eq!(
+            greedy_step(target, &mut left, correction)?.0,
+            greedy_step(target, &mut right, correction)?.0,
+        );
+
+        let margin_draft = draft.with_verify_margin(f32::MAX)?;
+        let mut fallback = base.clone();
+        let result =
+            margin_draft.verify_ngram(target, &mut fallback, anchor, &[first, second], None)?;
+        assert!(result.verify_fallback);
+        assert_eq!(result.accepted, 0);
+        assert_eq!(result.tokens, [first]);
+        assert_eq!(fallback.seq_len(), base.seq_len() + 1);
+        assert_eq!(greedy_step(target, &mut fallback, first)?.0, second);
+        Ok(())
+    }
 }
 
 fn main() -> ExitCode {

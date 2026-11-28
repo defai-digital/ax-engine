@@ -25,6 +25,7 @@ use crate::weights::ModelWeights;
 pub use crate::model::shared::AxDraftMxfp4Projection;
 
 const TOP_K: i32 = 8;
+pub const AX_DRAFT_MAX_NGRAM_DEPTH: usize = 4;
 
 #[derive(Deserialize)]
 struct Config {
@@ -196,7 +197,7 @@ pub struct AxDraft {
     depth_adapter: Option<DepthAdapter>,
 }
 
-struct PairOptions<'a> {
+struct CausalVerifyOptions<'a> {
     minimum_margin: Option<f32>,
     started: Option<Instant>,
     timing: Option<&'a mut AxDraftTiming>,
@@ -684,12 +685,12 @@ impl AxDraft {
             }
         }
         let token = take(&self.vocabulary, &argmax(&scores, None), 0, None);
-        self.verify_pair(
+        self.verify_causal_block(
             target,
             cache,
             anchor,
             &token,
-            PairOptions {
+            CausalVerifyOptions {
                 minimum_margin: self.verify_margin,
                 started,
                 timing,
@@ -706,14 +707,19 @@ impl AxDraft {
         proposal: u32,
         timing: Option<&mut AxDraftTiming>,
     ) -> Result<AxDraftRound, String> {
-        self.verify_proposed_pair_with_margin(
-            target,
-            cache,
-            anchor,
-            proposal,
-            self.verify_margin,
-            timing,
-        )
+        self.verify_ngram(target, cache, anchor, &[proposal], timing)
+    }
+
+    /// Verify an n-gram continuation with the target, retaining its accepted prefix.
+    pub fn verify_ngram(
+        &self,
+        target: (&ModelConfig, &ModelWeights),
+        cache: &mut MlxKVCache,
+        anchor: u32,
+        proposals: &[u32],
+        timing: Option<&mut AxDraftTiming>,
+    ) -> Result<AxDraftRound, String> {
+        self.verify_ngram_with_margin(target, cache, anchor, proposals, self.verify_margin, timing)
     }
 
     /// Run the pair verifier without the margin fallback for a cache audit.
@@ -724,15 +730,15 @@ impl AxDraft {
         anchor: u32,
         proposal: u32,
     ) -> Result<AxDraftRound, String> {
-        self.verify_proposed_pair_with_margin(target, cache, anchor, proposal, None, None)
+        self.verify_ngram_with_margin(target, cache, anchor, &[proposal], None, None)
     }
 
-    fn verify_proposed_pair_with_margin(
+    fn verify_ngram_with_margin(
         &self,
         target: (&ModelConfig, &ModelWeights),
         cache: &mut MlxKVCache,
         anchor: u32,
-        proposal: u32,
+        proposals: &[u32],
         minimum_margin: Option<f32>,
         timing: Option<&mut AxDraftTiming>,
     ) -> Result<AxDraftRound, String> {
@@ -740,19 +746,22 @@ impl AxDraft {
         if !model_takes_tree(cfg, weights) {
             return Err("AX Draft requires a supported dense Qwen target".into());
         }
-        if [anchor, proposal]
-            .into_iter()
+        if !(1..=AX_DRAFT_MAX_NGRAM_DEPTH).contains(&proposals.len()) {
+            return Err("AX Draft received an unsupported n-gram length".into());
+        }
+        if std::iter::once(anchor)
+            .chain(proposals.iter().copied())
             .any(|token| token as usize >= cfg.vocab_size)
         {
-            return Err("AX Draft pair contains an out-of-range token".into());
+            return Err("AX Draft n-gram contains an out-of-range token".into());
         }
         let started = timing.as_ref().map(|_| Instant::now());
-        self.verify_pair(
+        self.verify_causal_block(
             target,
             cache,
             anchor,
-            &ids(&[proposal]),
-            PairOptions {
+            &ids(proposals),
+            CausalVerifyOptions {
                 minimum_margin,
                 started,
                 timing,
@@ -760,20 +769,21 @@ impl AxDraft {
         )
     }
 
-    fn verify_pair(
+    fn verify_causal_block(
         &self,
         target: (&ModelConfig, &ModelWeights),
         cache: &mut MlxKVCache,
         anchor: u32,
-        token: &MlxArray,
-        PairOptions {
+        proposals: &MlxArray,
+        CausalVerifyOptions {
             minimum_margin,
             started,
             timing,
-        }: PairOptions<'_>,
+        }: CausalVerifyOptions<'_>,
     ) -> Result<AxDraftRound, String> {
         let (cfg, weights) = target;
-        let block = concatenate(&[&ids(&[anchor]), token], 0, None);
+        let block = concatenate(&[&ids(&[anchor]), proposals], 0, None);
+        let rows = block.shape()[0] as usize;
         let clock = if let Some(started) = started {
             try_eval(&[&block])?;
             Some((started.elapsed(), Instant::now()))
@@ -793,7 +803,7 @@ impl AxDraft {
                     config,
                     weights,
                     &block,
-                    2,
+                    rows,
                     &mut verified,
                     offset,
                     true,
@@ -813,7 +823,7 @@ impl AxDraft {
                 Ok(forward(cfg))
             }
         })?;
-        verified.advance(2);
+        verified.advance(rows);
         if verified.hard_cap_exhausted() {
             return Err("AX Draft exceeded the KV capacity".into());
         }
@@ -826,6 +836,7 @@ impl AxDraft {
         }
         let clock = clock.map(|(proposal, verify)| (proposal, verify.elapsed(), Instant::now()));
         let proposals = &block.data_u32()[1..];
+        let pair_proposal = (rows == 2).then(|| proposals[0]);
         let (accepted, tokens) =
             ax_engine_core::speculation::greedy_verify(proposals, predicted.data_u32())
                 .map_err(|error| error.to_string())?;
@@ -837,7 +848,7 @@ impl AxDraft {
                 drop(verify_guard);
                 let direct_start = timing.as_ref().map(|_| Instant::now());
                 let mut round = self.singleton(target, cache, anchor, true)?;
-                round.pair_proposal = proposals.first().copied();
+                round.pair_proposal = pair_proposal;
                 if let (Some(timing), Some((proposal, verify, _)), Some(direct_start)) =
                     (timing, clock, direct_start)
                 {
@@ -848,8 +859,11 @@ impl AxDraft {
                 return Ok(round);
             }
         }
-        if accepted == 0 {
-            let restored = verified.restore_linear_prefix_checkpoint()
+        let keep = accepted + 1;
+        if keep < rows {
+            // The captured GDN checkpoint covers only the anchor. Longer
+            // partial accepts rebuild their state from the kept projections.
+            let restored = (keep == 1 && verified.restore_linear_prefix_checkpoint())
                 || weights
                     .layers
                     .iter()
@@ -862,10 +876,10 @@ impl AxDraft {
                             cache,
                             &mut verified,
                             index,
-                            1,
+                            keep,
                         )
                     });
-            if !restored || !verified.trim_to(offset + 1) {
+            if !restored || !verified.trim_to(offset + keep) {
                 return Err("AX Draft could not restore the causal verifier prefix".into());
             }
         }
@@ -883,10 +897,10 @@ impl AxDraft {
         Ok(AxDraftRound {
             tokens,
             next_hidden,
-            rows: 2,
+            rows,
             accepted,
             verify_fallback: false,
-            pair_proposal: proposals.first().copied(),
+            pair_proposal,
         })
     }
 
