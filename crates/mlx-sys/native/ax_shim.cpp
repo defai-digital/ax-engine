@@ -632,6 +632,8 @@ BINARY(mlx_left_shift, left_shift) BINARY(mlx_right_shift, right_shift)
 UNARY(mlx_bitwise_invert, bitwise_invert)
 
 /* Reduction / indexing */
+extern "C" int mlx_max_axis(mlx_array* r, const mlx_array a, int ax, bool kd, const mlx_stream s) {
+  AX_TRY { aset(r, mx::max(aref(a), ax, kd, sd(s))); return 0; } AX_CATCH }
 extern "C" int mlx_sum_axis(mlx_array* r, const mlx_array a, int ax, bool kd, const mlx_stream s) {
   AX_TRY { aset(r, mx::sum(aref(a), ax, kd, sd(s))); return 0; } AX_CATCH }
 extern "C" int mlx_argmax_axis(mlx_array* r, const mlx_array a, int ax, bool kd, const mlx_stream s) {

@@ -6,9 +6,9 @@ use std::time::{Duration, Instant};
 
 use mlx_sys::ops::silu;
 use mlx_sys::{
-    MlxArray, MlxDtype, add, argmax, argpartition_axis, astype, concatenate, contiguous,
-    expand_dims, load_safetensors, matmul, multiply, reshape, rms_norm, slice, slice_last_dim,
-    take, take_along_axis, topk_axis, transpose, try_eval, zeros,
+    MlxArray, MlxDtype, add, arange, argmax, argpartition_axis, astype, concatenate, contiguous,
+    equal, expand_dims, load_safetensors, matmul, max_axis, multiply, reshape, rms_norm, slice,
+    slice_last_dim, take, take_along_axis, topk_axis, transpose, try_eval, where_cond, zeros,
 };
 use serde::{Deserialize, Serialize};
 
@@ -208,9 +208,37 @@ struct DepthAdapter {
     up: MlxArray,
 }
 
-fn verifier_top_two(logits: &MlxArray) -> MlxArray {
+fn verifier_top_two(logits: &MlxArray, predicted: &MlxArray) -> MlxArray {
+    // Remove just the winning column. Other equal scores must remain visible
+    // so ties still trigger the singleton fallback.
+    let best = expand_dims(predicted, -1, None);
+    let columns = arange(
+        0.0,
+        f64::from(logits.shape()[1]),
+        1.0,
+        MlxDtype::Uint32,
+        None,
+    );
+    let negative_infinity = astype(&MlxArray::from_f32(f32::NEG_INFINITY), logits.dtype(), None);
+    let rest = where_cond(
+        &equal(&columns, &best, None),
+        &negative_infinity,
+        logits,
+        None,
+    );
     contiguous(
-        &astype(&topk_axis(logits, 2, -1, None), MlxDtype::Float32, None),
+        &astype(
+            &concatenate(
+                &[
+                    &take_along_axis(logits, &best, -1, None),
+                    &max_axis(&rest, -1, true, None),
+                ],
+                -1,
+                None,
+            ),
+            MlxDtype::Float32,
+            None,
+        ),
         None,
     )
 }
@@ -790,7 +818,7 @@ impl AxDraft {
             return Err("AX Draft exceeded the KV capacity".into());
         }
         let predicted = argmax(&logits, None);
-        let top = minimum_margin.map(|_| verifier_top_two(&logits));
+        let top = minimum_margin.map(|_| verifier_top_two(&logits, &predicted));
         if let Some(top) = &top {
             try_eval(&[&predicted, &block, top])?;
         } else {
@@ -964,7 +992,10 @@ impl AxDraft {
 
 #[cfg(test)]
 mod verify_margin_tests {
-    use super::{MlxArray, needs_singleton, reshape, try_eval, verifier_top_two};
+    use super::{
+        MlxArray, MlxDtype, argmax, astype, needs_singleton, reshape, topk_axis, try_eval,
+        verifier_top_two,
+    };
 
     #[test]
     fn top_two_is_contiguous_across_f32_rows() -> Result<(), String> {
@@ -973,7 +1004,7 @@ mod verify_margin_tests {
             &[2, 4],
             None,
         );
-        let top = verifier_top_two(&logits);
+        let top = verifier_top_two(&logits, &argmax(&logits, None));
         try_eval(&[&top])?;
         assert!(!needs_singleton(top.data_f32(), 0, 0.125));
         assert!(needs_singleton(top.data_f32(), 1, 0.125));
@@ -992,5 +1023,53 @@ mod verify_margin_tests {
     fn rechecks_ties_and_nonfinite_margins() {
         assert!(needs_singleton(&[1.0, 1.0, 1.0, 0.0], 0, 0.0));
         assert!(needs_singleton(&[f32::INFINITY, 0.0, 1.0, 0.0], 0, 0.0));
+    }
+
+    #[test]
+    fn verifier_reduction_preserves_sort_margins() -> Result<(), String> {
+        let width = 248_320;
+        let cases = [
+            [0.0, 5.0, 1.0, 4.875],
+            [-1.0, 2.0, 2.0, 1.0],
+            [f32::NAN, 1.0, 2.0, 3.0],
+            [f32::NEG_INFINITY, 1.0, 2.0, 3.0],
+            [f32::INFINITY, 1.0, 2.0, 3.0],
+            [f32::NEG_INFINITY; 4],
+        ];
+        let mut values = vec![f32::NEG_INFINITY; cases.len() * width];
+        for (row, scores) in values.chunks_exact_mut(width).zip(cases) {
+            for (index, score) in [0, 127, 8192, width - 1].into_iter().zip(scores) {
+                row[index] = score;
+            }
+        }
+        let rows = reshape(
+            &MlxArray::from_f32_slice(&values),
+            &[cases.len() as i32, width as i32],
+            None,
+        );
+        for dtype in [MlxDtype::Float16, MlxDtype::Bfloat16, MlxDtype::Float32] {
+            let logits = astype(&rows, dtype, None);
+            let actual = verifier_top_two(&logits, &argmax(&logits, None));
+            let expected = super::contiguous(
+                &astype(&topk_axis(&logits, 2, -1, None), MlxDtype::Float32, None),
+                None,
+            );
+            try_eval(&[&actual, &expected])?;
+            for (actual, expected) in actual
+                .data_f32()
+                .chunks_exact(2)
+                .zip(expected.data_f32().chunks_exact(2))
+            {
+                let fallback = needs_singleton(actual, 0, 0.125);
+                let actual = actual[0] - actual[1];
+                let expected = (expected[0] - expected[1]).abs();
+                assert_eq!(actual.is_finite(), expected.is_finite());
+                assert_eq!(fallback, !expected.is_finite() || expected <= 0.125);
+                if expected.is_finite() {
+                    assert_eq!(actual.to_bits(), expected.to_bits());
+                }
+            }
+        }
+        Ok(())
     }
 }

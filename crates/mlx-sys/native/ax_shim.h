@@ -233,6 +233,7 @@ int mlx_right_shift(mlx_array* res, const mlx_array a, const mlx_array b, const 
 int mlx_bitwise_invert(mlx_array* res, const mlx_array a, const mlx_stream s);
 
 /* Reduction / indexing */
+int mlx_max_axis(mlx_array* res, const mlx_array a, int axis, bool keepdims, const mlx_stream s);
 int mlx_sum_axis(mlx_array* res, const mlx_array a, int axis, bool keepdims, const mlx_stream s);
 int mlx_argmax_axis(mlx_array* res, const mlx_array a, int axis, bool keepdims, const mlx_stream s);
 int mlx_argpartition_axis(mlx_array* res, const mlx_array a, int kth, int axis, const mlx_stream s);
