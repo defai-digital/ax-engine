@@ -14,7 +14,9 @@ MAX_CONTEXT = 12
 MAX_DEPTH = 4
 
 
-def build(recording, prompts, excluded):
+def build(recording, prompts, excluded, *, min_context=MIN_CONTEXT):
+    if not 2 <= min_context <= MIN_CONTEXT:
+        raise ValueError("minimum suffix context must be between two and four")
     meta = json.loads((recording / "metadata.json").read_text())
     vocab = meta["vocab_size"]
     rows = read_lines(recording / "sequences.jsonl")
@@ -34,12 +36,12 @@ def build(recording, prompts, excluded):
         sequence = prompts[row["id"]] + row["tokens"]
         if any(type(token) is not int or not 0 <= token < vocab for token in sequence):
             raise ValueError("invalid token in suffix index training")
-        for end in range(MIN_CONTEXT, len(sequence) - 1):
+        for end in range(min_context, len(sequence) - 1):
             continuation = tuple(sequence[end : end + MAX_DEPTH])
-            for context in range(MIN_CONTEXT, min(MAX_CONTEXT, end) + 1):
+            for context in range(min_context, min(MAX_CONTEXT, end) + 1):
                 outcomes[tuple(sequence[end - context : end])][continuation] += 1
     return {
-        "version": 1,
+        "version": 1 if min_context == MIN_CONTEXT else 2,
         "vocab_size": vocab,
         "rows": [
             [list(context), list(sorted(options.items()))]
@@ -54,12 +56,24 @@ def main():
     parser.add_argument("training_prompts", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--exclude", nargs="+", type=Path, required=True)
+    parser.add_argument(
+        "--min-context",
+        type=int,
+        default=MIN_CONTEXT,
+        help="contexts shorter than four write a replay-only index",
+    )
+    parser.add_argument("--consensus", action="store_true", help="use the native consensus policy")
     args = parser.parse_args()
+    if args.consensus and args.min_context != MIN_CONTEXT:
+        parser.error("native consensus requires the default minimum context")
     index = build(
         args.recording,
         load_inputs(args.training_prompts),
         [load_inputs(path) for path in args.exclude],
+        min_context=args.min_context,
     )
+    if args.consensus:
+        index["policy"] = "consensus"
     with args.output.open("x") as file:
         json.dump(index, file, separators=(",", ":"))
         file.write("\n")

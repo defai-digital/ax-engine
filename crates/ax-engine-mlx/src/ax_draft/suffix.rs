@@ -15,11 +15,22 @@ const MAX_TABLE_BYTES: u64 = 64 * 1024 * 1024;
 struct Artifact {
     version: u32,
     vocab_size: usize,
+    #[serde(default)]
+    policy: Policy,
     rows: Vec<(Vec<u32>, Vec<(Vec<u32>, u32)>)>,
+}
+
+#[derive(Clone, Copy, Default, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+enum Policy {
+    #[default]
+    Agreed,
+    Consensus,
 }
 
 pub(crate) struct SuffixTable {
     rows: HashMap<Vec<u32>, Vec<(Vec<u32>, u32)>>,
+    policy: Policy,
 }
 
 impl SuffixTable {
@@ -49,15 +60,21 @@ impl SuffixTable {
                 );
             }
         }
-        Ok(Self { rows })
+        Ok(Self {
+            rows,
+            policy: artifact.policy,
+        })
     }
 
     pub(crate) fn propose(
         &self,
         history: &[u32],
-        first_token: u32,
+        first_token: Option<u32>,
         max_depth: usize,
     ) -> Option<Vec<u32>> {
+        if first_token.is_none() && self.policy == Policy::Agreed {
+            return None;
+        }
         let max_context = history.len().min(MAX_CONTEXT);
         for depth in (2..=max_depth.min(MAX_SUFFIX_DEPTH)).rev() {
             for n in (MIN_CONTEXT..=max_context).rev() {
@@ -76,11 +93,20 @@ impl SuffixTable {
                     }
                 }
                 let total: u64 = votes.values().sum();
-                // Two tied candidates cannot each hold three quarters of the votes.
-                if let Some((proposal, count)) = votes.into_iter().max_by_key(|(_, count)| *count)
-                    && proposal[0] == first_token
-                    && 4 * count >= 3 * total
-                {
+                let Some((&proposal, &count)) = votes.iter().max_by_key(|(_, count)| *count) else {
+                    continue;
+                };
+                let agreed = Some(proposal[0]) == first_token;
+                let valid = match self.policy {
+                    Policy::Agreed => agreed && 4 * count >= 3 * total,
+                    Policy::Consensus if agreed => {
+                        2 * count > total
+                            || (2 * count == total
+                                && votes.values().filter(|&&value| value == count).count() == 1)
+                    }
+                    Policy::Consensus => n >= 5 && count >= 2 && count == total,
+                };
+                if valid {
                     return Some(proposal.to_vec());
                 }
             }
@@ -113,22 +139,24 @@ mod tests {
     fn copies_only_complete_continuations_and_agrees_with_first_proposal() {
         let table = SuffixTable {
             rows: HashMap::new(),
+            policy: Policy::Agreed,
         };
         let tokens = [1, 2, 3, 4, 5, 9, 11, 1, 2, 3, 4, 5];
-        assert_eq!(table.propose(&tokens, 9, 4), Some(vec![9, 11, 1, 2]));
-        assert_eq!(table.propose(&tokens, 9, 2), Some(vec![9, 11]));
-        assert_eq!(table.propose(&tokens, 8, 4), None);
-        assert_eq!(table.propose(&tokens[7..], 9, 4), None);
+        assert_eq!(table.propose(&tokens, Some(9), 4), Some(vec![9, 11, 1, 2]));
+        assert_eq!(table.propose(&tokens, Some(9), 2), Some(vec![9, 11]));
+        assert_eq!(table.propose(&tokens, Some(8), 4), None);
+        assert_eq!(table.propose(&tokens[7..], Some(9), 4), None);
     }
 
     #[test]
     fn local_and_frozen_votes_must_agree_enough() {
         let table = SuffixTable {
             rows: HashMap::from([(vec![1, 2, 3, 4], vec![(vec![5, 6], 2), (vec![5, 7], 1)])]),
+            policy: Policy::Agreed,
         };
-        assert_eq!(table.propose(&[1, 2, 3, 4], 5, 2), None);
+        assert_eq!(table.propose(&[1, 2, 3, 4], Some(5), 2), None);
         let tokens = [1, 2, 3, 4, 5, 6, 1, 2, 3, 4];
-        assert_eq!(table.propose(&tokens, 5, 2), Some(vec![5, 6]));
+        assert_eq!(table.propose(&tokens, Some(5), 2), Some(vec![5, 6]));
     }
 
     #[test]
@@ -140,7 +168,15 @@ mod tests {
         std::fs::write(&path, valid).expect("write suffix index");
         assert!(SuffixTable::load(&path, 17).is_err());
         let table = SuffixTable::load(&path, 16).expect("read suffix index");
-        assert_eq!(table.propose(&[1, 2, 3, 4], 5, 2), Some(vec![5, 6]));
+        assert_eq!(table.propose(&[1, 2, 3, 4], Some(5), 2), Some(vec![5, 6]));
+        let consensus = br#"{"version":1,"vocab_size":16,"policy":"consensus","rows":[[[1,2,3,4,5],[[[6,7],2]]]]}"#;
+        std::fs::write(&path, consensus).expect("write consensus suffix index");
+        let table = SuffixTable::load(&path, 16).expect("read consensus suffix index");
+        assert_eq!(table.propose(&[1, 2, 3, 4, 5], None, 2), Some(vec![6, 7]));
+        assert_eq!(table.propose(&[1, 2, 3, 4, 5], None, 1), None);
+        let unknown = br#"{"version":1,"vocab_size":16,"policy":"unknown","rows":[]}"#;
+        std::fs::write(&path, unknown).expect("write unknown suffix policy");
+        assert!(SuffixTable::load(&path, 16).is_err());
         let invalid = br#"{"version":1,"vocab_size":16,"rows":[[[1,2,3],[[[5,16],1]]]]}"#;
         std::fs::write(&path, invalid).expect("write invalid suffix index");
         assert!(SuffixTable::load(&path, 16).is_err());
@@ -154,5 +190,29 @@ mod tests {
         history.feed(&[2, 3]);
         assert_eq!(history.tokens().len(), HISTORY_LIMIT);
         assert_eq!(&history.tokens()[HISTORY_LIMIT - 3..], &[1, 2, 3]);
+    }
+
+    #[test]
+    fn consensus_requires_unique_support_and_long_unanimous_disagreement() {
+        let context = vec![1, 2, 3, 4, 5];
+        let mut table = SuffixTable {
+            rows: HashMap::new(),
+            policy: Policy::Consensus,
+        };
+        table
+            .rows
+            .insert(context.clone(), vec![(vec![6, 7], 2), (vec![6, 8], 2)]);
+        assert_eq!(table.propose(&context, Some(6), 2), None);
+        table.rows.insert(
+            context.clone(),
+            vec![(vec![6, 7], 2), (vec![6, 8], 1), (vec![6, 9], 1)],
+        );
+        assert_eq!(table.propose(&context, Some(6), 2), Some(vec![6, 7]));
+        assert_eq!(table.propose(&context, None, 2), None);
+        table.rows.insert(context.clone(), vec![(vec![6, 7], 2)]);
+        assert_eq!(table.propose(&context, None, 2), Some(vec![6, 7]));
+        assert_eq!(table.propose(&context, Some(9), 2), Some(vec![6, 7]));
+        table.policy = Policy::Agreed;
+        assert_eq!(table.propose(&context, None, 2), None);
     }
 }

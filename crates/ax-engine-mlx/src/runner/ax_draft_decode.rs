@@ -142,11 +142,11 @@ impl MlxRunner {
         let ngram = (!final_step)
             .then(|| request.ngram.predict(1).into_iter().next())
             .flatten();
-        let suffix = ngram.and_then(|first| {
+        let suffix = (|| {
             let table = draft.suffix_table.as_ref()?;
             let history = request.suffix_history.as_mut()?;
             let mut proposals =
-                table.propose(history.tokens(), first, remaining.saturating_sub(1))?;
+                table.propose(history.tokens(), ngram, remaining.saturating_sub(1))?;
             if let Some(stop) = proposals
                 .iter()
                 .position(|token| terminal_ids.contains(token))
@@ -154,7 +154,7 @@ impl MlxRunner {
                 proposals.truncate(stop);
             }
             (proposals.len() >= 2).then_some(proposals)
-        });
+        })();
         let wide = suffix.and_then(|proposals| {
             // Publish the wide route only after verification and any exact
             // recheck succeed. The pair fallback still owns the original KV.
@@ -194,7 +194,7 @@ impl MlxRunner {
         let output = apply_decode_result(state, &round.tokens, terminal_ids);
         let accepted = round.accepted.min(output.len());
         let proposed = proposed_suffix.max(usize::from(round.rows > 1));
-        let source = if ngram.is_some() {
+        let source = if ngram.is_some() || proposed_suffix > 0 {
             MtpDraftSource::Ngram
         } else {
             MtpDraftSource::Mtp
