@@ -1,0 +1,43 @@
+import unittest
+
+import numpy as np
+
+try:
+    import torch
+    from train_ax_draft import AxDraft, coverage, training_examples
+except ModuleNotFoundError as error:
+    if error.name not in {"torch", "safetensors"}:
+        raise
+    raise unittest.SkipTest(f"missing optional training dependency: {error.name}") from error
+
+
+class AxDraftTrainingTests(unittest.TestCase):
+    def test_a_missing_label_masks_its_suffix_and_keeps_other_windows(self):
+        states = np.zeros((5, 2), dtype=np.float32)
+        records = [{"row": 0, "tokens": [8, 1, 9, 2, 3]}]
+        _hidden, anchors, labels = training_examples(records, states, {1: 0, 2: 1, 3: 2}, 3)
+        np.testing.assert_array_equal(anchors, [3, 3, 1])
+        np.testing.assert_array_equal(labels, [[0, -100, -100], [1, 2, -100], [2, -100, -100]])
+
+    def test_masked_and_reachable_targets_have_finite_gradients(self):
+        torch.manual_seed(0)
+        model = AxDraft(2, 4, 3, 10, 2)
+        hidden = torch.ones(2, 2)
+        anchors = torch.tensor([10, 2])
+        first = model.block(hidden, anchors).detach()[:, 0].argmax(-1)
+        labels = torch.stack((first, torch.tensor([3, -100]), torch.tensor([2, -100])), dim=1)
+        for aligned in (False, True):
+            model.zero_grad()
+            loss = model.loss(hidden, anchors, labels, aligned)
+            self.assertTrue(torch.isfinite(loss))
+            loss.backward()
+            self.assertTrue(all(torch.isfinite(parameter.grad).all() for parameter in model.parameters()))
+
+    def test_oracle_excludes_prefill_and_includes_a_target_token_on_miss(self):
+        records = [{"tokens": [2, 7, 8, 9, 10]}]
+        shortlist = coverage(records, {7, 9}, (1, 3))
+        full = coverage(records, None, (3,))
+        self.assertEqual(shortlist["next_token_coverage"], 0.5)
+        self.assertEqual(shortlist["depths"][1], {"rounds": 2, "tokens_per_round": 2.0})
+        self.assertEqual(shortlist["depths"][3], shortlist["depths"][1])
+        self.assertEqual(full["depths"][3], {"rounds": 1, "tokens_per_round": 4.0})

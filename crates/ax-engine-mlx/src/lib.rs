@@ -1,6 +1,8 @@
 pub(crate) mod artifact_identity;
 pub(crate) use ax_engine_core::artifact_path;
 pub(crate) mod attention_mask;
+#[doc(hidden)]
+pub mod ax_draft;
 pub mod batched_decode_certification;
 pub mod batched_decode_policy;
 pub mod batched_decode_session;

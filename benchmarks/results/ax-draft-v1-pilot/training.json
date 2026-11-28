@@ -1,0 +1,25 @@
+{
+  "seed": 0,
+  "device": "cuda",
+  "steps": 100,
+  "examples": 480,
+  "train_prompts": [
+    "code-shards",
+    "math-trains",
+    "prose-library",
+    "short-answer",
+    "short_chat_help",
+    "coding_patch_review",
+    "rag_policy_summary",
+    "json_extraction"
+  ],
+  "holdout_prompts": [
+    "code-cache",
+    "code-checksum",
+    "math-cistern",
+    "prose-operations"
+  ],
+  "parameters": 757478,
+  "first_batch_loss": 7.494061470031738,
+  "last_batch_loss": 2.0293374061584473
+}

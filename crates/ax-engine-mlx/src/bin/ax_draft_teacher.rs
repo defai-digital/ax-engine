@@ -1,0 +1,347 @@
+//! Record greedy target continuations and the pre-anchor hidden state for AX Draft.
+
+use std::fs::{self, File};
+use std::io::{BufRead, BufReader, BufWriter, Write};
+use std::path::Path;
+use std::process::ExitCode;
+use std::time::{Duration, Instant};
+
+use ax_engine_core::NativeModelArtifacts;
+use ax_engine_mlx::{
+    ax_draft::{AxDraft, AxDraftTiming},
+    generate::{DEFAULT_PREFILL_CHUNK, chunked_prefill_with_final_hidden},
+    kv_cache::MlxKVCache,
+    model::{ModelConfig, forward_all_positions_with_post_norm_greedy},
+    sampling::{MlxSamplingParams, MlxSamplingRequest, Xorshift64},
+    weights::{ModelWeights, load_weights},
+};
+use mlx_sys::{MlxArray, MlxDtype, argmax, astype, slice, topk_axis, try_eval};
+use serde::Deserialize;
+
+#[derive(Deserialize)]
+struct Prompt {
+    id: String,
+    input_ids: Vec<u32>,
+}
+
+enum Mode<'a> {
+    Capture,
+    Direct,
+    Draft(&'a Path, i32),
+}
+
+#[derive(Clone, Copy)]
+enum ProbeDetails {
+    None,
+    Profile,
+    Audit,
+}
+
+fn prefill(target: (&ModelConfig, &ModelWeights), prompt: &[u32]) -> (MlxKVCache, u32, MlxArray) {
+    let (cfg, weights) = target;
+    let mut cache = MlxKVCache::new(cfg.layer_count);
+    let mut rng = Xorshift64::new(0);
+    let (anchor, hidden) = chunked_prefill_with_final_hidden(
+        cfg,
+        weights,
+        prompt,
+        &mut cache,
+        DEFAULT_PREFILL_CHUNK,
+        MlxSamplingRequest::new(MlxSamplingParams::greedy(), prompt),
+        &mut rng,
+    );
+    let last = hidden.shape()[1] - 1;
+    let hidden = slice(
+        &hidden,
+        &[0, last, 0],
+        &[1, last + 1, cfg.hidden_size as i32],
+        &[1, 1, 1],
+        None,
+    );
+    (cache, anchor, hidden)
+}
+
+fn greedy_step(
+    target: (&ModelConfig, &ModelWeights),
+    cache: &mut MlxKVCache,
+    anchor: u32,
+) -> Result<(u32, MlxArray), String> {
+    let (cfg, weights) = target;
+    let offset = cache.seq_len();
+    let (logits, _) =
+        forward_all_positions_with_post_norm_greedy(cfg, weights, &[anchor], cache, offset);
+    let predicted = argmax(&logits, None);
+    try_eval(&[&predicted])?;
+    cache.advance(1);
+    Ok((predicted.data_u32()[0], logits))
+}
+
+fn top_two_margin(logits: &MlxArray) -> Result<f32, String> {
+    let top = astype(&topk_axis(logits, 2, -1, None), MlxDtype::Float32, None);
+    try_eval(&[&top])?;
+    let values = top.data_f32();
+    Ok((values[0] - values[1]).abs())
+}
+
+fn audit_round(
+    target: (&ModelConfig, &ModelWeights),
+    serial: &mut MlxKVCache,
+    mut before_verify: MlxKVCache,
+    start: usize,
+    round_anchor: u32,
+    tokens: &[u32],
+) -> Result<Option<serde_json::Value>, String> {
+    let inputs = std::iter::once(round_anchor).chain(tokens.iter().copied());
+    for (index, (anchor, &actual)) in inputs.zip(tokens).enumerate() {
+        let (expected, logits) = greedy_step(target, serial, anchor)?;
+        if expected != actual {
+            // Reproduce the same prefix with a singleton forward from the actual
+            // speculative cache, separating prior state drift from row-width effects.
+            for input in std::iter::once(round_anchor)
+                .chain(tokens.iter().copied())
+                .take(index)
+            {
+                greedy_step(target, &mut before_verify, input)?;
+            }
+            let (from_spec_cache, cached_logits) = greedy_step(target, &mut before_verify, anchor)?;
+            return Ok(Some(serde_json::json!({
+                "position": start + index + 1, "expected": expected, "actual": actual,
+                "direct_from_spec_cache": from_spec_cache,
+                "serial_logit_margin": top_two_margin(&logits)?,
+                "spec_cache_logit_margin": top_two_margin(&cached_logits)?,
+            })));
+        }
+    }
+    Ok(None)
+}
+
+fn probe(
+    target: (&ModelConfig, &ModelWeights),
+    draft: Option<(&AxDraft, i32)>,
+    prompts: &[Prompt],
+    limit: usize,
+    output: &Path,
+    details: ProbeDetails,
+) -> Result<(), Box<dyn std::error::Error>> {
+    let profile = matches!(details, ProbeDetails::Profile);
+    let audit = matches!(details, ProbeDetails::Audit);
+    let mut report = BufWriter::new(File::create_new(output)?);
+    for prompt in prompts {
+        let prefill_start = Instant::now();
+        let (mut cache, anchor, mut hidden) = prefill(target, &prompt.input_ids);
+        try_eval(&[&hidden])?;
+        let prefill_time = prefill_start.elapsed();
+        let mut tokens = vec![anchor];
+        let mut rounds = 0;
+        let mut accepted = 0;
+        let mut verified_rows = 0;
+        let mut timing = AxDraftTiming::default();
+        let mut direct_time = Duration::ZERO;
+        let mut draft_rounds = 0;
+        let mut serial = audit.then(|| cache.clone());
+        let mut audit_difference = None;
+        let start = Instant::now();
+        while tokens.len() < limit {
+            let anchor = tokens[tokens.len() - 1];
+            let remaining = limit - tokens.len();
+            let start_index = tokens.len();
+            let before_verify = serial.as_ref().map(|_| cache.clone());
+            if let Some((draft, rows)) = draft.filter(|_| remaining > 1) {
+                let round = draft.decode_round(
+                    target,
+                    &mut cache,
+                    &hidden,
+                    anchor,
+                    rows,
+                    remaining,
+                    profile.then_some(&mut timing),
+                )?;
+                tokens.extend(round.tokens);
+                hidden = round.next_hidden;
+                accepted += round.accepted;
+                verified_rows += round.rows;
+                draft_rounds += 1;
+            } else {
+                let direct_start = profile.then(Instant::now);
+                tokens.push(greedy_step(target, &mut cache, anchor)?.0);
+                verified_rows += 1;
+                if let Some(start) = direct_start {
+                    direct_time += start.elapsed();
+                }
+            }
+            if let (Some(canonical), Some(before)) = (serial.as_mut(), before_verify) {
+                audit_difference = audit_round(
+                    target,
+                    canonical,
+                    before,
+                    start_index,
+                    anchor,
+                    &tokens[start_index..],
+                )?;
+                if audit_difference.is_some() {
+                    serial = None;
+                }
+            }
+            rounds += 1;
+        }
+        let mut row = serde_json::json!({
+            "id": prompt.id, "tokens": tokens, "rounds": rounds, "accepted": accepted,
+            "draft_rounds": draft_rounds, "verify_rows": verified_rows,
+            "prefill_seconds": prefill_time.as_secs_f64(),
+            "decode_seconds": start.elapsed().as_secs_f64(),
+        });
+        if profile {
+            row["profile"] = serde_json::json!({
+                "proposal_seconds": timing.proposal.as_secs_f64(),
+                "verify_seconds": timing.verify.as_secs_f64(),
+                "commit_seconds": timing.commit.as_secs_f64(),
+                "direct_seconds": direct_time.as_secs_f64(),
+            });
+        }
+        if audit {
+            row["first_audit_difference"] = audit_difference.unwrap_or(serde_json::Value::Null);
+        }
+        serde_json::to_writer(&mut report, &row)?;
+        report.write_all(b"\n")?;
+        report.flush()?;
+    }
+    Ok(())
+}
+
+fn run() -> Result<(), Box<dyn std::error::Error>> {
+    let mut args: Vec<_> = std::env::args_os().skip(1).collect();
+    let details = match args.last().and_then(|arg| arg.to_str()) {
+        Some("--profile") => ProbeDetails::Profile,
+        Some("--audit") => ProbeDetails::Audit,
+        _ => ProbeDetails::None,
+    };
+    if !matches!(details, ProbeDetails::None) {
+        args.pop();
+    }
+    let (model, prompts, output, max_tokens, mode) = match args.as_slice() {
+        [model, prompts, output, max_tokens] => (model, prompts, output, max_tokens, Mode::Capture),
+        [model, prompts, output, max_tokens, flag] if flag == "--direct" => {
+            (model, prompts, output, max_tokens, Mode::Direct)
+        }
+        [model, prompts, output, max_tokens, draft, rows] => {
+            let rows = rows.to_string_lossy().parse::<i32>()?;
+            if !(2..=16).contains(&rows) {
+                return Err("TREE_ROWS must be between 2 and 16".into());
+            }
+            (model, prompts, output, max_tokens, Mode::Draft(Path::new(draft), rows))
+        }
+        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--direct | DRAFT_DIR TREE_ROWS] [--profile | --audit]".into()),
+    };
+    if matches!(details, ProbeDetails::Profile) && matches!(&mode, Mode::Capture) {
+        return Err("--profile requires a decode probe".into());
+    }
+    if matches!(details, ProbeDetails::Audit) && !matches!(&mode, Mode::Draft(..)) {
+        return Err("--audit requires a draft probe".into());
+    }
+    let max_tokens: usize = max_tokens.to_string_lossy().parse()?;
+    if max_tokens < 5 {
+        return Err("MAX_TOKENS must cover the anchor and at least four labels".into());
+    }
+    let prompts = BufReader::new(File::open(prompts)?)
+        .lines()
+        .map(|line| -> Result<Prompt, Box<dyn std::error::Error>> {
+            Ok(serde_json::from_str(&line?)?)
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    let model = Path::new(model);
+    let artifacts = NativeModelArtifacts::from_dir(model)?;
+    let cfg = ModelConfig::from_manifest(artifacts.manifest());
+    if prompts.is_empty()
+        || prompts.iter().any(|prompt| {
+            prompt.input_ids.is_empty()
+                || prompt
+                    .input_ids
+                    .iter()
+                    .any(|&id| id as usize >= cfg.vocab_size)
+        })
+    {
+        return Err("expected nonempty prompts with valid target token IDs".into());
+    }
+    let weights = load_weights(&artifacts)?;
+    mlx_sys::enable_compile();
+
+    let output = Path::new(output);
+    let target = (&cfg, &weights);
+    match mode {
+        Mode::Capture => {}
+        Mode::Direct => return probe(target, None, &prompts, max_tokens, output, details),
+        Mode::Draft(path, rows) => {
+            let draft = AxDraft::load(path, &cfg)?;
+            return probe(
+                target,
+                Some((&draft, rows)),
+                &prompts,
+                max_tokens,
+                output,
+                details,
+            );
+        }
+    }
+    fs::create_dir(output)?;
+    let mut states = BufWriter::new(File::create(output.join("states.f32"))?);
+    let mut sequences = BufWriter::new(File::create(output.join("sequences.jsonl"))?);
+    let mut row = 0usize;
+    for prompt in prompts {
+        let (mut cache, mut anchor, mut hidden) = prefill(target, &prompt.input_ids);
+        let mut tokens = Vec::with_capacity(max_tokens);
+        for index in 0..max_tokens {
+            let state = astype(&hidden, MlxDtype::Float32, None);
+            try_eval(&[&state])?;
+            let values = state.data_f32();
+            if values.len() != cfg.hidden_size || values.iter().any(|value| !value.is_finite()) {
+                return Err(format!("invalid hidden row for {} at {index}", prompt.id).into());
+            }
+            for value in values {
+                states.write_all(&value.to_le_bytes())?;
+            }
+            tokens.push(anchor);
+            if index + 1 < max_tokens {
+                let offset = cache.seq_len();
+                let (logits, next_hidden) = forward_all_positions_with_post_norm_greedy(
+                    &cfg,
+                    &weights,
+                    &[anchor],
+                    &mut cache,
+                    offset,
+                );
+                cache.advance(1);
+                let predicted = argmax(&logits, None);
+                try_eval(&[&predicted, &next_hidden])?;
+                anchor = predicted.data_u32()[0];
+                hidden = next_hidden;
+            }
+        }
+        serde_json::to_writer(
+            &mut sequences,
+            &serde_json::json!({"id": prompt.id, "row": row, "tokens": tokens}),
+        )?;
+        sequences.write_all(b"\n")?;
+        sequences.flush()?;
+        states.flush()?;
+        row += max_tokens;
+        eprintln!("{}: {max_tokens} teacher tokens", prompt.id);
+    }
+    fs::write(
+        output.join("metadata.json"),
+        serde_json::to_vec(&serde_json::json!({
+            "version": 1, "hidden_size": cfg.hidden_size, "rows": row,
+            "vocab_size": cfg.vocab_size,
+        }))?,
+    )?;
+    Ok(())
+}
+
+fn main() -> ExitCode {
+    match run() {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(error) => {
+            eprintln!("ax_draft_teacher: {error}");
+            ExitCode::FAILURE
+        }
+    }
+}
