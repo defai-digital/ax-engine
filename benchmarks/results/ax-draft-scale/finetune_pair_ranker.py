@@ -9,9 +9,8 @@ import mlx.core as mx
 import mlx.nn as nn
 import mlx.optimizers as optim
 import numpy as np
-from safetensors.numpy import save_file
-
 from replay_pair_routing import load_draft, read_lines
+from safetensors.numpy import save_file
 
 
 def teacher_recording(recording, config):
@@ -87,6 +86,12 @@ def pair_logits(parameters, hidden, anchor):
     return queries @ parameters["output.weight"].T + parameters["output.bias"]
 
 
+def hardest_rival_loss(logits, labels, margin):
+    gold = mx.take_along_axis(logits, labels[:, None], axis=-1)
+    rivals = mx.where(mx.arange(logits.shape[-1]) == labels[:, None], -mx.inf, logits)
+    return mx.mean(nn.softplus(mx.max(rivals, axis=-1, keepdims=True) - gold + margin))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoint", type=Path)
@@ -96,11 +101,17 @@ def main():
     parser.add_argument("--steps", type=int, default=500)
     parser.add_argument("--learning-rate", type=float, required=True)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--rival-weight", type=float, default=0.0)
+    parser.add_argument("--rival-margin", type=float, default=1.0)
     args = parser.parse_args()
     if args.steps < 1 or not np.isfinite(args.learning_rate) or args.learning_rate <= 0:
         parser.error("steps and learning rate must be positive and finite")
     if args.output.exists():
         parser.error("output directory already exists")
+    if not 0.0 <= args.rival_weight <= 1.0:
+        parser.error("rival weight must be in [0, 1]")
+    if not np.isfinite(args.rival_margin) or args.rival_margin < 0:
+        parser.error("rival margin must be finite and nonnegative")
     config, weights = load_draft(args.checkpoint)
     training_before = json.loads((args.checkpoint / "training.json").read_text())
     excluded = set(training_before["holdout_prompts"])
@@ -117,8 +128,17 @@ def main():
 
     def loss(parameters, original, hidden, anchors, labels):
         logits = pair_logits(parameters, hidden, anchors)
-        penalty = sum(mx.mean(mx.square(value - original[name])) for name, value in parameters.items())
-        return nn.losses.cross_entropy(logits, labels, reduction="mean") + 0.1 * penalty
+        penalty = sum(
+            mx.mean(mx.square(value - original[name])) for name, value in parameters.items()
+        )
+        objective = nn.losses.cross_entropy(logits, labels, reduction="mean")
+        if args.rival_weight > 0:
+            objective = (
+                1.0 - args.rival_weight
+            ) * objective + args.rival_weight * hardest_rival_loss(
+                logits, labels, args.rival_margin
+            )
+        return objective + 0.1 * penalty
 
     value_and_grad = mx.value_and_grad(loss)
 
@@ -133,7 +153,9 @@ def main():
     losses = []
     for _ in range(args.steps):
         rows = mx.array(rng.integers(0, labels.size, batch_size, dtype=np.int32))
-        value, parameters = compiled_step(parameters, prior, hidden[rows], anchors[rows], labels[rows])
+        value, parameters = compiled_step(
+            parameters, prior, hidden[rows], anchors[rows], labels[rows]
+        )
         mx.eval(value, parameters, optimizer.state)
         losses.append(float(value.item()))
     if not np.isfinite(losses).all():
@@ -149,6 +171,8 @@ def main():
         "steps": args.steps,
         "batch_size": batch_size,
         "learning_rate": args.learning_rate,
+        "rival_weight": args.rival_weight,
+        "rival_margin": args.rival_margin,
         "samples": labels.size,
         "train_prompts": trained_ids,
         "holdout_prompts": sorted(excluded),

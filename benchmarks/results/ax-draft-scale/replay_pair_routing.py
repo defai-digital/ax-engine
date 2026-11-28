@@ -115,16 +115,21 @@ def load(recording, prompt_file, vocabulary, weights):
     return rows
 
 
-def simulate(rows, policy):
+def simulate(rows, policy, measured=None):
     threshold, min_support, confidence, min_context = policy
     confidence = float(np.float32(confidence))
     counters = Counter()
     elapsed = 0.0
+    direct_ms, hit_ms, miss_ms = DIRECT_MS, PAIR_MS, PAIR_MS
+    if measured is not None:
+        direct_ms = measured["1-known"]["mean_ms"]
+        hit_ms = measured["2-known"]["mean_ms"]
+        miss_ms = measured["2-alter-0"]["mean_ms"]
     for tokens, ngrams, predictions in rows:
         index = 0
         while index < len(tokens) - 1:
             if index == len(tokens) - 2:
-                elapsed += DIRECT_MS
+                elapsed += direct_ms
                 counters["direct"] += 1
                 break
             gram = next(
@@ -136,7 +141,7 @@ def simulate(rows, policy):
                 elapsed += PROPOSAL_MS
                 proposal, margin = predictions[index]
                 if margin < threshold:
-                    elapsed += DIRECT_MS
+                    elapsed += direct_ms
                     counters["direct"] += 1
                     index += 1
                     continue
@@ -144,9 +149,9 @@ def simulate(rows, policy):
             else:
                 proposal = gram
                 source = "ngram"
-            elapsed += PAIR_MS
             counters[source] += 1
             accepted = proposal == tokens[index + 1]
+            elapsed += hit_ms if accepted else miss_ms
             counters[f"{source}_accepted"] += accepted
             index += 1 + accepted
     tokens = sum(len(row[0]) - 1 for row in rows)
