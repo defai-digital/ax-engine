@@ -22,6 +22,10 @@ parser.add_argument("--only", nargs="+", metavar="PROMPT_ID")
 parser.add_argument("--prompts", type=Path, help="alternate JSONL with id and input_ids")
 parser.add_argument("--output-tokens", type=int, help="output budget for the alternate suite")
 parser.add_argument(
+    "--direct-default-memory-prefix-budget", action="store_true",
+    help="use the runner's default memory prefix-cache budget for a direct-reference control",
+)
+parser.add_argument(
     "--ax-draft-pipeline",
     help="set layer scheduling for the AX Draft lane (off, layer, or block:N)",
 )
@@ -31,6 +35,8 @@ parser.add_argument(
 )
 args = parser.parse_args()
 lane = args.lane
+if args.direct_default_memory_prefix_budget and lane != "direct":
+    parser.error("--direct-default-memory-prefix-budget requires the direct lane")
 if args.ax_draft_singleton_submit and lane != "ax-draft":
     parser.error("--ax-draft-singleton-submit requires the ax-draft lane")
 if args.ax_draft_pipeline is not None:
@@ -75,6 +81,8 @@ env.update(
     AX_MLX_PREFIX_CACHE_DISK_DISABLED="1",
     AX_MLX_PREFIX_CACHE_MAX_BYTES="0",
 )
+if args.direct_default_memory_prefix_budget:
+    del env["AX_MLX_PREFIX_CACHE_MAX_BYTES"]
 if lane == "ax-draft":
     env.update(
         AX_MLX_DFLASH2="0",

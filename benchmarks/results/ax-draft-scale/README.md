@@ -156,6 +156,51 @@ requests. The tapped arm fell short of the existing exact chat
 checkpoint in both throughput and parity. The native run covered only
 chat. [Replay and native measurements](late-tap-ranker-runs.json).
 
+### Verifier margin and direct-reference controls
+
+In a standalone replay of the layer-55 checkpoint, the paired verifier
+already reran a singleton at output token 83 of `chat-budget`. The
+singleton from the speculative cache emitted 16556. The same raw
+pair from the direct shadow cache emitted the reference token 3487.
+Layer-zero convolution state first differed after output token 2,
+and recurrent state after token 5. This finds a cache-dependent
+failure at the same prefix. The first divergent operation is still
+unknown. On `chat-reading-zh`, the standalone direct shadow and
+speculative output were identical across the full 128-token replay.
+Forcing all 127 decode rounds through the AX Draft singleton path
+restored the native zero-budget output on `chat-budget` and reproduced
+the same token-23 difference on `chat-reading-zh`.
+
+The uninstrumented probe reproduced the audit outputs at the original
+margin. A wider margin changes the earlier cache trajectory by rerunning
+more singletons. These screening runs each cover the two known
+regressions and use the zero-budget native direct reference.
+
+| Verifier margin | Exact against native direct | Rechecks | Probe tok/s |
+| --- | ---: | ---: | ---: |
+| 0.125 | 0/2 | 8 | 34.56 |
+| 0.25 | 0/2 | 9 | 34.24 |
+| 0.5 | 1/2 | 19 | 32.85 |
+| 1.0 | 1/2 | 29 | 31.00 |
+
+On the same server binary, fresh zero-budget direct reproduced both
+saved benchmark streams. Restoring the runner's default memory
+prefix-cache budget changed those streams at tokens 83 and 23. The
+six-prompt default-budget direct run matched the saved AX Draft output
+on all six. Core prefix reuse and disk caching were disabled throughout.
+The paired serving benchmark keeps a zero memory budget for both lanes.
+The default-budget run is a direct-reference control only.
+
+To reproduce the margin sweep, use the same two prompts and the
+80-step tapped checkpoint. Set `AX_MLX_QWEN_LINEAR_MTP_EXACT=1`,
+`AX_MLX_INVARIANT_MXFP4_QMV_FAST=1`, `AX_MLX_PIPELINE_GRANULARITY=layer`,
+and `AX_DRAFT_EXPERIMENT_SINGLETON_SUBMIT=1`. Run
+`ax_draft_teacher "$pack" "$prompts" "$output" 128 "$draft" 2 --min-margin 1 --ngram --verify-margin "$gap" --selective-mxfp4-stock-output`.
+Add `--audit` to record the shadow cache comparison. For the native
+control, run `compare_dflash2.py direct` with
+`--direct-default-memory-prefix-budget`.
+[Audit, margin sweep and direct-reference receipts](late-tap-parity-audit.json).
+
 ### NVFP4-trained checkpoints on MLX
 
 The B200 fixed-shortlist checkpoints load unchanged in the native MLX

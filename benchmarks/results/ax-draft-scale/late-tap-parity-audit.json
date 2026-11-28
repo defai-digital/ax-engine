@@ -1,0 +1,256 @@
+{
+  "host": "Apple M2 Ultra",
+  "checkpoint_sha256": "b63f1929be28e69091837ed4b71294b0a1fa730e9107caff1c964d60fa789ab4",
+  "probe_sha256": "44110e1bbe313bf4fd6d3cf616795a23d83bf47557229fc7349da0d971e3c23b",
+  "positions": "one-based output token numbers",
+  "probe_audit": {
+    "chat-budget": {
+      "first_difference_vs_native_direct": 83,
+      "first_difference_vs_native_draft": null,
+      "first_difference_vs_recorded_teacher": 83,
+      "first_shadow_difference": {
+        "actual": 16556,
+        "direct_from_spec_cache": 16556,
+        "expected": 3487,
+        "first_divergent_row": 0,
+        "original_pair_rechecked": true,
+        "pair_from_direct_cache": [
+          3487
+        ],
+        "pair_proposal": 16556,
+        "position": 83,
+        "same_prefix_singleton_relation": "matches_verifier",
+        "serial_logit_margin": 0.0,
+        "spec_cache_logit_margin": 0.015625,
+        "cache_delta_tensors": 128,
+        "layer_zero_cache_delta": [
+          {
+            "changed": 3,
+            "layer": 0,
+            "max_abs": 1.52587890625e-05,
+            "nonfinite": 0,
+            "rms_error": 8.739756523737419e-08,
+            "state": "gdn_conv",
+            "values": 30720
+          },
+          {
+            "changed": 266334,
+            "layer": 0,
+            "max_abs": 0.0006642341613769531,
+            "nonfinite": 0,
+            "rms_error": 2.3269564543125227e-06,
+            "state": "gdn_recurrent",
+            "values": 786432
+          }
+        ]
+      },
+      "first_layer_zero_conv_difference": {
+        "after_output_tokens": 2,
+        "cache_tokens": 106,
+        "changed": 5,
+        "layer": 0,
+        "values": 30720
+      },
+      "first_layer_zero_recurrent_difference": {
+        "after_output_tokens": 5,
+        "cache_tokens": 109,
+        "changed": 128,
+        "layer": 0,
+        "values": 786432
+      }
+    },
+    "chat-reading-zh": {
+      "first_difference_vs_native_direct": 23,
+      "first_difference_vs_native_draft": null,
+      "first_difference_vs_recorded_teacher": null,
+      "first_shadow_difference": null,
+      "first_layer_zero_conv_difference": {
+        "after_output_tokens": 4,
+        "cache_tokens": 81,
+        "changed": 7,
+        "layer": 0,
+        "values": 30720
+      },
+      "first_layer_zero_recurrent_difference": {
+        "after_output_tokens": 6,
+        "cache_tokens": 83,
+        "changed": 254,
+        "layer": 0,
+        "values": 786432
+      }
+    }
+  },
+  "sweep": {
+    "0.125": {
+      "exact_vs_native_direct": 0,
+      "rechecks": 8,
+      "probe_decode_tok_s": 34.555583085909994,
+      "prompts": {
+        "chat-budget": {
+          "first_difference_vs_native_direct": 83,
+          "first_difference_vs_recorded_teacher": 83,
+          "rechecks": 6,
+          "accepted": 22,
+          "decode_seconds": 3.607287792,
+          "tokens_sha256": "b261076c1dd855d504f8f9996ec88f3bbfbb8113081101e7ab39dc15e27750e8"
+        },
+        "chat-reading-zh": {
+          "first_difference_vs_native_direct": 23,
+          "first_difference_vs_recorded_teacher": null,
+          "rechecks": 2,
+          "accepted": 13,
+          "decode_seconds": 3.743188667,
+          "tokens_sha256": "5455802c609f003d0deba8575bae99dd03a8c29ea74f64490862d924de4850a5"
+        }
+      }
+    },
+    "0.25": {
+      "exact_vs_native_direct": 0,
+      "rechecks": 9,
+      "probe_decode_tok_s": 34.24353003313156,
+      "prompts": {
+        "chat-budget": {
+          "first_difference_vs_native_direct": 83,
+          "first_difference_vs_recorded_teacher": 83,
+          "rechecks": 7,
+          "accepted": 21,
+          "decode_seconds": 3.6680821249999997,
+          "tokens_sha256": "b261076c1dd855d504f8f9996ec88f3bbfbb8113081101e7ab39dc15e27750e8"
+        },
+        "chat-reading-zh": {
+          "first_difference_vs_native_direct": 23,
+          "first_difference_vs_recorded_teacher": null,
+          "rechecks": 2,
+          "accepted": 13,
+          "decode_seconds": 3.749377458,
+          "tokens_sha256": "5455802c609f003d0deba8575bae99dd03a8c29ea74f64490862d924de4850a5"
+        }
+      }
+    },
+    "0.5": {
+      "exact_vs_native_direct": 1,
+      "rechecks": 19,
+      "probe_decode_tok_s": 32.85111142468,
+      "prompts": {
+        "chat-budget": {
+          "first_difference_vs_native_direct": null,
+          "first_difference_vs_recorded_teacher": null,
+          "rechecks": 7,
+          "accepted": 22,
+          "decode_seconds": 3.620850666,
+          "tokens_sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d"
+        },
+        "chat-reading-zh": {
+          "first_difference_vs_native_direct": 23,
+          "first_difference_vs_recorded_teacher": null,
+          "rechecks": 12,
+          "accepted": 11,
+          "decode_seconds": 4.111003417,
+          "tokens_sha256": "5455802c609f003d0deba8575bae99dd03a8c29ea74f64490862d924de4850a5"
+        }
+      }
+    },
+    "1.0": {
+      "exact_vs_native_direct": 1,
+      "rechecks": 29,
+      "probe_decode_tok_s": 30.99888490969858,
+      "prompts": {
+        "chat-budget": {
+          "first_difference_vs_native_direct": null,
+          "first_difference_vs_recorded_teacher": null,
+          "rechecks": 11,
+          "accepted": 19,
+          "decode_seconds": 3.823620083,
+          "tokens_sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d"
+        },
+        "chat-reading-zh": {
+          "first_difference_vs_native_direct": 23,
+          "first_difference_vs_recorded_teacher": null,
+          "rechecks": 18,
+          "accepted": 10,
+          "decode_seconds": 4.370223042,
+          "tokens_sha256": "5455802c609f003d0deba8575bae99dd03a8c29ea74f64490862d924de4850a5"
+        }
+      }
+    }
+  },
+  "server_sha256": "6391635e47a2a1afac9c5708fcd40add5df60437cd79dd1d9879e930ddbf26a2",
+  "native_direct_budget_controls": {
+    "zero": {
+      "chat-budget": {
+        "first_difference_vs_prior_native_zero_budget": null,
+        "first_difference_vs_native_draft": 83,
+        "tokens_sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d"
+      },
+      "chat-reading-zh": {
+        "first_difference_vs_prior_native_zero_budget": null,
+        "first_difference_vs_native_draft": 23,
+        "tokens_sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c"
+      }
+    },
+    "default": {
+      "chat-budget": {
+        "first_difference_vs_prior_native_zero_budget": 83,
+        "first_difference_vs_native_draft": null,
+        "tokens_sha256": "b261076c1dd855d504f8f9996ec88f3bbfbb8113081101e7ab39dc15e27750e8"
+      },
+      "chat-reading-zh": {
+        "first_difference_vs_prior_native_zero_budget": 23,
+        "first_difference_vs_native_draft": null,
+        "tokens_sha256": "5455802c609f003d0deba8575bae99dd03a8c29ea74f64490862d924de4850a5"
+      }
+    },
+    "full-default": {
+      "chat-shift": {
+        "first_difference_vs_prior_native_zero_budget": null,
+        "first_difference_vs_native_draft": null,
+        "tokens_sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c"
+      },
+      "chat-coffee": {
+        "first_difference_vs_prior_native_zero_budget": null,
+        "first_difference_vs_native_draft": null,
+        "tokens_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f"
+      },
+      "chat-draft": {
+        "first_difference_vs_prior_native_zero_budget": null,
+        "first_difference_vs_native_draft": null,
+        "tokens_sha256": "0f81c6318cd95c329184b0e07252f459e1317a056e57a359cf49feb6667240de"
+      },
+      "chat-budget": {
+        "first_difference_vs_prior_native_zero_budget": 83,
+        "first_difference_vs_native_draft": null,
+        "tokens_sha256": "b261076c1dd855d504f8f9996ec88f3bbfbb8113081101e7ab39dc15e27750e8"
+      },
+      "chat-bus-zh": {
+        "first_difference_vs_prior_native_zero_budget": null,
+        "first_difference_vs_native_draft": null,
+        "tokens_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7"
+      },
+      "chat-reading-zh": {
+        "first_difference_vs_prior_native_zero_budget": 23,
+        "first_difference_vs_native_draft": null,
+        "tokens_sha256": "5455802c609f003d0deba8575bae99dd03a8c29ea74f64490862d924de4850a5"
+      }
+    }
+  },
+  "forced_singleton_probe": {
+    "chat-budget": {
+      "first_difference_vs_native_direct": null,
+      "first_difference_vs_recorded_teacher": null,
+      "first_difference_vs_native_draft": 83,
+      "draft_rounds": 0
+    },
+    "chat-reading-zh": {
+      "first_difference_vs_native_direct": 23,
+      "first_difference_vs_recorded_teacher": null,
+      "first_difference_vs_native_draft": null,
+      "draft_rounds": 0
+    }
+  },
+  "qa": {
+    "claude_opus_5_5_xhigh": "Completed. Confirmed earlier trajectory changes confound a margin sweep.",
+    "antigravity": "Completed. Suggested comparing serving prefill and layer cache state.",
+    "ax_code_qwen4_max": "Completed. Suggested forcing the AX Draft singleton route as a control.",
+    "grok_build": "HTTP 402. No review returned."
+  }
+}
