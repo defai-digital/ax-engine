@@ -235,6 +235,50 @@ The six-prompt test shows no meaningful speedup from the expanded
 training set. [Chat inputs](mlx-chat-prompts.jsonl) and
 [raw outputs](mlx-chat-runs.json).
 
+### Multi-turn training and coding shortlist reachability
+
+Adding 128 templated English and Traditional Chinese chat prompts
+increases the MLX training split to 886 requests. The added teacher
+continuations are 32 tokens. The original 28 targets and the six new
+multi-turn evaluations are held out. Training keeps the original
+expanded MLX shortlist and matches steps and widths. The six-chat
+offline scores improve from 1.205 to 1.215 tokens per round for seed 0
+and 1.183 to 1.223 for seed 1. Code changes from 1.247 to 1.237 and
+1.229 to 1.260. In the native chat probe seed 0 measured 31.87 tok/s
+with 81 accepted drafts and 4/6 exact outputs against the nearby
+32.81 tok/s direct reference. This is a small offline improvement
+without a demonstrated online speedup.
+[Training prompts](mlx-chat-training-prompts.jsonl),
+[offline replay](mlx-chat-training-replay.json) and
+[native probe](mlx-chat-retrained.jsonl).
+
+On the 10 held-out coding prompts, the fixed shortlist covers 69.7%
+of the next target tokens on both teachers. A perfect ranker using
+that same shortlist has a seven-draft bound of 2.99 tokens per round
+on MLX and 2.95 on B200, versus the measured fixed-shortlist acceptance
+of about 1.25 and 1.30 for seed 0. The reachability bound assumes
+perfect ranking and an optimal stop at each round.
+
+### Longer coding continuations
+
+Run four original and four fresh coding inputs up to 256 greedy tokens
+each on M2 Ultra. The two hybrid arms use the same proposal margin 1.0,
+request-local n-grams and target verify margin 0.125. Each run times
+2,040 tokens after prefill.
+
+| Route | Decode tok/s | Accepted drafts | Exact vs direct |
+| --- | ---: | ---: | ---: |
+| Direct | 33.16 | 0 | Reference |
+| 138-prompt control hybrid | 34.74 | 407 | 8/8 |
+| 758-prompt expanded hybrid | 34.69 | 411 | 8/8 |
+
+The expanded hybrid is 4.6% faster than direct in this bounded test.
+Both checkpoints trigger 42 target rechecks and achieve nearly the
+same rate. The result supports the hybrid decode route on these
+prompts. It does not establish a speed improvement from the extra
+training for long code. [Inputs](mlx-long-code-prompts.jsonl) and
+[raw decode results](mlx-long-code.json).
+
 ## Reproduction
 
 Generate the same input records, then split off the added rows for MLX.

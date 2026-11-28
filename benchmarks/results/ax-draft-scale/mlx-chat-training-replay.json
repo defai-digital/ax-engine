@@ -1,0 +1,314 @@
+{
+  "fixed-0": {
+    "chat": {
+      "next_token_top1": 0.19649122807017544,
+      "next_token_top8": 0.3157894736842105,
+      "tokens": 570,
+      "depths": {
+        "1": {
+          "rounds": 486,
+          "tokens_per_round": 1.1728395061728396
+        },
+        "3": {
+          "rounds": 473,
+          "tokens_per_round": 1.2050739957716703
+        },
+        "7": {
+          "rounds": 473,
+          "tokens_per_round": 1.2050739957716703
+        }
+      }
+    },
+    "code": {
+      "next_token_top1": 0.22842105263157894,
+      "next_token_top8": 0.3863157894736842,
+      "tokens": 950,
+      "depths": {
+        "1": {
+          "rounds": 787,
+          "tokens_per_round": 1.2071156289707752
+        },
+        "3": {
+          "rounds": 764,
+          "tokens_per_round": 1.243455497382199
+        },
+        "7": {
+          "rounds": 762,
+          "tokens_per_round": 1.246719160104987
+        }
+      }
+    },
+    "math": {
+      "next_token_top1": 0.2198830409356725,
+      "next_token_top8": 0.38596491228070173,
+      "tokens": 855,
+      "depths": {
+        "1": {
+          "rounds": 696,
+          "tokens_per_round": 1.228448275862069
+        },
+        "3": {
+          "rounds": 677,
+          "tokens_per_round": 1.2629246676514032
+        },
+        "7": {
+          "rounds": 677,
+          "tokens_per_round": 1.2629246676514032
+        }
+      }
+    },
+    "prose": {
+      "next_token_top1": 0.28654970760233917,
+      "next_token_top8": 0.4760233918128655,
+      "tokens": 855,
+      "depths": {
+        "1": {
+          "rounds": 686,
+          "tokens_per_round": 1.2463556851311954
+        },
+        "3": {
+          "rounds": 642,
+          "tokens_per_round": 1.3317757009345794
+        },
+        "7": {
+          "rounds": 635,
+          "tokens_per_round": 1.3464566929133859
+        }
+      }
+    }
+  },
+  "chat-0": {
+    "chat": {
+      "next_token_top1": 0.19824561403508772,
+      "next_token_top8": 0.34210526315789475,
+      "tokens": 570,
+      "depths": {
+        "1": {
+          "rounds": 481,
+          "tokens_per_round": 1.185031185031185
+        },
+        "3": {
+          "rounds": 470,
+          "tokens_per_round": 1.2127659574468086
+        },
+        "7": {
+          "rounds": 469,
+          "tokens_per_round": 1.2153518123667377
+        }
+      }
+    },
+    "code": {
+      "next_token_top1": 0.20526315789473684,
+      "next_token_top8": 0.3957894736842105,
+      "tokens": 950,
+      "depths": {
+        "1": {
+          "rounds": 804,
+          "tokens_per_round": 1.181592039800995
+        },
+        "3": {
+          "rounds": 773,
+          "tokens_per_round": 1.2289780077619663
+        },
+        "7": {
+          "rounds": 768,
+          "tokens_per_round": 1.2369791666666667
+        }
+      }
+    },
+    "math": {
+      "next_token_top1": 0.22339181286549709,
+      "next_token_top8": 0.37777777777777777,
+      "tokens": 855,
+      "depths": {
+        "1": {
+          "rounds": 696,
+          "tokens_per_round": 1.228448275862069
+        },
+        "3": {
+          "rounds": 679,
+          "tokens_per_round": 1.2592047128129602
+        },
+        "7": {
+          "rounds": 679,
+          "tokens_per_round": 1.2592047128129602
+        }
+      }
+    },
+    "prose": {
+      "next_token_top1": 0.29239766081871343,
+      "next_token_top8": 0.4865497076023392,
+      "tokens": 855,
+      "depths": {
+        "1": {
+          "rounds": 676,
+          "tokens_per_round": 1.264792899408284
+        },
+        "3": {
+          "rounds": 649,
+          "tokens_per_round": 1.3174114021571648
+        },
+        "7": {
+          "rounds": 640,
+          "tokens_per_round": 1.3359375
+        }
+      }
+    }
+  },
+  "fixed-1": {
+    "chat": {
+      "next_token_top1": 0.17543859649122806,
+      "next_token_top8": 0.3140350877192982,
+      "tokens": 570,
+      "depths": {
+        "1": {
+          "rounds": 494,
+          "tokens_per_round": 1.1538461538461537
+        },
+        "3": {
+          "rounds": 482,
+          "tokens_per_round": 1.1825726141078838
+        },
+        "7": {
+          "rounds": 482,
+          "tokens_per_round": 1.1825726141078838
+        }
+      }
+    },
+    "code": {
+      "next_token_top1": 0.2094736842105263,
+      "next_token_top8": 0.38526315789473686,
+      "tokens": 950,
+      "depths": {
+        "1": {
+          "rounds": 803,
+          "tokens_per_round": 1.1830635118306352
+        },
+        "3": {
+          "rounds": 776,
+          "tokens_per_round": 1.2242268041237114
+        },
+        "7": {
+          "rounds": 773,
+          "tokens_per_round": 1.2289780077619663
+        }
+      }
+    },
+    "math": {
+      "next_token_top1": 0.23391812865497075,
+      "next_token_top8": 0.3649122807017544,
+      "tokens": 855,
+      "depths": {
+        "1": {
+          "rounds": 697,
+          "tokens_per_round": 1.2266857962697275
+        },
+        "3": {
+          "rounds": 679,
+          "tokens_per_round": 1.2592047128129602
+        },
+        "7": {
+          "rounds": 679,
+          "tokens_per_round": 1.2592047128129602
+        }
+      }
+    },
+    "prose": {
+      "next_token_top1": 0.295906432748538,
+      "next_token_top8": 0.4678362573099415,
+      "tokens": 855,
+      "depths": {
+        "1": {
+          "rounds": 684,
+          "tokens_per_round": 1.25
+        },
+        "3": {
+          "rounds": 646,
+          "tokens_per_round": 1.3235294117647058
+        },
+        "7": {
+          "rounds": 644,
+          "tokens_per_round": 1.3276397515527951
+        }
+      }
+    }
+  },
+  "chat-1": {
+    "chat": {
+      "next_token_top1": 0.20175438596491227,
+      "next_token_top8": 0.34385964912280703,
+      "tokens": 570,
+      "depths": {
+        "1": {
+          "rounds": 486,
+          "tokens_per_round": 1.1728395061728396
+        },
+        "3": {
+          "rounds": 467,
+          "tokens_per_round": 1.220556745182013
+        },
+        "7": {
+          "rounds": 466,
+          "tokens_per_round": 1.2231759656652361
+        }
+      }
+    },
+    "code": {
+      "next_token_top1": 0.22526315789473683,
+      "next_token_top8": 0.3873684210526316,
+      "tokens": 950,
+      "depths": {
+        "1": {
+          "rounds": 787,
+          "tokens_per_round": 1.2071156289707752
+        },
+        "3": {
+          "rounds": 755,
+          "tokens_per_round": 1.2582781456953642
+        },
+        "7": {
+          "rounds": 754,
+          "tokens_per_round": 1.259946949602122
+        }
+      }
+    },
+    "math": {
+      "next_token_top1": 0.23391812865497075,
+      "next_token_top8": 0.3707602339181287,
+      "tokens": 855,
+      "depths": {
+        "1": {
+          "rounds": 694,
+          "tokens_per_round": 1.2319884726224783
+        },
+        "3": {
+          "rounds": 671,
+          "tokens_per_round": 1.2742175856929956
+        },
+        "7": {
+          "rounds": 671,
+          "tokens_per_round": 1.2742175856929956
+        }
+      }
+    },
+    "prose": {
+      "next_token_top1": 0.2982456140350877,
+      "next_token_top8": 0.49005847953216375,
+      "tokens": 855,
+      "depths": {
+        "1": {
+          "rounds": 674,
+          "tokens_per_round": 1.268545994065282
+        },
+        "3": {
+          "rounds": 640,
+          "tokens_per_round": 1.3359375
+        },
+        "7": {
+          "rounds": 634,
+          "tokens_per_round": 1.3485804416403786
+        }
+      }
+    }
+  }
+}
