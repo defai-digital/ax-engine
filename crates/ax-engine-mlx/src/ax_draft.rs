@@ -598,6 +598,9 @@ impl AxDraft {
         timing: Option<&mut AxDraftTiming>,
     ) -> Result<AxDraftRound, String> {
         let rows = rows.min(i32::try_from(remaining).unwrap_or(i32::MAX));
+        if hidden.shape() != [1, 1, self.config.hidden_size] {
+            return Err("AX Draft received an incompatible pre-anchor feature row".into());
+        }
         if minimum_margin.is_some_and(|margin| rows != 2 || margin < 0.0 || !margin.is_finite()) {
             return Err("AX Draft margin requires two rows and a finite nonnegative value".into());
         }

@@ -227,7 +227,8 @@ def main():
         parser.error(f"output already exists: {args.output}")
 
     meta, records, states = read_recording(args.recording)
-    taps = meta.get("tap_layers", [])
+    source_taps = meta.get("tap_layers", [])
+    taps = source_taps
     if args.final_only and taps:
         states = states[:, -(states.shape[1] // (len(taps) + 1)):]
         taps = []
@@ -295,6 +296,7 @@ def main():
         "seed": args.seed, "device": str(device), "steps": args.steps, "examples": len(labels),
         "train_prompts": [row["id"] for row in train], "holdout_prompts": sorted(holdout),
         "parameters": sum(value.numel() for value in model.values()),
+        "source_tap_layers": source_taps, "draft_tap_layers": taps,
         "first_batch_loss": first_loss, "last_batch_loss": final_loss,
         "valid_labels": int((labels != -100).sum().item()),
         "align_candidates": args.align_candidates,
