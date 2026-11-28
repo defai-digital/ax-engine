@@ -414,6 +414,50 @@ is a single-pass observation. The specialist remains the exact arm
 for the original six requests.
 [Training settings, per-prompt timings and parity](chat-specialist-distillation-runs.json).
 
+### Measuring verifier rechecks by round
+
+Append `--trace-rounds` to a direct or two-row draft probe. The trace
+records emitted and accepted counts, total target rows across all
+forwards in the round, and elapsed wall time through n-gram table
+updates. A paired round with one singleton recheck uses three
+forward rows. The trace adds no synchronizations. Deferred GPU
+work can still move cost between adjacent rounds, and standalone
+direct has different singleton scheduling from the draft route.
+`summarize_round_trace.py draft.jsonl direct.jsonl` checks the counts
+and only pools aligned cost comparisons before the first output
+difference.
+
+On the 14 coding requests, learned and n-gram pair hits and misses
+take roughly 35 ms. The 68 rechecks take roughly 64 ms. Repricing
+all of those rechecks at the ordinary pair cost saves about two
+seconds across 3,570 generated tokens with the route held fixed.
+That provides a scale estimate alongside the much larger gap in
+the matched native DFlash2 comparison.
+
+The experimental `--recheck-pair-tail` route applies only to an
+accepted selective pair whose first row clears the margin and whose
+second row needs a singleton recheck. It restores the pair cache
+to the first input and consumes the accepted draft token in a
+singleton forward. It then emits the pair's confident first token
+and the singleton's next token. The cache is published after the
+singleton succeeds. If the first row needs rechecking, the original
+anchor singleton fallback still applies.
+
+| Diagnostic probe set | Baseline tok/s | Tail recheck tok/s | Baseline exact | Tail recheck exact | Tail rechecks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Code | 38.61 | 38.95 | 14/14 | 14/14 | 18 |
+| Original chat | 35.57 | 35.95 | 6/6 | 5/6 | 4 |
+| Multilingual chat | 35.02 | 35.37 | 6/8 | 5/8 | 5 |
+| Math | 39.22 | 39.39 | 4/4 | 4/4 | 0 |
+
+Exactness uses the saved zero-budget native direct streams. The
+timings come from one probe pass per arm. Math exercises no tail
+rechecks, so its timing variation provides a control. The coding
+probe preserves every baseline token and needs a paired native
+timing check. On both chat sets, retaining the pair's first row
+adds a divergence. The serving policy retains the original recheck.
+[Round costs, acceptance and first differences](round-recheck-runs.json).
+
 ### NVFP4-trained checkpoints on MLX
 
 The B200 fixed-shortlist checkpoints load unchanged in the native MLX

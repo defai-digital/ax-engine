@@ -189,6 +189,7 @@ pub struct AxDraft {
     features: AxDraftFeatures,
     class_ids: HashMap<u32, u32>,
     verify_margin: Option<f32>,
+    recheck_pair_tail: bool,
     selective_pair_config: Option<(u64, ModelConfig, AxDraftMxfp4Projection)>,
     vocabulary: MlxArray,
     context: MlxArray,
@@ -264,6 +265,7 @@ pub struct AxDraftRound {
     pub rows: usize,
     pub accepted: usize,
     pub verify_fallback: bool,
+    pub rechecked_tail: bool,
     pub pair_proposal: Option<u32>,
 }
 
@@ -522,6 +524,7 @@ impl AxDraft {
             features,
             class_ids,
             verify_margin: None,
+            recheck_pair_tail: false,
             selective_pair_config: None,
         };
         try_eval(&[
@@ -707,6 +710,16 @@ impl AxDraft {
         self.verify_margin
     }
 
+    /// Recheck only the tail of an accepted exact pair when its first row
+    /// passed the margin guard. Restricted to the selective two-row verifier.
+    pub fn with_pair_tail_recheck(mut self) -> Result<Self, String> {
+        if self.verify_margin.is_none() || self.selective_pair_config.is_none() {
+            return Err("pair tail recheck requires a selective verifier and target margin".into());
+        }
+        self.recheck_pair_tail = true;
+        Ok(self)
+    }
+
     /// Constructed Metal graph nodes on this thread, in QKVZ and QKVZ+BA order.
     /// Replays of a compiled graph are counted only when the graph is created.
     pub fn invariant_gdn_input_graphs(&self) -> [u64; 2] {
@@ -761,6 +774,7 @@ impl AxDraft {
             rows: 1 + 2 * usize::from(verify_fallback),
             accepted: 0,
             verify_fallback,
+            rechecked_tail: false,
             pair_proposal: None,
         })
     }
@@ -976,9 +990,17 @@ impl AxDraft {
         let (accepted, tokens) =
             ax_engine_core::speculation::greedy_verify(proposals, predicted.data_u32())
                 .map_err(|error| error.to_string())?;
+        let mut recheck_tail = false;
         if let (Some(minimum), Some(top)) = (minimum_margin, top.as_ref()) {
             let scores = top.data_f32();
-            if needs_singleton(scores, accepted, minimum) {
+            let recheck = needs_singleton(scores, accepted, minimum);
+            if recheck {
+                recheck_tail = self.recheck_pair_tail
+                    && early_commit
+                    && accepted == 1
+                    && !needs_singleton(scores, 0, minimum);
+            }
+            if recheck && !recheck_tail {
                 drop(verified);
                 drop(qmm_guard);
                 drop(verify_guard);
@@ -996,7 +1018,7 @@ impl AxDraft {
                 return Ok(round);
             }
         }
-        let keep = accepted + 1;
+        let keep = if recheck_tail { 1 } else { accepted + 1 };
         let mut commit_ready = early_commit;
         if keep < rows {
             // The captured GDN checkpoint covers only the anchor. Longer
@@ -1024,18 +1046,41 @@ impl AxDraft {
                 return Err("AX Draft could not restore the causal verifier prefix".into());
             }
         }
-        let next_hidden = if accepted == 0 {
+        let next_hidden = if keep == 1 {
             first_hidden
         } else {
             second_hidden
         }
-        .unwrap_or_else(|| select_hidden(accepted as u32));
+        .unwrap_or_else(|| select_hidden((keep - 1) as u32));
         if !commit_ready {
             let mut ready = verified.collect_eval_refs();
             ready.push(&next_hidden);
             try_eval(&ready)?;
         }
         verified.clear_linear_prefix_checkpoint();
+        if recheck_tail {
+            // Keep the anchor's pair state, then consume the accepted draft
+            // as a singleton so its uncertain next token is never emitted
+            // from the pair. Publish only after both forwards succeed.
+            drop(qmm_guard);
+            drop(verify_guard);
+            let direct_start = timing.as_ref().map(|_| Instant::now());
+            let mut round = self.singleton(target, &mut verified, tokens[0], true)?;
+            round.tokens.insert(0, tokens[0]);
+            round.accepted = accepted;
+            round.rechecked_tail = true;
+            round.pair_proposal = pair_proposal;
+            *cache = verified;
+            if let (Some(timing), Some((proposal, verify, commit)), Some(direct_start)) =
+                (timing, clock, direct_start)
+            {
+                timing.proposal += proposal;
+                timing.verify += verify;
+                timing.commit += direct_start.duration_since(commit);
+                timing.direct += direct_start.elapsed();
+            }
+            return Ok(round);
+        }
         *cache = verified;
         if let (Some(timing), Some((proposal, verify, commit))) = (timing, clock) {
             timing.proposal += proposal;
@@ -1048,6 +1093,7 @@ impl AxDraft {
             rows,
             accepted,
             verify_fallback: false,
+            rechecked_tail: false,
             pair_proposal,
         })
     }
@@ -1147,6 +1193,7 @@ impl AxDraft {
             rows: rows as usize,
             accepted,
             verify_fallback: false,
+            rechecked_tail: false,
             pair_proposal: None,
         })
     }

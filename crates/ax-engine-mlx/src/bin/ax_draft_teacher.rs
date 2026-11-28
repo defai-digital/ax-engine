@@ -20,7 +20,7 @@ use ax_engine_mlx::{
     weights::{ModelWeights, load_weights},
 };
 use mlx_sys::{MlxArray, MlxDtype, argmax, astype, contiguous, take, topk_axis, try_eval};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 #[derive(Deserialize)]
 struct Prompt {
@@ -44,6 +44,7 @@ enum Mode<'a> {
 enum ProbeDetails {
     None,
     Profile,
+    TraceRounds,
     Audit(Option<usize>),
     AuditCacheMix,
 }
@@ -52,6 +53,18 @@ enum ProbeDetails {
 struct NgramProbe {
     confidence: f32,
     depth: usize,
+}
+
+#[derive(Serialize)]
+struct RoundTrace {
+    first_output_index: usize,
+    source: &'static str,
+    forward_rows: usize,
+    accepted: usize,
+    emitted: usize,
+    singleton_recheck: bool,
+    rechecked_tail: bool,
+    elapsed_us: u128,
 }
 
 fn prefill(
@@ -297,6 +310,7 @@ fn probe(
     let verify_margin = draft.and_then(|(draft, _, _)| draft.verify_margin());
     let selective_mxfp4 = draft.and_then(|(draft, _, _)| draft.selective_mxfp4_profile());
     let profile = matches!(details, ProbeDetails::Profile);
+    let trace_rounds = matches!(details, ProbeDetails::TraceRounds);
     let mix_cache = matches!(details, ProbeDetails::AuditCacheMix);
     let audit = mix_cache || matches!(details, ProbeDetails::Audit(_));
     let final_only = AxDraftFeatures::default();
@@ -315,6 +329,7 @@ fn probe(
             (table, policy)
         });
         let mut verify_fallbacks = 0;
+        let mut pair_tail_rechecks = 0;
         let mut ngram_rounds = 0;
         let mut ngram_accepts = 0;
         let mut ngram_proposals = 0;
@@ -344,13 +359,17 @@ fn probe(
         let mut first_gdn_recurrent_difference = None;
         let mut gdn_recurrent_checks = 0;
         let mut audit_difference = None;
+        let mut traces = Vec::new();
         let start = Instant::now();
         while tokens.len() < limit {
             let anchor = tokens[tokens.len() - 1];
             let remaining = limit - tokens.len();
             let start_index = tokens.len();
+            let round_start = trace_rounds.then(Instant::now);
             let before_verify = serial.as_ref().map(|_| cache.clone());
             let mut audited_pair = None;
+            let source;
+            let (forward_rows, accepted_this_round, singleton_recheck, rechecked_tail);
             if let Some((draft, rows, margin)) = draft.filter(|_| remaining > 1) {
                 let ngram_proposals_this_round =
                     ngram.as_ref().map_or_else(Vec::new, |(table, policy)| {
@@ -361,6 +380,7 @@ fn probe(
                         )
                     });
                 let round = if !ngram_proposals_this_round.is_empty() {
+                    source = "ngram";
                     let round = draft.verify_ngram(
                         target,
                         &mut cache,
@@ -377,7 +397,7 @@ fn probe(
                         usize::from(round.accepted > 0 && round.accepted < proposed);
                     round
                 } else {
-                    draft.decode_round(
+                    let round = draft.decode_round(
                         target,
                         &mut cache,
                         &hidden,
@@ -386,9 +406,27 @@ fn probe(
                         remaining,
                         margin,
                         profile.then_some(&mut timing),
-                    )?
+                    )?;
+                    source = if round.rows == 1 {
+                        "draft_abstained"
+                    } else {
+                        "draft"
+                    };
+                    round
                 };
+                (
+                    forward_rows,
+                    accepted_this_round,
+                    singleton_recheck,
+                    rechecked_tail,
+                ) = (
+                    round.rows,
+                    round.accepted,
+                    round.verify_fallback,
+                    round.rechecked_tail,
+                );
                 verify_fallbacks += usize::from(round.verify_fallback);
+                pair_tail_rechecks += usize::from(round.rechecked_tail);
                 audited_pair = round
                     .pair_proposal
                     .map(|token| (draft, token, round.verify_fallback));
@@ -398,6 +436,17 @@ fn probe(
                 verified_rows += round.rows;
                 draft_rounds += usize::from(round.rows > 1);
             } else {
+                source = if draft.is_some() {
+                    "draft_terminal"
+                } else {
+                    "direct"
+                };
+                (
+                    forward_rows,
+                    accepted_this_round,
+                    singleton_recheck,
+                    rechecked_tail,
+                ) = (1, 0, false, false);
                 let direct_start = profile.then(Instant::now);
                 tokens.push(greedy_step(target, &mut cache, anchor)?.0);
                 verified_rows += 1;
@@ -407,6 +456,18 @@ fn probe(
             }
             if let Some((table, _)) = &mut ngram {
                 table.feed(&tokens[start_index..]);
+            }
+            if let Some(started) = round_start {
+                traces.push(RoundTrace {
+                    first_output_index: start_index,
+                    source,
+                    forward_rows,
+                    accepted: accepted_this_round,
+                    emitted: tokens.len() - start_index,
+                    singleton_recheck,
+                    rechecked_tail,
+                    elapsed_us: started.elapsed().as_micros(),
+                });
             }
             if let (Some(canonical), Some(before)) = (serial.as_mut(), before_verify) {
                 audit_difference = audit_round(
@@ -467,12 +528,18 @@ fn probe(
                 "direct_seconds": (direct_time + timing.direct).as_secs_f64(),
             });
         }
+        if trace_rounds {
+            row["round_trace"] = serde_json::to_value(traces)?;
+        }
         if let Some((_, _, Some(margin))) = draft {
             row["minimum_margin"] = serde_json::json!(margin);
         }
         if let Some(minimum) = verify_margin {
             row["verify_margin"] = serde_json::json!(minimum);
             row["verify_fallbacks"] = serde_json::json!(verify_fallbacks);
+        }
+        if pair_tail_rechecks > 0 {
+            row["pair_tail_rechecks"] = serde_json::json!(pair_tail_rechecks);
         }
         if let Some(profile) = selective_mxfp4 {
             row["selective_mxfp4"] = serde_json::json!(true);
@@ -556,6 +623,10 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
                 args.pop();
                 ProbeDetails::Profile
             }
+            Some("--trace-rounds") => {
+                args.pop();
+                ProbeDetails::TraceRounds
+            }
             Some("--audit") => {
                 args.pop();
                 ProbeDetails::Audit(None)
@@ -567,6 +638,10 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             _ => ProbeDetails::None,
         }
     };
+    let recheck_pair_tail = args.last().is_some_and(|arg| arg == "--recheck-pair-tail");
+    if recheck_pair_tail {
+        args.pop();
+    }
     let selective_mxfp4 = if args.len() >= 2 && args[args.len() - 2] == "--invariant-gdn-input-from"
     {
         let first_layer = args[args.len() - 1]
@@ -662,7 +737,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             }
             (model, prompts, output, max_tokens, Mode::Draft(Path::new(draft), rows, margin))
         }
-        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --shortlist-logits CONFIG.json | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram | --ngram-confidence VALUE] [--ngram-depth TOKENS] [--verify-margin VALUE] [--selective-mxfp4 | --selective-mxfp4-stock-output | --invariant-gdn-input-from INDEX]] [--profile | --audit | --audit-layer INDEX | --audit-cache-mix]".into()),
+        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --shortlist-logits CONFIG.json | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram | --ngram-confidence VALUE] [--ngram-depth TOKENS] [--verify-margin VALUE] [--selective-mxfp4 | --selective-mxfp4-stock-output | --invariant-gdn-input-from INDEX] [--recheck-pair-tail]] [--profile | --trace-rounds | --audit | --audit-layer INDEX | --audit-cache-mix]".into()),
     };
     if (!tap_layers.is_empty() || shortlist_config.is_some()) && !matches!(&mode, Mode::Capture) {
         return Err("--taps and --shortlist-logits require teacher capture mode".into());
@@ -672,6 +747,11 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     }
     if verify_margin.is_some() && !matches!(&mode, Mode::Draft(_, 2, _)) {
         return Err("--verify-margin requires a two-row draft probe".into());
+    }
+    if recheck_pair_tail && (verify_margin.is_none() || selective_mxfp4.is_none()) {
+        return Err(
+            "--recheck-pair-tail requires a selective two-row verifier and --verify-margin".into(),
+        );
     }
     if ngram_confidence.is_some() && !matches!(&mode, Mode::Draft(_, 2, _)) {
         return Err("--ngram and --ngram-confidence require a two-row draft probe".into());
@@ -685,6 +765,12 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     });
     if matches!(details, ProbeDetails::Profile) && matches!(&mode, Mode::Capture) {
         return Err("--profile requires a decode probe".into());
+    }
+    if matches!(details, ProbeDetails::TraceRounds)
+        && (!matches!(&mode, Mode::Draft(_, 2, _) | Mode::Direct)
+            || ngram_probe.is_some_and(|policy| policy.depth != 1))
+    {
+        return Err("--trace-rounds requires a direct or one-proposal draft probe".into());
     }
     if matches!(details, ProbeDetails::Audit(_)) && !matches!(&mode, Mode::Draft(..)) {
         return Err("--audit and --audit-layer require a draft probe".into());
@@ -774,6 +860,11 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             };
             let draft = if let Some(profile) = selective_mxfp4 {
                 draft.with_selective_mxfp4_profile(target, profile)?
+            } else {
+                draft
+            };
+            let draft = if recheck_pair_tail {
+                draft.with_pair_tail_recheck()?
             } else {
                 draft
             };
