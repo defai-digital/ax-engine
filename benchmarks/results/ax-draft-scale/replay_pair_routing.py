@@ -87,7 +87,7 @@ def ngram_positions(prompt, tokens):
             yield predictions
 
 
-def load(recording, prompt_file, vocabulary, weights):
+def load(recording, prompt_file, vocabulary, weights, *, scorer=draft_scores):
     metadata = json.loads((recording / "metadata.json").read_text())
     if metadata["version"] != 1 or metadata.get("tap_layers"):
         raise ValueError("replay expects final hidden rows")
@@ -107,7 +107,7 @@ def load(recording, prompt_file, vocabulary, weights):
         if record["row"] != offset or len(tokens) < 2:
             raise ValueError(f"invalid state offset or token count for {record['id']}")
         end = offset + len(tokens)
-        scores = draft_scores(states[offset:end - 1], tokens[:-1], vocabulary, weights)
+        scores = scorer(states[offset:end - 1], tokens[:-1], vocabulary, weights)
         rows.append((tokens, list(ngram_positions(inputs[record["id"]], tokens)), scores))
         offset = end
     if offset != metadata["rows"]:
