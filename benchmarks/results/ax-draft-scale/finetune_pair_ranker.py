@@ -44,7 +44,9 @@ def teacher_recording(recording, config):
     return states, records
 
 
-def training_rows(recording, config, excluded, depth=1):
+def training_rows(recording, config, excluded, depth=1, *, outside_shortlist=False):
+    if outside_shortlist and depth != 1:
+        raise ValueError("outside-shortlist training requires one-token targets")
     states, records = teacher_recording(recording, config)
     classes = {token: index for index, token in enumerate(config["vocabulary"])}
     indexes, anchors, labels = [], [], []
@@ -55,10 +57,11 @@ def training_rows(recording, config, excluded, depth=1):
             continue
         for pos in range(len(tokens) - depth):
             continuation = tokens[pos + 1 : pos + depth + 1]
-            if all(token in classes for token in continuation):
+            in_shortlist = all(token in classes for token in continuation)
+            if in_shortlist != outside_shortlist:
                 indexes.append(record["row"] + pos)
                 anchors.append(classes.get(tokens[pos], len(classes)))
-                labels.append([classes[token] for token in continuation])
+                labels.append([classes.get(token, -1) for token in continuation])
                 trained.add(request_id)
     if not labels:
         raise ValueError("empty training split")
@@ -92,6 +95,12 @@ def hardest_rival_loss(logits, labels, margin):
     return mx.mean(nn.softplus(mx.max(rivals, axis=-1, keepdims=True) - gold + margin))
 
 
+def abstention_loss(logits, maximum_margin):
+    top = mx.topk(logits, 2, axis=-1)
+    gap = mx.abs(top[:, 0] - top[:, 1])
+    return mx.mean(nn.relu(gap - maximum_margin))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoint", type=Path)
@@ -103,6 +112,10 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--rival-weight", type=float, default=0.0)
     parser.add_argument("--rival-margin", type=float, default=1.0)
+    parser.add_argument(
+        "--abstention-weight", type=float, default=0.0,
+        help="penalize confident proposals when the teacher token is outside the shortlist",
+    )
     args = parser.parse_args()
     if args.steps < 1 or not np.isfinite(args.learning_rate) or args.learning_rate <= 0:
         parser.error("steps and learning rate must be positive and finite")
@@ -112,12 +125,23 @@ def main():
         parser.error("rival weight must be in [0, 1]")
     if not np.isfinite(args.rival_margin) or args.rival_margin < 0:
         parser.error("rival margin must be finite and nonnegative")
+    if not np.isfinite(args.abstention_weight) or args.abstention_weight < 0:
+        parser.error("abstention weight must be finite and nonnegative")
     config, weights = load_draft(args.checkpoint)
     training_before = json.loads((args.checkpoint / "training.json").read_text())
     excluded = set(training_before["holdout_prompts"])
     for prompts in args.exclude_prompts:
         excluded.update(row["id"] for row in read_lines(prompts))
     hidden, anchors, labels, trained_ids = training_rows(args.recording, config, excluded)
+    if args.abstention_weight:
+        proposal_margin = config.get("proposal_margin", 1.0)
+        if not np.isfinite(proposal_margin) or proposal_margin <= 0:
+            parser.error("abstention requires a positive, finite proposal margin")
+        outside_hidden, outside_anchors, outside_labels, outside_ids = training_rows(
+            args.recording, config, excluded, outside_shortlist=True
+        )
+    else:
+        outside_ids = []
     # Depth rows beyond the first and the tree's transition weights retain
     # their prior values. The gradient for unused rows is zero.
     frozen = {"parent.weight", "child"}
@@ -126,7 +150,7 @@ def main():
     optimizer = optim.AdamW(learning_rate=args.learning_rate, weight_decay=0.0)
     optimizer.init(parameters)
 
-    def loss(parameters, original, hidden, anchors, labels):
+    def loss(parameters, original, hidden, anchors, labels, outside_hidden, outside_anchors):
         logits = pair_logits(parameters, hidden, anchors)
         penalty = sum(
             mx.mean(mx.square(value - original[name])) for name, value in parameters.items()
@@ -138,23 +162,37 @@ def main():
             ) * objective + args.rival_weight * hardest_rival_loss(
                 logits, labels, args.rival_margin
             )
+        if args.abstention_weight:
+            outside_logits = pair_logits(parameters, outside_hidden, outside_anchors)
+            objective = objective + args.abstention_weight * abstention_loss(
+                outside_logits, proposal_margin / 2
+            )
         return objective + 0.1 * penalty
 
     value_and_grad = mx.value_and_grad(loss)
 
-    def train_step(parameters, original, hidden, anchors, labels):
-        objective, gradient = value_and_grad(parameters, original, hidden, anchors, labels)
+    def train_step(parameters, original, hidden, anchors, labels, outside_hidden, outside_anchors):
+        objective, gradient = value_and_grad(
+            parameters, original, hidden, anchors, labels, outside_hidden, outside_anchors
+        )
         gradient, _ = optim.clip_grad_norm(gradient, max_norm=1.0)
         return objective, optimizer.apply_gradients(gradient, parameters)
 
     compiled_step = mx.compile(train_step, inputs=optimizer.state, outputs=optimizer.state)
     rng = np.random.default_rng(args.seed)
+    outside_rng = np.random.default_rng(np.random.SeedSequence([args.seed, 1]))
     batch_size = 128
     losses = []
+    outside_batch = (hidden[:0], anchors[:0])
     for _ in range(args.steps):
         rows = mx.array(rng.integers(0, labels.size, batch_size, dtype=np.int32))
+        if args.abstention_weight:
+            outside_rows = mx.array(
+                outside_rng.integers(0, outside_labels.size, batch_size, dtype=np.int32)
+            )
+            outside_batch = (outside_hidden[outside_rows], outside_anchors[outside_rows])
         value, parameters = compiled_step(
-            parameters, prior, hidden[rows], anchors[rows], labels[rows]
+            parameters, prior, hidden[rows], anchors[rows], labels[rows], *outside_batch
         )
         mx.eval(value, parameters, optimizer.state)
         losses.append(float(value.item()))
@@ -174,11 +212,17 @@ def main():
         "rival_weight": args.rival_weight,
         "rival_margin": args.rival_margin,
         "samples": labels.size,
-        "train_prompts": trained_ids,
+        "train_prompts": sorted(set(trained_ids) | set(outside_ids)),
         "holdout_prompts": sorted(excluded),
         "first_batch_loss": losses[0],
         "mean_last_50_loss": float(np.mean(losses[-50:])),
     }
+    if args.abstention_weight:
+        report.update(
+            abstention_weight=args.abstention_weight,
+            abstention_maximum_margin=proposal_margin / 2,
+            abstention_samples=outside_labels.size,
+        )
     (args.output / "training.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({k: v for k, v in report.items() if not k.endswith("_prompts")}))
 
