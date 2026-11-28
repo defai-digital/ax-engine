@@ -4900,6 +4900,15 @@ impl MlxKVCache {
         refs
     }
 
+    /// Additional state leaves for a speculative checkpoint. Full attention
+    /// uses the same backing buffers after a successful logical trim.
+    pub(crate) fn append_linear_prefix_eval_refs<'a>(&'a self, refs: &mut Vec<&'a MlxArray>) {
+        for layer in &self.linear_layers {
+            refs.extend(layer.prefix_conv_state.as_ref());
+            refs.extend(layer.prefix_recurrent_state.as_ref());
+        }
+    }
+
     /// Read-only access to a single GLM-MLA layer's cached `kv_latent` and
     /// `k_pe` arrays plus their inner dims. Used by debug bins (notably the
     /// F4 warm-extend drift probe) to compare per-layer KV state between

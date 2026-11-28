@@ -667,9 +667,18 @@ impl AxDraft {
         }
         let started = timing.as_ref().map(|_| Instant::now());
         let scores = self.scores(hidden, anchor, 1);
+        let proposal_token = || take(&self.vocabulary, &argmax(&scores, None), 0, None);
+        let mut token = None;
         if let Some(minimum) = minimum_margin {
             let top = topk_axis(&scores, 2, -1, None);
-            try_eval(&[&top])?;
+            if self.selective_pair_config.is_some() {
+                // Reuse the draft score eval to materialize the proposed ID.
+                let proposal = proposal_token();
+                try_eval(&[&top, &proposal])?;
+                token = Some(proposal);
+            } else {
+                try_eval(&[&top])?;
+            }
             let values = top.data_f32();
             let margin = (values[0] - values[1]).abs();
             if !margin.is_finite() || margin < minimum {
@@ -684,7 +693,7 @@ impl AxDraft {
                 return Ok(round);
             }
         }
-        let token = take(&self.vocabulary, &argmax(&scores, None), 0, None);
+        let token = token.unwrap_or_else(proposal_token);
         self.verify_causal_block(
             target,
             cache,
@@ -829,7 +838,21 @@ impl AxDraft {
         }
         let predicted = argmax(&logits, None);
         let top = minimum_margin.map(|_| verifier_top_two(&logits, &predicted));
-        if let Some(top) = &top {
+        let early_commit = rows == 2 && !relaxed && self.selective_pair_config.is_some();
+        let select_hidden = |row| take(&post_norm, &ids(&[row]), 1, None);
+        let first_hidden = early_commit.then(|| select_hidden(0));
+        let second_hidden = early_commit.then(|| select_hidden(1));
+        if early_commit {
+            // Either row may be committed. Materialize both GDN outcomes
+            // and hidden rows with the token decision before choosing on CPU.
+            let mut refs = verified.collect_eval_refs();
+            verified.append_linear_prefix_eval_refs(&mut refs);
+            refs.extend([&predicted, &block]);
+            refs.extend(top.as_ref());
+            refs.extend(first_hidden.as_ref());
+            refs.extend(second_hidden.as_ref());
+            try_eval(&refs)?;
+        } else if let Some(top) = &top {
             try_eval(&[&predicted, &block, top])?;
         } else {
             try_eval(&[&predicted, &block])?;
@@ -861,10 +884,14 @@ impl AxDraft {
             }
         }
         let keep = accepted + 1;
+        let mut commit_ready = early_commit;
         if keep < rows {
             // The captured GDN checkpoint covers only the anchor. Longer
             // partial accepts rebuild their state from the kept projections.
-            let restored = (keep == 1 && verified.restore_linear_prefix_checkpoint())
+            let checkpoint = keep == 1 && verified.restore_linear_prefix_checkpoint();
+            // Projection replay produces fresh state and needs its own eval.
+            commit_ready &= checkpoint;
+            let restored = checkpoint
                 || weights
                     .layers
                     .iter()
@@ -884,10 +911,17 @@ impl AxDraft {
                 return Err("AX Draft could not restore the causal verifier prefix".into());
             }
         }
-        let next_hidden = take(&post_norm, &ids(&[accepted as u32]), 1, None);
-        let mut ready = verified.collect_eval_refs();
-        ready.push(&next_hidden);
-        try_eval(&ready)?;
+        let next_hidden = if accepted == 0 {
+            first_hidden
+        } else {
+            second_hidden
+        }
+        .unwrap_or_else(|| select_hidden(accepted as u32));
+        if !commit_ready {
+            let mut ready = verified.collect_eval_refs();
+            ready.push(&next_hidden);
+            try_eval(&ready)?;
+        }
         verified.clear_linear_prefix_checkpoint();
         *cache = verified;
         if let (Some(timing), Some((proposal, verify, commit))) = (timing, clock) {

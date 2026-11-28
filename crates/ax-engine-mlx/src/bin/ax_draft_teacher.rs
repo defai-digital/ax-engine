@@ -864,6 +864,25 @@ mod tests {
         let (correction, _) = greedy_step(target, &mut direct, second)?;
         let alternative = |offset| ((correction as usize + offset) % cfg.vocab_size) as u32;
 
+        // Each two-row outcome must publish the matching hidden row and
+        // continuation after the commit has been evaluated with predictions.
+        let wrong_first = ((first as usize + 1) % cfg.vocab_size) as u32;
+        for (proposal, expected, next) in [
+            (first, vec![first, second], correction),
+            (wrong_first, vec![first], second),
+        ] {
+            let mut pair = base.clone();
+            let round = draft.verify_ngram(target, &mut pair, anchor, &[proposal], None)?;
+            assert_eq!(round.rows, 2);
+            assert_eq!(round.tokens, expected);
+            assert_eq!(pair.seq_len(), base.seq_len() + expected.len());
+            assert_eq!(round.next_hidden.shape(), [1, 1, cfg.hidden_size as i32]);
+            assert_eq!(
+                greedy_step(target, &mut pair, *expected.last().unwrap())?.0,
+                next
+            );
+        }
+
         let mut left = base.clone();
         let mut right = base.clone();
         let left_round = draft.verify_ngram(
@@ -913,6 +932,15 @@ mod tests {
         );
 
         let margin_draft = draft.with_verify_margin(f32::MAX)?;
+        let mut pair_fallback = base.clone();
+        let result =
+            margin_draft.verify_ngram(target, &mut pair_fallback, anchor, &[first], None)?;
+        assert!(result.verify_fallback);
+        assert_eq!(result.rows, 3);
+        assert_eq!(result.tokens, [first]);
+        assert_eq!(pair_fallback.seq_len(), base.seq_len() + 1);
+        assert_eq!(greedy_step(target, &mut pair_fallback, first)?.0, second);
+
         let mut fallback = base.clone();
         let result = margin_draft.verify_ngram(
             target,
