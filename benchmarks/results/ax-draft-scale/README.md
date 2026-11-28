@@ -710,6 +710,39 @@ prompts. It does not establish a speed improvement from the extra
 training for long code. [Inputs](mlx-long-code-prompts.jsonl) and
 [raw decode results](mlx-long-code.json).
 
+## Request-local vocabulary pointer
+
+The replay trained two small listwise rankers on the M2 Ultra GPU with
+MLX, using 400 prompts disjoint from evaluation by request ID and exact
+input tokens. Both score the last 32 distinct tokens outside the draft
+shortlist at causal n-gram misses. One uses request history and the
+other also uses the cosine similarity of the current pre-anchor hidden
+state and the pre-anchor state of the candidate's last occurrence.
+An abstain class covers targets absent from the candidates. The
+replay only attempts the pointer when the existing ranker abstains,
+and freezes its confidence gate on eight development code prompts.
+
+| Cohort | Baseline tok/s | History ranker tok/s | Zero-cost perfect pointer tok/s |
+| --- | ---: | ---: | ---: |
+| Code development (8) | 38.67 | 38.72 | 40.01 |
+| Code followup (6) | 39.32 | 39.44 | 40.31 |
+| Chat (6) | 34.92 | 34.79 | 36.26 |
+| Math (4) | 39.15 | 39.46 | 40.55 |
+
+All rates are fixed-teacher replay estimates with previously measured
+verifier timings. The history ranker column charges a hypothetical
+0.10 ms per reached pointer call, including abstentions. Math uses code
+timings as a proxy. The history ranker recovered 29 of 93 reachable
+followup code targets as top-1 before routing, and the frozen policy
+accepted 7 of its 10 followup proposals. The hidden-state arm recovered
+the same 29 and estimated 39.43 tok/s. Even a perfect zero-cost pointer
+on this narrow fallback route adds only 0.99 tok/s on followup code.
+The experiment leaves native serving untouched. It includes no native
+timing or output-equivalence claim.
+
+[Replay script](replay_context_pointer.py) and
+[full cost sensitivity and cohort results](context-pointer-replay-runs.json).
+
 ## Reproduction
 
 Generate the same input records, then split off the added rows for MLX.

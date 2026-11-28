@@ -1,0 +1,873 @@
+{
+  "device": "Device(gpu, 0)",
+  "training_requests": 400,
+  "training_prompts_sha256": "d31ee8c376f5306953c50ab7bd416d3b58ad4f8e70ee971fc1964b1f99f9acec",
+  "source_checkpoint_sha256": "15fa34fedb543fd298afb859de535867e8a3572a8853e7ff7270b8b27580f48c",
+  "request_counts": {
+    "code_dev": 8,
+    "code_followup": 6,
+    "chat": 6,
+    "math": 4
+  },
+  "oracle_replay_at_zero_cost": {
+    "code_dev": {
+      "estimated_tps": 40.00746596403978,
+      "learned": 673,
+      "learned_accepted": 360,
+      "ngram": 339,
+      "ngram_accepted": 188,
+      "direct": 480,
+      "pointer_calls": 554,
+      "pointer_drafted": 82,
+      "pointer_accepted": 82
+    },
+    "code_followup": {
+      "estimated_tps": 40.311982174394416,
+      "learned": 527,
+      "learned_accepted": 303,
+      "ngram": 211,
+      "ngram_accepted": 116,
+      "direct": 373,
+      "pointer_calls": 414,
+      "pointer_drafted": 45,
+      "pointer_accepted": 45
+    },
+    "chat": {
+      "estimated_tps": 36.25966358393849,
+      "learned": 272,
+      "learned_accepted": 113,
+      "direct": 280,
+      "ngram": 62,
+      "ngram_accepted": 35,
+      "pointer_calls": 312,
+      "pointer_drafted": 35,
+      "pointer_accepted": 35
+    },
+    "math": {
+      "estimated_tps": 40.550198771043426,
+      "direct": 106,
+      "learned": 174,
+      "learned_accepted": 102,
+      "ngram": 85,
+      "ngram_accepted": 41,
+      "pointer_calls": 119,
+      "pointer_drafted": 16,
+      "pointer_accepted": 16
+    }
+  },
+  "arms": {
+    "recency": {
+      "loss": [],
+      "threshold": 2.0,
+      "enabled": false,
+      "code_dev_sweep": {
+        "1.0": {
+          "estimated_tps": 36.946344273221364,
+          "learned": 1197,
+          "learned_accepted": 287,
+          "ngram": 352,
+          "ngram_accepted": 197,
+          "direct": 7,
+          "pointer_calls": 582,
+          "pointer_drafted": 582,
+          "pointer_accepted": 1
+        },
+        "2.0": {
+          "estimated_tps": 38.667399527703886,
+          "learned": 615,
+          "learned_accepted": 286,
+          "ngram": 352,
+          "ngram_accepted": 197,
+          "direct": 590,
+          "pointer_calls": 0,
+          "pointer_drafted": 0,
+          "pointer_accepted": 0
+        }
+      },
+      "code_dev": {
+        "eligible": 1451,
+        "oracle": 147,
+        "top1": 3,
+        "baseline": {
+          "estimated_tps": 38.667399527703886,
+          "learned": 615,
+          "learned_accepted": 286,
+          "ngram": 352,
+          "ngram_accepted": 197,
+          "direct": 590
+        },
+        "pointer_replay": {
+          "0.0": {
+            "estimated_tps": 38.667399527703886,
+            "learned": 615,
+            "learned_accepted": 286,
+            "ngram": 352,
+            "ngram_accepted": 197,
+            "direct": 590,
+            "pointer_calls": 0,
+            "pointer_drafted": 0,
+            "pointer_accepted": 0
+          },
+          "0.1": {
+            "estimated_tps": 38.667399527703886,
+            "learned": 615,
+            "learned_accepted": 286,
+            "ngram": 352,
+            "ngram_accepted": 197,
+            "direct": 590,
+            "pointer_calls": 0,
+            "pointer_drafted": 0,
+            "pointer_accepted": 0
+          },
+          "0.25": {
+            "estimated_tps": 38.667399527703886,
+            "learned": 615,
+            "learned_accepted": 286,
+            "ngram": 352,
+            "ngram_accepted": 197,
+            "direct": 590,
+            "pointer_calls": 0,
+            "pointer_drafted": 0,
+            "pointer_accepted": 0
+          }
+        }
+      },
+      "code_followup": {
+        "eligible": 1150,
+        "oracle": 93,
+        "top1": 1,
+        "baseline": {
+          "estimated_tps": 39.321344262478014,
+          "learned": 497,
+          "learned_accepted": 264,
+          "ngram": 218,
+          "ngram_accepted": 120,
+          "direct": 431
+        },
+        "pointer_replay": {
+          "0.0": {
+            "estimated_tps": 39.321344262478014,
+            "learned": 497,
+            "learned_accepted": 264,
+            "ngram": 218,
+            "ngram_accepted": 120,
+            "direct": 431,
+            "pointer_calls": 0,
+            "pointer_drafted": 0,
+            "pointer_accepted": 0
+          },
+          "0.1": {
+            "estimated_tps": 39.321344262478014,
+            "learned": 497,
+            "learned_accepted": 264,
+            "ngram": 218,
+            "ngram_accepted": 120,
+            "direct": 431,
+            "pointer_calls": 0,
+            "pointer_drafted": 0,
+            "pointer_accepted": 0
+          },
+          "0.25": {
+            "estimated_tps": 39.321344262478014,
+            "learned": 497,
+            "learned_accepted": 264,
+            "ngram": 218,
+            "ngram_accepted": 120,
+            "direct": 431,
+            "pointer_calls": 0,
+            "pointer_drafted": 0,
+            "pointer_accepted": 0
+          }
+        }
+      },
+      "chat": {
+        "eligible": 648,
+        "oracle": 66,
+        "top1": 0,
+        "baseline": {
+          "estimated_tps": 34.91476138244657,
+          "learned": 250,
+          "learned_accepted": 81,
+          "direct": 327,
+          "ngram": 68,
+          "ngram_accepted": 36
+        },
+        "pointer_replay": {
+          "0.0": {
+            "estimated_tps": 34.91476138244657,
+            "learned": 250,
+            "learned_accepted": 81,
+            "direct": 327,
+            "ngram": 68,
+            "ngram_accepted": 36,
+            "pointer_calls": 0,
+            "pointer_drafted": 0,
+            "pointer_accepted": 0
+          },
+          "0.1": {
+            "estimated_tps": 34.91476138244657,
+            "learned": 250,
+            "learned_accepted": 81,
+            "direct": 327,
+            "ngram": 68,
+            "ngram_accepted": 36,
+            "pointer_calls": 0,
+            "pointer_drafted": 0,
+            "pointer_accepted": 0
+          },
+          "0.25": {
+            "estimated_tps": 34.91476138244657,
+            "learned": 250,
+            "learned_accepted": 81,
+            "direct": 327,
+            "ngram": 68,
+            "ngram_accepted": 36,
+            "pointer_calls": 0,
+            "pointer_drafted": 0,
+            "pointer_accepted": 0
+          }
+        }
+      },
+      "math": {
+        "eligible": 356,
+        "oracle": 38,
+        "top1": 1,
+        "baseline": {
+          "estimated_tps": 39.15448505730134,
+          "direct": 129,
+          "learned": 159,
+          "learned_accepted": 86,
+          "ngram": 93,
+          "ngram_accepted": 41
+        },
+        "pointer_replay": {
+          "0.0": {
+            "estimated_tps": 39.15448505730134,
+            "direct": 129,
+            "learned": 159,
+            "learned_accepted": 86,
+            "ngram": 93,
+            "ngram_accepted": 41,
+            "pointer_calls": 0,
+            "pointer_drafted": 0,
+            "pointer_accepted": 0
+          },
+          "0.1": {
+            "estimated_tps": 39.15448505730134,
+            "direct": 129,
+            "learned": 159,
+            "learned_accepted": 86,
+            "ngram": 93,
+            "ngram_accepted": 41,
+            "pointer_calls": 0,
+            "pointer_drafted": 0,
+            "pointer_accepted": 0
+          },
+          "0.25": {
+            "estimated_tps": 39.15448505730134,
+            "direct": 129,
+            "learned": 159,
+            "learned_accepted": 86,
+            "ngram": 93,
+            "ngram_accepted": 41,
+            "pointer_calls": 0,
+            "pointer_drafted": 0,
+            "pointer_accepted": 0
+          }
+        }
+      }
+    },
+    "history": {
+      "loss": [
+        0.9995866417144265,
+        0.47948521711377473,
+        0.4436045160887157,
+        0.4391379067582811,
+        0.43657759157648707,
+        0.4348599379621036,
+        0.43339687078016886,
+        0.4333370899460454
+      ],
+      "threshold": 0.15,
+      "enabled": true,
+      "code_dev_sweep": {
+        "2.0": {
+          "estimated_tps": 38.667399527703886,
+          "learned": 615,
+          "learned_accepted": 286,
+          "ngram": 352,
+          "ngram_accepted": 197,
+          "direct": 590,
+          "pointer_calls": 0,
+          "pointer_drafted": 0,
+          "pointer_accepted": 0
+        },
+        "0.65": {
+          "estimated_tps": 38.62471714405761,
+          "learned": 615,
+          "learned_accepted": 286,
+          "ngram": 352,
+          "ngram_accepted": 197,
+          "direct": 590,
+          "pointer_calls": 583,
+          "pointer_drafted": 0,
+          "pointer_accepted": 0
+        },
+        "0.5": {
+          "estimated_tps": 38.62471714405761,
+          "learned": 615,
+          "learned_accepted": 286,
+          "ngram": 352,
+          "ngram_accepted": 197,
+          "direct": 590,
+          "pointer_calls": 583,
+          "pointer_drafted": 0,
+          "pointer_accepted": 0
+        },
+        "0.4": {
+          "estimated_tps": 38.62471714405761,
+          "learned": 615,
+          "learned_accepted": 286,
+          "ngram": 352,
+          "ngram_accepted": 197,
+          "direct": 590,
+          "pointer_calls": 583,
+          "pointer_drafted": 0,
+          "pointer_accepted": 0
+        },
+        "0.3": {
+          "estimated_tps": 38.62471714405761,
+          "learned": 615,
+          "learned_accepted": 286,
+          "ngram": 352,
+          "ngram_accepted": 197,
+          "direct": 590,
+          "pointer_calls": 583,
+          "pointer_drafted": 0,
+          "pointer_accepted": 0
+        },
+        "0.25": {
+          "estimated_tps": 38.61861224341374,
+          "learned": 617,
+          "learned_accepted": 286,
+          "ngram": 352,
+          "ngram_accepted": 197,
+          "direct": 588,
+          "pointer_calls": 583,
+          "pointer_drafted": 2,
+          "pointer_accepted": 0
+        },
+        "0.2": {
+          "estimated_tps": 38.664711413333585,
+          "learned": 626,
+          "learned_accepted": 289,
+          "ngram": 349,
+          "ngram_accepted": 197,
+          "direct": 579,
+          "pointer_calls": 583,
+          "pointer_drafted": 11,
+          "pointer_accepted": 3
+        },
+        "0.15": {
+          "estimated_tps": 38.723279669800334,
+          "learned": 639,
+          "learned_accepted": 295,
+          "ngram": 345,
+          "ngram_accepted": 195,
+          "direct": 566,
+          "pointer_calls": 583,
+          "pointer_drafted": 24,
+          "pointer_accepted": 9
+        }
+      },
+      "code_dev": {
+        "eligible": 1451,
+        "oracle": 147,
+        "top1": 43,
+        "baseline": {
+          "estimated_tps": 38.667399527703886,
+          "learned": 615,
+          "learned_accepted": 286,
+          "ngram": 352,
+          "ngram_accepted": 197,
+          "direct": 590
+        },
+        "pointer_replay": {
+          "0.0": {
+            "estimated_tps": 38.76618028610746,
+            "learned": 639,
+            "learned_accepted": 295,
+            "ngram": 345,
+            "ngram_accepted": 195,
+            "direct": 566,
+            "pointer_calls": 583,
+            "pointer_drafted": 24,
+            "pointer_accepted": 9
+          },
+          "0.1": {
+            "estimated_tps": 38.723279669800334,
+            "learned": 639,
+            "learned_accepted": 295,
+            "ngram": 345,
+            "ngram_accepted": 195,
+            "direct": 566,
+            "pointer_calls": 583,
+            "pointer_drafted": 24,
+            "pointer_accepted": 9
+          },
+          "0.25": {
+            "estimated_tps": 38.6591064852661,
+            "learned": 639,
+            "learned_accepted": 295,
+            "ngram": 345,
+            "ngram_accepted": 195,
+            "direct": 566,
+            "pointer_calls": 583,
+            "pointer_drafted": 24,
+            "pointer_accepted": 9
+          }
+        }
+      },
+      "code_followup": {
+        "eligible": 1150,
+        "oracle": 93,
+        "top1": 29,
+        "baseline": {
+          "estimated_tps": 39.321344262478014,
+          "learned": 497,
+          "learned_accepted": 264,
+          "ngram": 218,
+          "ngram_accepted": 120,
+          "direct": 431
+        },
+        "pointer_replay": {
+          "0.0": {
+            "estimated_tps": 39.483050168399245,
+            "learned": 507,
+            "learned_accepted": 271,
+            "ngram": 212,
+            "ngram_accepted": 119,
+            "direct": 421,
+            "pointer_calls": 427,
+            "pointer_drafted": 10,
+            "pointer_accepted": 7
+          },
+          "0.1": {
+            "estimated_tps": 39.43959118685498,
+            "learned": 507,
+            "learned_accepted": 271,
+            "ngram": 212,
+            "ngram_accepted": 119,
+            "direct": 421,
+            "pointer_calls": 427,
+            "pointer_drafted": 10,
+            "pointer_accepted": 7
+          },
+          "0.25": {
+            "estimated_tps": 39.374581801186984,
+            "learned": 507,
+            "learned_accepted": 271,
+            "ngram": 212,
+            "ngram_accepted": 119,
+            "direct": 421,
+            "pointer_calls": 427,
+            "pointer_drafted": 10,
+            "pointer_accepted": 7
+          }
+        }
+      },
+      "chat": {
+        "eligible": 648,
+        "oracle": 66,
+        "top1": 15,
+        "baseline": {
+          "estimated_tps": 34.91476138244657,
+          "learned": 250,
+          "learned_accepted": 81,
+          "direct": 327,
+          "ngram": 68,
+          "ngram_accepted": 36
+        },
+        "pointer_replay": {
+          "0.0": {
+            "estimated_tps": 34.837274278631725,
+            "learned": 269,
+            "learned_accepted": 83,
+            "direct": 308,
+            "ngram": 67,
+            "ngram_accepted": 35,
+            "pointer_calls": 323,
+            "pointer_drafted": 19,
+            "pointer_accepted": 2
+          },
+          "0.1": {
+            "estimated_tps": 34.78590599701968,
+            "learned": 269,
+            "learned_accepted": 83,
+            "direct": 308,
+            "ngram": 67,
+            "ngram_accepted": 35,
+            "pointer_calls": 323,
+            "pointer_drafted": 19,
+            "pointer_accepted": 2
+          },
+          "0.25": {
+            "estimated_tps": 34.709136986234085,
+            "learned": 269,
+            "learned_accepted": 83,
+            "direct": 308,
+            "ngram": 67,
+            "ngram_accepted": 35,
+            "pointer_calls": 323,
+            "pointer_drafted": 19,
+            "pointer_accepted": 2
+          }
+        }
+      },
+      "math": {
+        "eligible": 356,
+        "oracle": 38,
+        "top1": 18,
+        "baseline": {
+          "estimated_tps": 39.15448505730134,
+          "direct": 129,
+          "learned": 159,
+          "learned_accepted": 86,
+          "ngram": 93,
+          "ngram_accepted": 41
+        },
+        "pointer_replay": {
+          "0.0": {
+            "estimated_tps": 39.49947665376908,
+            "direct": 116,
+            "learned": 172,
+            "learned_accepted": 91,
+            "ngram": 88,
+            "ngram_accepted": 41,
+            "pointer_calls": 125,
+            "pointer_drafted": 13,
+            "pointer_accepted": 5
+          },
+          "0.1": {
+            "estimated_tps": 39.46112297007097,
+            "direct": 116,
+            "learned": 172,
+            "learned_accepted": 91,
+            "ngram": 88,
+            "ngram_accepted": 41,
+            "pointer_calls": 125,
+            "pointer_drafted": 13,
+            "pointer_accepted": 5
+          },
+          "0.25": {
+            "estimated_tps": 39.40373189564387,
+            "direct": 116,
+            "learned": 172,
+            "learned_accepted": 91,
+            "ngram": 88,
+            "ngram_accepted": 41,
+            "pointer_calls": 125,
+            "pointer_drafted": 13,
+            "pointer_accepted": 5
+          }
+        }
+      }
+    },
+    "history_and_state": {
+      "loss": [
+        0.8942408284101666,
+        0.47561792709015344,
+        0.4466286294595149,
+        0.44069035455484024,
+        0.4384048656986855,
+        0.4360957387612178,
+        0.43464784947563495,
+        0.4342596430145006
+      ],
+      "threshold": 0.15,
+      "enabled": true,
+      "code_dev_sweep": {
+        "2.0": {
+          "estimated_tps": 38.667399527703886,
+          "learned": 615,
+          "learned_accepted": 286,
+          "ngram": 352,
+          "ngram_accepted": 197,
+          "direct": 590,
+          "pointer_calls": 0,
+          "pointer_drafted": 0,
+          "pointer_accepted": 0
+        },
+        "0.65": {
+          "estimated_tps": 38.62471714405761,
+          "learned": 615,
+          "learned_accepted": 286,
+          "ngram": 352,
+          "ngram_accepted": 197,
+          "direct": 590,
+          "pointer_calls": 583,
+          "pointer_drafted": 0,
+          "pointer_accepted": 0
+        },
+        "0.5": {
+          "estimated_tps": 38.62471714405761,
+          "learned": 615,
+          "learned_accepted": 286,
+          "ngram": 352,
+          "ngram_accepted": 197,
+          "direct": 590,
+          "pointer_calls": 583,
+          "pointer_drafted": 0,
+          "pointer_accepted": 0
+        },
+        "0.4": {
+          "estimated_tps": 38.62471714405761,
+          "learned": 615,
+          "learned_accepted": 286,
+          "ngram": 352,
+          "ngram_accepted": 197,
+          "direct": 590,
+          "pointer_calls": 583,
+          "pointer_drafted": 0,
+          "pointer_accepted": 0
+        },
+        "0.3": {
+          "estimated_tps": 38.62471714405761,
+          "learned": 615,
+          "learned_accepted": 286,
+          "ngram": 352,
+          "ngram_accepted": 197,
+          "direct": 590,
+          "pointer_calls": 583,
+          "pointer_drafted": 0,
+          "pointer_accepted": 0
+        },
+        "0.25": {
+          "estimated_tps": 38.61861224341374,
+          "learned": 617,
+          "learned_accepted": 286,
+          "ngram": 352,
+          "ngram_accepted": 197,
+          "direct": 588,
+          "pointer_calls": 583,
+          "pointer_drafted": 2,
+          "pointer_accepted": 0
+        },
+        "0.2": {
+          "estimated_tps": 38.66777091390883,
+          "learned": 625,
+          "learned_accepted": 289,
+          "ngram": 349,
+          "ngram_accepted": 197,
+          "direct": 580,
+          "pointer_calls": 583,
+          "pointer_drafted": 10,
+          "pointer_accepted": 3
+        },
+        "0.15": {
+          "estimated_tps": 38.70785443987521,
+          "learned": 636,
+          "learned_accepted": 293,
+          "ngram": 346,
+          "ngram_accepted": 196,
+          "direct": 569,
+          "pointer_calls": 583,
+          "pointer_drafted": 21,
+          "pointer_accepted": 7
+        }
+      },
+      "code_dev": {
+        "eligible": 1451,
+        "oracle": 147,
+        "top1": 43,
+        "baseline": {
+          "estimated_tps": 38.667399527703886,
+          "learned": 615,
+          "learned_accepted": 286,
+          "ngram": 352,
+          "ngram_accepted": 197,
+          "direct": 590
+        },
+        "pointer_replay": {
+          "0.0": {
+            "estimated_tps": 38.7507208655688,
+            "learned": 636,
+            "learned_accepted": 293,
+            "ngram": 346,
+            "ngram_accepted": 196,
+            "direct": 569,
+            "pointer_calls": 583,
+            "pointer_drafted": 21,
+            "pointer_accepted": 7
+          },
+          "0.1": {
+            "estimated_tps": 38.70785443987521,
+            "learned": 636,
+            "learned_accepted": 293,
+            "ngram": 346,
+            "ngram_accepted": 196,
+            "direct": 569,
+            "pointer_calls": 583,
+            "pointer_drafted": 21,
+            "pointer_accepted": 7
+          },
+          "0.25": {
+            "estimated_tps": 38.64373232897925,
+            "learned": 636,
+            "learned_accepted": 293,
+            "ngram": 346,
+            "ngram_accepted": 196,
+            "direct": 569,
+            "pointer_calls": 583,
+            "pointer_drafted": 21,
+            "pointer_accepted": 7
+          }
+        }
+      },
+      "code_followup": {
+        "eligible": 1150,
+        "oracle": 93,
+        "top1": 29,
+        "baseline": {
+          "estimated_tps": 39.321344262478014,
+          "learned": 497,
+          "learned_accepted": 264,
+          "ngram": 218,
+          "ngram_accepted": 120,
+          "direct": 431
+        },
+        "pointer_replay": {
+          "0.0": {
+            "estimated_tps": 39.47454499465305,
+            "learned": 509,
+            "learned_accepted": 271,
+            "ngram": 212,
+            "ngram_accepted": 119,
+            "direct": 419,
+            "pointer_calls": 427,
+            "pointer_drafted": 12,
+            "pointer_accepted": 7
+          },
+          "0.1": {
+            "estimated_tps": 39.431104724076654,
+            "learned": 509,
+            "learned_accepted": 271,
+            "ngram": 212,
+            "ngram_accepted": 119,
+            "direct": 419,
+            "pointer_calls": 427,
+            "pointer_drafted": 12,
+            "pointer_accepted": 7
+          },
+          "0.25": {
+            "estimated_tps": 39.3661232893008,
+            "learned": 509,
+            "learned_accepted": 271,
+            "ngram": 212,
+            "ngram_accepted": 119,
+            "direct": 419,
+            "pointer_calls": 427,
+            "pointer_drafted": 12,
+            "pointer_accepted": 7
+          }
+        }
+      },
+      "chat": {
+        "eligible": 648,
+        "oracle": 66,
+        "top1": 14,
+        "baseline": {
+          "estimated_tps": 34.91476138244657,
+          "learned": 250,
+          "learned_accepted": 81,
+          "direct": 327,
+          "ngram": 68,
+          "ngram_accepted": 36
+        },
+        "pointer_replay": {
+          "0.0": {
+            "estimated_tps": 34.7799369354662,
+            "learned": 270,
+            "learned_accepted": 82,
+            "direct": 307,
+            "ngram": 68,
+            "ngram_accepted": 35,
+            "pointer_calls": 323,
+            "pointer_drafted": 20,
+            "pointer_accepted": 1
+          },
+          "0.1": {
+            "estimated_tps": 34.72873748064812,
+            "learned": 270,
+            "learned_accepted": 82,
+            "direct": 307,
+            "ngram": 68,
+            "ngram_accepted": 35,
+            "pointer_calls": 323,
+            "pointer_drafted": 20,
+            "pointer_accepted": 1
+          },
+          "0.25": {
+            "estimated_tps": 34.65222031537782,
+            "learned": 270,
+            "learned_accepted": 82,
+            "direct": 307,
+            "ngram": 68,
+            "ngram_accepted": 35,
+            "pointer_calls": 323,
+            "pointer_drafted": 20,
+            "pointer_accepted": 1
+          }
+        }
+      },
+      "math": {
+        "eligible": 356,
+        "oracle": 38,
+        "top1": 19,
+        "baseline": {
+          "estimated_tps": 39.15448505730134,
+          "direct": 129,
+          "learned": 159,
+          "learned_accepted": 86,
+          "ngram": 93,
+          "ngram_accepted": 41
+        },
+        "pointer_replay": {
+          "0.0": {
+            "estimated_tps": 39.49947665376908,
+            "direct": 116,
+            "learned": 172,
+            "learned_accepted": 91,
+            "ngram": 88,
+            "ngram_accepted": 41,
+            "pointer_calls": 125,
+            "pointer_drafted": 13,
+            "pointer_accepted": 5
+          },
+          "0.1": {
+            "estimated_tps": 39.46112297007097,
+            "direct": 116,
+            "learned": 172,
+            "learned_accepted": 91,
+            "ngram": 88,
+            "ngram_accepted": 41,
+            "pointer_calls": 125,
+            "pointer_drafted": 13,
+            "pointer_accepted": 5
+          },
+          "0.25": {
+            "estimated_tps": 39.40373189564387,
+            "direct": 116,
+            "learned": 172,
+            "learned_accepted": 91,
+            "ngram": 88,
+            "ngram_accepted": 41,
+            "pointer_calls": 125,
+            "pointer_drafted": 13,
+            "pointer_accepted": 5
+          }
+        }
+      }
+    }
+  }
+}
