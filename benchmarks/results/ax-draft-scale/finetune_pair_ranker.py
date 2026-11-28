@@ -9,7 +9,7 @@ import mlx.core as mx
 import mlx.nn as nn
 import mlx.optimizers as optim
 import numpy as np
-from replay_pair_routing import load_draft, read_lines
+from replay_pair_routing import load_draft, ngram_positions, read_lines
 from safetensors.numpy import save_file
 
 
@@ -44,9 +44,13 @@ def teacher_recording(recording, config):
     return states, records
 
 
-def training_rows(recording, config, excluded, depth=1, *, outside_shortlist=False):
+def training_rows(
+    recording, config, excluded, depth=1, *, outside_shortlist=False, ngram_prompts=None
+):
     if outside_shortlist and depth != 1:
         raise ValueError("outside-shortlist training requires one-token targets")
+    if ngram_prompts is not None and depth != 1:
+        raise ValueError("n-gram training selection requires one-token targets")
     states, records = teacher_recording(recording, config)
     classes = {token: index for index, token in enumerate(config["vocabulary"])}
     indexes, anchors, labels = [], [], []
@@ -55,7 +59,13 @@ def training_rows(recording, config, excluded, depth=1, *, outside_shortlist=Fal
         request_id, tokens = record["id"], record["tokens"]
         if request_id in excluded:
             continue
-        for pos in range(len(tokens) - depth):
+        positions = range(len(tokens) - depth)
+        if ngram_prompts is not None:
+            if request_id not in ngram_prompts:
+                raise ValueError(f"missing n-gram training prompt for {request_id}")
+            candidates = ngram_positions(ngram_prompts[request_id], tokens)
+            positions = (pos for pos, choices in enumerate(candidates) if not choices)
+        for pos in positions:
             continuation = tokens[pos + 1 : pos + depth + 1]
             in_shortlist = all(token in classes for token in continuation)
             if in_shortlist != outside_shortlist:
@@ -116,6 +126,10 @@ def main():
         "--abstention-weight", type=float, default=0.0,
         help="penalize confident proposals when the teacher token is outside the shortlist",
     )
+    parser.add_argument(
+        "--ngram-training-prompts", type=Path, nargs="+",
+        help="use only rows without a request-local n-gram candidate on the teacher prefix",
+    )
     args = parser.parse_args()
     if args.steps < 1 or not np.isfinite(args.learning_rate) or args.learning_rate <= 0:
         parser.error("steps and learning rate must be positive and finite")
@@ -132,13 +146,24 @@ def main():
     excluded = set(training_before["holdout_prompts"])
     for prompts in args.exclude_prompts:
         excluded.update(row["id"] for row in read_lines(prompts))
-    hidden, anchors, labels, trained_ids = training_rows(args.recording, config, excluded)
+    ngram_prompts = None
+    if args.ngram_training_prompts:
+        ngram_prompts = {}
+        for path in args.ngram_training_prompts:
+            for row in read_lines(path):
+                request_id, tokens = row["id"], row["input_ids"]
+                if request_id in ngram_prompts:
+                    parser.error(f"duplicate n-gram training prompt ID {request_id}")
+                ngram_prompts[request_id] = tokens
+    hidden, anchors, labels, trained_ids = training_rows(
+        args.recording, config, excluded, ngram_prompts=ngram_prompts
+    )
     if args.abstention_weight:
         proposal_margin = config.get("proposal_margin", 1.0)
         if not np.isfinite(proposal_margin) or proposal_margin <= 0:
             parser.error("abstention requires a positive, finite proposal margin")
         outside_hidden, outside_anchors, outside_labels, outside_ids = training_rows(
-            args.recording, config, excluded, outside_shortlist=True
+            args.recording, config, excluded, outside_shortlist=True, ngram_prompts=ngram_prompts
         )
     else:
         outside_ids = []
@@ -223,6 +248,8 @@ def main():
             abstention_maximum_margin=proposal_margin / 2,
             abstention_samples=outside_labels.size,
         )
+    if ngram_prompts is not None:
+        report["ngram_miss_only"] = True
     (args.output / "training.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({k: v for k, v in report.items() if not k.endswith("_prompts")}))
 

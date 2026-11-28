@@ -11,17 +11,29 @@ from replay_pair_routing import load, load_draft, simulate
 
 def proposal_counts(rows, shortlist, margin_threshold):
     correct = confident_correct = outside = confident_outside = 0
-    for tokens, _, proposals in rows:
-        for (prediction, margin), target in zip(proposals, tokens[1:], strict=True):
-            correct += prediction == target
-            confident_correct += prediction == target and margin >= margin_threshold
+    missing_ngram = missing_ngram_confident = missing_ngram_correct = 0
+    for tokens, ngrams, proposals in rows:
+        for (prediction, margin), target, candidates in zip(
+            proposals, tokens[1:], ngrams, strict=True
+        ):
+            hit = prediction == target
+            confident = margin >= margin_threshold
+            correct += hit
+            confident_correct += hit and confident
             if target not in shortlist:
                 outside += 1
-                confident_outside += margin >= margin_threshold
+                confident_outside += confident
+            if not candidates:
+                missing_ngram += 1
+                missing_ngram_confident += confident
+                missing_ngram_correct += hit and confident
     return {
         "correct_above_margin": confident_correct,
         "outside_shortlist": outside,
         "outside_shortlist_above_margin": confident_outside,
+        "ngram_miss_positions": missing_ngram,
+        "ngram_miss_above_margin": missing_ngram_confident,
+        "ngram_miss_correct_above_margin": missing_ngram_correct,
     }, correct
 
 
