@@ -71,6 +71,10 @@ def main():
     parser.add_argument("--learning-rate", type=float, default=3e-4)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--conditional-width", type=int, default=0)
+    parser.add_argument(
+        "--committed-parent", action="store_true",
+        help="train with every recorded parent because it is already verified before prediction",
+    )
     args = parser.parse_args()
     if args.steps < 1 or not np.isfinite(args.learning_rate) or args.learning_rate <= 0:
         parser.error("steps and learning rate must be positive and finite")
@@ -89,20 +93,24 @@ def main():
     shared, depth_features = pair_features(weights, hidden, anchors)
     mx.eval(shared, depth_features)
 
-    # Once the first draft is wrong the target cannot use the second draft.
-    reachable = []
-    for start in range(0, labels.shape[0], 256):
-        stop = min(start + 256, labels.shape[0])
-        first = depth_logits(
-            weights["depth"][0],
-            weights["depth_gate"][0],
-            shared[start:stop],
-            depth_features[start:stop],
-            weights,
-        )
-        hit = mx.argmax(first, axis=-1) == labels[start:stop, 0]
-        reachable.extend((start + np.flatnonzero(np.array(hit))).tolist())
-    if not reachable:
+    if args.committed_parent:
+        reachable = np.arange(labels.shape[0])
+    else:
+        # A speculative second token can only follow a correct first draft.
+        hits = []
+        for start in range(0, labels.shape[0], 256):
+            stop = min(start + 256, labels.shape[0])
+            first = depth_logits(
+                weights["depth"][0],
+                weights["depth_gate"][0],
+                shared[start:stop],
+                depth_features[start:stop],
+                weights,
+            )
+            hit = mx.argmax(first, axis=-1) == labels[start:stop, 0]
+            hits.extend((start + np.flatnonzero(np.array(hit))).tolist())
+        reachable = np.asarray(hits)
+    if not reachable.size:
         raise ValueError("no reachable second-token training labels")
 
     parameters = second_parameters(weights)
@@ -184,6 +192,8 @@ def main():
         "first_batch_loss": losses[0],
         "mean_last_50_loss": float(np.mean(losses[-50:])),
     }
+    if args.committed_parent:
+        report["committed_parent"] = True
     (args.output / "training.json").write_text(json.dumps(report, indent=2) + "\n")
     print(
         json.dumps(
