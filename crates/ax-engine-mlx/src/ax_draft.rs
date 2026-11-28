@@ -1329,6 +1329,10 @@ fn checkpoint_proposal_margin_defaults_to_previous_serving_value() {
 }
 
 #[cfg(test)]
+#[path = "ax_draft/branch_probe.rs"]
+mod branch_probe;
+
+#[cfg(test)]
 mod verify_margin_tests {
     use super::{
         MlxArray, MlxDtype, argmax, astype, needs_singleton, reshape, topk_axis, try_eval,

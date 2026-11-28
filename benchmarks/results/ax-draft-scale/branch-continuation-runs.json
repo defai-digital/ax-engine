@@ -1,0 +1,4680 @@
+{
+  "device": "Device(gpu, 0)",
+  "cohorts": {
+    "earlier": {
+      "requests": 12,
+      "prompt_sha256": "062e2203224444a3be2f9cf7becdc8f0dbd9ab8f659a25217f447187d903fe26",
+      "proposer_ms": {
+        "chain": 0.5180214999999999,
+        "model_fork": 0.682229,
+        "root_fork": 0.7620415,
+        "tail_fork": 0.662229,
+        "all": 0.8835625
+      },
+      "strategies": {
+        "chain": {
+          "post_anchor_tokens": 1298,
+          "prefix_hits": {
+            "1": [
+              753,
+              1286
+            ],
+            "2": [
+              365,
+              1274
+            ],
+            "3": [
+              184,
+              1262
+            ],
+            "4": [
+              87,
+              1250
+            ]
+          },
+          "perfect_selection_tok_s": 54.03848948401624,
+          "row_cost_replay": {
+            "2": {
+              "tok_s": 37.382342525448585,
+              "rounds": 731,
+              "forks": 0
+            },
+            "3": {
+              "tok_s": 36.41952552450532,
+              "rounds": 691,
+              "forks": 0
+            },
+            "4": {
+              "tok_s": 32.24032484656349,
+              "rounds": 662,
+              "forks": 0
+            }
+          }
+        },
+        "model_fork": {
+          "post_anchor_tokens": 1298,
+          "prefix_hits": {
+            "1": [
+              753,
+              1286
+            ],
+            "2": [
+              386,
+              1274
+            ],
+            "3": [
+              204,
+              1262
+            ],
+            "4": [
+              102,
+              1250
+            ]
+          },
+          "perfect_selection_tok_s": 54.86075492431543,
+          "row_cost_replay": {
+            "2": {
+              "tok_s": 37.253731721788256,
+              "rounds": 731,
+              "forks": 0
+            },
+            "3": {
+              "tok_s": 36.55030956002308,
+              "rounds": 686,
+              "forks": 343
+            },
+            "4": {
+              "tok_s": 32.5628351378411,
+              "rounds": 654,
+              "forks": 444
+            }
+          }
+        },
+        "root_fork": {
+          "post_anchor_tokens": 1298,
+          "prefix_hits": {
+            "1": [
+              862,
+              1286
+            ],
+            "2": [
+              420,
+              1274
+            ],
+            "3": [
+              206,
+              1262
+            ],
+            "4": [
+              93,
+              1250
+            ]
+          },
+          "perfect_selection_tok_s": 55.473437965921164,
+          "row_cost_replay": {
+            "2": {
+              "tok_s": 33.56251025311659,
+              "rounds": 807,
+              "forks": 794
+            },
+            "3": {
+              "tok_s": 34.96729889279927,
+              "rounds": 714,
+              "forks": 702
+            },
+            "4": {
+              "tok_s": 31.590498101344497,
+              "rounds": 677,
+              "forks": 664
+            }
+          }
+        },
+        "tail_fork": {
+          "post_anchor_tokens": 1298,
+          "prefix_hits": {
+            "1": [
+              753,
+              1286
+            ],
+            "2": [
+              396,
+              1274
+            ],
+            "3": [
+              196,
+              1262
+            ],
+            "4": [
+              92,
+              1250
+            ]
+          },
+          "perfect_selection_tok_s": 54.684496420219176,
+          "row_cost_replay": {
+            "2": {
+              "tok_s": 37.26934879874797,
+              "rounds": 731,
+              "forks": 0
+            },
+            "3": {
+              "tok_s": 34.53555963693166,
+              "rounds": 723,
+              "forks": 710
+            },
+            "4": {
+              "tok_s": 31.323377058100224,
+              "rounds": 683,
+              "forks": 668
+            }
+          }
+        },
+        "all": {
+          "post_anchor_tokens": 1298,
+          "prefix_hits": {
+            "1": [
+              862,
+              1286
+            ],
+            "2": [
+              458,
+              1274
+            ],
+            "3": [
+              233,
+              1262
+            ],
+            "4": [
+              110,
+              1250
+            ]
+          },
+          "perfect_selection_tok_s": 56.33359895619861,
+          "row_cost_replay": {
+            "2": {
+              "tok_s": 33.47835423754568,
+              "rounds": 807,
+              "forks": 794
+            },
+            "3": {
+              "tok_s": 34.886211956496076,
+              "rounds": 714,
+              "forks": 702
+            },
+            "4": {
+              "tok_s": 31.528302518957936,
+              "rounds": 677,
+              "forks": 664
+            }
+          }
+        }
+      }
+    },
+    "later": {
+      "requests": 12,
+      "prompt_sha256": "2d1617adcd5ace3dcb2159eb50c6b0d956a9307eca94a298520004512a2377a3",
+      "proposer_ms": {
+        "chain": 0.5081875,
+        "model_fork": 0.6652505,
+        "root_fork": 0.7488334999999999,
+        "tail_fork": 0.657042,
+        "all": 0.8712915
+      },
+      "strategies": {
+        "chain": {
+          "post_anchor_tokens": 1208,
+          "prefix_hits": {
+            "1": [
+              632,
+              1196
+            ],
+            "2": [
+              317,
+              1184
+            ],
+            "3": [
+              177,
+              1172
+            ],
+            "4": [
+              92,
+              1160
+            ]
+          },
+          "perfect_selection_tok_s": 53.066943248306735,
+          "row_cost_replay": {
+            "2": {
+              "tok_s": 36.183218216840295,
+              "rounds": 700,
+              "forks": 0
+            },
+            "3": {
+              "tok_s": 35.83095955756374,
+              "rounds": 648,
+              "forks": 0
+            },
+            "4": {
+              "tok_s": 31.479873084050404,
+              "rounds": 630,
+              "forks": 0
+            }
+          }
+        },
+        "model_fork": {
+          "post_anchor_tokens": 1208,
+          "prefix_hits": {
+            "1": [
+              632,
+              1196
+            ],
+            "2": [
+              338,
+              1184
+            ],
+            "3": [
+              198,
+              1172
+            ],
+            "4": [
+              103,
+              1160
+            ]
+          },
+          "perfect_selection_tok_s": 53.59605280214508,
+          "row_cost_replay": {
+            "2": {
+              "tok_s": 36.06495971438876,
+              "rounds": 700,
+              "forks": 0
+            },
+            "3": {
+              "tok_s": 35.80429751513016,
+              "rounds": 647,
+              "forks": 293
+            },
+            "4": {
+              "tok_s": 31.621037499967375,
+              "rounds": 626,
+              "forks": 407
+            }
+          }
+        },
+        "root_fork": {
+          "post_anchor_tokens": 1208,
+          "prefix_hits": {
+            "1": [
+              748,
+              1196
+            ],
+            "2": [
+              376,
+              1184
+            ],
+            "3": [
+              207,
+              1172
+            ],
+            "4": [
+              106,
+              1160
+            ]
+          },
+          "perfect_selection_tok_s": 54.25096885214741,
+          "row_cost_replay": {
+            "2": {
+              "tok_s": 32.666186205635015,
+              "rounds": 767,
+              "forks": 754
+            },
+            "3": {
+              "tok_s": 33.94609823570491,
+              "rounds": 682,
+              "forks": 669
+            },
+            "4": {
+              "tok_s": 31.108264095141656,
+              "rounds": 637,
+              "forks": 625
+            }
+          }
+        },
+        "tail_fork": {
+          "post_anchor_tokens": 1208,
+          "prefix_hits": {
+            "1": [
+              632,
+              1196
+            ],
+            "2": [
+              352,
+              1184
+            ],
+            "3": [
+              191,
+              1172
+            ],
+            "4": [
+              98,
+              1160
+            ]
+          },
+          "perfect_selection_tok_s": 53.59179592054043,
+          "row_cost_replay": {
+            "2": {
+              "tok_s": 36.07112104818307,
+              "rounds": 700,
+              "forks": 0
+            },
+            "3": {
+              "tok_s": 33.621167865623704,
+              "rounds": 688,
+              "forks": 673
+            },
+            "4": {
+              "tok_s": 30.884651286753847,
+              "rounds": 641,
+              "forks": 627
+            }
+          }
+        },
+        "all": {
+          "post_anchor_tokens": 1208,
+          "prefix_hits": {
+            "1": [
+              748,
+              1196
+            ],
+            "2": [
+              421,
+              1184
+            ],
+            "3": [
+              237,
+              1172
+            ],
+            "4": [
+              123,
+              1160
+            ]
+          },
+          "perfect_selection_tok_s": 54.90863412343567,
+          "row_cost_replay": {
+            "2": {
+              "tok_s": 32.584181444304036,
+              "rounds": 767,
+              "forks": 754
+            },
+            "3": {
+              "tok_s": 33.86754687207686,
+              "rounds": 682,
+              "forks": 669
+            },
+            "4": {
+              "tok_s": 31.046778667990164,
+              "rounds": 637,
+              "forks": 625
+            }
+          }
+        }
+      },
+      "fixed_prefix_fork_costs": {
+        "3:0": {
+          "trials": 48,
+          "mean_ms": 50.282916666666665,
+          "matches": 48
+        },
+        "3:1": {
+          "trials": 48,
+          "mean_ms": 50.41591666666666,
+          "matches": 48
+        },
+        "4:0": {
+          "trials": 48,
+          "mean_ms": 54.914770833333336,
+          "matches": 48
+        },
+        "4:1": {
+          "trials": 48,
+          "mean_ms": 55.38695833333333,
+          "matches": 48
+        },
+        "4:2": {
+          "trials": 48,
+          "mean_ms": 55.332708333333336,
+          "matches": 48
+        },
+        "5:0": {
+          "trials": 48,
+          "mean_ms": 61.3276875,
+          "matches": 48
+        },
+        "5:1": {
+          "trials": 48,
+          "mean_ms": 61.729791666666664,
+          "matches": 48
+        },
+        "5:2": {
+          "trials": 48,
+          "mean_ms": 61.70814583333333,
+          "matches": 48
+        },
+        "5:3": {
+          "trials": 48,
+          "mean_ms": 61.684375,
+          "matches": 48
+        }
+      },
+      "measured_fork_geometry_proxy": {
+        "chain": {
+          "2": {
+            "tok_s": 36.183218216840295,
+            "rounds": 700,
+            "forks": 0
+          },
+          "3": {
+            "tok_s": 35.83095955756374,
+            "rounds": 648,
+            "forks": 0
+          },
+          "4": {
+            "tok_s": 31.479873084050404,
+            "rounds": 630,
+            "forks": 0
+          }
+        },
+        "model_fork": {
+          "2": {
+            "tok_s": 36.06495971438876,
+            "rounds": 700,
+            "forks": 0
+          },
+          "3": {
+            "tok_s": 34.79954565947073,
+            "rounds": 647,
+            "forks": 293
+          },
+          "4": {
+            "tok_s": 31.386494921864298,
+            "rounds": 626,
+            "forks": 407
+          }
+        },
+        "root_fork": {
+          "2": {
+            "tok_s": 30.999144060321047,
+            "rounds": 767,
+            "forks": 754
+          },
+          "3": {
+            "tok_s": 31.958799572728346,
+            "rounds": 682,
+            "forks": 669
+          },
+          "4": {
+            "tok_s": 30.798021245121802,
+            "rounds": 637,
+            "forks": 625
+          }
+        },
+        "tail_fork": {
+          "2": {
+            "tok_s": 36.07112104818307,
+            "rounds": 700,
+            "forks": 0
+          },
+          "3": {
+            "tok_s": 31.65500846404576,
+            "rounds": 688,
+            "forks": 673
+          },
+          "4": {
+            "tok_s": 30.579708762330622,
+            "rounds": 641,
+            "forks": 627
+          }
+        },
+        "all": {
+          "2": {
+            "tok_s": 30.92528611038362,
+            "rounds": 767,
+            "forks": 754
+          },
+          "3": {
+            "tok_s": 31.889166789460525,
+            "rounds": 682,
+            "forks": 669
+          },
+          "4": {
+            "tok_s": 30.73775490348474,
+            "rounds": 637,
+            "forks": 625
+          }
+        }
+      }
+    },
+    "chat": {
+      "requests": 6,
+      "prompt_sha256": "4ef6e37c2b512bad49fb952ea00e448939b4415604c3a1b912198c6e20221c69",
+      "proposer_ms": {
+        "chain": 0.5115415,
+        "model_fork": 0.659958,
+        "root_fork": 0.7460415,
+        "tail_fork": 0.6564375,
+        "all": 0.8641665000000001
+      },
+      "strategies": {
+        "chain": {
+          "post_anchor_tokens": 762,
+          "prefix_hits": {
+            "1": [
+              206,
+              756
+            ],
+            "2": [
+              35,
+              750
+            ],
+            "3": [
+              7,
+              744
+            ],
+            "4": [
+              3,
+              738
+            ]
+          },
+          "perfect_selection_tok_s": 38.95466885427407,
+          "row_cost_replay": {
+            "2": {
+              "tok_s": 25.113062142012325,
+              "rounds": 600,
+              "forks": 0
+            },
+            "3": {
+              "tok_s": 20.41918012668947,
+              "rounds": 600,
+              "forks": 0
+            },
+            "4": {
+              "tok_s": 14.63958482485458,
+              "rounds": 599,
+              "forks": 0
+            }
+          }
+        },
+        "model_fork": {
+          "post_anchor_tokens": 762,
+          "prefix_hits": {
+            "1": [
+              206,
+              756
+            ],
+            "2": [
+              41,
+              750
+            ],
+            "3": [
+              10,
+              744
+            ],
+            "4": [
+              4,
+              738
+            ]
+          },
+          "perfect_selection_tok_s": 38.98212337192266,
+          "row_cost_replay": {
+            "2": {
+              "tok_s": 25.04006454072678,
+              "rounds": 600,
+              "forks": 0
+            },
+            "3": {
+              "tok_s": 20.405560759960164,
+              "rounds": 599,
+              "forks": 417
+            },
+            "4": {
+              "tok_s": 14.61557286225124,
+              "rounds": 599,
+              "forks": 547
+            }
+          }
+        },
+        "root_fork": {
+          "post_anchor_tokens": 762,
+          "prefix_hits": {
+            "1": [
+              258,
+              756
+            ],
+            "2": [
+              41,
+              750
+            ],
+            "3": [
+              8,
+              744
+            ],
+            "4": [
+              4,
+              738
+            ]
+          },
+          "perfect_selection_tok_s": 40.34563895162545,
+          "row_cost_replay": {
+            "2": {
+              "tok_s": 25.232091079391243,
+              "rounds": 590,
+              "forks": 582
+            },
+            "3": {
+              "tok_s": 21.15045173728532,
+              "rounds": 574,
+              "forks": 566
+            },
+            "4": {
+              "tok_s": 15.181370111610924,
+              "rounds": 574,
+              "forks": 566
+            }
+          }
+        },
+        "tail_fork": {
+          "post_anchor_tokens": 762,
+          "prefix_hits": {
+            "1": [
+              206,
+              756
+            ],
+            "2": [
+              47,
+              750
+            ],
+            "3": [
+              10,
+              744
+            ],
+            "4": [
+              3,
+              738
+            ]
+          },
+          "perfect_selection_tok_s": 39.032696436561494,
+          "row_cost_replay": {
+            "2": {
+              "tok_s": 25.041791159546392,
+              "rounds": 600,
+              "forks": 0
+            },
+            "3": {
+              "tok_s": 20.47446437287922,
+              "rounds": 597,
+              "forks": 581
+            },
+            "4": {
+              "tok_s": 14.666534113815173,
+              "rounds": 597,
+              "forks": 581
+            }
+          }
+        },
+        "all": {
+          "post_anchor_tokens": 762,
+          "prefix_hits": {
+            "1": [
+              258,
+              756
+            ],
+            "2": [
+              55,
+              750
+            ],
+            "3": [
+              13,
+              744
+            ],
+            "4": [
+              5,
+              738
+            ]
+          },
+          "perfect_selection_tok_s": 40.50407089940407,
+          "row_cost_replay": {
+            "2": {
+              "tok_s": 25.174388312725224,
+              "rounds": 590,
+              "forks": 582
+            },
+            "3": {
+              "tok_s": 21.110997821396804,
+              "rounds": 574,
+              "forks": 566
+            },
+            "4": {
+              "tok_s": 15.161032429688605,
+              "rounds": 574,
+              "forks": 566
+            }
+          }
+        }
+      }
+    }
+  },
+  "sha256": {
+    "first": "df11e067f6fc3d55ee40cad45025ad79b27316414f5bb930acfa0733a44912e9",
+    "recurrent": "7aeb6b2004199c82f0f06b8f4f0f53e28871d36e5a835224ce24046e9528f586",
+    "refined": "d9c34ebd7eef863061745024cf7bce874f13bd6f6806c31eaf91de2c41d2852c",
+    "costs": "48abde2633be1cd46a7711ee62b5a6b69bf4c20dd0b0bcffc37e359965d90cbb",
+    "fork_timing": "bf5f3e51a86dac313d2686a9ee4c9e717dc8bf2cbdbc12dfd07905930a945b9e"
+  },
+  "host": "Apple M2 Ultra 192 GB",
+  "mlx_version": "0.32.4",
+  "native_probe": {
+    "columns": [
+      "accepted_prefix",
+      "id",
+      "matches_singleton_and_next",
+      "microseconds",
+      "rows",
+      "sample",
+      "sibling_first"
+    ],
+    "rows": [
+      [
+        0,
+        "long-code-data-018",
+        true,
+        49850,
+        3,
+        1,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        49760,
+        3,
+        1,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        49976,
+        3,
+        1,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        50246,
+        3,
+        1,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        54839,
+        4,
+        1,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        54783,
+        4,
+        1,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        54846,
+        4,
+        1,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        55196,
+        4,
+        1,
+        true
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        55184,
+        4,
+        1,
+        false
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        55449,
+        4,
+        1,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        61014,
+        5,
+        1,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        61258,
+        5,
+        1,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        60862,
+        5,
+        1,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        61457,
+        5,
+        1,
+        true
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        61197,
+        5,
+        1,
+        false
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        61429,
+        5,
+        1,
+        true
+      ],
+      [
+        3,
+        "long-code-data-018",
+        true,
+        61140,
+        5,
+        1,
+        false
+      ],
+      [
+        3,
+        "long-code-data-018",
+        true,
+        61619,
+        5,
+        1,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        49794,
+        3,
+        2,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        50149,
+        3,
+        2,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        49943,
+        3,
+        2,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        50338,
+        3,
+        2,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        54735,
+        4,
+        2,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        54743,
+        4,
+        2,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        55063,
+        4,
+        2,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        55215,
+        4,
+        2,
+        true
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        55044,
+        4,
+        2,
+        false
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        55328,
+        4,
+        2,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        61075,
+        5,
+        2,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        61144,
+        5,
+        2,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        61221,
+        5,
+        2,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        61522,
+        5,
+        2,
+        true
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        61216,
+        5,
+        2,
+        false
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        61918,
+        5,
+        2,
+        true
+      ],
+      [
+        3,
+        "long-code-data-018",
+        true,
+        61457,
+        5,
+        2,
+        false
+      ],
+      [
+        3,
+        "long-code-data-018",
+        true,
+        61639,
+        5,
+        2,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        50244,
+        3,
+        3,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        49975,
+        3,
+        3,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        49950,
+        3,
+        3,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        50329,
+        3,
+        3,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        54939,
+        4,
+        3,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        54970,
+        4,
+        3,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        63538,
+        4,
+        3,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        55350,
+        4,
+        3,
+        true
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        54953,
+        4,
+        3,
+        false
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        55835,
+        4,
+        3,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        61243,
+        5,
+        3,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        61472,
+        5,
+        3,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        61182,
+        5,
+        3,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        61479,
+        5,
+        3,
+        true
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        61445,
+        5,
+        3,
+        false
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        62424,
+        5,
+        3,
+        true
+      ],
+      [
+        3,
+        "long-code-data-018",
+        true,
+        61461,
+        5,
+        3,
+        false
+      ],
+      [
+        3,
+        "long-code-data-018",
+        true,
+        61887,
+        5,
+        3,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        49984,
+        3,
+        4,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        50063,
+        3,
+        4,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        50234,
+        3,
+        4,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        51020,
+        3,
+        4,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        54779,
+        4,
+        4,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        54695,
+        4,
+        4,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        54754,
+        4,
+        4,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        55454,
+        4,
+        4,
+        true
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        55258,
+        4,
+        4,
+        false
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        55630,
+        4,
+        4,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        61312,
+        5,
+        4,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        61150,
+        5,
+        4,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        61227,
+        5,
+        4,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        61713,
+        5,
+        4,
+        true
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        61297,
+        5,
+        4,
+        false
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        61917,
+        5,
+        4,
+        true
+      ],
+      [
+        3,
+        "long-code-data-018",
+        true,
+        61419,
+        5,
+        4,
+        false
+      ],
+      [
+        3,
+        "long-code-data-018",
+        true,
+        61660,
+        5,
+        4,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        50142,
+        3,
+        5,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        50004,
+        3,
+        5,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        50359,
+        3,
+        5,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        50939,
+        3,
+        5,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        55028,
+        4,
+        5,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        54926,
+        4,
+        5,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        54982,
+        4,
+        5,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        55307,
+        4,
+        5,
+        true
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        55002,
+        4,
+        5,
+        false
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        55189,
+        4,
+        5,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        61188,
+        5,
+        5,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        61203,
+        5,
+        5,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        61283,
+        5,
+        5,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        62194,
+        5,
+        5,
+        true
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        61920,
+        5,
+        5,
+        false
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        62345,
+        5,
+        5,
+        true
+      ],
+      [
+        3,
+        "long-code-data-018",
+        true,
+        61343,
+        5,
+        5,
+        false
+      ],
+      [
+        3,
+        "long-code-data-018",
+        true,
+        61962,
+        5,
+        5,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        59054,
+        3,
+        6,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        49919,
+        3,
+        6,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        50101,
+        3,
+        6,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        50795,
+        3,
+        6,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        54789,
+        4,
+        6,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        55120,
+        4,
+        6,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        54870,
+        4,
+        6,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        55482,
+        4,
+        6,
+        true
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        54978,
+        4,
+        6,
+        false
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        55801,
+        4,
+        6,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        61343,
+        5,
+        6,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        61446,
+        5,
+        6,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        61525,
+        5,
+        6,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        61760,
+        5,
+        6,
+        true
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        61497,
+        5,
+        6,
+        false
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        61881,
+        5,
+        6,
+        true
+      ],
+      [
+        3,
+        "long-code-data-018",
+        true,
+        61394,
+        5,
+        6,
+        false
+      ],
+      [
+        3,
+        "long-code-data-018",
+        true,
+        62022,
+        5,
+        6,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        50059,
+        3,
+        7,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        50163,
+        3,
+        7,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        50448,
+        3,
+        7,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        50703,
+        3,
+        7,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        54931,
+        4,
+        7,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        55127,
+        4,
+        7,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        55169,
+        4,
+        7,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        55533,
+        4,
+        7,
+        true
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        54920,
+        4,
+        7,
+        false
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        55469,
+        4,
+        7,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        61352,
+        5,
+        7,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        61243,
+        5,
+        7,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        61282,
+        5,
+        7,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        61928,
+        5,
+        7,
+        true
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        61500,
+        5,
+        7,
+        false
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        61680,
+        5,
+        7,
+        true
+      ],
+      [
+        3,
+        "long-code-data-018",
+        true,
+        61223,
+        5,
+        7,
+        false
+      ],
+      [
+        3,
+        "long-code-data-018",
+        true,
+        61965,
+        5,
+        7,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        50152,
+        3,
+        8,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        50161,
+        3,
+        8,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        50247,
+        3,
+        8,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        51017,
+        3,
+        8,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        54879,
+        4,
+        8,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        55060,
+        4,
+        8,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        54970,
+        4,
+        8,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        55324,
+        4,
+        8,
+        true
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        55001,
+        4,
+        8,
+        false
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        55456,
+        4,
+        8,
+        true
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        61268,
+        5,
+        8,
+        false
+      ],
+      [
+        0,
+        "long-code-data-018",
+        true,
+        61383,
+        5,
+        8,
+        true
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        61496,
+        5,
+        8,
+        false
+      ],
+      [
+        1,
+        "long-code-data-018",
+        true,
+        61807,
+        5,
+        8,
+        true
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        61375,
+        5,
+        8,
+        false
+      ],
+      [
+        2,
+        "long-code-data-018",
+        true,
+        61943,
+        5,
+        8,
+        true
+      ],
+      [
+        3,
+        "long-code-data-018",
+        true,
+        61722,
+        5,
+        8,
+        false
+      ],
+      [
+        3,
+        "long-code-data-018",
+        true,
+        62001,
+        5,
+        8,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        50374,
+        3,
+        1,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        49932,
+        3,
+        1,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        50189,
+        3,
+        1,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        50535,
+        3,
+        1,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        54899,
+        4,
+        1,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        54788,
+        4,
+        1,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        54877,
+        4,
+        1,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        55317,
+        4,
+        1,
+        true
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        55469,
+        4,
+        1,
+        false
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        55399,
+        4,
+        1,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        61141,
+        5,
+        1,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        61324,
+        5,
+        1,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        61331,
+        5,
+        1,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        61899,
+        5,
+        1,
+        true
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        61245,
+        5,
+        1,
+        false
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        61689,
+        5,
+        1,
+        true
+      ],
+      [
+        3,
+        "long-code-data-037",
+        true,
+        61405,
+        5,
+        1,
+        false
+      ],
+      [
+        3,
+        "long-code-data-037",
+        true,
+        62145,
+        5,
+        1,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        50214,
+        3,
+        2,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        49976,
+        3,
+        2,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        50253,
+        3,
+        2,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        50746,
+        3,
+        2,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        54997,
+        4,
+        2,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        54698,
+        4,
+        2,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        54858,
+        4,
+        2,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        55559,
+        4,
+        2,
+        true
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        54898,
+        4,
+        2,
+        false
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        55515,
+        4,
+        2,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        61379,
+        5,
+        2,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        61105,
+        5,
+        2,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        61616,
+        5,
+        2,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        61788,
+        5,
+        2,
+        true
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        61439,
+        5,
+        2,
+        false
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        61833,
+        5,
+        2,
+        true
+      ],
+      [
+        3,
+        "long-code-data-037",
+        true,
+        61403,
+        5,
+        2,
+        false
+      ],
+      [
+        3,
+        "long-code-data-037",
+        true,
+        61813,
+        5,
+        2,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        50154,
+        3,
+        3,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        50191,
+        3,
+        3,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        50133,
+        3,
+        3,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        50659,
+        3,
+        3,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        54930,
+        4,
+        3,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        54977,
+        4,
+        3,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        55104,
+        4,
+        3,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        55380,
+        4,
+        3,
+        true
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        54989,
+        4,
+        3,
+        false
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        56247,
+        4,
+        3,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        61584,
+        5,
+        3,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        61452,
+        5,
+        3,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        61442,
+        5,
+        3,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        62320,
+        5,
+        3,
+        true
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        61620,
+        5,
+        3,
+        false
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        62073,
+        5,
+        3,
+        true
+      ],
+      [
+        3,
+        "long-code-data-037",
+        true,
+        61426,
+        5,
+        3,
+        false
+      ],
+      [
+        3,
+        "long-code-data-037",
+        true,
+        61977,
+        5,
+        3,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        50069,
+        3,
+        4,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        50177,
+        3,
+        4,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        50194,
+        3,
+        4,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        50500,
+        3,
+        4,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        54921,
+        4,
+        4,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        54951,
+        4,
+        4,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        54936,
+        4,
+        4,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        55441,
+        4,
+        4,
+        true
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        55015,
+        4,
+        4,
+        false
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        55458,
+        4,
+        4,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        61349,
+        5,
+        4,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        61266,
+        5,
+        4,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        61357,
+        5,
+        4,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        62054,
+        5,
+        4,
+        true
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        61390,
+        5,
+        4,
+        false
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        61658,
+        5,
+        4,
+        true
+      ],
+      [
+        3,
+        "long-code-data-037",
+        true,
+        61463,
+        5,
+        4,
+        false
+      ],
+      [
+        3,
+        "long-code-data-037",
+        true,
+        61855,
+        5,
+        4,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        50314,
+        3,
+        5,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        50077,
+        3,
+        5,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        50399,
+        3,
+        5,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        50425,
+        3,
+        5,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        54946,
+        4,
+        5,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        54757,
+        4,
+        5,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        54967,
+        4,
+        5,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        55309,
+        4,
+        5,
+        true
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        54958,
+        4,
+        5,
+        false
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        55337,
+        4,
+        5,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        61215,
+        5,
+        5,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        61302,
+        5,
+        5,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        61450,
+        5,
+        5,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        61887,
+        5,
+        5,
+        true
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        61313,
+        5,
+        5,
+        false
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        62386,
+        5,
+        5,
+        true
+      ],
+      [
+        3,
+        "long-code-data-037",
+        true,
+        61446,
+        5,
+        5,
+        false
+      ],
+      [
+        3,
+        "long-code-data-037",
+        true,
+        61815,
+        5,
+        5,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        50268,
+        3,
+        6,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        50155,
+        3,
+        6,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        50352,
+        3,
+        6,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        50623,
+        3,
+        6,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        55158,
+        4,
+        6,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        54872,
+        4,
+        6,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        55150,
+        4,
+        6,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        55403,
+        4,
+        6,
+        true
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        54941,
+        4,
+        6,
+        false
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        55419,
+        4,
+        6,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        61286,
+        5,
+        6,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        61442,
+        5,
+        6,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        61465,
+        5,
+        6,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        61875,
+        5,
+        6,
+        true
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        61454,
+        5,
+        6,
+        false
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        61932,
+        5,
+        6,
+        true
+      ],
+      [
+        3,
+        "long-code-data-037",
+        true,
+        61324,
+        5,
+        6,
+        false
+      ],
+      [
+        3,
+        "long-code-data-037",
+        true,
+        61960,
+        5,
+        6,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        50007,
+        3,
+        7,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        49916,
+        3,
+        7,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        49892,
+        3,
+        7,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        50635,
+        3,
+        7,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        54925,
+        4,
+        7,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        54880,
+        4,
+        7,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        54852,
+        4,
+        7,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        55389,
+        4,
+        7,
+        true
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        54939,
+        4,
+        7,
+        false
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        56030,
+        4,
+        7,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        61631,
+        5,
+        7,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        61646,
+        5,
+        7,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        61487,
+        5,
+        7,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        61589,
+        5,
+        7,
+        true
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        61344,
+        5,
+        7,
+        false
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        61646,
+        5,
+        7,
+        true
+      ],
+      [
+        3,
+        "long-code-data-037",
+        true,
+        61503,
+        5,
+        7,
+        false
+      ],
+      [
+        3,
+        "long-code-data-037",
+        true,
+        61856,
+        5,
+        7,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        50558,
+        3,
+        8,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        50192,
+        3,
+        8,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        50261,
+        3,
+        8,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        50593,
+        3,
+        8,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        54768,
+        4,
+        8,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        54696,
+        4,
+        8,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        54850,
+        4,
+        8,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        55336,
+        4,
+        8,
+        true
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        55054,
+        4,
+        8,
+        false
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        55489,
+        4,
+        8,
+        true
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        61311,
+        5,
+        8,
+        false
+      ],
+      [
+        0,
+        "long-code-data-037",
+        true,
+        61623,
+        5,
+        8,
+        true
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        61378,
+        5,
+        8,
+        false
+      ],
+      [
+        1,
+        "long-code-data-037",
+        true,
+        61831,
+        5,
+        8,
+        true
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        61509,
+        5,
+        8,
+        false
+      ],
+      [
+        2,
+        "long-code-data-037",
+        true,
+        61997,
+        5,
+        8,
+        true
+      ],
+      [
+        3,
+        "long-code-data-037",
+        true,
+        61337,
+        5,
+        8,
+        false
+      ],
+      [
+        3,
+        "long-code-data-037",
+        true,
+        61870,
+        5,
+        8,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        50083,
+        3,
+        1,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        49952,
+        3,
+        1,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        49919,
+        3,
+        1,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        50335,
+        3,
+        1,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        54872,
+        4,
+        1,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        54922,
+        4,
+        1,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        55130,
+        4,
+        1,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        55435,
+        4,
+        1,
+        true
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        55817,
+        4,
+        1,
+        false
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        55565,
+        4,
+        1,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        61181,
+        5,
+        1,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        61245,
+        5,
+        1,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        61441,
+        5,
+        1,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        61856,
+        5,
+        1,
+        true
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        61301,
+        5,
+        1,
+        false
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        61771,
+        5,
+        1,
+        true
+      ],
+      [
+        3,
+        "long-code-data-054",
+        true,
+        61370,
+        5,
+        1,
+        false
+      ],
+      [
+        3,
+        "long-code-data-054",
+        true,
+        62056,
+        5,
+        1,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        50005,
+        3,
+        2,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        50268,
+        3,
+        2,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        50438,
+        3,
+        2,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        50562,
+        3,
+        2,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        54768,
+        4,
+        2,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        54731,
+        4,
+        2,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        54755,
+        4,
+        2,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        55324,
+        4,
+        2,
+        true
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        54947,
+        4,
+        2,
+        false
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        55511,
+        4,
+        2,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        61177,
+        5,
+        2,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        61110,
+        5,
+        2,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        61378,
+        5,
+        2,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        61865,
+        5,
+        2,
+        true
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        61417,
+        5,
+        2,
+        false
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        61829,
+        5,
+        2,
+        true
+      ],
+      [
+        3,
+        "long-code-data-054",
+        true,
+        61540,
+        5,
+        2,
+        false
+      ],
+      [
+        3,
+        "long-code-data-054",
+        true,
+        61725,
+        5,
+        2,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        50072,
+        3,
+        3,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        50135,
+        3,
+        3,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        50496,
+        3,
+        3,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        50728,
+        3,
+        3,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        55229,
+        4,
+        3,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        54931,
+        4,
+        3,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        54928,
+        4,
+        3,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        55888,
+        4,
+        3,
+        true
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        55100,
+        4,
+        3,
+        false
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        55519,
+        4,
+        3,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        61188,
+        5,
+        3,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        61388,
+        5,
+        3,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        61324,
+        5,
+        3,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        61724,
+        5,
+        3,
+        true
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        61454,
+        5,
+        3,
+        false
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        62000,
+        5,
+        3,
+        true
+      ],
+      [
+        3,
+        "long-code-data-054",
+        true,
+        61378,
+        5,
+        3,
+        false
+      ],
+      [
+        3,
+        "long-code-data-054",
+        true,
+        61857,
+        5,
+        3,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        49978,
+        3,
+        4,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        49979,
+        3,
+        4,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        50223,
+        3,
+        4,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        50647,
+        3,
+        4,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        54888,
+        4,
+        4,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        55486,
+        4,
+        4,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        54985,
+        4,
+        4,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        55492,
+        4,
+        4,
+        true
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        55087,
+        4,
+        4,
+        false
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        55630,
+        4,
+        4,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        61456,
+        5,
+        4,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        61343,
+        5,
+        4,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        61328,
+        5,
+        4,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        62142,
+        5,
+        4,
+        true
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        61797,
+        5,
+        4,
+        false
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        62728,
+        5,
+        4,
+        true
+      ],
+      [
+        3,
+        "long-code-data-054",
+        true,
+        61638,
+        5,
+        4,
+        false
+      ],
+      [
+        3,
+        "long-code-data-054",
+        true,
+        62051,
+        5,
+        4,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        50052,
+        3,
+        5,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        50018,
+        3,
+        5,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        50120,
+        3,
+        5,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        50515,
+        3,
+        5,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        54892,
+        4,
+        5,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        55101,
+        4,
+        5,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        55196,
+        4,
+        5,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        55402,
+        4,
+        5,
+        true
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        55150,
+        4,
+        5,
+        false
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        55490,
+        4,
+        5,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        61651,
+        5,
+        5,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        61258,
+        5,
+        5,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        61341,
+        5,
+        5,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        61854,
+        5,
+        5,
+        true
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        61469,
+        5,
+        5,
+        false
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        61783,
+        5,
+        5,
+        true
+      ],
+      [
+        3,
+        "long-code-data-054",
+        true,
+        61407,
+        5,
+        5,
+        false
+      ],
+      [
+        3,
+        "long-code-data-054",
+        true,
+        61981,
+        5,
+        5,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        50251,
+        3,
+        6,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        50212,
+        3,
+        6,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        50174,
+        3,
+        6,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        51057,
+        3,
+        6,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        54977,
+        4,
+        6,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        54875,
+        4,
+        6,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        55056,
+        4,
+        6,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        55653,
+        4,
+        6,
+        true
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        54997,
+        4,
+        6,
+        false
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        55904,
+        4,
+        6,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        61472,
+        5,
+        6,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        61483,
+        5,
+        6,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        61390,
+        5,
+        6,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        61920,
+        5,
+        6,
+        true
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        61464,
+        5,
+        6,
+        false
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        62093,
+        5,
+        6,
+        true
+      ],
+      [
+        3,
+        "long-code-data-054",
+        true,
+        61418,
+        5,
+        6,
+        false
+      ],
+      [
+        3,
+        "long-code-data-054",
+        true,
+        62020,
+        5,
+        6,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        50124,
+        3,
+        7,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        50129,
+        3,
+        7,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        50171,
+        3,
+        7,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        50712,
+        3,
+        7,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        55022,
+        4,
+        7,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        54926,
+        4,
+        7,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        55141,
+        4,
+        7,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        56005,
+        4,
+        7,
+        true
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        55370,
+        4,
+        7,
+        false
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        55577,
+        4,
+        7,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        61350,
+        5,
+        7,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        61703,
+        5,
+        7,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        61988,
+        5,
+        7,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        67589,
+        5,
+        7,
+        true
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        61652,
+        5,
+        7,
+        false
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        62523,
+        5,
+        7,
+        true
+      ],
+      [
+        3,
+        "long-code-data-054",
+        true,
+        62178,
+        5,
+        7,
+        false
+      ],
+      [
+        3,
+        "long-code-data-054",
+        true,
+        62061,
+        5,
+        7,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        50227,
+        3,
+        8,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        50048,
+        3,
+        8,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        50094,
+        3,
+        8,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        50739,
+        3,
+        8,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        54730,
+        4,
+        8,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        55053,
+        4,
+        8,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        55037,
+        4,
+        8,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        55366,
+        4,
+        8,
+        true
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        55082,
+        4,
+        8,
+        false
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        55570,
+        4,
+        8,
+        true
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        61283,
+        5,
+        8,
+        false
+      ],
+      [
+        0,
+        "long-code-data-054",
+        true,
+        61291,
+        5,
+        8,
+        true
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        61352,
+        5,
+        8,
+        false
+      ],
+      [
+        1,
+        "long-code-data-054",
+        true,
+        61831,
+        5,
+        8,
+        true
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        61482,
+        5,
+        8,
+        false
+      ],
+      [
+        2,
+        "long-code-data-054",
+        true,
+        61716,
+        5,
+        8,
+        true
+      ],
+      [
+        3,
+        "long-code-data-054",
+        true,
+        61557,
+        5,
+        8,
+        false
+      ],
+      [
+        3,
+        "long-code-data-054",
+        true,
+        62101,
+        5,
+        8,
+        true
+      ]
+    ]
+  },
+  "repeat_reproduced_candidate_and_route_counts": true,
+  "qa": {
+    "claude_opus_5_5_xhigh": "reviewed",
+    "antigravity": "reviewed",
+    "ax_code_qwen_4_max": "HTTP 403",
+    "grok_build": "HTTP 402"
+  }
+}
