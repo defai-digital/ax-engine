@@ -508,7 +508,43 @@ impl AxDraft {
             }
         }
         let token = take(&self.vocabulary, &argmax(&scores, None), 0, None);
-        let block = concatenate(&[&ids(&[anchor]), &token], 0, None);
+        self.verify_pair(target, cache, anchor, &token, started, timing)
+    }
+
+    /// Verify a causal pair with a single proposal from a request-local source.
+    pub fn verify_proposed_pair(
+        &self,
+        target: (&ModelConfig, &ModelWeights),
+        cache: &mut MlxKVCache,
+        anchor: u32,
+        proposal: u32,
+        timing: Option<&mut AxDraftTiming>,
+    ) -> Result<AxDraftRound, String> {
+        let (cfg, weights) = target;
+        if !model_takes_tree(cfg, weights) {
+            return Err("AX Draft requires a supported dense Qwen target".into());
+        }
+        if [anchor, proposal]
+            .into_iter()
+            .any(|token| token as usize >= cfg.vocab_size)
+        {
+            return Err("AX Draft pair contains an out-of-range token".into());
+        }
+        let started = timing.as_ref().map(|_| Instant::now());
+        self.verify_pair(target, cache, anchor, &ids(&[proposal]), started, timing)
+    }
+
+    fn verify_pair(
+        &self,
+        target: (&ModelConfig, &ModelWeights),
+        cache: &mut MlxKVCache,
+        anchor: u32,
+        token: &MlxArray,
+        started: Option<Instant>,
+        timing: Option<&mut AxDraftTiming>,
+    ) -> Result<AxDraftRound, String> {
+        let (cfg, weights) = target;
+        let block = concatenate(&[&ids(&[anchor]), token], 0, None);
         let clock = if let Some(started) = started {
             try_eval(&[&block])?;
             Some((started.elapsed(), Instant::now()))

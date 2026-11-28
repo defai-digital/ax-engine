@@ -12,6 +12,7 @@ use ax_engine_mlx::{
     generate::{DEFAULT_PREFILL_CHUNK, chunked_prefill_with_final_hidden},
     kv_cache::MlxKVCache,
     model::{ModelConfig, forward_all_positions_with_post_norm_greedy},
+    ngram_accel::NgramTable,
     sampling::{MlxSamplingParams, MlxSamplingRequest, Xorshift64},
     weights::{ModelWeights, load_weights},
 };
@@ -127,6 +128,7 @@ fn probe(
     limit: usize,
     output: &Path,
     details: ProbeDetails,
+    use_ngram: bool,
 ) -> Result<(), Box<dyn std::error::Error>> {
     let profile = matches!(details, ProbeDetails::Profile);
     let audit = matches!(details, ProbeDetails::Audit);
@@ -139,6 +141,14 @@ fn probe(
         try_eval(&[&hidden])?;
         let prefill_time = prefill_start.elapsed();
         let mut tokens = vec![anchor];
+        let mut ngram = use_ngram.then(|| {
+            let mut table = NgramTable::new();
+            table.feed(&prompt.input_ids);
+            table.feed(&[anchor]);
+            table
+        });
+        let mut ngram_rounds = 0;
+        let mut ngram_accepts = 0;
         let mut rounds = 0;
         let mut accepted = 0;
         let mut verified_rows = 0;
@@ -154,16 +164,32 @@ fn probe(
             let start_index = tokens.len();
             let before_verify = serial.as_ref().map(|_| cache.clone());
             if let Some((draft, rows, margin)) = draft.filter(|_| remaining > 1) {
-                let round = draft.decode_round(
-                    target,
-                    &mut cache,
-                    &hidden,
-                    anchor,
-                    rows,
-                    remaining,
-                    margin,
-                    profile.then_some(&mut timing),
-                )?;
+                let ngram_proposal = ngram
+                    .as_ref()
+                    .and_then(|table| table.predict(1).into_iter().next());
+                let round = if let Some(proposal) = ngram_proposal {
+                    let round = draft.verify_proposed_pair(
+                        target,
+                        &mut cache,
+                        anchor,
+                        proposal,
+                        profile.then_some(&mut timing),
+                    )?;
+                    ngram_rounds += 1;
+                    ngram_accepts += round.accepted;
+                    round
+                } else {
+                    draft.decode_round(
+                        target,
+                        &mut cache,
+                        &hidden,
+                        anchor,
+                        rows,
+                        remaining,
+                        margin,
+                        profile.then_some(&mut timing),
+                    )?
+                };
                 tokens.extend(round.tokens);
                 hidden = round.next_hidden;
                 accepted += round.accepted;
@@ -176,6 +202,9 @@ fn probe(
                 if let Some(start) = direct_start {
                     direct_time += start.elapsed();
                 }
+            }
+            if let Some(table) = &mut ngram {
+                table.feed(&tokens[start_index..]);
             }
             if let (Some(canonical), Some(before)) = (serial.as_mut(), before_verify) {
                 audit_difference = audit_round(
@@ -209,6 +238,10 @@ fn probe(
         if let Some((_, _, Some(margin))) = draft {
             row["minimum_margin"] = serde_json::json!(margin);
         }
+        if use_ngram {
+            row["ngram_rounds"] = serde_json::json!(ngram_rounds);
+            row["ngram_accepted"] = serde_json::json!(ngram_accepts);
+        }
         if audit {
             row["first_audit_difference"] = audit_difference.unwrap_or(serde_json::Value::Null);
         }
@@ -240,6 +273,10 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     if !matches!(details, ProbeDetails::None) {
         args.pop();
     }
+    let use_ngram = args.last().is_some_and(|arg| arg == "--ngram");
+    if use_ngram {
+        args.pop();
+    }
     let margin = if args.len() == 8 && args[6] == "--min-margin" {
         let margin: f32 = args
             .pop()
@@ -269,8 +306,11 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             }
             (model, prompts, output, max_tokens, Mode::Draft(Path::new(draft), rows, margin))
         }
-        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE]] [--profile | --audit]".into()),
+        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram]] [--profile | --audit]".into()),
     };
+    if use_ngram && !matches!(&mode, Mode::Draft(_, 2, _)) {
+        return Err("--ngram requires a two-row draft probe".into());
+    }
     if matches!(details, ProbeDetails::Profile) && matches!(&mode, Mode::Capture) {
         return Err("--profile requires a decode probe".into());
     }
@@ -309,7 +349,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let target = (&cfg, &weights);
     match mode {
         Mode::Capture => {}
-        Mode::Direct => return probe(target, None, &prompts, max_tokens, output, details),
+        Mode::Direct => return probe(target, None, &prompts, max_tokens, output, details, false),
         Mode::Draft(path, rows, margin) => {
             let draft = AxDraft::load(path, &cfg)?;
             return probe(
@@ -319,6 +359,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
                 max_tokens,
                 output,
                 details,
+                use_ngram,
             );
         }
     }
