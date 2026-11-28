@@ -38,6 +38,31 @@ The parameter-matched multi-layer head lost on both seeds. Raising its
 width to 256 also lost. The oracle and the achieved acceptance still
 differ substantially.
 
+## Native MLX decode
+
+Each local pass uses the same 12 prompts and 1,140
+decode tokens after prefill. Speed and exact token identity use direct
+greedy as the reference. The margin threshold of 1.0 comes from the
+earlier gated-draft experiment.
+
+| Route | Decode tok/s | Accepted drafts | Exact prompts |
+| --- | ---: | ---: | ---: |
+| Direct greedy | 32.46 | 0 | 12/12 |
+| Previous AX Draft, causal pair | 28.92 | 103 | 11/12 |
+| Previous AX Draft, gated causal pair | 32.36 | 46 | 11/12 |
+| Final row, causal pair | 30.70 | 152 | 11/12 |
+| Final row, gated causal pair | 33.15 | 102 | 12/12 |
+| Three taps and final, causal pair | 28.98 | 106 | 11/12 |
+| Three taps and final, four-row tree | 20.50 | 164 | 11/12 |
+| Three taps and final, gated causal pair | 32.77 | 58 | 10/12 |
+
+Reversing the run order gave 32.97 tok/s for the final-row gated pair
+and 33.01 tok/s for direct greedy, again with 12/12 exact outputs. The
+larger final-row checkpoint accepts more drafts than the previous
+1,024-token checkpoint. Its gated speed is near direct greedy and the
+two passes do not establish a repeatable speedup. The tap candidates
+remain diagnostic. [Raw probe outputs](online.json)
+
 ## Reproduction
 
 ```sh
