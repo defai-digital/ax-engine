@@ -3327,9 +3327,21 @@ fn ax_draft_selective_mxfp4_skips_only_the_scoped_shapes() {
     let gdn_input = mxfp4_quantized_weight(48, 5120);
     let kept = mxfp4_quantized_weight(32, 5120);
     assert!(invariant_mxfp4_qmv_fast_impl(&x, &gdn_input).is_some());
-    with_ax_draft_selective_mxfp4(|| {
+    with_ax_draft_selective_mxfp4(super::AxDraftMxfp4Projection::Selective, || {
         assert!(invariant_mxfp4_qmv_fast_impl(&x, &gdn_input).is_none());
         assert!(invariant_mxfp4_qmv_fast_impl(&x, &kept).is_some());
     });
     assert!(invariant_mxfp4_qmv_fast_impl(&x, &gdn_input).is_some());
+}
+
+#[test]
+fn ax_draft_batched_attention_output_also_skips_its_projection() {
+    use super::{AxDraftMxfp4Projection, ax_draft_selective_mxfp4_skips};
+
+    let selective = AxDraftMxfp4Projection::Selective;
+    let batched = AxDraftMxfp4Projection::BatchedAttentionOutput;
+    assert!(!ax_draft_selective_mxfp4_skips(selective, 6144, 5120));
+    assert!(ax_draft_selective_mxfp4_skips(batched, 6144, 5120));
+    assert!(ax_draft_selective_mxfp4_skips(batched, 5120, 16480));
+    assert!(!ax_draft_selective_mxfp4_skips(batched, 5120, 12288));
 }

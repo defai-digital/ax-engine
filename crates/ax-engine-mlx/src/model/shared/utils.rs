@@ -28,7 +28,7 @@ pub(crate) enum ProjectionBatchPolicy {
 }
 
 thread_local! {
-    static AX_DRAFT_SELECTIVE_MXFP4: Cell<bool> = const { Cell::new(false) };
+    static AX_DRAFT_SELECTIVE_MXFP4: Cell<Option<AxDraftMxfp4Projection>> = const { Cell::new(None) };
     static QWEN_PREFILL_DEQUANT_DENSE_FAMILY: Cell<bool> = const { Cell::new(false) };
     static PREFILL_DEQUANT_DENSE_T: RefCell<HashMap<usize, MlxArray>> =
         RefCell::new(HashMap::new());
@@ -40,23 +40,37 @@ thread_local! {
     static GEMMA4_PREFILL_SKIP_LAST_FFN_PACKED: Cell<bool> = const { Cell::new(false) };
 }
 
-pub(crate) fn with_ax_draft_selective_mxfp4<T>(forward: impl FnOnce() -> T) -> T {
-    struct Restore(bool);
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AxDraftMxfp4Projection {
+    Selective,
+    BatchedAttentionOutput,
+}
+
+pub(crate) fn with_ax_draft_selective_mxfp4<T>(
+    profile: AxDraftMxfp4Projection,
+    forward: impl FnOnce() -> T,
+) -> T {
+    struct Restore(Option<AxDraftMxfp4Projection>);
     impl Drop for Restore {
         fn drop(&mut self) {
             AX_DRAFT_SELECTIVE_MXFP4.set(self.0);
         }
     }
-    let _restore = Restore(AX_DRAFT_SELECTIVE_MXFP4.replace(true));
+    let _restore = Restore(AX_DRAFT_SELECTIVE_MXFP4.replace(Some(profile)));
     forward()
 }
 
 // Qwen 3.8 27B FFN and GDN input projections use the batched path in this probe.
-fn ax_draft_selective_mxfp4_skips(input: i32, output: i32) -> bool {
+fn ax_draft_selective_mxfp4_skips(
+    profile: AxDraftMxfp4Projection,
+    input: i32,
+    output: i32,
+) -> bool {
     matches!(
         (input, output),
         (17408, 5120) | (5120, 48 | 96 | 16384 | 16480 | 17408 | 34816)
-    )
+    ) || (profile == AxDraftMxfp4Projection::BatchedAttentionOutput
+        && (input, output) == (6144, 5120))
 }
 
 /// Mark the current Qwen3.5 / Qwen3-Next layer so `qw` may dequant+dense.
@@ -1631,7 +1645,10 @@ fn invariant_mxfp4_qmv_fast_impl(x: &MlxArray, qw: &QuantizedWeight) -> Option<M
     if out_dim <= 0 || out_dim % 8 != 0 || input_dim % 512 != 0 {
         return None;
     }
-    if AX_DRAFT_SELECTIVE_MXFP4.get() && ax_draft_selective_mxfp4_skips(input_dim, out_dim) {
+    if AX_DRAFT_SELECTIVE_MXFP4
+        .get()
+        .is_some_and(|profile| ax_draft_selective_mxfp4_skips(profile, input_dim, out_dim))
+    {
         return None;
     }
     let packed_cols = input_dim / 8;

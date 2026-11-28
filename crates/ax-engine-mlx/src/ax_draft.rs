@@ -22,6 +22,8 @@ use crate::model::{
 };
 use crate::weights::ModelWeights;
 
+pub use crate::model::shared::AxDraftMxfp4Projection;
+
 const TOP_K: i32 = 8;
 
 #[derive(Deserialize)]
@@ -180,7 +182,7 @@ pub struct AxDraft {
     features: AxDraftFeatures,
     class_ids: HashMap<u32, u32>,
     verify_margin: Option<f32>,
-    selective_pair_config: Option<(u64, ModelConfig)>,
+    selective_pair_config: Option<(u64, ModelConfig, AxDraftMxfp4Projection)>,
     vocabulary: MlxArray,
     context: MlxArray,
     anchor: MlxArray,
@@ -527,8 +529,16 @@ impl AxDraft {
 
     /// Use the measured selective projection route in the Qwen 3.8 27B pair probe.
     pub fn with_selective_mxfp4(
+        self,
+        target: (&ModelConfig, &ModelWeights),
+    ) -> Result<Self, String> {
+        self.with_selective_mxfp4_profile(target, AxDraftMxfp4Projection::Selective)
+    }
+
+    pub fn with_selective_mxfp4_profile(
         mut self,
         (target, weights): (&ModelConfig, &ModelWeights),
+        profile: AxDraftMxfp4Projection,
     ) -> Result<Self, String> {
         if target.model_family != "qwen3_5"
             || target.hidden_size != 5120
@@ -557,6 +567,7 @@ impl AxDraft {
         self.selective_pair_config = Some((
             target.compile_cache_identity,
             target.fork_compile_identity(),
+            profile,
         ));
         Ok(self)
     }
@@ -565,8 +576,14 @@ impl AxDraft {
         self.verify_margin
     }
 
+    pub fn selective_mxfp4_profile(&self) -> Option<AxDraftMxfp4Projection> {
+        self.selective_pair_config
+            .as_ref()
+            .map(|(_, _, profile)| *profile)
+    }
+
     pub fn selective_mxfp4_enabled(&self) -> bool {
-        self.selective_pair_config.is_some()
+        self.selective_mxfp4_profile().is_some()
     }
 
     fn singleton(
@@ -754,15 +771,16 @@ impl AxDraft {
                     true,
                 )
             };
-            if let Some((identity, variant)) = &self.selective_pair_config {
+            if let Some((identity, variant, profile)) = &self.selective_pair_config {
                 if *identity != cfg.compile_cache_identity || relaxed {
                     return Err(
                         "selective MXFP4 requires its configured target and exact profile".into(),
                     );
                 }
-                Ok(crate::model::shared::with_ax_draft_selective_mxfp4(|| {
-                    forward(variant)
-                }))
+                Ok(crate::model::shared::with_ax_draft_selective_mxfp4(
+                    *profile,
+                    || forward(variant),
+                ))
             } else {
                 Ok(forward(cfg))
             }

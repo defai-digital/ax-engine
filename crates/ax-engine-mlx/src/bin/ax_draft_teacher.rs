@@ -8,7 +8,9 @@ use std::time::{Duration, Instant};
 
 use ax_engine_core::NativeModelArtifacts;
 use ax_engine_mlx::{
-    ax_draft::{AxDraft, AxDraftFeatures, AxDraftTiming, audit_cache_delta},
+    ax_draft::{
+        AxDraft, AxDraftFeatures, AxDraftMxfp4Projection, AxDraftTiming, audit_cache_delta,
+    },
     generate::{DEFAULT_PREFILL_CHUNK, chunked_prefill_with_final_hidden},
     kv_cache::MlxKVCache,
     model::{ModelConfig, forward_all_positions_with_post_norm_greedy},
@@ -16,7 +18,7 @@ use ax_engine_mlx::{
     sampling::{MlxSamplingParams, MlxSamplingRequest, Xorshift64},
     weights::{ModelWeights, load_weights},
 };
-use mlx_sys::{MlxArray, MlxDtype, argmax, astype, topk_axis, try_eval};
+use mlx_sys::{MlxArray, MlxDtype, argmax, astype, contiguous, topk_axis, try_eval};
 use serde::Deserialize;
 
 #[derive(Deserialize)]
@@ -80,6 +82,46 @@ fn top_two_margin(logits: &MlxArray) -> Result<f32, String> {
     try_eval(&[&top])?;
     let values = top.data_f32();
     Ok((values[0] - values[1]).abs())
+}
+
+fn audit_first_gdn_conv(
+    direct: &MlxKVCache,
+    speculative: &MlxKVCache,
+    layer: usize,
+    output_tokens: usize,
+) -> Result<Option<serde_json::Value>, String> {
+    if direct.seq_len() != speculative.seq_len() {
+        return Err("AX Draft GDN audit requires the same committed prefix length".into());
+    }
+    let cache_tokens = direct.seq_len();
+    let (direct, speculative) = match (
+        direct.linear_state(layer).0,
+        speculative.linear_state(layer).0,
+    ) {
+        (None, None) => return Ok(None),
+        (Some(direct), Some(speculative)) if direct.shape() == speculative.shape() => {
+            (direct, speculative)
+        }
+        _ => return Err("AX Draft GDN audit found incompatible convolution states".into()),
+    };
+    let direct = contiguous(&astype(direct, MlxDtype::Float32, None), None);
+    let speculative = contiguous(&astype(speculative, MlxDtype::Float32, None), None);
+    try_eval(&[&direct, &speculative])?;
+    let changed = direct
+        .data_f32()
+        .iter()
+        .zip(speculative.data_f32())
+        .filter(|(a, b)| a.to_bits() != b.to_bits())
+        .count();
+    Ok((changed > 0).then(|| {
+        serde_json::json!({
+            "layer": layer,
+            "after_output_tokens": output_tokens,
+            "cache_tokens": cache_tokens,
+            "changed": changed,
+            "values": direct.data_f32().len(),
+        })
+    }))
 }
 
 fn audit_round(
@@ -156,7 +198,7 @@ fn probe(
     use_ngram: bool,
 ) -> Result<(), Box<dyn std::error::Error>> {
     let verify_margin = draft.and_then(|(draft, _, _)| draft.verify_margin());
-    let selective_mxfp4 = draft.is_some_and(|(draft, _, _)| draft.selective_mxfp4_enabled());
+    let selective_mxfp4 = draft.and_then(|(draft, _, _)| draft.selective_mxfp4_profile());
     let profile = matches!(details, ProbeDetails::Profile);
     let audit = matches!(details, ProbeDetails::Audit);
     let final_only = AxDraftFeatures::default();
@@ -184,6 +226,11 @@ fn probe(
         let mut direct_time = Duration::ZERO;
         let mut draft_rounds = 0;
         let mut serial = audit.then(|| cache.clone());
+        let first_gdn_layer = audit
+            .then(|| (0..target.0.layer_count).find(|&layer| cache.linear_state(layer).0.is_some()))
+            .flatten();
+        let mut first_gdn_conv_difference = None;
+        let mut gdn_conv_checks = 0;
         let mut audit_difference = None;
         let start = Instant::now();
         while tokens.len() < limit {
@@ -250,7 +297,15 @@ fn probe(
                     audited_pair,
                 )?;
                 if audit_difference.is_some() {
+                    // After the first token mismatch the two caches need not
+                    // describe the same accepted prefix.
                     serial = None;
+                } else if first_gdn_conv_difference.is_none()
+                    && let Some(layer) = first_gdn_layer
+                {
+                    gdn_conv_checks += 1;
+                    first_gdn_conv_difference =
+                        audit_first_gdn_conv(canonical, &cache, layer, tokens.len())?;
                 }
             }
             rounds += 1;
@@ -276,8 +331,11 @@ fn probe(
             row["verify_margin"] = serde_json::json!(minimum);
             row["verify_fallbacks"] = serde_json::json!(verify_fallbacks);
         }
-        if selective_mxfp4 {
+        if let Some(profile) = selective_mxfp4 {
             row["selective_mxfp4"] = serde_json::json!(true);
+            if profile == AxDraftMxfp4Projection::BatchedAttentionOutput {
+                row["selective_mxfp4_stock_output"] = serde_json::json!(true);
+            }
         }
         if use_ngram {
             row["ngram_rounds"] = serde_json::json!(ngram_rounds);
@@ -285,6 +343,9 @@ fn probe(
         }
         if audit {
             row["first_audit_difference"] = audit_difference.unwrap_or(serde_json::Value::Null);
+            row["gdn_conv_checks"] = serde_json::json!(gdn_conv_checks);
+            row["first_gdn_conv_difference"] =
+                first_gdn_conv_difference.unwrap_or(serde_json::Value::Null);
         }
         serde_json::to_writer(&mut report, &row)?;
         report.write_all(b"\n")?;
@@ -314,8 +375,14 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     if !matches!(details, ProbeDetails::None) {
         args.pop();
     }
-    let selective_mxfp4 = args.last().is_some_and(|arg| arg == "--selective-mxfp4");
-    if selective_mxfp4 {
+    let selective_mxfp4 = match args.last().and_then(|arg| arg.to_str()) {
+        Some("--selective-mxfp4") => Some(AxDraftMxfp4Projection::Selective),
+        Some("--selective-mxfp4-stock-output") => {
+            Some(AxDraftMxfp4Projection::BatchedAttentionOutput)
+        }
+        _ => None,
+    };
+    if selective_mxfp4.is_some() {
         args.pop();
     }
     let verify_margin = if args.len() >= 2 && args[args.len() - 2] == "--verify-margin" {
@@ -365,10 +432,13 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             }
             (model, prompts, output, max_tokens, Mode::Draft(Path::new(draft), rows, margin))
         }
-        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram] [--verify-margin VALUE] [--selective-mxfp4]] [--profile | --audit]".into()),
+        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--taps LAYER,LAYER | --direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE] [--ngram] [--verify-margin VALUE] [--selective-mxfp4 | --selective-mxfp4-stock-output]] [--profile | --audit]".into()),
     };
-    if selective_mxfp4 && !matches!(&mode, Mode::Draft(_, 2, _)) {
-        return Err("--selective-mxfp4 requires a two-row draft probe".into());
+    if selective_mxfp4.is_some() && !matches!(&mode, Mode::Draft(_, 2, _)) {
+        return Err(
+            "--selective-mxfp4 and --selective-mxfp4-stock-output require a two-row draft probe"
+                .into(),
+        );
     }
     if verify_margin.is_some() && !matches!(&mode, Mode::Draft(_, 2, _)) {
         return Err("--verify-margin requires a two-row draft probe".into());
@@ -423,8 +493,8 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
                 Some(minimum) => draft.with_verify_margin(minimum)?,
                 None => draft,
             };
-            let draft = if selective_mxfp4 {
-                draft.with_selective_mxfp4(target)?
+            let draft = if let Some(profile) = selective_mxfp4 {
+                draft.with_selective_mxfp4_profile(target, profile)?
             } else {
                 draft
             };
