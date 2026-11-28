@@ -848,6 +848,7 @@ impl AxDraft {
                 drop(verify_guard);
                 let direct_start = timing.as_ref().map(|_| Instant::now());
                 let mut round = self.singleton(target, cache, anchor, true)?;
+                round.rows = rows + 1;
                 round.pair_proposal = pair_proposal;
                 if let (Some(timing), Some((proposal, verify, _)), Some(direct_start)) =
                     (timing, clock, direct_start)

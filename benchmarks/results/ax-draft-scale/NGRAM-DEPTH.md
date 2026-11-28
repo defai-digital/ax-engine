@@ -46,6 +46,12 @@ round at depth 4 while mean wall time per round grew from 36.05 to
 These data support keeping the multi-draft route in the diagnostic
 probe. Native serving keeps the one-token n-gram route.
 
+In the archived runs, the `verify_rows` counter charges three rows
+for every singleton recheck. This undercounts rechecks that discard a
+wider block. Token IDs, proposal counts, and decode timers are measured
+independently of that counter. The current probe charges the discarded
+block width plus one singleton row.
+
 Claude Code Opus 5.5 xhigh and Antigravity reviewed the causal
 transaction and suggested testing state after a rejected suffix and
 after a forced margin fallback. Grok Build returned HTTP 402 and the

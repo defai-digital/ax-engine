@@ -782,9 +782,15 @@ mod tests {
 
         let margin_draft = draft.with_verify_margin(f32::MAX)?;
         let mut fallback = base.clone();
-        let result =
-            margin_draft.verify_ngram(target, &mut fallback, anchor, &[first, second], None)?;
+        let result = margin_draft.verify_ngram(
+            target,
+            &mut fallback,
+            anchor,
+            &[first, second, alternative(1), alternative(2)],
+            None,
+        )?;
         assert!(result.verify_fallback);
+        assert_eq!(result.rows, 6);
         assert_eq!(result.accepted, 0);
         assert_eq!(result.tokens, [first]);
         assert_eq!(fallback.seq_len(), base.seq_len() + 1);
