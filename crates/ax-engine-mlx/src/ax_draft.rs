@@ -38,6 +38,12 @@ struct Config {
     vocabulary: Vec<u32>,
     #[serde(default)]
     tap_layers: Vec<usize>,
+    #[serde(default = "default_proposal_margin")]
+    proposal_margin: f32,
+}
+
+fn default_proposal_margin() -> f32 {
+    1.0
 }
 
 /// Intermediate post-layer rows followed by the final post-norm row.
@@ -374,6 +380,9 @@ impl AxDraft {
     pub fn load(directory: &Path, target: &ModelConfig) -> Result<Self, String> {
         let raw = std::fs::read(directory.join("config.json")).map_err(|e| e.to_string())?;
         let config: Config = serde_json::from_slice(&raw).map_err(|e| e.to_string())?;
+        if !config.proposal_margin.is_finite() || config.proposal_margin < 0.0 {
+            return Err("AX Draft proposal_margin must be finite and nonnegative".into());
+        }
         let features = AxDraftFeatures::new(config.tap_layers.clone(), target)?;
         let classes = i32::try_from(config.vocabulary.len()).map_err(|e| e.to_string())?;
         let class_ids: HashMap<_, _> = config
@@ -603,6 +612,10 @@ impl AxDraft {
 
     pub fn verify_margin(&self) -> Option<f32> {
         self.verify_margin
+    }
+
+    pub(crate) fn proposal_margin(&self) -> f32 {
+        self.config.proposal_margin
     }
 
     pub fn selective_mxfp4_profile(&self) -> Option<AxDraftMxfp4Projection> {
@@ -1037,6 +1050,22 @@ impl AxDraft {
             pair_proposal: None,
         })
     }
+}
+
+#[cfg(test)]
+#[test]
+fn checkpoint_proposal_margin_defaults_to_previous_serving_value() {
+    let mut config = serde_json::json!({
+        "version": 3, "hidden_size": 5120, "target_vocab_size": 248320,
+        "width": 256, "depth": 7, "rank": 16, "vocabulary": [0, 1, 2, 3],
+    });
+    let legacy: Config = serde_json::from_value(config.clone()).unwrap();
+    assert_eq!(legacy.proposal_margin, 1.0);
+    config["proposal_margin"] = serde_json::json!(1.75);
+    let tuned: Config = serde_json::from_value(config.clone()).unwrap();
+    assert_eq!(tuned.proposal_margin, 1.75);
+    config["proposal_margin"] = serde_json::json!("NaN");
+    assert!(serde_json::from_value::<Config>(config).is_err());
 }
 
 #[cfg(test)]

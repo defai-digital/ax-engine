@@ -14,7 +14,6 @@ use crate::weights::ModelWeights;
 
 use super::{MlxRunner, MlxRunnerError, MtpDraftSource, RequestState, apply_decode_result};
 
-const DRAFT_MARGIN: f32 = 1.0;
 const TARGET_MARGIN: f32 = 0.125;
 
 pub(super) struct AxDraftRequest {
@@ -129,7 +128,7 @@ impl MlxRunner {
                 anchor,
                 2,
                 2,
-                Some(DRAFT_MARGIN),
+                Some(draft.proposal_margin()),
                 None,
             )?
         };

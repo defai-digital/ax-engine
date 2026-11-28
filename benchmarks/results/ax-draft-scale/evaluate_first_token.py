@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 from replay_pair_routing import load, load_draft, simulate
@@ -13,9 +14,14 @@ def main():
     parser.add_argument("recordings", type=Path)
     parser.add_argument("costs", type=Path)
     parser.add_argument("checkpoints", nargs="+", type=Path)
+    parser.add_argument("--proposal-margins", type=float, nargs="+")
     args = parser.parse_args()
     if len({path.name for path in args.checkpoints}) != len(args.checkpoints):
         parser.error("checkpoint directory names must be distinct")
+    if args.proposal_margins and any(
+        not math.isfinite(value) or value < 0 for value in args.proposal_margins
+    ):
+        parser.error("proposal margins must be finite and nonnegative")
     costs = json.loads(args.costs.read_text())["baseline"]
     out = {}
     for path in args.checkpoints:
@@ -50,6 +56,11 @@ def main():
                 "positions": positions,
                 "fixed": simulate(rows, (1, 1, 0, 2), costs[cohort]),
             }
+            if args.proposal_margins:
+                result[key]["proposal_margin_sweep"] = {
+                    str(value): simulate(rows, (value, 1, 0, 2), costs[cohort])
+                    for value in args.proposal_margins
+                }
         out[path.name] = result
     print(json.dumps(out, indent=2))
 
