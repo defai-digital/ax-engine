@@ -1,5 +1,6 @@
 //! Separate resident model and request-local cache for verified AX Draft proposals.
 
+use super::resident_adapter::ResidentAdapter;
 use super::resident_width::WidthModel;
 use super::*;
 use crate::generate::{chunked_prefill, chunked_prefill_with_mtp_history};
@@ -186,8 +187,17 @@ pub(super) fn lazy_draft(
     eos: &[u32],
     policy: Option<(&WidthModel, usize)>,
 ) -> Result<(Vec<u32>, Vec<MlxKVCache>), String> {
-    let (proposals, snapshots) =
-        lazy_draft_with_readout((cfg, weights), cache, input, width, eos, policy, None, None)?;
+    let (proposals, snapshots) = lazy_draft_with_readout(
+        (cfg, weights),
+        cache,
+        input,
+        width,
+        eos,
+        policy,
+        None,
+        None,
+        None,
+    )?;
     Ok((
         proposals,
         snapshots.into_iter().map(|state| state.cache).collect(),
@@ -204,6 +214,7 @@ fn lazy_draft_with_readout(
     policy: Option<(&WidthModel, usize)>,
     readout: Option<&DraftReadout>,
     mut mtp: Option<ResidentMtp>,
+    adapter: Option<(&ResidentAdapter, &MlxArray)>,
 ) -> Result<(Vec<u32>, Vec<DraftSnapshot>), String> {
     let mut token_ids = ids(input);
     let mut input_len = input.len();
@@ -232,14 +243,22 @@ fn lazy_draft_with_readout(
         if let Some(mtp) = &mut mtp {
             mtp.catch_up((cfg, weights), &token_ids, &hidden);
         }
-        let winners = argmax(&logits, None);
-        token_ids = if let Some(head) = tail {
+        token_ids = if let (Some((adapter, context)), Some(head)) = (adapter, tail) {
+            let row = ResidentMtp::hidden_range(&hidden, input_len - 1, input_len);
+            let row = reshape(&row, &[1, cfg.hidden_size as i32], None);
+            argmax(
+                &qw(&adapter.adjust(&row, context, step), &head.weight),
+                None,
+            )
+        } else if let Some(head) = tail {
+            let winners = argmax(&logits, None);
             head.tokens
                 .as_ref()
                 .map_or_else(|| winners.clone(), |tokens| take(tokens, &winners, 0, None))
         } else if input_len == 1 {
-            winners
+            argmax(&logits, None)
         } else {
+            let winners = argmax(&logits, None);
             take(&winners, &ids(&[input_len as u32 - 1]), 0, None)
         };
         cache.advance(input_len);
@@ -322,6 +341,7 @@ pub(crate) struct ResidentDraft {
     policy: Option<WidthModel>,
     readout: Option<DraftReadout>,
     mtp_tail: bool,
+    adapter: Option<ResidentAdapter>,
 }
 
 pub(crate) struct ResidentState {
@@ -339,14 +359,14 @@ pub(crate) struct ResidentRound {
 impl ResidentDraft {
     #[allow(clippy::too_many_arguments)]
     pub(crate) fn load(
-        target: &Path,
+        (target, target_cfg): (&Path, &ModelConfig),
         small: &Path,
-        target_vocab: usize,
         width: usize,
         policy: Option<&Path>,
         shortlist: Option<&Path>,
         readout_bits: Option<i32>,
         mtp_tail: bool,
+        adapter_path: Option<&Path>,
     ) -> Result<Self, Box<dyn std::error::Error>> {
         if !(1..=MAX_RESIDENT_DEPTH).contains(&width) || (policy.is_some() && width > 4) {
             return Err(
@@ -356,9 +376,16 @@ impl ResidentDraft {
         if mtp_tail && (width != 3 || policy.is_some() || shortlist.is_some()) {
             return Err("resident MTP tail requires fixed width three and full vocabulary".into());
         }
+        if adapter_path.is_some() && (width != 3 || policy.is_some() || readout_bits != Some(6)) {
+            return Err(
+                "resident adapter requires fixed width three and affine 6-bit readout".into(),
+            );
+        }
         let artifacts = NativeModelArtifacts::from_dir(small)?;
         let cfg = ModelConfig::from_manifest(artifacts.manifest());
-        if cfg.vocab_size != target_vocab || tokenizer_ids(target)? != tokenizer_ids(small)? {
+        if cfg.vocab_size != target_cfg.vocab_size
+            || tokenizer_ids(target)? != tokenizer_ids(small)?
+        {
             return Err("resident AX Draft and target require matching tokenizer IDs".into());
         }
         let weights = crate::weights::load_weights(&artifacts)?;
@@ -376,6 +403,9 @@ impl ResidentDraft {
             (None, Some(bits)) => Some(DraftReadout::requantize(&weights.lm_head, bits)?),
             (None, None) => None,
         };
+        let adapter = adapter_path
+            .map(|path| ResidentAdapter::load(path, cfg.hidden_size, target_cfg.hidden_size))
+            .transpose()?;
         Ok(Self {
             cfg,
             weights,
@@ -383,6 +413,7 @@ impl ResidentDraft {
             policy: policy.map(WidthModel::load).transpose()?,
             readout,
             mtp_tail,
+            adapter,
         })
     }
 
@@ -467,6 +498,7 @@ impl ResidentDraft {
         offset: usize,
         remaining: usize,
         eos: &[u32],
+        target_history: &MlxArray,
     ) -> Result<ResidentRound, String> {
         if state.cache.seq_len() + state.pending.len() != offset {
             return Err("resident AX Draft cache is out of sync with the target".into());
@@ -475,6 +507,10 @@ impl ResidentDraft {
         input.push(anchor);
         let mut staged = state.cache.clone();
         let width = self.width.min(remaining.saturating_sub(1));
+        let context = self
+            .adapter
+            .as_ref()
+            .map(|adapter| adapter.context(target_history));
         let (proposals, snapshots) = lazy_draft_with_readout(
             (&self.cfg, &self.weights),
             &mut staged,
@@ -484,6 +520,7 @@ impl ResidentDraft {
             self.policy.as_ref().map(|p| (p, offset - state.origin)),
             self.readout.as_ref(),
             state.mtp.clone(),
+            self.adapter.as_ref().zip(context.as_ref()),
         )?;
         Ok(ResidentRound {
             proposals,
@@ -576,14 +613,14 @@ mod tests {
             NativeModelArtifacts::from_dir(Path::new(&target)).expect("target manifest");
         let target_cfg = ModelConfig::from_manifest(target_artifacts.manifest());
         let draft = ResidentDraft::load(
-            Path::new(&target),
+            (Path::new(&target), &target_cfg),
             Path::new(&small),
-            target_cfg.vocab_size,
             3,
             None,
             None,
             Some(6),
             true,
+            None,
         )
         .expect("resident MTP pack");
         let cap = crate::fastpath::mtp_warmup_cap();
@@ -600,7 +637,7 @@ mod tests {
             let mut offset = size;
             for accepted in [3, 0, 2, 1, 3] {
                 let candidate = draft
-                    .propose(&state, 755, offset, 8, &[])
+                    .propose(&state, 755, offset, 8, &[], &MlxArray::from_f32(0.0))
                     .expect("three proposals");
                 assert_eq!(candidate.proposals.len(), 3);
                 candidate

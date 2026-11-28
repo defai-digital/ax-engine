@@ -28,6 +28,7 @@ pub use crate::model::shared::AxDraftMxfp4Projection;
 mod cpu_proposal;
 
 pub(crate) mod resident;
+mod resident_adapter;
 mod resident_width;
 pub(crate) mod suffix;
 

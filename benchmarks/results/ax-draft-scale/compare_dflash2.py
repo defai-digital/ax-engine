@@ -48,6 +48,7 @@ parser.add_argument("--ax-draft-resident-width", type=int, choices=range(1, 9))
 parser.add_argument("--ax-draft-resident-policy", type=Path)
 parser.add_argument("--ax-draft-resident-readout-bits", type=int, choices=(4, 6))
 parser.add_argument("--ax-draft-resident-mtp-tail", action="store_true")
+parser.add_argument("--ax-draft-resident-adapter", type=Path)
 parser.add_argument(
     "--ax-draft-resident-shortlist", type=Path, help="token IDs for guesses after the first",
 )
@@ -71,8 +72,9 @@ if not args.ax_draft_resident and (
     or args.ax_draft_resident_shortlist
     or args.ax_draft_resident_readout_bits
     or args.ax_draft_resident_mtp_tail
+    or args.ax_draft_resident_adapter
 ):
-    parser.error("resident width, policy, readout and MTP tail require --ax-draft-resident")
+    parser.error("resident options require --ax-draft-resident")
 if args.ax_draft_resident_readout_bits and args.ax_draft_resident_shortlist:
     parser.error("resident shortlist and readout requantization are mutually exclusive")
 if args.ax_draft_resident_policy and (args.ax_draft_resident_width or 3) > 4:
@@ -83,6 +85,12 @@ if args.ax_draft_resident_mtp_tail and (
     or args.ax_draft_resident_shortlist
 ):
     parser.error("resident MTP tail requires fixed width three and full vocabulary")
+if args.ax_draft_resident_adapter and (
+    (args.ax_draft_resident_width or 3) != 3
+    or args.ax_draft_resident_policy
+    or args.ax_draft_resident_readout_bits != 6
+):
+    parser.error("resident adapter requires fixed width three and affine 6-bit readout")
 if args.ax_draft_pipeline is not None:
     if lane != "ax-draft":
         parser.error("--ax-draft-pipeline requires the ax-draft lane")
@@ -161,6 +169,9 @@ if lane == "ax-draft":
             env["AX_DRAFT_EXPERIMENT_RESIDENT_READOUT_BITS"] = str(bits)
         if args.ax_draft_resident_mtp_tail:
             env["AX_DRAFT_EXPERIMENT_RESIDENT_MTP_TAIL"] = "1"
+        if args.ax_draft_resident_adapter:
+            adapter_path = args.ax_draft_resident_adapter.resolve()
+            env["AX_DRAFT_EXPERIMENT_RESIDENT_ADAPTER"] = str(adapter_path)
 elif lane == "direct":
     env.update(
         AX_NO_SPEC="1",

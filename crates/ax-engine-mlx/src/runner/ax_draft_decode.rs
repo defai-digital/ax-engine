@@ -67,6 +67,12 @@ pub(super) fn load_ax_draft(
     let readout_bits = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_READOUT_BITS");
     let mtp_tail =
         std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_MTP_TAIL").is_some_and(|value| value == "1");
+    let adapter = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_ADAPTER");
+    if adapter.is_some() && !draft.features().layers().is_empty() {
+        return Err(MlxRunnerError::UnsupportedFeature(
+            "resident adapter requires the target's final hidden row without layer taps".into(),
+        ));
+    }
     if let Some(path) = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_DIR") {
         if draft.suffix_table.is_some() {
             return Err(MlxRunnerError::UnsupportedFeature(
@@ -80,9 +86,8 @@ pub(super) fn load_ax_draft(
             })?;
         draft.resident = Some(
             ResidentDraft::load(
-                target_root,
+                (target_root, config),
                 Path::new(&path),
-                config.vocab_size,
                 width,
                 policy.as_deref().map(Path::new),
                 shortlist.as_deref().map(Path::new),
@@ -99,16 +104,24 @@ pub(super) fn load_ax_draft(
                     })
                     .transpose()?,
                 mtp_tail,
+                adapter.as_deref().map(Path::new),
             )
             .map_err(|err| MlxRunnerError::UnsupportedFeature(err.to_string()))?,
         );
-    } else if policy.is_some() || shortlist.is_some() || readout_bits.is_some() || mtp_tail {
+    } else if policy.is_some()
+        || shortlist.is_some()
+        || readout_bits.is_some()
+        || mtp_tail
+        || adapter.is_some()
+    {
         return Err(MlxRunnerError::UnsupportedFeature(
-            "AX Draft resident policy, readout and MTP tail require a resident model".into(),
+            "AX Draft resident policy, readout, MTP tail and adapter require a resident model"
+                .into(),
         ));
     }
     tracing::info!(target: "ax_engine_mlx::runner", pair_tail_recheck,
                    resident_mtp_tail = mtp_tail,
+                   resident_adapter = adapter.is_some(),
                    resident = draft.resident.is_some(),
                    suffix_table = draft.suffix_table.is_some(), "Experimental AX Draft loaded");
     Ok(Some(draft))
@@ -235,6 +248,7 @@ impl MlxRunner {
                     expected_offset,
                     remaining,
                     terminal_ids,
+                    &request.hidden,
                 )?;
                 let mut staged = state.cache.clone();
                 proposed_block = candidate.proposals.len();
