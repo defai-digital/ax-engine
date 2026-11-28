@@ -13,7 +13,14 @@ import mlx.core as mx
 import mlx.nn as nn
 import mlx.optimizers as optim
 import numpy as np
-from replay_pair_routing import PROPOSAL_MS, load_draft, ngram_positions, read_lines, simulate
+from replay_pair_routing import (
+    PROPOSAL_MS,
+    load_draft,
+    ngram_positions,
+    read_lines,
+    read_tap_layers,
+    simulate,
+)
 
 WINDOW = 8
 WIDTH = 160
@@ -46,14 +53,21 @@ def causal_windows(length, offset):
     return np.maximum(local, 0) + offset, local >= 0
 
 
-def load_trace(recording, inputs, dictionary, width, vocab_size):
+def load_trace(recording, inputs, dictionary, width, vocab_size, *, allow_tapped_final=False):
     meta = json.loads((recording / "metadata.json").read_text())
-    if (meta["version"], meta["hidden_size"], meta["vocab_size"]) != (1, width, vocab_size):
+    taps = read_tap_layers(meta) if allow_tapped_final and meta["version"] == 2 else []
+    # Teacher v2 packs ascending post-layer taps followed by the final post-norm state.
+    row_width = width * (len(taps) + 1)
+    if (meta["version"], meta["hidden_size"], meta["vocab_size"]) != (
+        2 if taps else 1,
+        row_width,
+        vocab_size,
+    ):
         raise ValueError("expected a final-only teacher recording with matching width")
     path = recording / "states.f32"
-    if path.stat().st_size != meta["rows"] * width * 4:
+    if path.stat().st_size != meta["rows"] * row_width * 4:
         raise ValueError("teacher state file has an invalid size")
-    mmap = np.memmap(path, dtype="<f4", mode="r", shape=(meta["rows"], width))
+    mmap = np.memmap(path, dtype="<f4", mode="r", shape=(meta["rows"], row_width))[:, -width:]
     records = read_lines(recording / "sequences.jsonl")
     selected = {}
     offset = 0

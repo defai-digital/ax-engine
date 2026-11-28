@@ -50,6 +50,63 @@ class Continuation(nn.Module):
         return state, self.readout(state)
 
 
+class ParallelContinuation(nn.Module):
+    """Use the first proposal to predict later positions in one readout."""
+
+    def __init__(self, hidden, anchors, classes, *, positioned=False, refined=False):
+        super().__init__()
+        positioned = positioned or refined
+        self.history = nn.Linear(hidden, WIDTH, bias=False)
+        self.anchor = nn.Linear(anchors, WIDTH)
+        self.parent = nn.Embedding(classes + 1, WIDTH)
+        self.position = mx.random.normal((DEPTH - 1, WIDTH)) * 0.02
+        self.query = nn.Linear(WIDTH, WIDTH, bias=False)
+        self.key = nn.Linear(WIDTH, WIDTH, bias=False)
+        self.mix = nn.Linear(WIDTH, WIDTH)
+        self.readout = nn.Linear(WIDTH, classes)
+        if positioned:
+            self.position_query = nn.Linear(WIDTH, (DEPTH - 1) * WIDTH)
+            self.position_bias = mx.zeros((DEPTH - 1, classes))
+        if refined:
+            self.refine_parent = nn.Linear(WIDTH, WIDTH)
+            self.refine_query = nn.Linear(WIDTH, WIDTH)
+        self.positioned = positioned
+        self.refined = refined
+
+    def embed(self, parent, *, train):
+        if not train:
+            return self.parent(parent)
+        columns = mx.arange(self.parent.weight.shape[0])
+        return (parent[:, None] == columns).astype(self.parent.weight.dtype) @ self.parent.weight
+
+    def __call__(self, trace, indices, anchor, parent, *, second=None, positions=DEPTH - 1):
+        train = second is not None
+        recent = self.history(trace.hidden[trace.windows[indices, -4:]])
+        embedding = self.embed(parent, train=train)
+        current = recent[:, -1] + self.anchor(anchor) + embedding
+        queries = current[:, None, :] + self.position[:positions]
+        if self.positioned:
+            position_delta = self.position_query(current).reshape(-1, DEPTH - 1, WIDTH)
+            queries = queries + position_delta[:, :positions]
+        scores = self.query(queries) @ self.key(recent).swapaxes(-1, -2) / WIDTH**0.5
+        scores = mx.where(trace.valid[indices, None, -4:], scores, -mx.inf)
+        context = mx.softmax(scores, axis=-1) @ recent
+        latent = queries + self.mix(context)
+        if self.refined:
+            first = self.readout(nn.silu(latent[:, :1])) + self.position_bias[:1]
+            if positions == 1:
+                return first
+            if second is None:
+                second = mx.argmax(first[:, 0], axis=-1)
+            tail = latent[:, 1:positions]
+            parent_features = self.refine_parent(self.embed(second, train=train))
+            tail = tail + self.refine_query(tail * nn.silu(parent_features[:, None, :]))
+            later = self.readout(nn.silu(tail)) + self.position_bias[1:positions]
+            return mx.concatenate((first, later), axis=1)
+        logits = self.readout(nn.silu(latent))
+        return logits + self.position_bias[:positions] if self.positioned else logits
+
+
 def first_eos_end(tokens):
     return next((i + 1 for i, token in enumerate(tokens) if token in EOS_IDS), len(tokens))
 
@@ -68,10 +125,25 @@ def windows(trace):
     return trace.gold[mx.array(np.concatenate(labels))], mx.array(np.concatenate(valid))
 
 
-def fit(trace, weights, classes, steps, seed, mode):
+def create_model(hidden, anchors, classes, architecture):
+    dimensions = (hidden, anchors, classes)
+    return (
+        Continuation(*dimensions)
+        if architecture == "recurrent"
+        else ParallelContinuation(
+            *dimensions,
+            positioned=architecture in ("positioned", "refined"),
+            refined=architecture == "refined",
+        )
+    )
+
+
+def fit(trace, weights, classes, steps, seed, mode, architecture="recurrent"):
     mx.random.seed(seed)
     rng = np.random.default_rng(seed)
-    model = Continuation(trace.hidden.shape[-1], weights["anchor.weight"].shape[1], classes)
+    model = create_model(
+        trace.hidden.shape[-1], weights["anchor.weight"].shape[1], classes, architecture
+    )
     labels, valid = windows(trace)
     # Training can also extend a verified n-gram parent outside the shortlist.
     pool = np.flatnonzero(np.asarray(valid[:, 1]))
@@ -86,7 +158,11 @@ def fit(trace, weights, classes, steps, seed, mode):
         anchor_ids = trace.anchors[indices]
         chosen = labels[indices]
         available = valid[indices]
-        features = model.start(hidden, weights["anchor.weight"][anchor_ids])
+        anchor = weights["anchor.weight"][anchor_ids]
+        if isinstance(model, ParallelContinuation):
+            parallel = model(trace, indices, anchor, chosen[:, 0], second=chosen[:, 1])
+        else:
+            features = model.start(hidden, anchor)
         if mode == "reachable":
             first = mx.argmax(base_scores(hidden, anchor_ids, weights), axis=-1)
             # Keep a quarter weight on other prefixes, including n-gram starts.
@@ -95,7 +171,10 @@ def fit(trace, weights, classes, steps, seed, mode):
             prefix_weight = mx.ones_like(chosen[:, 0], dtype=mx.float32)
         total = mx.array(0.0)
         for depth in range(1, DEPTH):
-            features, logits = model.advance(features, chosen[:, depth - 1], train=True)
+            if isinstance(model, ParallelContinuation):
+                logits = parallel[:, depth - 1]
+            else:
+                features, logits = model.advance(features, chosen[:, depth - 1], train=True)
             gold = chosen[:, depth]
             active = available[:, depth] & (gold < classes)
             safe = mx.minimum(gold, classes - 1)
@@ -133,12 +212,18 @@ def propose(trace, indices, model, weights, gram_ids, vocabulary, steps=DEPTH):
     first = mx.where(gram_ids >= 0, gram_ids, neural)
     proposals, gaps = [first], [mx.where(gram_ids >= 0, mx.inf, first_gap)]
     if steps > 1:
-        current = model.start(hidden, weights["anchor.weight"][anchor_ids])
-        for _ in range(1, steps):
-            current, logits = model.advance(current, proposals[-1])
-            token, gap = top(logits)
-            proposals.append(token)
-            gaps.append(gap)
+        anchor = weights["anchor.weight"][anchor_ids]
+        if isinstance(model, ParallelContinuation):
+            tokens, margins = top(model(trace, indices, anchor, first, positions=steps - 1))
+            proposals.extend(mx.unstack(tokens, axis=1))
+            gaps.extend(mx.unstack(margins, axis=1))
+        else:
+            current = model.start(hidden, anchor)
+            for _ in range(1, steps):
+                current, logits = model.advance(current, proposals[-1])
+                token, gap = top(logits)
+                proposals.append(token)
+                gaps.append(gap)
     encoded = mx.stack(proposals, axis=1)
     words = vocabulary[encoded]
     return words, mx.stack(gaps, axis=1)
@@ -392,9 +477,17 @@ def main():
     parser.add_argument("output", type=Path)
     for group in ("training", "code", "fresh_code", "chat"):
         parser.add_argument(f"--{group.replace('_', '-')}", nargs=2, type=Path, required=True)
+    parser.add_argument("--later-code", nargs=2, type=Path)
     parser.add_argument("--steps", type=int, default=1800)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--width-profile", type=Path, help="optional fresh-code native timing JSON")
+    parser.add_argument("--later-width-profile", type=Path, help="optional later-code timing JSON")
+    parser.add_argument("--replay-weights", type=Path, help="use saved continuation weights")
+    parser.add_argument(
+        "--architecture",
+        choices=("recurrent", "parallel", "positioned", "refined"),
+        default="recurrent",
+    )
     if (args := parser.parse_args()).steps < 1:
         parser.error("steps must be positive")
     args.output.mkdir(exist_ok=False)
@@ -404,7 +497,9 @@ def main():
     weights = {name: mx.array(value) for name, value in raw.items()}
     vocab = mx.array([*config["vocabulary"], 0], mx.int32)
     traces, seen, known = {}, set(), set()
-    for name in ("training", "code", "fresh_code", "chat"):
+    for name in ("training", "code", "fresh_code", "chat", "later_code"):
+        if getattr(args, name) is None:
+            continue
         recording, inputs = getattr(args, name)
         prompts = load_inputs(inputs)
         fingerprints = {tuple(tokens) for tokens in prompts.values()}
@@ -413,7 +508,12 @@ def main():
         seen.update(prompts)
         known.update(fingerprints)
         trace = load_trace(
-            recording, prompts, dictionary, config["hidden_size"], config["target_vocab_size"]
+            recording,
+            prompts,
+            dictionary,
+            config["hidden_size"],
+            config["target_vocab_size"],
+            allow_tapped_final=True,
         )
         prepare(trace)
         traces[name] = trace
@@ -428,11 +528,35 @@ def main():
         profile = json.loads(args.width_profile.read_text())
         if not {"selective", "stock-exact", "stock-relaxed", "selective-repeat"} <= profile.keys():
             raise ValueError("native timing profile is incomplete")
+    later_profile = None
+    if args.later_width_profile:
+        if args.later_code is None:
+            parser.error("--later-width-profile requires --later-code")
+        later_profile = json.loads(args.later_width_profile.read_text())
     arms = {}
     for name in ("all", "reachable"):
-        model, loss = fit(traces["training"], weights, len(dictionary), args.steps, args.seed, name)
-        checkpoint = args.output / f"{name}.safetensors"
-        model.save_weights(str(checkpoint))
+        if args.replay_weights:
+            model = create_model(
+                config["hidden_size"],
+                weights["anchor.weight"].shape[1],
+                len(dictionary),
+                args.architecture,
+            )
+            checkpoint = args.replay_weights / f"{name}.safetensors"
+            model.load_weights(str(checkpoint), strict=True)
+            loss = []
+        else:
+            model, loss = fit(
+                traces["training"],
+                weights,
+                len(dictionary),
+                args.steps,
+                args.seed,
+                name,
+                args.architecture,
+            )
+            checkpoint = args.output / f"{name}.safetensors"
+            model.save_weights(str(checkpoint))
         latencies = measure(traces["code"], model, weights, vocab)
         blocks = max(0, latencies[4] - latencies[1])
         legacy = replay_data(traces["code"], model, weights, vocab, dictionary)
@@ -446,6 +570,10 @@ def main():
             "fresh_code": fresh,
             "chat": chat,
         }
+        if "later_code" in traces:
+            split["later_code"] = replay_data(
+                traces["later_code"], model, weights, vocab, dictionary, stop_at_eos=True
+            )
         candidates = {}
         for width in range(2, DEPTH + 1):
             for gate in GATES:
@@ -454,18 +582,27 @@ def main():
                 )["estimated_tps"]
         width, gate = max(candidates, key=candidates.__getitem__)
         actual_profiles = {}
-        if profile is not None:
+        later_profiles = {}
+        if profile is not None or later_profile is not None:
             params = fit_router(split["code_dev"])
             baseline = policy(split["code_dev"], timing["code"], 1, 0, 0.0)["estimated_tps"]
-            for profile_name, costs in profile.items():
-                route = build_route(fresh, costs, params, baseline)
-                actual_profiles[profile_name] = {
-                    "one_draft": policy(fresh, costs, 1, 0, 0.0),
-                    "calibrated_router": policy(fresh, costs, DEPTH, 0, blocks, route=route),
-                    "oracle": oracle(fresh, costs),
-                }
+            for key, measured, profiles in (
+                ("fresh_code", profile, actual_profiles),
+                ("later_code", later_profile, later_profiles),
+            ):
+                if key not in split or measured is None:
+                    continue
+                cohort = split[key]
+                for profile_name, costs in measured.items():
+                    route = build_route(cohort, costs, params, baseline)
+                    profiles[profile_name] = {
+                        "one_draft": policy(cohort, costs, 1, 0, 0.0),
+                        "calibrated_router": policy(cohort, costs, DEPTH, 0, blocks, route=route),
+                        "oracle": oracle(cohort, costs),
+                    }
         arms[name] = {
             "fresh_code_native_cost_profiles": actual_profiles,
+            "later_code_native_cost_profiles": later_profiles,
             "loss": loss,
             "weights_sha256": digest(checkpoint),
             "median_proposer_ms_by_width": latencies,
@@ -489,12 +626,16 @@ def main():
         json.dumps(
             {
                 "device": str(mx.default_device()),
+                "architecture": args.architecture,
                 "seed": args.seed,
                 "depth": DEPTH,
                 "native_timing_profile_sha256": digest(args.width_profile)
                 if args.width_profile
                 else None,
-                "steps": args.steps,
+                "later_timing_profile_sha256": digest(args.later_width_profile)
+                if args.later_width_profile
+                else None,
+                "steps": 0 if args.replay_weights else args.steps,
                 "training_requests": len(traces["training"].requests),
                 "training_prompts_sha256": digest(args.training[1]),
                 "first_scorer_sha256": digest(args.checkpoint / "model.safetensors"),

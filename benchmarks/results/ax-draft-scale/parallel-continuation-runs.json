@@ -1,0 +1,3885 @@
+{
+  "host": "Apple M2 Ultra 192 GB",
+  "mlx": "0.32.4",
+  "training_requests": 1006,
+  "training_prompts_sha256": "735288513ba0283918e81b01adbd49d000ff0e3e34cb35511e4fcb4417c7af20",
+  "first_scorer_sha256": "df11e067f6fc3d55ee40cad45025ad79b27316414f5bb930acfa0733a44912e9",
+  "earlier_timing_profile_sha256": "ad6019f0a4252f3f837486aa21376b7b4d1992e48d860e114e9690c39302f61b",
+  "later_timing_profile_sha256": "d1bcf5bafc81b1ea50036889e6c3b9e4c880721ee3eaba314f6f97568a4c3916",
+  "same_acceptance_counts_in_saved_weight_replay": true,
+  "later_verifier": {
+    "selective": {
+      "1-known": {
+        "trials": 48,
+        "mean_ms": 30.386982729166668,
+        "median_ms": 30.365896,
+        "matches": 48,
+        "rechecks": 0
+      },
+      "3-known": {
+        "trials": 48,
+        "mean_ms": 50.0027855625,
+        "median_ms": 49.4004165,
+        "matches": 48,
+        "rechecks": 1
+      },
+      "4-known": {
+        "trials": 48,
+        "mean_ms": 62.467218708333334,
+        "median_ms": 61.315166500000004,
+        "matches": 48,
+        "rechecks": 2
+      },
+      "5-known": {
+        "trials": 48,
+        "mean_ms": 88.11833685416667,
+        "median_ms": 86.9861665,
+        "matches": 48,
+        "rechecks": 2
+      },
+      "2-alter-0": {
+        "trials": 48,
+        "mean_ms": 34.49725695833333,
+        "median_ms": 34.487208,
+        "matches": 48,
+        "rechecks": 0
+      },
+      "3-alter-0": {
+        "trials": 48,
+        "mean_ms": 49.3232091875,
+        "median_ms": 49.321312500000005,
+        "matches": 48,
+        "rechecks": 0
+      },
+      "3-alter-1": {
+        "trials": 48,
+        "mean_ms": 51.542868041666665,
+        "median_ms": 51.0121455,
+        "matches": 48,
+        "rechecks": 1
+      },
+      "4-alter-0": {
+        "trials": 48,
+        "mean_ms": 61.21595314583333,
+        "median_ms": 61.301458499999995,
+        "matches": 48,
+        "rechecks": 0
+      },
+      "4-alter-1": {
+        "trials": 48,
+        "mean_ms": 63.4328143125,
+        "median_ms": 62.943708,
+        "matches": 48,
+        "rechecks": 1
+      },
+      "4-alter-2": {
+        "trials": 48,
+        "mean_ms": 63.418359375,
+        "median_ms": 62.948896,
+        "matches": 48,
+        "rechecks": 1
+      },
+      "5-alter-0": {
+        "trials": 48,
+        "mean_ms": 87.00648347916666,
+        "median_ms": 87.08881249999999,
+        "matches": 48,
+        "rechecks": 0
+      },
+      "5-alter-1": {
+        "trials": 48,
+        "mean_ms": 88.99775614583334,
+        "median_ms": 88.5224585,
+        "matches": 48,
+        "rechecks": 1
+      },
+      "5-alter-2": {
+        "trials": 48,
+        "mean_ms": 89.01283245833334,
+        "median_ms": 88.5592705,
+        "matches": 48,
+        "rechecks": 1
+      },
+      "5-alter-3": {
+        "trials": 48,
+        "mean_ms": 89.65348435416666,
+        "median_ms": 88.58783349999999,
+        "matches": 48,
+        "rechecks": 2
+      },
+      "2-known": {
+        "trials": 48,
+        "mean_ms": 35.104101541666665,
+        "median_ms": 34.472854,
+        "matches": 48,
+        "rechecks": 1
+      }
+    },
+    "stock-relaxed": {
+      "1-known": {
+        "trials": 48,
+        "mean_ms": 30.164282916666668,
+        "median_ms": 30.1084375,
+        "matches": 48,
+        "rechecks": 0
+      },
+      "3-known": {
+        "trials": 48,
+        "mean_ms": 46.678987916666664,
+        "median_ms": 45.644542,
+        "matches": 48,
+        "rechecks": 1
+      },
+      "4-known": {
+        "trials": 48,
+        "mean_ms": 51.44835060416667,
+        "median_ms": 49.779104000000004,
+        "matches": 48,
+        "rechecks": 2
+      },
+      "5-known": {
+        "trials": 48,
+        "mean_ms": 60.21745391666667,
+        "median_ms": 59.0006665,
+        "matches": 48,
+        "rechecks": 2
+      },
+      "2-alter-0": {
+        "trials": 48,
+        "mean_ms": 36.90110945833333,
+        "median_ms": 36.842541999999995,
+        "matches": 48,
+        "rechecks": 0
+      },
+      "3-alter-0": {
+        "trials": 48,
+        "mean_ms": 47.29965977083334,
+        "median_ms": 47.2746875,
+        "matches": 48,
+        "rechecks": 0
+      },
+      "3-alter-1": {
+        "trials": 48,
+        "mean_ms": 48.030580729166665,
+        "median_ms": 47.260437499999995,
+        "matches": 48,
+        "rechecks": 1
+      },
+      "4-alter-0": {
+        "trials": 48,
+        "mean_ms": 51.57905035416667,
+        "median_ms": 51.4304585,
+        "matches": 48,
+        "rechecks": 0
+      },
+      "4-alter-1": {
+        "trials": 48,
+        "mean_ms": 52.070626625,
+        "median_ms": 51.4404375,
+        "matches": 48,
+        "rechecks": 1
+      },
+      "4-alter-2": {
+        "trials": 48,
+        "mean_ms": 52.055078145833335,
+        "median_ms": 51.4384165,
+        "matches": 48,
+        "rechecks": 1
+      },
+      "5-alter-0": {
+        "trials": 48,
+        "mean_ms": 60.49289672916667,
+        "median_ms": 60.4733545,
+        "matches": 48,
+        "rechecks": 0
+      },
+      "5-alter-1": {
+        "trials": 48,
+        "mean_ms": 61.17973264583333,
+        "median_ms": 60.5427495,
+        "matches": 48,
+        "rechecks": 1
+      },
+      "5-alter-2": {
+        "trials": 48,
+        "mean_ms": 61.21904420833334,
+        "median_ms": 60.604562,
+        "matches": 48,
+        "rechecks": 1
+      },
+      "5-alter-3": {
+        "trials": 48,
+        "mean_ms": 61.770387125,
+        "median_ms": 60.607333499999996,
+        "matches": 48,
+        "rechecks": 2
+      },
+      "2-known": {
+        "trials": 48,
+        "mean_ms": 36.0692370625,
+        "median_ms": 35.261396000000005,
+        "matches": 48,
+        "rechecks": 1
+      }
+    }
+  },
+  "later_raw_sha256": {
+    "selective": "45d6dd5a55b5b7575ea32d535bb8190edbba555051037899c09062eb7256c175",
+    "stock-relaxed": "30453f15e477cb4569a7fdee623a93d17a4b9985e98649eb7abe438243816614"
+  },
+  "runs": {
+    "recurrent42": {
+      "architecture": "recurrent",
+      "seed": 42,
+      "training_steps": 1800,
+      "arms": {
+        "all": {
+          "train_loss": [
+            7.7765878438949585,
+            4.95924870967865,
+            3.7366448044776917,
+            3.0814331555366516,
+            2.5263533711433412,
+            2.192017294168472,
+            1.8814292466640472,
+            1.5896623289585115,
+            1.4223117637634277,
+            1.2319395571947098,
+            1.0642755502462387,
+            0.9839584308862687,
+            0.854011138677597,
+            0.7916507369279862,
+            0.700356571674347,
+            0.6163287708163261,
+            0.5626404812932014,
+            0.5401958191394806
+          ],
+          "weights_sha256": "7aeb6b2004199c82f0f06b8f4f0f53e28871d36e5a835224ce24046e9528f586",
+          "proposer_ms": {
+            "1": 0.39472949999999996,
+            "2": 0.498083,
+            "3": 0.589292,
+            "4": 0.668104
+          },
+          "prefix_hits": {
+            "code_dev": {
+              "1": [
+                810,
+                2032
+              ],
+              "2": [
+                173,
+                2024
+              ],
+              "3": [
+                62,
+                2016
+              ],
+              "4": [
+                26,
+                2008
+              ]
+            },
+            "code_followup": {
+              "1": [
+                648,
+                1524
+              ],
+              "2": [
+                182,
+                1518
+              ],
+              "3": [
+                65,
+                1512
+              ],
+              "4": [
+                39,
+                1506
+              ]
+            },
+            "fresh_code": {
+              "1": [
+                753,
+                1286
+              ],
+              "2": [
+                365,
+                1274
+              ],
+              "3": [
+                184,
+                1262
+              ],
+              "4": [
+                87,
+                1250
+              ]
+            },
+            "chat": {
+              "1": [
+                206,
+                756
+              ],
+              "2": [
+                35,
+                750
+              ],
+              "3": [
+                7,
+                744
+              ],
+              "4": [
+                3,
+                738
+              ]
+            },
+            "later_code": {
+              "1": [
+                632,
+                1196
+              ],
+              "2": [
+                317,
+                1184
+              ],
+              "3": [
+                177,
+                1172
+              ],
+              "4": [
+                92,
+                1160
+              ]
+            }
+          },
+          "earlier": {
+            "one_draft": {
+              "estimated_tps": 42.58867875920488,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 673,
+                  "full_accepts": 436,
+                  "accepted": 436
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 42.71537640561893,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 188,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 651,
+                  "full_accepts": 418,
+                  "accepted": 418
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 11,
+                  "full_accepts": 8,
+                  "accepted": 30
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 54.03848948401624,
+              "perfect_block": 83.1260396548348
+            }
+          },
+          "later": {
+            "one_draft": {
+              "estimated_tps": 40.99566591925199,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 612,
+                  "full_accepts": 374,
+                  "accepted": 374
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 41.033768800427985,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 594,
+                  "full_accepts": 359,
+                  "accepted": 359
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 9,
+                  "full_accepts": 6,
+                  "accepted": 24
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 53.066943248306735,
+              "perfect_block": 82.34666619785598
+            }
+          }
+        },
+        "reachable": {
+          "train_loss": [
+            6.456536016464233,
+            4.110183413028717,
+            3.0963692712783812,
+            2.5702734279632566,
+            2.1147214233875276,
+            1.8368966138362885,
+            1.5745838820934295,
+            1.3580476850271226,
+            1.2043228167295457,
+            1.0498928254842759,
+            0.9159370160102844,
+            0.8512619215250016,
+            0.7500063878297806,
+            0.6821523904800415,
+            0.6147645929455757,
+            0.5371954599022866,
+            0.49084461241960525,
+            0.47980124413967135
+          ],
+          "weights_sha256": "e0cc5b7cdbdcf2f35fc4d139ce46939a5fcff34d0bfe2023e1c2be22524cc9ce",
+          "proposer_ms": {
+            "1": 0.3903125,
+            "2": 0.489229,
+            "3": 0.5842499999999999,
+            "4": 0.664354
+          },
+          "prefix_hits": {
+            "code_dev": {
+              "1": [
+                810,
+                2032
+              ],
+              "2": [
+                179,
+                2024
+              ],
+              "3": [
+                60,
+                2016
+              ],
+              "4": [
+                26,
+                2008
+              ]
+            },
+            "code_followup": {
+              "1": [
+                648,
+                1524
+              ],
+              "2": [
+                169,
+                1518
+              ],
+              "3": [
+                59,
+                1512
+              ],
+              "4": [
+                38,
+                1506
+              ]
+            },
+            "fresh_code": {
+              "1": [
+                753,
+                1286
+              ],
+              "2": [
+                360,
+                1274
+              ],
+              "3": [
+                186,
+                1262
+              ],
+              "4": [
+                83,
+                1250
+              ]
+            },
+            "chat": {
+              "1": [
+                206,
+                756
+              ],
+              "2": [
+                38,
+                750
+              ],
+              "3": [
+                9,
+                744
+              ],
+              "4": [
+                4,
+                738
+              ]
+            },
+            "later_code": {
+              "1": [
+                632,
+                1196
+              ],
+              "2": [
+                315,
+                1184
+              ],
+              "3": [
+                176,
+                1172
+              ],
+              "4": [
+                82,
+                1160
+              ]
+            }
+          },
+          "earlier": {
+            "one_draft": {
+              "estimated_tps": 42.58867875920488,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 673,
+                  "full_accepts": 436,
+                  "accepted": 436
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 42.60294194008426,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 658,
+                  "full_accepts": 424,
+                  "accepted": 424
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 7,
+                  "full_accepts": 6,
+                  "accepted": 20
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 54.166417752336855,
+              "perfect_block": 83.1260396548348
+            }
+          },
+          "later": {
+            "one_draft": {
+              "estimated_tps": 40.99566591925199,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 612,
+                  "full_accepts": 374,
+                  "accepted": 374
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 40.91479129718812,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 602,
+                  "full_accepts": 365,
+                  "accepted": 365
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 5,
+                  "full_accepts": 4,
+                  "accepted": 14
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 53.00050875996563,
+              "perfect_block": 82.34666619785598
+            }
+          }
+        }
+      }
+    },
+    "parallel42": {
+      "architecture": "parallel",
+      "seed": 42,
+      "training_steps": 1800,
+      "arms": {
+        "all": {
+          "train_loss": [
+            8.08252571105957,
+            6.004129576683044,
+            5.067802257537842,
+            4.528609223365784,
+            4.055596172809601,
+            3.7760099744796753,
+            3.4988458561897278,
+            3.2399650859832763,
+            3.092912039756775,
+            2.935647988319397,
+            2.7948418998718263,
+            2.7257653641700745,
+            2.6461069321632387,
+            2.5640256786346436,
+            2.4550320672988892,
+            2.374054594039917,
+            2.317596900463104,
+            2.279308512210846
+          ],
+          "weights_sha256": "c4e458e9120190179df10ca9f0d293e465a83e651a241af27765e2fd6bda181a",
+          "proposer_ms": {
+            "1": 0.38685400000000003,
+            "2": 0.569312,
+            "3": 0.610313,
+            "4": 0.613021
+          },
+          "prefix_hits": {
+            "code_dev": {
+              "1": [
+                810,
+                2032
+              ],
+              "2": [
+                132,
+                2024
+              ],
+              "3": [
+                1,
+                2016
+              ],
+              "4": [
+                1,
+                2008
+              ]
+            },
+            "code_followup": {
+              "1": [
+                648,
+                1524
+              ],
+              "2": [
+                114,
+                1518
+              ],
+              "3": [
+                4,
+                1512
+              ],
+              "4": [
+                1,
+                1506
+              ]
+            },
+            "fresh_code": {
+              "1": [
+                753,
+                1286
+              ],
+              "2": [
+                272,
+                1274
+              ],
+              "3": [
+                9,
+                1262
+              ],
+              "4": [
+                0,
+                1250
+              ]
+            },
+            "chat": {
+              "1": [
+                206,
+                756
+              ],
+              "2": [
+                29,
+                750
+              ],
+              "3": [
+                0,
+                744
+              ],
+              "4": [
+                0,
+                738
+              ]
+            },
+            "later_code": {
+              "1": [
+                632,
+                1196
+              ],
+              "2": [
+                231,
+                1184
+              ],
+              "3": [
+                5,
+                1172
+              ],
+              "4": [
+                0,
+                1160
+              ]
+            }
+          },
+          "earlier": {
+            "one_draft": {
+              "estimated_tps": 42.58867875920488,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 673,
+                  "full_accepts": 436,
+                  "accepted": 436
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 42.37829206026903,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 673,
+                  "full_accepts": 436,
+                  "accepted": 436
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 50.427856809813825,
+              "perfect_block": 83.1260396548348
+            }
+          },
+          "later": {
+            "one_draft": {
+              "estimated_tps": 40.99566591925199,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 612,
+                  "full_accepts": 374,
+                  "accepted": 374
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 40.80493100916971,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 612,
+                  "full_accepts": 374,
+                  "accepted": 374
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 48.32431934642018,
+              "perfect_block": 82.34666619785598
+            }
+          }
+        },
+        "reachable": {
+          "train_loss": [
+            6.759752669334412,
+            5.088714280128479,
+            4.34489976644516,
+            3.9230854320526123,
+            3.539463126659393,
+            3.2846902441978454,
+            3.0789583349227905,
+            2.9023555421829226,
+            2.7377657461166383,
+            2.6140517926216127,
+            2.503018937110901,
+            2.471897169351578,
+            2.406123523712158,
+            2.3094975924491883,
+            2.2117945647239683,
+            2.1436213314533235,
+            2.0782651472091676,
+            2.0232586526870726
+          ],
+          "weights_sha256": "de50639b2309bf2d2e66206cebbc5c03cca65527daf018cdd49ab7b9aa3ad329",
+          "proposer_ms": {
+            "1": 0.3834795,
+            "2": 0.566479,
+            "3": 0.6033545,
+            "4": 0.6054999999999999
+          },
+          "prefix_hits": {
+            "code_dev": {
+              "1": [
+                810,
+                2032
+              ],
+              "2": [
+                125,
+                2024
+              ],
+              "3": [
+                4,
+                2016
+              ],
+              "4": [
+                2,
+                2008
+              ]
+            },
+            "code_followup": {
+              "1": [
+                648,
+                1524
+              ],
+              "2": [
+                121,
+                1518
+              ],
+              "3": [
+                7,
+                1512
+              ],
+              "4": [
+                1,
+                1506
+              ]
+            },
+            "fresh_code": {
+              "1": [
+                753,
+                1286
+              ],
+              "2": [
+                285,
+                1274
+              ],
+              "3": [
+                8,
+                1262
+              ],
+              "4": [
+                0,
+                1250
+              ]
+            },
+            "chat": {
+              "1": [
+                206,
+                756
+              ],
+              "2": [
+                28,
+                750
+              ],
+              "3": [
+                1,
+                744
+              ],
+              "4": [
+                0,
+                738
+              ]
+            },
+            "later_code": {
+              "1": [
+                632,
+                1196
+              ],
+              "2": [
+                243,
+                1184
+              ],
+              "3": [
+                12,
+                1172
+              ],
+              "4": [
+                0,
+                1160
+              ]
+            }
+          },
+          "earlier": {
+            "one_draft": {
+              "estimated_tps": 42.58867875920488,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 673,
+                  "full_accepts": 436,
+                  "accepted": 436
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 42.382130540688216,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 673,
+                  "full_accepts": 436,
+                  "accepted": 436
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 50.43443438525503,
+              "perfect_block": 83.1260396548348
+            }
+          },
+          "later": {
+            "one_draft": {
+              "estimated_tps": 40.99566591925199,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 612,
+                  "full_accepts": 374,
+                  "accepted": 374
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 40.80841193179998,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 612,
+                  "full_accepts": 374,
+                  "accepted": 374
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 48.66264252566554,
+              "perfect_block": 82.34666619785598
+            }
+          }
+        }
+      }
+    },
+    "parallel43": {
+      "architecture": "parallel",
+      "seed": 43,
+      "training_steps": 1800,
+      "arms": {
+        "all": {
+          "train_loss": [
+            7.96504533290863,
+            5.963730773925781,
+            5.109793920516967,
+            4.507932229042053,
+            4.1156168150901795,
+            3.75074759721756,
+            3.5314349055290224,
+            3.2797643685340883,
+            3.085064375400543,
+            2.9467717242240905,
+            2.7916333794593813,
+            2.691203691959381,
+            2.5947219562530517,
+            2.547374427318573,
+            2.4606282043457033,
+            2.409370496273041,
+            2.340695321559906,
+            2.2888823628425596
+          ],
+          "weights_sha256": "babebe10b73d717a013319e7ab09d7d74633ad082df9ba8679d0f2774a58ee90",
+          "proposer_ms": {
+            "1": 0.3876455,
+            "2": 0.5723750000000001,
+            "3": 0.6101245,
+            "4": 0.607688
+          },
+          "prefix_hits": {
+            "code_dev": {
+              "1": [
+                810,
+                2032
+              ],
+              "2": [
+                135,
+                2024
+              ],
+              "3": [
+                5,
+                2016
+              ],
+              "4": [
+                0,
+                2008
+              ]
+            },
+            "code_followup": {
+              "1": [
+                648,
+                1524
+              ],
+              "2": [
+                135,
+                1518
+              ],
+              "3": [
+                3,
+                1512
+              ],
+              "4": [
+                1,
+                1506
+              ]
+            },
+            "fresh_code": {
+              "1": [
+                753,
+                1286
+              ],
+              "2": [
+                276,
+                1274
+              ],
+              "3": [
+                15,
+                1262
+              ],
+              "4": [
+                0,
+                1250
+              ]
+            },
+            "chat": {
+              "1": [
+                206,
+                756
+              ],
+              "2": [
+                28,
+                750
+              ],
+              "3": [
+                1,
+                744
+              ],
+              "4": [
+                0,
+                738
+              ]
+            },
+            "later_code": {
+              "1": [
+                632,
+                1196
+              ],
+              "2": [
+                241,
+                1184
+              ],
+              "3": [
+                6,
+                1172
+              ],
+              "4": [
+                0,
+                1160
+              ]
+            }
+          },
+          "earlier": {
+            "one_draft": {
+              "estimated_tps": 42.58867875920488,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 673,
+                  "full_accepts": 436,
+                  "accepted": 436
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 42.38396185144963,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 673,
+                  "full_accepts": 436,
+                  "accepted": 436
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 50.15780425585577,
+              "perfect_block": 83.1260396548348
+            }
+          },
+          "later": {
+            "one_draft": {
+              "estimated_tps": 40.99566591925199,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 612,
+                  "full_accepts": 374,
+                  "accepted": 374
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 40.81007264144479,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 612,
+                  "full_accepts": 374,
+                  "accepted": 374
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 48.52909936205155,
+              "perfect_block": 82.34666619785598
+            }
+          }
+        },
+        "reachable": {
+          "train_loss": [
+            6.612082376480102,
+            4.991564197540283,
+            4.315778610706329,
+            3.8375986123085024,
+            3.541895363330841,
+            3.24879732131958,
+            3.065549900531769,
+            2.8398050260543823,
+            2.6723621225357057,
+            2.5785335636138917,
+            2.4705901455879213,
+            2.4214485716819762,
+            2.2981810212135314,
+            2.2414311242103575,
+            2.2309540367126464,
+            2.1177276945114136,
+            2.0274638867378236,
+            2.0001496624946595
+          ],
+          "weights_sha256": "5527117d66bc1822eab0885ff95ed08a617e189b581e10bcbcd13015f9ccb368",
+          "proposer_ms": {
+            "1": 0.386979,
+            "2": 0.569437,
+            "3": 0.6042915,
+            "4": 0.609
+          },
+          "prefix_hits": {
+            "code_dev": {
+              "1": [
+                810,
+                2032
+              ],
+              "2": [
+                133,
+                2024
+              ],
+              "3": [
+                4,
+                2016
+              ],
+              "4": [
+                0,
+                2008
+              ]
+            },
+            "code_followup": {
+              "1": [
+                648,
+                1524
+              ],
+              "2": [
+                125,
+                1518
+              ],
+              "3": [
+                5,
+                1512
+              ],
+              "4": [
+                0,
+                1506
+              ]
+            },
+            "fresh_code": {
+              "1": [
+                753,
+                1286
+              ],
+              "2": [
+                290,
+                1274
+              ],
+              "3": [
+                10,
+                1262
+              ],
+              "4": [
+                0,
+                1250
+              ]
+            },
+            "chat": {
+              "1": [
+                206,
+                756
+              ],
+              "2": [
+                25,
+                750
+              ],
+              "3": [
+                0,
+                744
+              ],
+              "4": [
+                0,
+                738
+              ]
+            },
+            "later_code": {
+              "1": [
+                632,
+                1196
+              ],
+              "2": [
+                240,
+                1184
+              ],
+              "3": [
+                9,
+                1172
+              ],
+              "4": [
+                0,
+                1160
+              ]
+            }
+          },
+          "earlier": {
+            "one_draft": {
+              "estimated_tps": 42.58867875920488,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 673,
+                  "full_accepts": 436,
+                  "accepted": 436
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 42.38213007778838,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 673,
+                  "full_accepts": 436,
+                  "accepted": 436
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 50.53760217027853,
+              "perfect_block": 83.1260396548348
+            }
+          },
+          "later": {
+            "one_draft": {
+              "estimated_tps": 40.99566591925199,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 612,
+                  "full_accepts": 374,
+                  "accepted": 374
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 40.80841151202188,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 612,
+                  "full_accepts": 374,
+                  "accepted": 374
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 48.56328205660154,
+              "perfect_block": 82.34666619785598
+            }
+          }
+        }
+      }
+    },
+    "positioned42": {
+      "architecture": "positioned",
+      "seed": 42,
+      "training_steps": 1800,
+      "arms": {
+        "all": {
+          "train_loss": [
+            7.899504861831665,
+            5.663256793022156,
+            4.668156960010529,
+            4.134809858798981,
+            3.603345317840576,
+            3.1843751573562624,
+            2.8478018391132354,
+            2.628006544113159,
+            2.280995682477951,
+            2.033718214035034,
+            1.8152032542228698,
+            1.6806038117408753,
+            1.4977777194976807,
+            1.3827720177173615,
+            1.2887179881334305,
+            1.143820064663887,
+            1.0736682534217834,
+            1.010941054224968
+          ],
+          "weights_sha256": "b3a8a4d3dc077509ae96a001921cf7b09795c6b45f9d76f827243b0c31daf752",
+          "proposer_ms": {
+            "1": 0.400521,
+            "2": 0.5945419999999999,
+            "3": 0.6372915,
+            "4": 0.638375
+          },
+          "prefix_hits": {
+            "code_dev": {
+              "1": [
+                810,
+                2032
+              ],
+              "2": [
+                161,
+                2024
+              ],
+              "3": [
+                46,
+                2016
+              ],
+              "4": [
+                21,
+                2008
+              ]
+            },
+            "code_followup": {
+              "1": [
+                648,
+                1524
+              ],
+              "2": [
+                140,
+                1518
+              ],
+              "3": [
+                52,
+                1512
+              ],
+              "4": [
+                27,
+                1506
+              ]
+            },
+            "fresh_code": {
+              "1": [
+                753,
+                1286
+              ],
+              "2": [
+                334,
+                1274
+              ],
+              "3": [
+                163,
+                1262
+              ],
+              "4": [
+                67,
+                1250
+              ]
+            },
+            "chat": {
+              "1": [
+                206,
+                756
+              ],
+              "2": [
+                36,
+                750
+              ],
+              "3": [
+                8,
+                744
+              ],
+              "4": [
+                2,
+                738
+              ]
+            },
+            "later_code": {
+              "1": [
+                632,
+                1196
+              ],
+              "2": [
+                303,
+                1184
+              ],
+              "3": [
+                137,
+                1172
+              ],
+              "4": [
+                58,
+                1160
+              ]
+            }
+          },
+          "earlier": {
+            "one_draft": {
+              "estimated_tps": 42.58867875920488,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 673,
+                  "full_accepts": 436,
+                  "accepted": 436
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 42.467484694993985,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 190,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 666,
+                  "full_accepts": 431,
+                  "accepted": 431
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 3,
+                  "full_accepts": 2,
+                  "accepted": 8
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 53.5527289938065,
+              "perfect_block": 83.1260396548348
+            }
+          },
+          "later": {
+            "one_draft": {
+              "estimated_tps": 40.99566591925199,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 612,
+                  "full_accepts": 374,
+                  "accepted": 374
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 40.82428629592724,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 610,
+                  "full_accepts": 373,
+                  "accepted": 373
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 1,
+                  "full_accepts": 0,
+                  "accepted": 2
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 52.126250512161384,
+              "perfect_block": 82.34666619785598
+            }
+          }
+        },
+        "reachable": {
+          "train_loss": [
+            6.644633264541626,
+            4.7828298163414,
+            3.981566617488861,
+            3.5275011754035948,
+            3.0495202493667604,
+            2.7588093054294585,
+            2.44979216337204,
+            2.17600132226944,
+            1.9809703183174134,
+            1.751428769826889,
+            1.5709160828590394,
+            1.486711051464081,
+            1.3120074278116227,
+            1.2420955699682237,
+            1.231680185198784,
+            1.1366843128204345,
+            1.0546173334121705,
+            1.0037599837779998
+          ],
+          "weights_sha256": "dd89bba167868660fc0254e34d904ab8f7637be6cbf06ee1f266621dcb8f418c",
+          "proposer_ms": {
+            "1": 0.3906455,
+            "2": 0.5825625,
+            "3": 0.624375,
+            "4": 0.6249165
+          },
+          "prefix_hits": {
+            "code_dev": {
+              "1": [
+                810,
+                2032
+              ],
+              "2": [
+                156,
+                2024
+              ],
+              "3": [
+                47,
+                2016
+              ],
+              "4": [
+                21,
+                2008
+              ]
+            },
+            "code_followup": {
+              "1": [
+                648,
+                1524
+              ],
+              "2": [
+                149,
+                1518
+              ],
+              "3": [
+                45,
+                1512
+              ],
+              "4": [
+                23,
+                1506
+              ]
+            },
+            "fresh_code": {
+              "1": [
+                753,
+                1286
+              ],
+              "2": [
+                339,
+                1274
+              ],
+              "3": [
+                163,
+                1262
+              ],
+              "4": [
+                64,
+                1250
+              ]
+            },
+            "chat": {
+              "1": [
+                206,
+                756
+              ],
+              "2": [
+                31,
+                750
+              ],
+              "3": [
+                6,
+                744
+              ],
+              "4": [
+                3,
+                738
+              ]
+            },
+            "later_code": {
+              "1": [
+                632,
+                1196
+              ],
+              "2": [
+                306,
+                1184
+              ],
+              "3": [
+                133,
+                1172
+              ],
+              "4": [
+                49,
+                1160
+              ]
+            }
+          },
+          "earlier": {
+            "one_draft": {
+              "estimated_tps": 42.58867875920488,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 673,
+                  "full_accepts": 436,
+                  "accepted": 436
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 42.370792066717485,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 673,
+                  "full_accepts": 436,
+                  "accepted": 436
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 53.54378191285765,
+              "perfect_block": 83.1260396548348
+            }
+          },
+          "later": {
+            "one_draft": {
+              "estimated_tps": 40.99566591925199,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 612,
+                  "full_accepts": 374,
+                  "accepted": 374
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 40.79812954066727,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 612,
+                  "full_accepts": 374,
+                  "accepted": 374
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 52.07853555521812,
+              "perfect_block": 82.34666619785598
+            }
+          }
+        }
+      }
+    },
+    "positioned43": {
+      "architecture": "positioned",
+      "seed": 43,
+      "training_steps": 1800,
+      "arms": {
+        "all": {
+          "train_loss": [
+            7.806755928993225,
+            5.677498202323914,
+            4.754914069175721,
+            4.069701392650604,
+            3.59202579498291,
+            3.097191994190216,
+            2.8253198719024657,
+            2.4518250370025636,
+            2.210428919792175,
+            1.9643042969703675,
+            1.7415955448150635,
+            1.5699046218395234,
+            1.4129208600521088,
+            1.4155497145652771,
+            1.3458300232887268,
+            1.205148937702179,
+            1.0890798783302307,
+            0.9929883283376694
+          ],
+          "weights_sha256": "d88e3ab6ac43bb1e1b33d858f6bfe30539397aac3429686317006bea93ab2b72",
+          "proposer_ms": {
+            "1": 0.39468749999999997,
+            "2": 0.584604,
+            "3": 0.6234165,
+            "4": 0.6238545
+          },
+          "prefix_hits": {
+            "code_dev": {
+              "1": [
+                810,
+                2032
+              ],
+              "2": [
+                159,
+                2024
+              ],
+              "3": [
+                43,
+                2016
+              ],
+              "4": [
+                20,
+                2008
+              ]
+            },
+            "code_followup": {
+              "1": [
+                648,
+                1524
+              ],
+              "2": [
+                146,
+                1518
+              ],
+              "3": [
+                42,
+                1512
+              ],
+              "4": [
+                26,
+                1506
+              ]
+            },
+            "fresh_code": {
+              "1": [
+                753,
+                1286
+              ],
+              "2": [
+                338,
+                1274
+              ],
+              "3": [
+                154,
+                1262
+              ],
+              "4": [
+                57,
+                1250
+              ]
+            },
+            "chat": {
+              "1": [
+                206,
+                756
+              ],
+              "2": [
+                35,
+                750
+              ],
+              "3": [
+                10,
+                744
+              ],
+              "4": [
+                2,
+                738
+              ]
+            },
+            "later_code": {
+              "1": [
+                632,
+                1196
+              ],
+              "2": [
+                307,
+                1184
+              ],
+              "3": [
+                146,
+                1172
+              ],
+              "4": [
+                61,
+                1160
+              ]
+            }
+          },
+          "earlier": {
+            "one_draft": {
+              "estimated_tps": 42.58867875920488,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 673,
+                  "full_accepts": 436,
+                  "accepted": 436
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 42.40657997067309,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 671,
+                  "full_accepts": 434,
+                  "accepted": 434
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 1,
+                  "full_accepts": 1,
+                  "accepted": 3
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 53.40587561541985,
+              "perfect_block": 83.1260396548348
+            }
+          },
+          "later": {
+            "one_draft": {
+              "estimated_tps": 40.99566591925199,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 612,
+                  "full_accepts": 374,
+                  "accepted": 374
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 40.81054796066388,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 609,
+                  "full_accepts": 370,
+                  "accepted": 370
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 2,
+                  "full_accepts": 1,
+                  "accepted": 5
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 52.1749549218743,
+              "perfect_block": 82.34666619785598
+            }
+          }
+        },
+        "reachable": {
+          "train_loss": [
+            6.446114597320556,
+            4.697392554283142,
+            3.964935789108276,
+            3.438858461380005,
+            3.0794688725471495,
+            2.694306721687317,
+            2.4531010568141935,
+            2.143337429761887,
+            1.9051792311668396,
+            1.7777711319923402,
+            1.5514410758018493,
+            1.4140875518321991,
+            1.27529001891613,
+            1.2303535056114197,
+            1.1149949222803115,
+            1.029310529232025,
+            0.9505685925483703,
+            0.8976950043439865
+          ],
+          "weights_sha256": "fb3b696ca5e93cf7374130bc67e51926b178b5cf2350574e8dda86c0a27b4a71",
+          "proposer_ms": {
+            "1": 0.3923335,
+            "2": 0.581542,
+            "3": 0.6256664999999999,
+            "4": 0.626188
+          },
+          "prefix_hits": {
+            "code_dev": {
+              "1": [
+                810,
+                2032
+              ],
+              "2": [
+                152,
+                2024
+              ],
+              "3": [
+                44,
+                2016
+              ],
+              "4": [
+                21,
+                2008
+              ]
+            },
+            "code_followup": {
+              "1": [
+                648,
+                1524
+              ],
+              "2": [
+                143,
+                1518
+              ],
+              "3": [
+                47,
+                1512
+              ],
+              "4": [
+                28,
+                1506
+              ]
+            },
+            "fresh_code": {
+              "1": [
+                753,
+                1286
+              ],
+              "2": [
+                332,
+                1274
+              ],
+              "3": [
+                152,
+                1262
+              ],
+              "4": [
+                63,
+                1250
+              ]
+            },
+            "chat": {
+              "1": [
+                206,
+                756
+              ],
+              "2": [
+                32,
+                750
+              ],
+              "3": [
+                6,
+                744
+              ],
+              "4": [
+                3,
+                738
+              ]
+            },
+            "later_code": {
+              "1": [
+                632,
+                1196
+              ],
+              "2": [
+                301,
+                1184
+              ],
+              "3": [
+                129,
+                1172
+              ],
+              "4": [
+                52,
+                1160
+              ]
+            }
+          },
+          "earlier": {
+            "one_draft": {
+              "estimated_tps": 42.58867875920488,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 673,
+                  "full_accepts": 436,
+                  "accepted": 436
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 42.40224221464673,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 671,
+                  "full_accepts": 434,
+                  "accepted": 434
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 1,
+                  "full_accepts": 1,
+                  "accepted": 3
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 53.57865508734355,
+              "perfect_block": 83.1260396548348
+            }
+          },
+          "later": {
+            "one_draft": {
+              "estimated_tps": 40.99566591925199,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 612,
+                  "full_accepts": 374,
+                  "accepted": 374
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 40.82857271247646,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 610,
+                  "full_accepts": 372,
+                  "accepted": 372
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 1,
+                  "full_accepts": 1,
+                  "accepted": 3
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 51.82558165888532,
+              "perfect_block": 82.34666619785598
+            }
+          }
+        }
+      }
+    },
+    "refined42": {
+      "architecture": "refined",
+      "seed": 42,
+      "training_steps": 1800,
+      "arms": {
+        "all": {
+          "train_loss": [
+            7.8869489526748655,
+            5.504104890823364,
+            4.458764371871948,
+            3.855758183002472,
+            3.308525574207306,
+            2.932393310070038,
+            2.557119557857513,
+            2.199882971048355,
+            1.9559593188762665,
+            1.704064257144928,
+            1.547259840965271,
+            1.402756739258766,
+            1.2181421905755996,
+            1.1060948038101197,
+            0.9802670645713806,
+            0.880860885977745,
+            0.7797938954830169,
+            0.7167187738418579
+          ],
+          "weights_sha256": "9d36aa0cb681d9a979ffc4e9191cb8025fe3ee8d915fc61d306080bffa0ddafc",
+          "proposer_ms": {
+            "1": 0.39731249999999996,
+            "2": 0.5849789999999999,
+            "3": 0.650812,
+            "4": 0.685854
+          },
+          "prefix_hits": {
+            "code_dev": {
+              "1": [
+                810,
+                2032
+              ],
+              "2": [
+                165,
+                2024
+              ],
+              "3": [
+                53,
+                2016
+              ],
+              "4": [
+                20,
+                2008
+              ]
+            },
+            "code_followup": {
+              "1": [
+                648,
+                1524
+              ],
+              "2": [
+                162,
+                1518
+              ],
+              "3": [
+                59,
+                1512
+              ],
+              "4": [
+                31,
+                1506
+              ]
+            },
+            "fresh_code": {
+              "1": [
+                753,
+                1286
+              ],
+              "2": [
+                338,
+                1274
+              ],
+              "3": [
+                166,
+                1262
+              ],
+              "4": [
+                74,
+                1250
+              ]
+            },
+            "chat": {
+              "1": [
+                206,
+                756
+              ],
+              "2": [
+                28,
+                750
+              ],
+              "3": [
+                6,
+                744
+              ],
+              "4": [
+                3,
+                738
+              ]
+            },
+            "later_code": {
+              "1": [
+                632,
+                1196
+              ],
+              "2": [
+                304,
+                1184
+              ],
+              "3": [
+                161,
+                1172
+              ],
+              "4": [
+                70,
+                1160
+              ]
+            }
+          },
+          "earlier": {
+            "one_draft": {
+              "estimated_tps": 42.58867875920488,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 673,
+                  "full_accepts": 436,
+                  "accepted": 436
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 42.48350713547128,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 660,
+                  "full_accepts": 424,
+                  "accepted": 424
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 7,
+                  "full_accepts": 5,
+                  "accepted": 18
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 54.00934259238469,
+              "perfect_block": 83.1260396548348
+            }
+          },
+          "later": {
+            "one_draft": {
+              "estimated_tps": 40.99566591925199,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 612,
+                  "full_accepts": 374,
+                  "accepted": 374
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 40.90359291655536,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 602,
+                  "full_accepts": 364,
+                  "accepted": 364
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 5,
+                  "full_accepts": 5,
+                  "accepted": 15
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 52.63356171386719,
+              "perfect_block": 82.34666619785598
+            }
+          }
+        },
+        "reachable": {
+          "train_loss": [
+            6.583083119392395,
+            4.606559834480286,
+            3.757107937335968,
+            3.259818253517151,
+            2.779457356929779,
+            2.4662753570079805,
+            2.130124433040619,
+            1.8902239394187927,
+            1.6982085406780243,
+            1.4709396135807038,
+            1.293543879389763,
+            1.1756184959411622,
+            1.0456058597564697,
+            0.9393630093336105,
+            0.8189931499958039,
+            0.7464677745103836,
+            0.6848456901311875,
+            0.6242345449328423
+          ],
+          "weights_sha256": "72a2df37c302397a6d5bf2f68785f1fa5d4a14388993275536f5ee800ad6ca3d",
+          "proposer_ms": {
+            "1": 0.388708,
+            "2": 0.5768335,
+            "3": 0.6446665,
+            "4": 0.680125
+          },
+          "prefix_hits": {
+            "code_dev": {
+              "1": [
+                810,
+                2032
+              ],
+              "2": [
+                152,
+                2024
+              ],
+              "3": [
+                50,
+                2016
+              ],
+              "4": [
+                24,
+                2008
+              ]
+            },
+            "code_followup": {
+              "1": [
+                648,
+                1524
+              ],
+              "2": [
+                146,
+                1518
+              ],
+              "3": [
+                54,
+                1512
+              ],
+              "4": [
+                30,
+                1506
+              ]
+            },
+            "fresh_code": {
+              "1": [
+                753,
+                1286
+              ],
+              "2": [
+                341,
+                1274
+              ],
+              "3": [
+                181,
+                1262
+              ],
+              "4": [
+                86,
+                1250
+              ]
+            },
+            "chat": {
+              "1": [
+                206,
+                756
+              ],
+              "2": [
+                33,
+                750
+              ],
+              "3": [
+                11,
+                744
+              ],
+              "4": [
+                3,
+                738
+              ]
+            },
+            "later_code": {
+              "1": [
+                632,
+                1196
+              ],
+              "2": [
+                297,
+                1184
+              ],
+              "3": [
+                155,
+                1172
+              ],
+              "4": [
+                73,
+                1160
+              ]
+            }
+          },
+          "earlier": {
+            "one_draft": {
+              "estimated_tps": 42.58867875920488,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 673,
+                  "full_accepts": 436,
+                  "accepted": 436
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 42.41878252134683,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 664,
+                  "full_accepts": 428,
+                  "accepted": 428
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 5,
+                  "full_accepts": 3,
+                  "accepted": 12
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 54.153388872369376,
+              "perfect_block": 83.1260396548348
+            }
+          },
+          "later": {
+            "one_draft": {
+              "estimated_tps": 40.99566591925199,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 612,
+                  "full_accepts": 374,
+                  "accepted": 374
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 40.87090718440987,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 604,
+                  "full_accepts": 366,
+                  "accepted": 366
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 4,
+                  "full_accepts": 4,
+                  "accepted": 12
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 52.275978642120464,
+              "perfect_block": 82.34666619785598
+            }
+          }
+        }
+      }
+    },
+    "refined43": {
+      "architecture": "refined",
+      "seed": 43,
+      "training_steps": 1800,
+      "arms": {
+        "all": {
+          "train_loss": [
+            7.721367988586426,
+            5.494540438652039,
+            4.561552290916443,
+            3.8573267316818236,
+            3.4166757082939148,
+            2.9228547644615173,
+            2.6247289967536926,
+            2.2606830060482026,
+            1.9818317186832428,
+            1.7874412667751312,
+            1.5313173532485962,
+            1.4063653922080994,
+            1.2522378784418107,
+            1.139462348818779,
+            0.9826123654842377,
+            0.905422043800354,
+            0.8895865035057068,
+            0.8020618915557861
+          ],
+          "weights_sha256": "d9c34ebd7eef863061745024cf7bce874f13bd6f6806c31eaf91de2c41d2852c",
+          "proposer_ms": {
+            "1": 0.3954165,
+            "2": 0.582771,
+            "3": 0.6515205,
+            "4": 0.6864165
+          },
+          "prefix_hits": {
+            "code_dev": {
+              "1": [
+                810,
+                2032
+              ],
+              "2": [
+                144,
+                2024
+              ],
+              "3": [
+                50,
+                2016
+              ],
+              "4": [
+                26,
+                2008
+              ]
+            },
+            "code_followup": {
+              "1": [
+                648,
+                1524
+              ],
+              "2": [
+                139,
+                1518
+              ],
+              "3": [
+                52,
+                1512
+              ],
+              "4": [
+                34,
+                1506
+              ]
+            },
+            "fresh_code": {
+              "1": [
+                753,
+                1286
+              ],
+              "2": [
+                332,
+                1274
+              ],
+              "3": [
+                172,
+                1262
+              ],
+              "4": [
+                76,
+                1250
+              ]
+            },
+            "chat": {
+              "1": [
+                206,
+                756
+              ],
+              "2": [
+                31,
+                750
+              ],
+              "3": [
+                7,
+                744
+              ],
+              "4": [
+                3,
+                738
+              ]
+            },
+            "later_code": {
+              "1": [
+                632,
+                1196
+              ],
+              "2": [
+                304,
+                1184
+              ],
+              "3": [
+                172,
+                1172
+              ],
+              "4": [
+                81,
+                1160
+              ]
+            }
+          },
+          "earlier": {
+            "one_draft": {
+              "estimated_tps": 42.58867875920488,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 673,
+                  "full_accepts": 436,
+                  "accepted": 436
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 42.50381000323979,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 661,
+                  "full_accepts": 425,
+                  "accepted": 425
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 6,
+                  "full_accepts": 5,
+                  "accepted": 17
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 53.52777030659356,
+              "perfect_block": 83.1260396548348
+            }
+          },
+          "later": {
+            "one_draft": {
+              "estimated_tps": 40.99566591925199,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 612,
+                  "full_accepts": 374,
+                  "accepted": 374
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 40.87032285973905,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 604,
+                  "full_accepts": 367,
+                  "accepted": 367
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 4,
+                  "full_accepts": 3,
+                  "accepted": 11
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 52.538720650085025,
+              "perfect_block": 82.34666619785598
+            }
+          }
+        },
+        "reachable": {
+          "train_loss": [
+            6.384209022521973,
+            4.559871804714203,
+            3.7776114153862,
+            3.2077696895599366,
+            2.8600231862068175,
+            2.452116583585739,
+            2.2097230875492095,
+            1.9212225651741028,
+            1.6685455989837648,
+            1.5010983526706696,
+            1.3049722629785538,
+            1.1831594115495683,
+            1.0269991171360016,
+            0.9793489670753479,
+            0.9204775911569595,
+            0.8435934042930603,
+            0.7502710938453674,
+            0.7054533088207244
+          ],
+          "weights_sha256": "184c273d63c8e5e15bcce038ab393f2a0313bf20dc986b7eeaf874f3a6adbb3a",
+          "proposer_ms": {
+            "1": 0.39456199999999997,
+            "2": 0.582625,
+            "3": 0.6513125,
+            "4": 0.6862919999999999
+          },
+          "prefix_hits": {
+            "code_dev": {
+              "1": [
+                810,
+                2032
+              ],
+              "2": [
+                147,
+                2024
+              ],
+              "3": [
+                53,
+                2016
+              ],
+              "4": [
+                26,
+                2008
+              ]
+            },
+            "code_followup": {
+              "1": [
+                648,
+                1524
+              ],
+              "2": [
+                138,
+                1518
+              ],
+              "3": [
+                56,
+                1512
+              ],
+              "4": [
+                27,
+                1506
+              ]
+            },
+            "fresh_code": {
+              "1": [
+                753,
+                1286
+              ],
+              "2": [
+                326,
+                1274
+              ],
+              "3": [
+                170,
+                1262
+              ],
+              "4": [
+                80,
+                1250
+              ]
+            },
+            "chat": {
+              "1": [
+                206,
+                756
+              ],
+              "2": [
+                30,
+                750
+              ],
+              "3": [
+                8,
+                744
+              ],
+              "4": [
+                2,
+                738
+              ]
+            },
+            "later_code": {
+              "1": [
+                632,
+                1196
+              ],
+              "2": [
+                309,
+                1184
+              ],
+              "3": [
+                160,
+                1172
+              ],
+              "4": [
+                78,
+                1160
+              ]
+            }
+          },
+          "earlier": {
+            "one_draft": {
+              "estimated_tps": 42.58867875920488,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 673,
+                  "full_accepts": 436,
+                  "accepted": 436
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 42.503523582225974,
+              "tokens": 1298,
+              "widths": {
+                "0": {
+                  "rounds": 189,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 661,
+                  "full_accepts": 424,
+                  "accepted": 424
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 6,
+                  "full_accepts": 6,
+                  "accepted": 18
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 53.525491980160915,
+              "perfect_block": 83.1260396548348
+            }
+          },
+          "later": {
+            "one_draft": {
+              "estimated_tps": 40.99566591925199,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 612,
+                  "full_accepts": 374,
+                  "accepted": 374
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "calibrated_router": {
+              "estimated_tps": 40.87064533080871,
+              "tokens": 1208,
+              "widths": {
+                "0": {
+                  "rounds": 222,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "1": {
+                  "rounds": 604,
+                  "full_accepts": 366,
+                  "accepted": 366
+                },
+                "2": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                },
+                "3": {
+                  "rounds": 4,
+                  "full_accepts": 4,
+                  "accepted": 12
+                },
+                "4": {
+                  "rounds": 0,
+                  "full_accepts": 0,
+                  "accepted": 0
+                }
+              }
+            },
+            "oracle": {
+              "learned_block": 52.49248225849107,
+              "perfect_block": 82.34666619785598
+            }
+          }
+        }
+      }
+    }
+  },
+  "qa": {
+    "claude_opus_5_5_xhigh": "reviewed",
+    "antigravity": "reviewed",
+    "qwen_4_max": "reviewed",
+    "grok_build": "HTTP 402"
+  }
+}
