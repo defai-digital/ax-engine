@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Warm-start an AX Draft first-token ranker on final-hidden MLX teacher rows."""
+
+import argparse
+import json
+from pathlib import Path
+
+import mlx.core as mx
+import mlx.nn as nn
+import mlx.optimizers as optim
+import numpy as np
+from safetensors.numpy import save_file
+
+from replay_pair_routing import load_draft, read_lines
+
+
+def training_rows(recording, config, excluded):
+    metadata = json.loads((recording / "metadata.json").read_text())
+    width = config["hidden_size"]
+    shape = (metadata["rows"], width)
+    state_path = recording / "states.f32"
+    if (
+        metadata["version"] != 1
+        or metadata.get("tap_layers")
+        or metadata["hidden_size"] != width
+        or metadata["vocab_size"] != config["target_vocab_size"]
+        or state_path.stat().st_size != shape[0] * width * 4
+    ):
+        raise ValueError("teacher recording and draft have incompatible feature layouts")
+    states = np.memmap(state_path, dtype="<f4", mode="r", shape=shape)
+    classes = {token: index for index, token in enumerate(config["vocabulary"])}
+    indexes, anchors, labels = [], [], []
+    trained = set()
+    seen = set()
+    end = 0
+    for record in read_lines(recording / "sequences.jsonl"):
+        tokens = record["tokens"]
+        request_id = record["id"]
+        if record["row"] != end or request_id in seen:
+            raise ValueError("teacher recording has duplicate IDs or invalid row offsets")
+        if any(not 0 <= token < metadata["vocab_size"] for token in tokens):
+            raise ValueError(f"teacher has an out-of-range token for {request_id}")
+        seen.add(request_id)
+        end += len(tokens)
+        if request_id in excluded:
+            continue
+        for pos, (anchor, next_token) in enumerate(zip(tokens[:-1], tokens[1:], strict=True)):
+            if next_token in classes:
+                indexes.append(record["row"] + pos)
+                anchors.append(classes.get(anchor, len(classes)))
+                labels.append(classes[next_token])
+                trained.add(request_id)
+    if end != shape[0] or not labels:
+        raise ValueError("empty training split or incomplete state index")
+    return (
+        mx.array(states[indexes]),
+        mx.array(np.asarray(anchors, dtype=np.int32)),
+        mx.array(np.asarray(labels, dtype=np.int32)),
+        sorted(trained),
+    )
+
+
+def pair_logits(parameters, hidden, anchor):
+    normalized = hidden * mx.rsqrt(mx.mean(mx.square(hidden), axis=-1, keepdims=True) + 1e-5)
+    context = normalized @ parameters["context.weight"].T + parameters["anchor.weight"][anchor]
+    shared = context + nn.silu(context @ parameters["mix.weight"].T + parameters["mix.bias"])
+    depth_features = nn.silu(shared @ parameters["depth_down.weight"].T)
+    adapted = (depth_features * parameters["depth_gate"][0]) @ parameters["depth_up.weight"].T
+    queries = nn.silu(shared + parameters["depth"][0] + adapted)
+    return queries @ parameters["output.weight"].T + parameters["output.bias"]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("checkpoint", type=Path)
+    parser.add_argument("recording", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--exclude-prompts", nargs="+", type=Path, required=True)
+    parser.add_argument("--steps", type=int, default=500)
+    parser.add_argument("--learning-rate", type=float, required=True)
+    parser.add_argument("--seed", type=int, default=0)
+    args = parser.parse_args()
+    if args.steps < 1 or not np.isfinite(args.learning_rate) or args.learning_rate <= 0:
+        parser.error("steps and learning rate must be positive and finite")
+    if args.output.exists():
+        parser.error("output directory already exists")
+    config, weights = load_draft(args.checkpoint)
+    training_before = json.loads((args.checkpoint / "training.json").read_text())
+    excluded = set(training_before["holdout_prompts"])
+    for prompts in args.exclude_prompts:
+        excluded.update(row["id"] for row in read_lines(prompts))
+    hidden, anchors, labels, trained_ids = training_rows(args.recording, config, excluded)
+    # Depth rows beyond the first and the tree's transition weights retain
+    # their prior values. The gradient for unused rows is zero.
+    frozen = {"parent.weight", "child"}
+    parameters = {name: mx.array(value) for name, value in weights.items() if name not in frozen}
+    prior = dict(parameters)
+    optimizer = optim.AdamW(learning_rate=args.learning_rate, weight_decay=0.0)
+    optimizer.init(parameters)
+
+    def loss(parameters, original, hidden, anchors, labels):
+        logits = pair_logits(parameters, hidden, anchors)
+        penalty = sum(mx.mean(mx.square(value - original[name])) for name, value in parameters.items())
+        return nn.losses.cross_entropy(logits, labels, reduction="mean") + 0.1 * penalty
+
+    value_and_grad = mx.value_and_grad(loss)
+
+    def train_step(parameters, original, hidden, anchors, labels):
+        objective, gradient = value_and_grad(parameters, original, hidden, anchors, labels)
+        gradient, _ = optim.clip_grad_norm(gradient, max_norm=1.0)
+        return objective, optimizer.apply_gradients(gradient, parameters)
+
+    compiled_step = mx.compile(train_step, inputs=optimizer.state, outputs=optimizer.state)
+    rng = np.random.default_rng(args.seed)
+    batch_size = 128
+    losses = []
+    for _ in range(args.steps):
+        rows = mx.array(rng.integers(0, labels.size, batch_size, dtype=np.int32))
+        value, parameters = compiled_step(parameters, prior, hidden[rows], anchors[rows], labels[rows])
+        mx.eval(value, parameters, optimizer.state)
+        losses.append(float(value.item()))
+    if not np.isfinite(losses).all():
+        raise ValueError("fine-tuning produced a nonfinite loss")
+
+    for name, array in parameters.items():
+        weights[name] = np.ascontiguousarray(np.array(array))
+    args.output.mkdir()
+    (args.output / "config.json").write_bytes((args.checkpoint / "config.json").read_bytes())
+    save_file(weights, args.output / "model.safetensors")
+    report = {
+        "seed": args.seed,
+        "steps": args.steps,
+        "batch_size": batch_size,
+        "learning_rate": args.learning_rate,
+        "samples": labels.size,
+        "train_prompts": trained_ids,
+        "holdout_prompts": sorted(excluded),
+        "first_batch_loss": losses[0],
+        "mean_last_50_loss": float(np.mean(losses[-50:])),
+    }
+    (args.output / "training.json").write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps({k: v for k, v in report.items() if not k.endswith("_prompts")}))
+
+
+if __name__ == "__main__":
+    main()
