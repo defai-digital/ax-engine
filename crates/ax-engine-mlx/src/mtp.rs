@@ -1004,11 +1004,15 @@ fn mtp_head_forward_inner(
     h
 }
 
-fn mtp_hidden_post_norm(hidden: &MlxArray, head: &MtpWeights, cfg: &ModelConfig) -> MlxArray {
+pub(crate) fn mtp_hidden_post_norm(
+    hidden: &MlxArray,
+    head: &MtpWeights,
+    cfg: &ModelConfig,
+) -> MlxArray {
     rms_norm(hidden, Some(&head.mtp_norm), cfg.rms_norm_eps, None)
 }
 
-fn mtp_post_norm_to_logits(
+pub(crate) fn mtp_post_norm_to_logits(
     post_norm_hidden: &MlxArray,
     head: &MtpWeights,
     weights: &ModelWeights,

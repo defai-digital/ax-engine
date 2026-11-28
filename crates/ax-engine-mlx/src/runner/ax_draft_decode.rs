@@ -65,6 +65,8 @@ pub(super) fn load_ax_draft(
     let policy = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_POLICY");
     let shortlist = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_SHORTLIST");
     let readout_bits = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_READOUT_BITS");
+    let mtp_tail =
+        std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_MTP_TAIL").is_some_and(|value| value == "1");
     if let Some(path) = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_DIR") {
         if draft.suffix_table.is_some() {
             return Err(MlxRunnerError::UnsupportedFeature(
@@ -96,15 +98,17 @@ pub(super) fn load_ax_draft(
                             })
                     })
                     .transpose()?,
+                mtp_tail,
             )
             .map_err(|err| MlxRunnerError::UnsupportedFeature(err.to_string()))?,
         );
-    } else if policy.is_some() || shortlist.is_some() || readout_bits.is_some() {
+    } else if policy.is_some() || shortlist.is_some() || readout_bits.is_some() || mtp_tail {
         return Err(MlxRunnerError::UnsupportedFeature(
-            "AX Draft resident policy and readout options require a resident model".into(),
+            "AX Draft resident policy, readout and MTP tail require a resident model".into(),
         ));
     }
     tracing::info!(target: "ax_engine_mlx::runner", pair_tail_recheck,
+                   resident_mtp_tail = mtp_tail,
                    resident = draft.resident.is_some(),
                    suffix_table = draft.suffix_table.is_some(), "Experimental AX Draft loaded");
     Ok(Some(draft))

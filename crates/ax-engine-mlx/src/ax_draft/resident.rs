@@ -2,8 +2,10 @@
 
 use super::resident_width::WidthModel;
 use super::*;
-use crate::generate::chunked_prefill;
+use crate::generate::{chunked_prefill, chunked_prefill_with_mtp_history};
 use crate::model::forward_ids_with_draft_readout;
+use crate::model::shared::qw;
+use crate::mtp::{mtp_head_forward, mtp_hidden_post_norm, mtp_post_norm_to_logits};
 use crate::sampling::{MlxSamplingParams, MlxSamplingRequest, Xorshift64};
 use crate::weights::QuantizedWeight;
 use ax_engine_core::NativeModelArtifacts;
@@ -105,6 +107,76 @@ impl DraftReadout {
     }
 }
 
+#[derive(Clone)]
+struct ResidentMtp {
+    cache: MlxKVCache,
+    last_hidden: MlxArray,
+}
+
+impl ResidentMtp {
+    fn hidden_range(hidden: &MlxArray, start: usize, end: usize) -> MlxArray {
+        slice(
+            hidden,
+            &[0, start as i32, 0],
+            &[1, end as i32, hidden.shape()[2]],
+            &[1, 1, 1],
+            None,
+        )
+    }
+
+    fn catch_up(&mut self, (cfg, weights): Model<'_>, tokens: &MlxArray, hidden: &MlxArray) {
+        let head = weights.mtp.as_ref().expect("validated resident MTP head");
+        for i in 0..hidden.shape()[1] as usize {
+            let token = take(tokens, &ids(&[i as u32]), 0, None);
+            mtp_head_forward(
+                head,
+                &self.last_hidden,
+                &token,
+                weights,
+                &mut self.cache,
+                cfg,
+                None,
+            );
+            self.last_hidden = Self::hidden_range(hidden, i, i + 1);
+        }
+    }
+
+    fn predict(
+        &mut self,
+        (cfg, weights): Model<'_>,
+        token: &MlxArray,
+        readout: Option<&DraftReadout>,
+    ) -> MlxArray {
+        let head = weights.mtp.as_ref().expect("validated resident MTP head");
+        let hidden = mtp_head_forward(
+            head,
+            &self.last_hidden,
+            token,
+            weights,
+            &mut self.cache,
+            cfg,
+            None,
+        );
+        let normalized = mtp_hidden_post_norm(&hidden, head, cfg);
+        let logits = readout.map_or_else(
+            || mtp_post_norm_to_logits(&normalized, head, weights, cfg),
+            |readout| {
+                reshape(
+                    &qw(&normalized, &readout.weight),
+                    &[cfg.vocab_size as i32],
+                    None,
+                )
+            },
+        );
+        reshape(&argmax(&logits, None), &[1], None)
+    }
+}
+
+struct DraftSnapshot {
+    cache: MlxKVCache,
+    mtp: Option<ResidentMtp>,
+}
+
 #[cfg(test)]
 pub(super) fn lazy_draft(
     (cfg, weights): Model<'_>,
@@ -114,9 +186,15 @@ pub(super) fn lazy_draft(
     eos: &[u32],
     policy: Option<(&WidthModel, usize)>,
 ) -> Result<(Vec<u32>, Vec<MlxKVCache>), String> {
-    lazy_draft_with_readout((cfg, weights), cache, input, width, eos, policy, None)
+    let (proposals, snapshots) =
+        lazy_draft_with_readout((cfg, weights), cache, input, width, eos, policy, None, None)?;
+    Ok((
+        proposals,
+        snapshots.into_iter().map(|state| state.cache).collect(),
+    ))
 }
 
+#[allow(clippy::too_many_arguments)]
 fn lazy_draft_with_readout(
     (cfg, weights): Model<'_>,
     cache: &mut MlxKVCache,
@@ -125,16 +203,23 @@ fn lazy_draft_with_readout(
     eos: &[u32],
     policy: Option<(&WidthModel, usize)>,
     readout: Option<&DraftReadout>,
-) -> Result<(Vec<u32>, Vec<MlxKVCache>), String> {
+    mut mtp: Option<ResidentMtp>,
+) -> Result<(Vec<u32>, Vec<DraftSnapshot>), String> {
     let mut token_ids = ids(input);
     let mut input_len = input.len();
     let mut predictions = Vec::with_capacity(width);
     let mut snapshots = Vec::with_capacity(width);
     let mut selected = width;
     for step in 0..width {
+        if step == 2
+            && let Some(mtp) = &mut mtp
+        {
+            predictions.push(mtp.predict((cfg, weights), &token_ids, readout));
+            break;
+        }
         let offset = cache.seq_len();
         let tail = readout.filter(|r| step > 0 || (r.tokens.is_none() && policy.is_none()));
-        let (logits, _) = forward_ids_with_draft_readout(
+        let (logits, hidden) = forward_ids_with_draft_readout(
             cfg,
             weights,
             &token_ids,
@@ -144,6 +229,9 @@ fn lazy_draft_with_readout(
             true,
             tail.map(|head| &head.weight),
         );
+        if let Some(mtp) = &mut mtp {
+            mtp.catch_up((cfg, weights), &token_ids, &hidden);
+        }
         let winners = argmax(&logits, None);
         token_ids = if let Some(head) = tail {
             head.tokens
@@ -158,7 +246,10 @@ fn lazy_draft_with_readout(
         if cache.hard_cap_exhausted() {
             return Err("lazy small draft exceeded KV capacity".into());
         }
-        snapshots.push(cache.clone());
+        snapshots.push(DraftSnapshot {
+            cache: cache.clone(),
+            mtp: mtp.clone(),
+        });
         predictions.push(token_ids.clone());
         if step == 0
             && let Some((policy, position)) = policy
@@ -230,20 +321,23 @@ pub(crate) struct ResidentDraft {
     width: usize,
     policy: Option<WidthModel>,
     readout: Option<DraftReadout>,
+    mtp_tail: bool,
 }
 
 pub(crate) struct ResidentState {
     cache: MlxKVCache,
-    pending: Option<u32>,
+    mtp: Option<ResidentMtp>,
+    pending: Vec<u32>,
     origin: usize,
 }
 
 pub(crate) struct ResidentRound {
     pub(crate) proposals: Vec<u32>,
-    snapshots: Vec<MlxKVCache>,
+    snapshots: Vec<DraftSnapshot>,
 }
 
 impl ResidentDraft {
+    #[allow(clippy::too_many_arguments)]
     pub(crate) fn load(
         target: &Path,
         small: &Path,
@@ -252,11 +346,15 @@ impl ResidentDraft {
         policy: Option<&Path>,
         shortlist: Option<&Path>,
         readout_bits: Option<i32>,
+        mtp_tail: bool,
     ) -> Result<Self, Box<dyn std::error::Error>> {
         if !(1..=MAX_RESIDENT_DEPTH).contains(&width) || (policy.is_some() && width > 4) {
             return Err(
                 "resident AX Draft width must be between one and eight (four with a policy)".into(),
             );
+        }
+        if mtp_tail && (width != 3 || policy.is_some() || shortlist.is_some()) {
+            return Err("resident MTP tail requires fixed width three and full vocabulary".into());
         }
         let artifacts = NativeModelArtifacts::from_dir(small)?;
         let cfg = ModelConfig::from_manifest(artifacts.manifest());
@@ -266,6 +364,9 @@ impl ResidentDraft {
         let weights = crate::weights::load_weights(&artifacts)?;
         if !model_takes_tree(&cfg, &weights) {
             return Err("resident AX Draft requires a dense Qwen drafter".into());
+        }
+        if mtp_tail && weights.mtp.is_none() {
+            return Err("resident MTP tail requires a small model with a Qwen MTP head".into());
         }
         let readout = match (shortlist, readout_bits) {
             (Some(_), Some(_)) => {
@@ -281,6 +382,7 @@ impl ResidentDraft {
             width,
             policy: policy.map(WidthModel::load).transpose()?,
             readout,
+            mtp_tail,
         })
     }
 
@@ -291,22 +393,69 @@ impl ResidentDraft {
     ) -> Result<ResidentState, String> {
         let mut cache = MlxKVCache::new(self.cfg.layer_count);
         let mut rng = Xorshift64::new(0);
-        chunked_prefill(
-            &self.cfg,
-            &self.weights,
-            prompt,
-            &mut cache,
-            chunk_size,
-            MlxSamplingRequest::new(MlxSamplingParams::greedy(), prompt),
-            &mut rng,
-        );
-        try_eval(&cache.collect_eval_refs())?;
+        let sampling = MlxSamplingRequest::new(MlxSamplingParams::greedy(), prompt);
+        let mtp = if self.mtp_tail {
+            let head = self
+                .weights
+                .mtp
+                .as_ref()
+                .ok_or("missing resident MTP head")?;
+            let (_, hidden, tokens) = chunked_prefill_with_mtp_history(
+                &self.cfg,
+                &self.weights,
+                prompt,
+                &mut cache,
+                chunk_size,
+                sampling,
+                &mut rng,
+            );
+            let count = tokens
+                .len()
+                .checked_sub(1)
+                .ok_or("resident MTP prefill requires a prompt")?;
+            let offset = prompt.len() - tokens.len();
+            let mut mtp_cache = MlxKVCache::new(1);
+            mtp_cache.rope_offset = offset;
+            if count > 0 {
+                crate::mtp::mtp_warmup_cache_kv_batched(
+                    head,
+                    &ResidentMtp::hidden_range(&hidden, 0, count),
+                    &tokens[..count],
+                    &self.weights,
+                    &mut mtp_cache,
+                    &self.cfg,
+                    offset,
+                );
+            }
+            Some(ResidentMtp {
+                cache: mtp_cache,
+                last_hidden: ResidentMtp::hidden_range(&hidden, count, count + 1),
+            })
+        } else {
+            chunked_prefill(
+                &self.cfg,
+                &self.weights,
+                prompt,
+                &mut cache,
+                chunk_size,
+                sampling,
+                &mut rng,
+            );
+            None
+        };
+        let mut ready = cache.collect_eval_refs();
+        if let Some(mtp) = &mtp {
+            ready.extend(mtp.cache.collect_eval_refs());
+            ready.push(&mtp.last_hidden);
+        }
+        try_eval(&ready)?;
         if cache.seq_len() != prompt.len() || cache.hard_cap_exhausted() {
             return Err("resident AX Draft prefill did not cover the prompt".into());
         }
         Ok(ResidentState {
             cache,
-            pending: None,
+            mtp,
+            pending: Vec::new(),
             origin: prompt.len(),
         })
     }
@@ -319,10 +468,10 @@ impl ResidentDraft {
         remaining: usize,
         eos: &[u32],
     ) -> Result<ResidentRound, String> {
-        if state.cache.seq_len() + usize::from(state.pending.is_some()) != offset {
+        if state.cache.seq_len() + state.pending.len() != offset {
             return Err("resident AX Draft cache is out of sync with the target".into());
         }
-        let mut input = Vec::from_iter(state.pending);
+        let mut input = state.pending.clone();
         input.push(anchor);
         let mut staged = state.cache.clone();
         let width = self.width.min(remaining.saturating_sub(1));
@@ -334,6 +483,7 @@ impl ResidentDraft {
             eos,
             self.policy.as_ref().map(|p| (p, offset - state.origin)),
             self.readout.as_ref(),
+            state.mtp.clone(),
         )?;
         Ok(ResidentRound {
             proposals,
@@ -351,17 +501,119 @@ impl ResidentRound {
         if accepted > self.proposals.len() {
             return Err("resident AX Draft acceptance exceeds proposal count".into());
         }
-        let (cache, pending) = if accepted < self.snapshots.len() {
-            (self.snapshots.swap_remove(accepted), None)
-        } else if let Some(cache) = self.snapshots.pop() {
-            (cache, self.proposals.last().copied())
-        } else {
+        if self.snapshots.is_empty() {
             // The last output slot only needs target verification.
             return Ok(());
-        };
-        try_eval(&cache.collect_eval_refs())?;
-        state.cache = cache;
-        state.pending = pending;
+        }
+        // A snapshot owns the last token the backbone actually consumed.
+        // An accepted MTP tail can leave two inputs for the next backbone call.
+        let consumed = accepted.min(self.snapshots.len() - 1);
+        let checkpoint = self.snapshots.swap_remove(consumed);
+        let mut ready = checkpoint.cache.collect_eval_refs();
+        if let Some(mtp) = &checkpoint.mtp {
+            ready.extend(mtp.cache.collect_eval_refs());
+            ready.push(&mtp.last_hidden);
+        }
+        try_eval(&ready)?;
+        state.cache = checkpoint.cache;
+        state.mtp = checkpoint.mtp;
+        state.pending = self.proposals[consumed..accepted].to_vec();
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn mtp_tail_commit_retains_backbone_history_and_queues_unconsumed_tokens() {
+        let at = |tokens| {
+            let mut cache = MlxKVCache::new(1);
+            cache.advance(tokens);
+            cache
+        };
+        let proposals = [10, 11, 12];
+        for count in 0..=proposals.len() {
+            for accepted in 0..=count {
+                let snapshots = (0..2)
+                    .map(|consumed| DraftSnapshot {
+                        cache: at(21 + consumed),
+                        mtp: Some(ResidentMtp {
+                            cache: at(20 + consumed),
+                            last_hidden: MlxArray::from_f32(consumed as f32),
+                        }),
+                    })
+                    .collect();
+                let mut state = ResidentState {
+                    cache: at(20),
+                    mtp: None,
+                    pending: Vec::new(),
+                    origin: 10,
+                };
+                ResidentRound {
+                    proposals: proposals[..count].to_vec(),
+                    snapshots,
+                }
+                .commit(&mut state, accepted)
+                .expect("valid verified prefix");
+                let consumed = accepted.min(1);
+                assert_eq!(state.pending, proposals[consumed..accepted]);
+                assert_eq!(state.cache.seq_len() + state.pending.len(), 21 + accepted);
+                let mtp = state.mtp.expect("saved MTP state");
+                assert_eq!(mtp.cache.seq_len() + 1, state.cache.seq_len());
+                assert_eq!(mtp.last_hidden.data_f32()[0], consumed as f32);
+            }
+        }
+    }
+
+    #[test]
+    #[ignore = "requires the resident and target benchmark packs"]
+    fn mtp_tail_native_catch_up_after_capped_or_single_token_prefill() {
+        let small = std::env::var_os("AX_DRAFT_TEST_SMALL").expect("small pack");
+        let target = std::env::var_os("AX_DRAFT_TEST_TARGET").expect("target pack");
+        let target_artifacts =
+            NativeModelArtifacts::from_dir(Path::new(&target)).expect("target manifest");
+        let target_cfg = ModelConfig::from_manifest(target_artifacts.manifest());
+        let draft = ResidentDraft::load(
+            Path::new(&target),
+            Path::new(&small),
+            target_cfg.vocab_size,
+            3,
+            None,
+            None,
+            Some(6),
+            true,
+        )
+        .expect("resident MTP pack");
+        let cap = crate::fastpath::mtp_warmup_cap();
+        assert!(cap > 0, "test requires a finite warmup cap");
+        let _exact = crate::fastpath::scoped_qwen_linear_mtp_exact(true);
+        for size in [1, cap + 13] {
+            let mut state = draft
+                .prefill(&vec![755; size], 128)
+                .expect("resident prefill");
+            assert_eq!(
+                state.mtp.as_ref().unwrap().cache.rope_offset,
+                size.saturating_sub(cap)
+            );
+            let mut offset = size;
+            for accepted in [3, 0, 2, 1, 3] {
+                let candidate = draft
+                    .propose(&state, 755, offset, 8, &[])
+                    .expect("three proposals");
+                assert_eq!(candidate.proposals.len(), 3);
+                candidate
+                    .commit(&mut state, accepted)
+                    .expect("verified prefix");
+                offset += accepted + 1;
+                assert_eq!(state.cache.seq_len() + state.pending.len(), offset);
+                let mtp = state.mtp.as_ref().expect("saved MTP state");
+                assert_eq!(
+                    mtp.cache.rope_offset + mtp.cache.seq_len() + 1,
+                    state.cache.seq_len()
+                );
+            }
+        }
     }
 }
