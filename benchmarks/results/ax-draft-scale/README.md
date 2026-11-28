@@ -1,0 +1,145 @@
+# AX Draft training-data scale
+
+This experiment keeps the independently initialized AX Draft model and
+measures the effect of adding 620 templated English prompts. The original
+166 tokenized prompts include 138 training prompts and 28 held-out prompts.
+The additional prompts comprise 128 code, 144 math and 348 prose tasks.
+All additions go into the training split. The expanded run therefore uses
+758 training prompts and the same 28 held-out prompts.
+
+The main control and the expanded fixed-shortlist arm share the same
+ordered token IDs, hidden width (256), draft depth (7), transition rank
+(16), loss decay (0.35) and 2,500 training steps. Seeds 0 and 1 run
+independently. Matching steps gives the two arms the same optimizer budget.
+The expanded learned-shortlist arm reselects token IDs from its training
+split. Its result includes any change in shortlist coverage.
+
+The AXQ MXFP4 and NVFP4 teachers are evaluated independently. On MLX,
+the original teacher has 96 tokens per prompt and the added recordings
+have 24. Only the final features are used. On B200 all prompts have
+96 tokens from the same fixed-batch target-only capture. Recorded greedy
+acceptance uses canonical continuations and omits the first target token
+in each prompt. Its tokens-per-round metric includes the target token
+emitted at the end of a verification round.
+
+## Recorded acceptance
+
+Each cell gives seed 0 / seed 1 on the fixed 28-prompt split (2,660
+scored decode tokens per seed).
+
+| Teacher | Training split and shortlist | First-token top-1 | Seven-draft tokens/round |
+| --- | --- | ---: | ---: |
+| MLX | 138 prompts, 2,783 token IDs | 22.03% / 22.26% | 1.242 / 1.254 |
+| MLX | 758 prompts, fixed 2,783 token IDs | 24.44% / 24.51% | 1.282 / 1.269 |
+| MLX | 758 prompts, learned 3,780 token IDs | 24.06% / 24.74% | 1.263 / 1.280 |
+| B200 | 138 prompts, 3,080 token IDs | 22.52% / 22.74% | 1.246 / 1.247 |
+| B200 | 758 prompts, fixed 3,080 token IDs | 33.53% / 34.06% | 1.397 / 1.404 |
+| B200 | 758 prompts, learned 4,096 token IDs | 33.87% / 32.41% | 1.407 / 1.361 |
+| B200 | 758 prompts, width 512 and 7,598 token IDs | 32.71% / 31.58% | 1.376 / 1.362 |
+
+Both fixed-shortlist comparisons preserve vocabulary coverage. The B200
+arms have 72.9% first-token coverage at this shortlist size. Their wider
+shortlist increases coverage to 89.4% while lowering realized acceptance
+relative to the fixed arm. CPU rescoring with paired resampling of the
+28 prompt IDs gave 95% percentile intervals of [0.111, 0.193] and
+[0.114, 0.205] for the B200 fixed-arm gain in tokens per round. The MLX
+intervals were [0.020, 0.062] and [-0.008, 0.040]. These intervals
+describe this prompt cohort. The added data use templated English and
+the MLX arm has shorter added continuations. This record does not
+establish the effect on longer, multilingual or unrelated workloads.
+[Raw offline scores by backend and prompt class](offline.json).
+
+### MLX architecture controls
+
+On the original 166-prompt teacher at 1,600 steps, the seed-0 shared
+head gave 1.247 tokens per round. Duplicating its initial projection
+for the first draft position changed this to 1.245. The new head has
+3,610,526 parameters versus 2,895,295 in the shared model. Copying the
+initialized projection consumes no new initialization RNG draws.
+Concatenating two preceding final rows before the current final row
+scored 1.150 at approximately the original parameter count and 1.143
+at width 256. The earliest row is repeated when the prompt has no
+previous decode features. A shared projection with two-lag causal
+attention and a zero-initialized residual scored 1.220 and 1.227 across
+two seeds. These history layouts were used for offline comparisons.
+
+## Native MLX decode
+
+The Qwen 3.8 27B AXQ MXFP4 target was tested on an M2 Ultra 192 GB with
+MLX 0.32.4 and Rust 1.99.1. All routes generate up to 96 greedy tokens
+on the same 12 held-out `tap-test-` prompts. Timed decode tails comprise
+1,140 tokens. Use the 1.0 draft-score margin and verify two rows on a
+speculative round. This compares seed-0 checkpoints in forward and
+reverse order.
+
+| Route | Pass 1 tok/s | Pass 2 tok/s | Accepted drafts per pass | Exact vs direct per pass |
+| --- | ---: | ---: | ---: | ---: |
+| Direct greedy | 33.32 | 33.27 | 0 | Reference |
+| 138-prompt control | 33.67 | 33.67 | 144 | 12/12 |
+| Expanded fixed shortlist | 33.79 | 33.81 | 162 | 11/12 |
+| Expanded learned shortlist | 33.86 | 33.67 | 148 | 12/12 |
+
+The fixed-shortlist arm increases acceptance and produces a different
+token on one prompt in both passes. The learned-shortlist arm passed
+this cohort and its decode rate was near the control in both orders.
+This is a diagnostic run on M2 Ultra.
+[Raw tokens and timings](mlx-online.json).
+
+## Reproduction
+
+Generate the same input records, then split off the added rows for MLX.
+
+```sh
+base=benchmarks/results/ax-draft-mlx-multi-tap
+run=benchmarks/results/ax-draft-scale
+python "$run/build_prompts.py" "$base/prompts.jsonl" "$pack/tokenizer.json" scale.jsonl
+rg '"id": "scale-' scale.jsonl > new-prompts.jsonl
+cargo +1.99.1 build --release -p ax-engine-mlx --bin ax_draft_teacher
+probe=target/release/ax_draft_teacher
+"$probe" "$pack" new-prompts.jsonl new-teacher 24
+python "$run/combine_recordings.py" control "$original_teacher"
+python "$run/combine_recordings.py" expanded "$original_teacher" new-teacher
+```
+
+The SHA-256 of `scale.jsonl` is
+`e59487d102a76c9710306a8dd739cceb0d4f3899a821f412cca590cddcb2fcfd`.
+Use the [previous teacher instructions](../ax-draft-mlx-multi-tap/README.md)
+to create the original recording. On B200, capture all of `scale.jsonl`
+using `capture_ax_draft_teacher.py`, batch size 8, length 96, hidden size
+5120 and target vocabulary size 248320. Use the resulting recording as
+`expanded`, then create the matching control from its first 166 prompts.
+
+```sh
+python "$run/combine_recordings.py" control expanded --limit-first 166
+```
+
+Train each arm from scratch. Use `--device cpu` for the MLX experiment
+and `--device cuda` for the NVFP4 experiment.
+
+```sh
+for seed in 0 1; do
+  python scripts/train_ax_draft.py control "control-$seed" \
+    --width 256 --depth 7 --vocab 4096 --steps 2500 --seed "$seed" \
+    --depth-decay 0.35 --holdout $(cat "$base/holdout-ids.txt")
+  python scripts/train_ax_draft.py expanded "expanded-fixed-$seed" \
+    --width 256 --depth 7 --vocabulary-from control-0/config.json \
+    --steps 2500 --seed "$seed" --depth-decay 0.35 \
+    --holdout $(cat "$base/holdout-ids.txt")
+done
+```
+
+Replace `--vocabulary-from control-0/config.json` with `--vocab 4096`
+for the learned-shortlist arm. The wider B200 arm uses `--width 512`
+and `--vocab 8192` and changes two model dimensions together.
+
+Probe all MLX checkpoints with the same held-out subset. Run this sequence
+in reverse for the second pass.
+
+```sh
+rg '"id": "tap-test-' "$base/prompts.jsonl" > mlx-online-prompts.jsonl
+"$probe" "$pack" mlx-online-prompts.jsonl direct.jsonl 96 --direct
+for arm in control expanded-fixed expanded-learned; do
+  "$probe" "$pack" mlx-online-prompts.jsonl "$arm.jsonl" 96 "$arm-0" 2 --min-margin 1.0
+done
+python scripts/evaluate_ax_draft.py direct.jsonl control.jsonl expanded-fixed.jsonl expanded-learned.jsonl
+```

@@ -1,0 +1,998 @@
+{
+  "mlx_mxfp4": {
+    "mlx-control-0": {
+      "train_prompts": 138,
+      "holdout_prompts": 28,
+      "train_windows": 13110,
+      "vocabulary_size": 2783,
+      "vocabulary_overlap_with_control": 2783,
+      "seed": 0,
+      "width": 256,
+      "parameters": 2895295,
+      "steps": 2500,
+      "holdout_chain": {
+        "next_token_top1": 0.22030075187969925,
+        "next_token_top8": 0.381203007518797,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 2218,
+            "tokens_per_round": 1.1992786293958522
+          },
+          "3": {
+            "rounds": 2149,
+            "tokens_per_round": 1.237785016286645
+          },
+          "7": {
+            "rounds": 2142,
+            "tokens_per_round": 1.2418300653594772
+          }
+        }
+      },
+      "holdout_oracle": {
+        "next_token_coverage": 0.6984962406015037,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 1596,
+            "tokens_per_round": 1.6666666666666667
+          },
+          "3": {
+            "rounds": 1078,
+            "tokens_per_round": 2.4675324675324677
+          },
+          "7": {
+            "rounds": 884,
+            "tokens_per_round": 3.009049773755656
+          }
+        }
+      },
+      "cpu_rescore_by_domain": {
+        "code": {
+          "prompts": 10,
+          "tokens": 950,
+          "next_token_top1": 0.20842105263157895,
+          "tokens_per_round": 1.2289780077619663
+        },
+        "math": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.17076023391812867,
+          "tokens_per_round": 1.1842105263157894
+        },
+        "prose": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.2830409356725146,
+          "tokens_per_round": 1.321483771251932
+        }
+      }
+    },
+    "mlx-control-1": {
+      "train_prompts": 138,
+      "holdout_prompts": 28,
+      "train_windows": 13110,
+      "vocabulary_size": 2783,
+      "vocabulary_overlap_with_control": 2783,
+      "seed": 1,
+      "width": 256,
+      "parameters": 2895295,
+      "steps": 2500,
+      "holdout_chain": {
+        "next_token_top1": 0.22255639097744362,
+        "next_token_top8": 0.37669172932330824,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 2199,
+            "tokens_per_round": 1.2096407457935425
+          },
+          "3": {
+            "rounds": 2135,
+            "tokens_per_round": 1.2459016393442623
+          },
+          "7": {
+            "rounds": 2122,
+            "tokens_per_round": 1.2535344015080112
+          }
+        }
+      },
+      "holdout_oracle": {
+        "next_token_coverage": 0.6984962406015037,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 1596,
+            "tokens_per_round": 1.6666666666666667
+          },
+          "3": {
+            "rounds": 1078,
+            "tokens_per_round": 2.4675324675324677
+          },
+          "7": {
+            "rounds": 884,
+            "tokens_per_round": 3.009049773755656
+          }
+        }
+      },
+      "cpu_rescore_by_domain": {
+        "code": {
+          "prompts": 10,
+          "tokens": 950,
+          "next_token_top1": 0.20210526315789473,
+          "tokens_per_round": 1.2305699481865284
+        },
+        "math": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.17192982456140352,
+          "tokens_per_round": 1.1875
+        },
+        "prose": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.295906432748538,
+          "tokens_per_round": 1.3571428571428572
+        }
+      }
+    },
+    "mlx-fixed-0": {
+      "train_prompts": 758,
+      "holdout_prompts": 28,
+      "train_windows": 23945,
+      "vocabulary_size": 2783,
+      "vocabulary_overlap_with_control": 2783,
+      "seed": 0,
+      "width": 256,
+      "parameters": 2895295,
+      "steps": 2500,
+      "holdout_chain": {
+        "next_token_top1": 0.24436090225563908,
+        "next_token_top8": 0.4150375939849624,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 2169,
+            "tokens_per_round": 1.2263715998155833
+          },
+          "3": {
+            "rounds": 2083,
+            "tokens_per_round": 1.2770043206913106
+          },
+          "7": {
+            "rounds": 2074,
+            "tokens_per_round": 1.2825458052073289
+          }
+        }
+      },
+      "holdout_oracle": {
+        "next_token_coverage": 0.6984962406015037,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 1596,
+            "tokens_per_round": 1.6666666666666667
+          },
+          "3": {
+            "rounds": 1078,
+            "tokens_per_round": 2.4675324675324677
+          },
+          "7": {
+            "rounds": 884,
+            "tokens_per_round": 3.009049773755656
+          }
+        }
+      },
+      "cpu_rescore_by_domain": {
+        "code": {
+          "prompts": 10,
+          "tokens": 950,
+          "next_token_top1": 0.22842105263157894,
+          "tokens_per_round": 1.246719160104987
+        },
+        "math": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.2198830409356725,
+          "tokens_per_round": 1.2629246676514032
+        },
+        "prose": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.28654970760233917,
+          "tokens_per_round": 1.3464566929133859
+        }
+      },
+      "paired_prompt_bootstrap_delta_tpr_cpu": [
+        0.01978292127039031,
+        0.061664491688939976
+      ]
+    },
+    "mlx-fixed-1": {
+      "train_prompts": 758,
+      "holdout_prompts": 28,
+      "train_windows": 23945,
+      "vocabulary_size": 2783,
+      "vocabulary_overlap_with_control": 2783,
+      "seed": 1,
+      "width": 256,
+      "parameters": 2895295,
+      "steps": 2500,
+      "holdout_chain": {
+        "next_token_top1": 0.24511278195488723,
+        "next_token_top8": 0.4052631578947368,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 2184,
+            "tokens_per_round": 1.2179487179487178
+          },
+          "3": {
+            "rounds": 2101,
+            "tokens_per_round": 1.2660637791527845
+          },
+          "7": {
+            "rounds": 2096,
+            "tokens_per_round": 1.2690839694656488
+          }
+        }
+      },
+      "holdout_oracle": {
+        "next_token_coverage": 0.6984962406015037,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 1596,
+            "tokens_per_round": 1.6666666666666667
+          },
+          "3": {
+            "rounds": 1078,
+            "tokens_per_round": 2.4675324675324677
+          },
+          "7": {
+            "rounds": 884,
+            "tokens_per_round": 3.009049773755656
+          }
+        }
+      },
+      "cpu_rescore_by_domain": {
+        "code": {
+          "prompts": 10,
+          "tokens": 950,
+          "next_token_top1": 0.2094736842105263,
+          "tokens_per_round": 1.2289780077619663
+        },
+        "math": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.23391812865497075,
+          "tokens_per_round": 1.2592047128129602
+        },
+        "prose": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.295906432748538,
+          "tokens_per_round": 1.3276397515527951
+        }
+      },
+      "paired_prompt_bootstrap_delta_tpr_cpu": [
+        -0.007807846592297052,
+        0.03999239597514372
+      ]
+    },
+    "mlx-learned-0": {
+      "train_prompts": 758,
+      "holdout_prompts": 28,
+      "train_windows": 27370,
+      "vocabulary_size": 3780,
+      "vocabulary_overlap_with_control": 2783,
+      "seed": 0,
+      "width": 256,
+      "parameters": 3438660,
+      "steps": 2500,
+      "holdout_chain": {
+        "next_token_top1": 0.24060150375939848,
+        "next_token_top8": 0.4116541353383459,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 2193,
+            "tokens_per_round": 1.2129502963976289
+          },
+          "3": {
+            "rounds": 2117,
+            "tokens_per_round": 1.2564950401511572
+          },
+          "7": {
+            "rounds": 2106,
+            "tokens_per_round": 1.2630579297245963
+          }
+        }
+      },
+      "holdout_oracle": {
+        "next_token_coverage": 0.774812030075188,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 1521,
+            "tokens_per_round": 1.7488494411571334
+          },
+          "3": {
+            "rounds": 951,
+            "tokens_per_round": 2.797055730809674
+          },
+          "7": {
+            "rounds": 719,
+            "tokens_per_round": 3.6995827538247568
+          }
+        }
+      },
+      "cpu_rescore_by_domain": {
+        "code": {
+          "prompts": 10,
+          "tokens": 950,
+          "next_token_top1": 0.2168421052631579,
+          "tokens_per_round": 1.2353706111833551
+        },
+        "math": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.21754385964912282,
+          "tokens_per_round": 1.2319884726224783
+        },
+        "prose": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.29005847953216374,
+          "tokens_per_round": 1.3297045101088647
+        }
+      },
+      "paired_prompt_bootstrap_delta_tpr_cpu": [
+        0.0,
+        0.043284553744355435
+      ]
+    },
+    "mlx-learned-1": {
+      "train_prompts": 758,
+      "holdout_prompts": 28,
+      "train_windows": 27370,
+      "vocabulary_size": 3780,
+      "vocabulary_overlap_with_control": 2783,
+      "seed": 1,
+      "width": 256,
+      "parameters": 3438660,
+      "steps": 2500,
+      "holdout_chain": {
+        "next_token_top1": 0.24736842105263157,
+        "next_token_top8": 0.42293233082706766,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 2170,
+            "tokens_per_round": 1.2258064516129032
+          },
+          "3": {
+            "rounds": 2084,
+            "tokens_per_round": 1.276391554702495
+          },
+          "7": {
+            "rounds": 2079,
+            "tokens_per_round": 1.2794612794612794
+          }
+        }
+      },
+      "holdout_oracle": {
+        "next_token_coverage": 0.774812030075188,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 1521,
+            "tokens_per_round": 1.7488494411571334
+          },
+          "3": {
+            "rounds": 951,
+            "tokens_per_round": 2.797055730809674
+          },
+          "7": {
+            "rounds": 719,
+            "tokens_per_round": 3.6995827538247568
+          }
+        }
+      },
+      "cpu_rescore_by_domain": {
+        "code": {
+          "prompts": 10,
+          "tokens": 950,
+          "next_token_top1": 0.2168421052631579,
+          "tokens_per_round": 1.251646903820817
+        },
+        "math": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.22573099415204678,
+          "tokens_per_round": 1.25
+        },
+        "prose": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.30292397660818715,
+          "tokens_per_round": 1.3443396226415094
+        }
+      },
+      "paired_prompt_bootstrap_delta_tpr_cpu": [
+        0.00430144347343428,
+        0.04911102209391696
+      ]
+    }
+  },
+  "b200_nvfp4": {
+    "control-0": {
+      "train_prompts": 138,
+      "holdout_prompts": 28,
+      "train_windows": 13110,
+      "vocabulary_size": 3080,
+      "vocabulary_overlap_with_control": 3080,
+      "seed": 0,
+      "width": 256,
+      "parameters": 3057160,
+      "steps": 2500,
+      "holdout_chain": {
+        "next_token_top1": 0.22518796992481202,
+        "next_token_top8": 0.387593984962406,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 2210,
+            "tokens_per_round": 1.2036199095022624
+          },
+          "3": {
+            "rounds": 2140,
+            "tokens_per_round": 1.2429906542056075
+          },
+          "7": {
+            "rounds": 2134,
+            "tokens_per_round": 1.246485473289597
+          }
+        }
+      },
+      "holdout_oracle": {
+        "next_token_coverage": 0.7289473684210527,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 1565,
+            "tokens_per_round": 1.6996805111821087
+          },
+          "3": {
+            "rounds": 1035,
+            "tokens_per_round": 2.570048309178744
+          },
+          "7": {
+            "rounds": 818,
+            "tokens_per_round": 3.251833740831296
+          }
+        }
+      },
+      "cpu_rescore_by_domain": {
+        "code": {
+          "prompts": 10,
+          "tokens": 950,
+          "next_token_top1": 0.2,
+          "tokens_per_round": 1.2148337595907928
+        },
+        "math": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.20935672514619882,
+          "tokens_per_round": 1.2319884726224783
+        },
+        "prose": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.26900584795321636,
+          "tokens_per_round": 1.2974203338391501
+        }
+      }
+    },
+    "control-1": {
+      "train_prompts": 138,
+      "holdout_prompts": 28,
+      "train_windows": 13110,
+      "vocabulary_size": 3080,
+      "vocabulary_overlap_with_control": 3080,
+      "seed": 1,
+      "width": 256,
+      "parameters": 3057160,
+      "steps": 2500,
+      "holdout_chain": {
+        "next_token_top1": 0.2274436090225564,
+        "next_token_top8": 0.38721804511278196,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 2208,
+            "tokens_per_round": 1.2047101449275361
+          },
+          "3": {
+            "rounds": 2138,
+            "tokens_per_round": 1.244153414405987
+          },
+          "7": {
+            "rounds": 2133,
+            "tokens_per_round": 1.2470698546647914
+          }
+        }
+      },
+      "holdout_oracle": {
+        "next_token_coverage": 0.7289473684210527,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 1565,
+            "tokens_per_round": 1.6996805111821087
+          },
+          "3": {
+            "rounds": 1035,
+            "tokens_per_round": 2.570048309178744
+          },
+          "7": {
+            "rounds": 818,
+            "tokens_per_round": 3.251833740831296
+          }
+        }
+      },
+      "cpu_rescore_by_domain": {
+        "code": {
+          "prompts": 10,
+          "tokens": 950,
+          "next_token_top1": 0.1957894736842105,
+          "tokens_per_round": 1.211734693877551
+        },
+        "math": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.2128654970760234,
+          "tokens_per_round": 1.228448275862069
+        },
+        "prose": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.2771929824561403,
+          "tokens_per_round": 1.3093415007656968
+        }
+      }
+    },
+    "expanded-0": {
+      "train_prompts": 758,
+      "holdout_prompts": 28,
+      "train_windows": 68508,
+      "vocabulary_size": 4096,
+      "vocabulary_overlap_with_control": 2048,
+      "seed": 0,
+      "width": 256,
+      "parameters": 3610880,
+      "steps": 2500,
+      "holdout_chain": {
+        "next_token_top1": 0.3387218045112782,
+        "next_token_top8": 0.5330827067669173,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 2024,
+            "tokens_per_round": 1.3142292490118577
+          },
+          "3": {
+            "rounds": 1894,
+            "tokens_per_round": 1.4044350580781415
+          },
+          "7": {
+            "rounds": 1891,
+            "tokens_per_round": 1.406663141195135
+          }
+        }
+      },
+      "holdout_oracle": {
+        "next_token_coverage": 0.8507518796992481,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 1450,
+            "tokens_per_round": 1.8344827586206895
+          },
+          "3": {
+            "rounds": 849,
+            "tokens_per_round": 3.133097762073027
+          },
+          "7": {
+            "rounds": 576,
+            "tokens_per_round": 4.618055555555555
+          }
+        }
+      },
+      "cpu_rescore_by_domain": {
+        "code": {
+          "prompts": 10,
+          "tokens": 950,
+          "next_token_top1": 0.24947368421052632,
+          "tokens_per_round": 1.2751677852348993
+        },
+        "math": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.42923976608187137,
+          "tokens_per_round": 1.5405405405405406
+        },
+        "prose": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.3473684210526316,
+          "tokens_per_round": 1.4467005076142132
+        }
+      },
+      "paired_prompt_bootstrap_delta_tpr_cpu": [
+        0.10927179530435639,
+        0.21681249817096135
+      ]
+    },
+    "expanded-1": {
+      "train_prompts": 758,
+      "holdout_prompts": 28,
+      "train_windows": 68508,
+      "vocabulary_size": 4096,
+      "vocabulary_overlap_with_control": 2048,
+      "seed": 1,
+      "width": 256,
+      "parameters": 3610880,
+      "steps": 2500,
+      "holdout_chain": {
+        "next_token_top1": 0.3240601503759398,
+        "next_token_top8": 0.5342105263157895,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 2069,
+            "tokens_per_round": 1.2856452392460125
+          },
+          "3": {
+            "rounds": 1957,
+            "tokens_per_round": 1.3592233009708738
+          },
+          "7": {
+            "rounds": 1954,
+            "tokens_per_round": 1.361310133060389
+          }
+        }
+      },
+      "holdout_oracle": {
+        "next_token_coverage": 0.8507518796992481,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 1450,
+            "tokens_per_round": 1.8344827586206895
+          },
+          "3": {
+            "rounds": 849,
+            "tokens_per_round": 3.133097762073027
+          },
+          "7": {
+            "rounds": 576,
+            "tokens_per_round": 4.618055555555555
+          }
+        }
+      },
+      "cpu_rescore_by_domain": {
+        "code": {
+          "prompts": 10,
+          "tokens": 950,
+          "next_token_top1": 0.23157894736842105,
+          "tokens_per_round": 1.25
+        },
+        "math": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.4023391812865497,
+          "tokens_per_round": 1.4615384615384615
+        },
+        "prose": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.3497076023391813,
+          "tokens_per_round": 1.40625
+        }
+      },
+      "paired_prompt_bootstrap_delta_tpr_cpu": [
+        0.07008184631936923,
+        0.16331143847807889
+      ]
+    },
+    "expanded-fixed-0": {
+      "train_prompts": 758,
+      "holdout_prompts": 28,
+      "train_windows": 58149,
+      "vocabulary_size": 3080,
+      "vocabulary_overlap_with_control": 3080,
+      "seed": 0,
+      "width": 256,
+      "parameters": 3057160,
+      "steps": 2500,
+      "holdout_chain": {
+        "next_token_top1": 0.33533834586466166,
+        "next_token_top8": 0.5116541353383459,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 2035,
+            "tokens_per_round": 1.307125307125307
+          },
+          "3": {
+            "rounds": 1908,
+            "tokens_per_round": 1.3941299790356394
+          },
+          "7": {
+            "rounds": 1904,
+            "tokens_per_round": 1.3970588235294117
+          }
+        }
+      },
+      "holdout_oracle": {
+        "next_token_coverage": 0.7289473684210527,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 1565,
+            "tokens_per_round": 1.6996805111821087
+          },
+          "3": {
+            "rounds": 1035,
+            "tokens_per_round": 2.570048309178744
+          },
+          "7": {
+            "rounds": 818,
+            "tokens_per_round": 3.251833740831296
+          }
+        }
+      },
+      "cpu_rescore_by_domain": {
+        "code": {
+          "prompts": 10,
+          "tokens": 950,
+          "next_token_top1": 0.25473684210526315,
+          "tokens_per_round": 1.296043656207367
+        },
+        "math": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.4046783625730994,
+          "tokens_per_round": 1.4921465968586387
+        },
+        "prose": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.35555555555555557,
+          "tokens_per_round": 1.4297658862876255
+        }
+      },
+      "paired_prompt_bootstrap_delta_tpr_cpu": [
+        0.11122371763885214,
+        0.19326818694299758
+      ]
+    },
+    "expanded-fixed-1": {
+      "train_prompts": 758,
+      "holdout_prompts": 28,
+      "train_windows": 58149,
+      "vocabulary_size": 3080,
+      "vocabulary_overlap_with_control": 3080,
+      "seed": 1,
+      "width": 256,
+      "parameters": 3057160,
+      "steps": 2500,
+      "holdout_chain": {
+        "next_token_top1": 0.3406015037593985,
+        "next_token_top8": 0.518796992481203,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 2032,
+            "tokens_per_round": 1.3090551181102361
+          },
+          "3": {
+            "rounds": 1900,
+            "tokens_per_round": 1.4
+          },
+          "7": {
+            "rounds": 1895,
+            "tokens_per_round": 1.403693931398417
+          }
+        }
+      },
+      "holdout_oracle": {
+        "next_token_coverage": 0.7289473684210527,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 1565,
+            "tokens_per_round": 1.6996805111821087
+          },
+          "3": {
+            "rounds": 1035,
+            "tokens_per_round": 2.570048309178744
+          },
+          "7": {
+            "rounds": 818,
+            "tokens_per_round": 3.251833740831296
+          }
+        }
+      },
+      "cpu_rescore_by_domain": {
+        "code": {
+          "prompts": 10,
+          "tokens": 950,
+          "next_token_top1": 0.26842105263157895,
+          "tokens_per_round": 1.2995896032831737
+        },
+        "math": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.39883040935672515,
+          "tokens_per_round": 1.4792387543252594
+        },
+        "prose": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.36374269005847953,
+          "tokens_per_round": 1.4615384615384615
+        }
+      },
+      "paired_prompt_bootstrap_delta_tpr_cpu": [
+        0.1144113169819608,
+        0.2051680203761566
+      ]
+    },
+    "expanded-wide-0": {
+      "train_prompts": 758,
+      "holdout_prompts": 28,
+      "train_windows": 72010,
+      "vocabulary_size": 7598,
+      "vocabulary_overlap_with_control": 3080,
+      "seed": 0,
+      "width": 512,
+      "parameters": 10919278,
+      "steps": 2500,
+      "holdout_chain": {
+        "next_token_top1": 0.32706766917293234,
+        "next_token_top8": 0.5244360902255639,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 2059,
+            "tokens_per_round": 1.2918892666342885
+          },
+          "3": {
+            "rounds": 1936,
+            "tokens_per_round": 1.3739669421487604
+          },
+          "7": {
+            "rounds": 1933,
+            "tokens_per_round": 1.3760993274702535
+          }
+        }
+      },
+      "holdout_oracle": {
+        "next_token_coverage": 0.8943609022556391,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 1416,
+            "tokens_per_round": 1.8785310734463276
+          },
+          "3": {
+            "rounds": 793,
+            "tokens_per_round": 3.3543505674653216
+          },
+          "7": {
+            "rounds": 497,
+            "tokens_per_round": 5.352112676056338
+          }
+        }
+      },
+      "cpu_rescore_by_domain": {
+        "code": {
+          "prompts": 10,
+          "tokens": 950,
+          "next_token_top1": 0.23684210526315788,
+          "tokens_per_round": 1.259946949602122
+        },
+        "math": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.4105263157894737,
+          "tokens_per_round": 1.4766839378238341
+        },
+        "prose": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.34385964912280703,
+          "tokens_per_round": 1.425
+        }
+      },
+      "paired_prompt_bootstrap_delta_tpr_cpu": [
+        0.08471839739218864,
+        0.17880800584421597
+      ]
+    },
+    "expanded-wide-1": {
+      "train_prompts": 758,
+      "holdout_prompts": 28,
+      "train_windows": 72010,
+      "vocabulary_size": 7598,
+      "vocabulary_overlap_with_control": 3080,
+      "seed": 1,
+      "width": 512,
+      "parameters": 10919278,
+      "steps": 2500,
+      "holdout_chain": {
+        "next_token_top1": 0.3157894736842105,
+        "next_token_top8": 0.5357142857142857,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 2083,
+            "tokens_per_round": 1.2770043206913106
+          },
+          "3": {
+            "rounds": 1958,
+            "tokens_per_round": 1.3585291113381002
+          },
+          "7": {
+            "rounds": 1953,
+            "tokens_per_round": 1.3620071684587813
+          }
+        }
+      },
+      "holdout_oracle": {
+        "next_token_coverage": 0.8943609022556391,
+        "tokens": 2660,
+        "depths": {
+          "1": {
+            "rounds": 1416,
+            "tokens_per_round": 1.8785310734463276
+          },
+          "3": {
+            "rounds": 793,
+            "tokens_per_round": 3.3543505674653216
+          },
+          "7": {
+            "rounds": 497,
+            "tokens_per_round": 5.352112676056338
+          }
+        }
+      },
+      "cpu_rescore_by_domain": {
+        "code": {
+          "prompts": 10,
+          "tokens": 950,
+          "next_token_top1": 0.2305263157894737,
+          "tokens_per_round": 1.2418300653594772
+        },
+        "math": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.4,
+          "tokens_per_round": 1.4921465968586387
+        },
+        "prose": {
+          "prompts": 9,
+          "tokens": 855,
+          "next_token_top1": 0.3263157894736842,
+          "tokens_per_round": 1.3902439024390243
+        }
+      },
+      "paired_prompt_bootstrap_delta_tpr_cpu": [
+        0.06688532299445894,
+        0.16932326198160266
+      ]
+    }
+  }
+}
