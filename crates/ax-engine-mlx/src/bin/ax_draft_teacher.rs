@@ -709,6 +709,10 @@ mod tests {
     #[test]
     #[ignore = "requires the pinned Qwen 3.8 27B MXFP4 pack, AX Draft checkpoint and Metal"]
     fn oracle_verifier_width_at_fixed_prefixes() -> Result<(), Box<dyn std::error::Error>> {
+        use ax_engine_mlx::model::{
+            take_linear_attention_profile_snapshot, take_prefill_profile_snapshot,
+        };
+
         let pack = std::env::var("AX_DRAFT_TEST_TARGET")?;
         let checkpoint = std::env::var("AX_DRAFT_TEST_CHECKPOINT")?;
         let prompts = std::env::var("AX_DRAFT_ORACLE_PROMPTS")?;
@@ -788,22 +792,40 @@ mod tests {
                         proposed[index] = ((proposed[index] as usize + 1) % cfg.vocab_size) as u32;
                     }
                     let mut trial = canonical.clone();
+                    take_prefill_profile_snapshot();
+                    take_linear_attention_profile_snapshot();
                     let start = Instant::now();
                     let result = draft.verify_ngram(target, &mut trial, anchor, &proposed, None)?;
                     let seconds = start.elapsed().as_secs_f64();
+                    let prefill = take_prefill_profile_snapshot();
+                    let gdn = take_linear_attention_profile_snapshot();
                     assert_eq!(trial.seq_len(), canonical.seq_len() + result.tokens.len());
                     assert_eq!(result.tokens.len(), result.accepted + 1);
                     if sample > 0 {
-                        serde_json::to_writer(
-                            &mut report,
-                            &serde_json::json!({
+                        let mut row = serde_json::json!({
                                 "id": prompt.id, "anchor_position": anchor_position, "rows": count + 1,
                                 "wrong_at": wrong_at, "accepted": result.accepted,
                                 "committed": result.tokens.len(), "evaluated_rows": result.rows,
                                 "matches_singleton": result.tokens == expected[..result.tokens.len()],
                                 "rechecked": result.verify_fallback, "seconds": seconds,
-                            }),
-                        )?;
+                        });
+                        if prefill.enabled != 0 {
+                            row["prefill_us"] = serde_json::json!({
+                                "head": prefill.lm_head_wall_us,
+                                "attention_ffn": prefill.post_attn_ffn_wall_us,
+                                "attention_qkv": prefill.pre_sdpa_qkv_proj_wall_us,
+                                "attention_sdpa": prefill.sdpa_wall_us,
+                                "attention_out": prefill.post_attn_output_proj_wall_us,
+                            });
+                        }
+                        if gdn.enabled != 0 {
+                            row["gdn_us"] = serde_json::json!({
+                                "layers": gdn.layers, "inputs": gdn.projection_wall_us,
+                                "conv": gdn.conv_wall_us, "norm": gdn.qk_norm_wall_us,
+                                "recurrent": gdn.recurrent_wall_us, "output": gdn.output_wall_us,
+                            });
+                        }
+                        serde_json::to_writer(&mut report, &row)?;
                         report.write_all(b"\n")?;
                     }
                 }

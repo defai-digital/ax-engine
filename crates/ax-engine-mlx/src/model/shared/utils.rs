@@ -60,6 +60,10 @@ pub(crate) fn with_ax_draft_selective_mxfp4<T>(
     forward()
 }
 
+pub(crate) fn ax_draft_selective_mxfp4_active() -> bool {
+    AX_DRAFT_SELECTIVE_MXFP4.get().is_some()
+}
+
 // Qwen 3.8 27B FFN and GDN input projections use the batched path in this probe.
 fn ax_draft_selective_mxfp4_skips(
     profile: AxDraftMxfp4Projection,

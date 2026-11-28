@@ -2619,6 +2619,13 @@ pub(crate) fn forward_all_positions_with_post_norm_ids(
 
     let seq_i = seq as i32;
     let normed = rms_norm(&hidden, Some(weights.final_norm()), cfg.rms_norm_eps, None);
+    // Finish the trunk before timing the head in the scoped AX Draft profile.
+    let profile_head =
+        shared::utils::ax_draft_selective_mxfp4_active() && prefill_profile_enabled();
+    let head_started = profile_head.then(|| {
+        mlx_sys::eval(&[&normed]);
+        Instant::now()
+    });
     let logits = lm_head_verify_window_projection(
         &normed,
         &weights.lm_head,
@@ -2626,6 +2633,9 @@ pub(crate) fn forward_all_positions_with_post_norm_ids(
         seq_i,
         cfg.hidden_size as i32,
     );
+    if let Some(started) = head_started {
+        forward_profile_eval_elapsed(false, true, DecodeProfileStage::LmHead, started, &[&logits]);
+    }
     // Plain greedy acceptance only consumes argmax indices. Casting the
     // verify-window vocabulary tensor to f32 (and then applying a monotonic
     // softcap) cannot change those indices, but it does write another
