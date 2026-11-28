@@ -42,6 +42,7 @@ def main():
     parser.add_argument("recordings", type=Path)
     parser.add_argument("costs", type=Path)
     parser.add_argument("checkpoints", nargs="+", type=Path)
+    parser.add_argument("--cost-arm", default="baseline")
     parser.add_argument("--proposal-margins", type=float, nargs="+")
     args = parser.parse_args()
     if len({path.name for path in args.checkpoints}) != len(args.checkpoints):
@@ -50,7 +51,7 @@ def main():
         not math.isfinite(value) or value < 0 for value in args.proposal_margins
     ):
         parser.error("proposal margins must be finite and nonnegative")
-    costs = json.loads(args.costs.read_text())["baseline"]
+    costs = json.loads(args.costs.read_text())[args.cost_arm]
     out = {}
     for path in args.checkpoints:
         cfg, weights = load_draft(path)

@@ -111,6 +111,35 @@ def abstention_loss(logits, maximum_margin):
     return mx.mean(nn.relu(gap - maximum_margin))
 
 
+def expand_ranker_width(config, weights, width, seed):
+    old = config["width"]
+    if width <= old:
+        raise ValueError("expanded width must exceed the source width")
+    extra = width - old
+    rng = np.random.default_rng(np.random.SeedSequence([seed, 2]))
+    axes = {
+        "context.weight": ((0, extra), (0, 0)),
+        "anchor.weight": ((0, 0), (0, extra)),
+        "mix.weight": ((0, extra), (0, extra)),
+        "mix.bias": ((0, extra),),
+        "depth": ((0, 0), (0, extra)),
+        "depth_down.weight": ((0, 0), (0, extra)),
+        "depth_up.weight": ((0, extra), (0, 0)),
+        "output.weight": ((0, 0), (0, extra)),
+    }
+    expanded = {**weights, **{key: np.pad(weights[key], pad) for key, pad in axes.items()}}
+    hidden = config["hidden_size"]
+    expanded["context.weight"][old:] = (
+        rng.standard_normal((extra, hidden), dtype=np.float32) / np.sqrt(hidden)
+    )
+    expanded["mix.weight"][old:, old:] = (
+        rng.standard_normal((extra, extra), dtype=np.float32) / np.sqrt(extra)
+    )
+    # New features start active, with zero connections back into old
+    # channels and logits. This gives the new output columns a gradient.
+    return {**config, "width": width}, expanded
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoint", type=Path)
@@ -122,6 +151,10 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--rival-weight", type=float, default=0.0)
     parser.add_argument("--rival-margin", type=float, default=1.0)
+    parser.add_argument(
+        "--expand-width", type=int,
+        help="add trainable channels while preserving the source scorer at initialization",
+    )
     parser.add_argument(
         "--abstention-weight", type=float, default=0.0,
         help="penalize confident proposals when the teacher token is outside the shortlist",
@@ -142,6 +175,11 @@ def main():
     if not np.isfinite(args.abstention_weight) or args.abstention_weight < 0:
         parser.error("abstention weight must be finite and nonnegative")
     config, weights = load_draft(args.checkpoint)
+    source_width = config["width"]
+    if args.expand_width is not None:
+        if args.expand_width <= source_width:
+            parser.error("--expand-width must exceed the source width")
+        config, weights = expand_ranker_width(config, weights, args.expand_width, args.seed)
     training_before = json.loads((args.checkpoint / "training.json").read_text())
     excluded = set(training_before["holdout_prompts"])
     for prompts in args.exclude_prompts:
@@ -227,7 +265,11 @@ def main():
     for name, array in parameters.items():
         weights[name] = np.ascontiguousarray(np.array(array))
     args.output.mkdir()
-    (args.output / "config.json").write_bytes((args.checkpoint / "config.json").read_bytes())
+    output_config = args.output / "config.json"
+    if args.expand_width is None:
+        output_config.write_bytes((args.checkpoint / "config.json").read_bytes())
+    else:
+        output_config.write_text(json.dumps(config, indent=2) + "\n")
     save_file(weights, args.output / "model.safetensors")
     report = {
         "seed": args.seed,
@@ -250,6 +292,8 @@ def main():
         )
     if ngram_prompts is not None:
         report["ngram_miss_only"] = True
+    if args.expand_width is not None:
+        report.update(source_width=source_width, width=config["width"])
     (args.output / "training.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({k: v for k, v in report.items() if not k.endswith("_prompts")}))
 
