@@ -85,6 +85,27 @@ The exact arithmetic profile also diverged at token 50, with the two
 token IDs reversed between the direct and speculative routes.
 These routes remain diagnostic. No new run was performed on B200.
 
+## Confidence-gated two-row follow-up
+
+The two-row probe now accepts an optional minimum logit margin. Below
+the threshold it runs one native greedy target step. The threshold of
+1.0 was selected using the four held-out prompt families, so the
+following runs are exploratory.
+
+| Pair | Direct greedy tok/s | Margin-gated tok/s | Exact |
+| --- | ---: | ---: | ---: |
+| 1 | 33.08 | 33.19 | 4/4 |
+| 2 | 32.79 | 33.30 | 4/4 |
+| 3 | 32.72 | 33.11 | 4/4 |
+
+The gated route speculated 49 times and accepted 18 draft tokens in
+each pass. The ungated two-row repeat measured 30.33 tok/s and matched
+3/4. A gate threshold that suppressed all draft rounds matched 4/4 at
+32.12 tok/s, which includes scoring and dispatch overhead. The few
+percent spread in these runs is small relative to the sample size.
+Wider validation is required for any speed or parity claim beyond these
+four prompts. [Raw follow-up runs](confidence-gate.json)
+
 ## Reproduce
 
 ```sh
@@ -99,6 +120,7 @@ python scripts/train_ax_draft.py "$teacher" draft --depth 7 --steps 200 --vocab 
 "$probe" "$pack" "$local_artifacts/holdout.jsonl" pair.jsonl 64 draft 2
 "$probe" "$pack" "$local_artifacts/holdout.jsonl" pair-profile.jsonl 64 draft 2 --profile
 "$probe" "$pack" "$local_artifacts/holdout.jsonl" pair-audit.jsonl 64 draft 2 --audit
+"$probe" "$pack" "$local_artifacts/holdout.jsonl" gated.jsonl 64 draft 2 --min-margin 1.0
 python scripts/evaluate_ax_draft.py direct.jsonl pair.jsonl pair-profile.jsonl
 ```
 

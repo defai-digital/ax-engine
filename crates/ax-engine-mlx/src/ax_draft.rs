@@ -8,7 +8,7 @@ use mlx_sys::ops::silu;
 use mlx_sys::{
     MlxArray, MlxDtype, add, argmax, argpartition_axis, astype, concatenate, expand_dims,
     load_safetensors, matmul, multiply, reshape, rms_norm, slice, slice_last_dim, take,
-    take_along_axis, transpose, try_eval, zeros,
+    take_along_axis, topk_axis, transpose, try_eval, zeros,
 };
 use serde::Deserialize;
 
@@ -16,7 +16,8 @@ use crate::dflash2_tree::{TreeLayout, accepted_path, build_tree_layout};
 use crate::kv_cache::MlxKVCache;
 use crate::model::draft_tree::{commit_tree_path, forward_tree_verify, model_takes_tree};
 use crate::model::{
-    ModelConfig, forward_all_positions_with_post_norm_ids, replay_linear_attention_mtp_prefix,
+    ModelConfig, forward_all_positions_with_post_norm_greedy,
+    forward_all_positions_with_post_norm_ids, replay_linear_attention_mtp_prefix,
 };
 use crate::weights::ModelWeights;
 
@@ -60,6 +61,7 @@ pub struct AxDraftTiming {
     pub proposal: Duration,
     pub verify: Duration,
     pub commit: Duration,
+    pub direct: Duration,
 }
 
 fn ids(values: &[u32]) -> MlxArray {
@@ -208,6 +210,7 @@ impl AxDraft {
         cache: &mut MlxKVCache,
         hidden: &MlxArray,
         anchor: u32,
+        minimum_margin: Option<f32>,
         timing: Option<&mut AxDraftTiming>,
     ) -> Result<AxDraftRound, String> {
         let (cfg, weights) = target;
@@ -217,6 +220,43 @@ impl AxDraft {
         let started = timing.as_ref().map(|_| Instant::now());
         let depth = slice(&self.depth, &[0, 0], &[1, self.config.width], &[1, 1], None);
         let scores = self.scores(hidden, anchor, &depth);
+        if let Some(minimum) = minimum_margin {
+            let top = topk_axis(&scores, 2, -1, None);
+            try_eval(&[&top])?;
+            let values = top.data_f32();
+            let margin = (values[0] - values[1]).abs();
+            if !margin.is_finite() || margin < minimum {
+                let offset = cache.seq_len();
+                let direct_start = started.map(|_| Instant::now());
+                let mut direct = cache.clone();
+                let (logits, next_hidden) = forward_all_positions_with_post_norm_greedy(
+                    cfg,
+                    weights,
+                    &[anchor],
+                    &mut direct,
+                    offset,
+                );
+                let predicted = argmax(&logits, None);
+                try_eval(&[&predicted, &next_hidden])?;
+                direct.advance(1);
+                if direct.hard_cap_exhausted() {
+                    return Err("AX Draft fallback exceeded the KV capacity".into());
+                }
+                *cache = direct;
+                if let (Some(timing), Some(started), Some(direct_start)) =
+                    (timing, started, direct_start)
+                {
+                    timing.proposal += direct_start.duration_since(started);
+                    timing.direct += direct_start.elapsed();
+                }
+                return Ok(AxDraftRound {
+                    tokens: vec![predicted.data_u32()[0]],
+                    next_hidden,
+                    rows: 1,
+                    accepted: 0,
+                });
+            }
+        }
         let token = take(&self.vocabulary, &argmax(&scores, None), 0, None);
         let block = concatenate(&[&ids(&[anchor]), &token], 0, None);
         let clock = if let Some(started) = started {
@@ -302,11 +342,15 @@ impl AxDraft {
         anchor: u32,
         rows: i32,
         remaining: usize,
+        minimum_margin: Option<f32>,
         timing: Option<&mut AxDraftTiming>,
     ) -> Result<AxDraftRound, String> {
         let rows = rows.min(i32::try_from(remaining).unwrap_or(i32::MAX));
+        if minimum_margin.is_some_and(|margin| rows != 2 || margin < 0.0 || !margin.is_finite()) {
+            return Err("AX Draft margin requires two rows and a finite nonnegative value".into());
+        }
         if rows == 2 {
-            return self.decode_two_rows(target, cache, hidden, anchor, timing);
+            return self.decode_two_rows(target, cache, hidden, anchor, minimum_margin, timing);
         }
         let start = timing.as_ref().map(|_| Instant::now());
         let tree = self

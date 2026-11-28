@@ -27,7 +27,7 @@ struct Prompt {
 enum Mode<'a> {
     Capture,
     Direct,
-    Draft(&'a Path, i32),
+    Draft(&'a Path, i32, Option<f32>),
 }
 
 #[derive(Clone, Copy)]
@@ -117,7 +117,7 @@ fn audit_round(
 
 fn probe(
     target: (&ModelConfig, &ModelWeights),
-    draft: Option<(&AxDraft, i32)>,
+    draft: Option<(&AxDraft, i32, Option<f32>)>,
     prompts: &[Prompt],
     limit: usize,
     output: &Path,
@@ -146,7 +146,7 @@ fn probe(
             let remaining = limit - tokens.len();
             let start_index = tokens.len();
             let before_verify = serial.as_ref().map(|_| cache.clone());
-            if let Some((draft, rows)) = draft.filter(|_| remaining > 1) {
+            if let Some((draft, rows, margin)) = draft.filter(|_| remaining > 1) {
                 let round = draft.decode_round(
                     target,
                     &mut cache,
@@ -154,13 +154,14 @@ fn probe(
                     anchor,
                     rows,
                     remaining,
+                    margin,
                     profile.then_some(&mut timing),
                 )?;
                 tokens.extend(round.tokens);
                 hidden = round.next_hidden;
                 accepted += round.accepted;
                 verified_rows += round.rows;
-                draft_rounds += 1;
+                draft_rounds += usize::from(round.rows > 1);
             } else {
                 let direct_start = profile.then(Instant::now);
                 tokens.push(greedy_step(target, &mut cache, anchor)?.0);
@@ -195,8 +196,11 @@ fn probe(
                 "proposal_seconds": timing.proposal.as_secs_f64(),
                 "verify_seconds": timing.verify.as_secs_f64(),
                 "commit_seconds": timing.commit.as_secs_f64(),
-                "direct_seconds": direct_time.as_secs_f64(),
+                "direct_seconds": (direct_time + timing.direct).as_secs_f64(),
             });
+        }
+        if let Some((_, _, Some(margin))) = draft {
+            row["minimum_margin"] = serde_json::json!(margin);
         }
         if audit {
             row["first_audit_difference"] = audit_difference.unwrap_or(serde_json::Value::Null);
@@ -218,6 +222,20 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     if !matches!(details, ProbeDetails::None) {
         args.pop();
     }
+    let margin = if args.len() == 8 && args[6] == "--min-margin" {
+        let margin: f32 = args
+            .pop()
+            .ok_or("missing minimum margin")?
+            .to_string_lossy()
+            .parse()?;
+        args.pop();
+        if !margin.is_finite() || margin < 0.0 {
+            return Err("--min-margin requires a finite nonnegative value".into());
+        }
+        Some(margin)
+    } else {
+        None
+    };
     let (model, prompts, output, max_tokens, mode) = match args.as_slice() {
         [model, prompts, output, max_tokens] => (model, prompts, output, max_tokens, Mode::Capture),
         [model, prompts, output, max_tokens, flag] if flag == "--direct" => {
@@ -228,9 +246,12 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             if !(2..=16).contains(&rows) {
                 return Err("TREE_ROWS must be between 2 and 16".into());
             }
-            (model, prompts, output, max_tokens, Mode::Draft(Path::new(draft), rows))
+            if margin.is_some() && rows != 2 {
+                return Err("--min-margin requires a two-row draft probe".into());
+            }
+            (model, prompts, output, max_tokens, Mode::Draft(Path::new(draft), rows, margin))
         }
-        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--direct | DRAFT_DIR TREE_ROWS] [--profile | --audit]".into()),
+        _ => return Err("usage: ax_draft_teacher MODEL_DIR PROMPTS.jsonl OUTPUT MAX_TOKENS [--direct | DRAFT_DIR TREE_ROWS [--min-margin VALUE]] [--profile | --audit]".into()),
     };
     if matches!(details, ProbeDetails::Profile) && matches!(&mode, Mode::Capture) {
         return Err("--profile requires a decode probe".into());
@@ -270,11 +291,11 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     match mode {
         Mode::Capture => {}
         Mode::Direct => return probe(target, None, &prompts, max_tokens, output, details),
-        Mode::Draft(path, rows) => {
+        Mode::Draft(path, rows, margin) => {
             let draft = AxDraft::load(path, &cfg)?;
             return probe(
                 target,
-                Some((&draft, rows)),
+                Some((&draft, rows, margin)),
                 &prompts,
                 max_tokens,
                 output,
