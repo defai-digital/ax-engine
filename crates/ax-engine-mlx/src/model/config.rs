@@ -639,13 +639,6 @@ pub struct ModelConfig {
 }
 
 impl ModelConfig {
-    pub(crate) fn fork_compile_identity(&self) -> Self {
-        let mut variant = self.clone();
-        variant.compile_cache_identity =
-            NEXT_COMPILE_CACHE_IDENTITY.fetch_add(1, Ordering::Relaxed);
-        variant
-    }
-
     pub fn from_manifest(m: &NativeModelManifest) -> Self {
         let head_dim = m.attention_head_dim as usize;
         // DeepSeek V4 (MLA) rotates only the `qk_rope_head_dim` pe slice, not

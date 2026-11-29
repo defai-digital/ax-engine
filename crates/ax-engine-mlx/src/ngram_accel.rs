@@ -560,7 +560,7 @@ impl NgramTable {
     /// useful fallback when a longer context is sparse or contested.
     ///
     /// `conf_threshold = 0.0` makes this equivalent to `predict_with_min_support`.
-    pub fn predict_with_confidence(
+    pub(crate) fn predict_with_confidence(
         &self,
         max_len: usize,
         min_support: u32,

@@ -4900,15 +4900,6 @@ impl MlxKVCache {
         refs
     }
 
-    /// Additional state leaves for a speculative checkpoint. Full attention
-    /// uses the same backing buffers after a successful logical trim.
-    pub(crate) fn append_linear_prefix_eval_refs<'a>(&'a self, refs: &mut Vec<&'a MlxArray>) {
-        for layer in &self.linear_layers {
-            refs.extend(layer.prefix_conv_state.as_ref());
-            refs.extend(layer.prefix_recurrent_state.as_ref());
-        }
-    }
-
     /// Read-only access to a single GLM-MLA layer's cached `kv_latent` and
     /// `k_pe` arrays plus their inner dims. Used by debug bins (notably the
     /// F4 warm-extend drift probe) to compare per-layer KV state between
@@ -5066,45 +5057,6 @@ impl MlxKVCache {
     pub fn linear_state(&self, layer: usize) -> (Option<&MlxArray>, Option<&MlxArray>) {
         let state = &self.linear_layers[layer];
         (state.conv_state.as_ref(), state.recurrent_state.as_ref())
-    }
-
-    pub(crate) fn audit_cache_layer_count(&self) -> usize {
-        self.layers.len()
-    }
-
-    /// Copy a plain contiguous attention layer for a same-prefix diagnostic.
-    pub(crate) fn audit_copy_contiguous_attention_layer(
-        &mut self,
-        source: &Self,
-        layer: usize,
-    ) -> Result<(), String> {
-        let compatible = |kv: &LayerKV| {
-            kv.rotating_window.is_none()
-                && kv.protected_prefix_ring.is_none()
-                && kv.capacity >= self.seq_len
-        };
-        match (&mut self.layers[layer], &source.layers[layer]) {
-            (
-                Some(FaLayerStorage::Contiguous(current)),
-                Some(FaLayerStorage::Contiguous(replacement)),
-            ) if compatible(current)
-                && compatible(replacement)
-                && current.n_kv_heads == replacement.n_kv_heads
-                && current.head_dim == replacement.head_dim
-                && current.capacity == replacement.capacity
-                && current.dtype == replacement.dtype =>
-            {
-                // The next ordinary append builds new K/V with slice_update
-                // at seq_len, then rebuilds its logical views.
-                current.clone_from(replacement);
-                current.last_k_view = None;
-                current.last_v_view = None;
-                Ok(())
-            }
-            _ => Err(format!(
-                "AX Draft audit requires plain contiguous KV at layer {layer}"
-            )),
-        }
     }
 
     /// Replace only contiguous full-attention storage from a speculative

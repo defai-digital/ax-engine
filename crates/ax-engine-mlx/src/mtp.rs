@@ -1,4 +1,3 @@
-pub(crate) mod compact_readout;
 use mlx_sys::{
     MlxArray, MlxClosure, MlxDtype, MlxVectorArray, ScaledDotProductAttentionMask, add, arange,
     argmax, astype, broadcast_to, concatenate, cumsum, equal, eval, multiply, random_categorical,
@@ -558,7 +557,7 @@ pub(crate) fn mtp_refold_committed_draft_greedy_async(
     }
 
     let rope_offset = cache.seq_len().saturating_add(cache.rope_offset);
-    let (mut prev_hidden, first) = mtp_fold_committed_last_row(
+    let (mut prev_hidden, first_logits) = mtp_fold_committed_last_row(
         head,
         main_hidden,
         committed_tokens,
@@ -568,6 +567,7 @@ pub(crate) fn mtp_refold_committed_draft_greedy_async(
         rope_offset,
     )?;
     let mut lazy_tokens = Vec::with_capacity(max_depth);
+    let first = lazy_argmax_logits(&first_logits);
     lazy_tokens.push(first.clone());
     let mut prev_token_arr = first;
 
@@ -582,7 +582,8 @@ pub(crate) fn mtp_refold_committed_draft_greedy_async(
             None,
         );
         let post_norm_hidden = mtp_hidden_post_norm(&new_hidden, head, cfg);
-        let token = compact_readout::greedy_token(&post_norm_hidden, head, weights, cfg);
+        let logits = mtp_post_norm_to_logits(&post_norm_hidden, head, weights, cfg);
+        let token = lazy_argmax_logits(&logits);
         lazy_tokens.push(token.clone());
         prev_hidden = post_norm_hidden;
         prev_token_arr = token;
@@ -596,7 +597,7 @@ pub(crate) fn mtp_refold_committed_draft_greedy_async(
 }
 
 /// Batched committed-history fold whose only material output is the final
-/// row's post-norm hidden and greedy token.
+/// row's post-norm hidden and vocabulary logits.
 #[allow(clippy::too_many_arguments)]
 fn mtp_fold_committed_last_row(
     head: &MtpWeights,
@@ -763,8 +764,8 @@ fn mtp_fold_committed_last_row(
     };
     h = add(&h, &ffn_out, None);
     let post_norm_hidden = mtp_hidden_post_norm(&h, head, cfg);
-    let token = compact_readout::greedy_token(&post_norm_hidden, head, weights, cfg);
-    Some((post_norm_hidden, token))
+    let logits = mtp_post_norm_to_logits(&post_norm_hidden, head, weights, cfg);
+    Some((post_norm_hidden, logits))
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -1003,15 +1004,11 @@ fn mtp_head_forward_inner(
     h
 }
 
-pub(crate) fn mtp_hidden_post_norm(
-    hidden: &MlxArray,
-    head: &MtpWeights,
-    cfg: &ModelConfig,
-) -> MlxArray {
+fn mtp_hidden_post_norm(hidden: &MlxArray, head: &MtpWeights, cfg: &ModelConfig) -> MlxArray {
     rms_norm(hidden, Some(&head.mtp_norm), cfg.rms_norm_eps, None)
 }
 
-pub(crate) fn mtp_post_norm_to_logits(
+fn mtp_post_norm_to_logits(
     post_norm_hidden: &MlxArray,
     head: &MtpWeights,
     weights: &ModelWeights,
@@ -1847,7 +1844,8 @@ pub(crate) fn mtp_draft_tokens_greedy_async(
             None,
         );
         let post_norm_hidden = mtp_hidden_post_norm(&new_hidden, head, cfg);
-        let lazy_tok = compact_readout::greedy_token(&post_norm_hidden, head, weights, cfg);
+        let logits = mtp_post_norm_to_logits(&post_norm_hidden, head, weights, cfg);
+        let lazy_tok = lazy_argmax_logits(&logits);
         lazy_tokens.push(lazy_tok.clone());
         prev_hidden = post_norm_hidden;
         prev_token_arr = lazy_tok;
@@ -1921,14 +1919,15 @@ fn mtp_draft_tokens_greedy(
             None,
         );
         let post_norm_hidden = mtp_hidden_post_norm(&new_hidden, head, cfg);
-        let lazy_tok = if compute_log_probs {
-            let logits = mtp_post_norm_to_logits(&post_norm_hidden, head, weights, cfg);
-            let token = lazy_argmax_logits(&logits);
-            lazy_log_probs.push(gpu_draft_log_prob_lazy(&logits, &token, 1.0, vocab));
-            token
-        } else {
-            compact_readout::greedy_token(&post_norm_hidden, head, weights, cfg)
-        };
+        let logits = mtp_post_norm_to_logits(&post_norm_hidden, head, weights, cfg);
+
+        // Lazy argmax — NOT evaluated yet.
+        let lazy_tok = lazy_argmax_logits(&logits);
+        // Compute draft log-prob at T=1.0 (model’s own confidence in its argmax
+        // choice), staying in the lazy graph alongside the token selection.
+        if compute_log_probs {
+            lazy_log_probs.push(gpu_draft_log_prob_lazy(&logits, &lazy_tok, 1.0, vocab));
+        }
         lazy_tokens.push(lazy_tok.clone());
 
         prev_hidden = post_norm_hidden;

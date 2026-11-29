@@ -19,8 +19,6 @@
 
 #![allow(unsafe_code)]
 
-#[cfg(target_os = "macos")]
-pub mod accelerate;
 pub mod array;
 pub mod closure;
 pub mod error;
@@ -92,7 +90,7 @@ pub use ops::{
     expand_dims_axes, flatten, floor, from_fp8, gather_mm, gather_qmm, gather_qmm_with_mode, gelu,
     gelu_approx, gelu_approx_mul, gelu_approx_mul_quantized_matmul, gemma4_post_attn_ffn_block,
     greater_equal, layer_norm, left_shift, less, less_equal, log, log1p, logical_and, matmul,
-    max_axis, maximum, minimum, multiply, negative, not_equal, outer, pad, power, put_along_axis,
+    maximum, minimum, multiply, negative, not_equal, outer, pad, power, put_along_axis,
     qk_norm_rope_bhsd_from_proj, quantize, quantized_matmul, quantized_matmul_rms_norm,
     quantized_matmul_with_mode, qwen_linear_attention_inputs_packed,
     qwen_linear_attention_inputs_packed_compiled, qwen_linear_attention_post_input,

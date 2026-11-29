@@ -3238,16 +3238,10 @@ fn invariant_affine_qmv_fast_matches_mlx_qmm_raw_bits_on_extreme_inputs() {
 
 #[test]
 fn invariant_mxfp4_qmv_fast_matches_mlx_mxfp4_qmm_raw_bits() {
-    for input_dim in [512, 5120, 6144, 17408] {
-        assert_invariant_mxfp4_matches_singleton(input_dim);
-    }
-}
-
-fn assert_invariant_mxfp4_matches_singleton(input_dim: i32) {
     // The production gate only routes a two-row verify window, so two rows is
     // the shape that has to be exact. The impl is called directly because the
     // `AX_MLX_INVARIANT_MXFP4_QMV_FAST` flag is process-cached.
-    let (out_dim, group_size, bits) = (16_i32, 32_i32, 4_i32);
+    let (out_dim, input_dim, group_size, bits) = (16_i32, 512_i32, 32_i32, 4_i32);
     for dtype in [MlxDtype::Bfloat16, MlxDtype::Float16] {
         let weight_data: Vec<f32> = (0..(input_dim * out_dim) as usize)
             .map(|index| ((index * 7 % 251) as f32 - 125.0) / 512.0)
@@ -3306,68 +3300,7 @@ fn assert_invariant_mxfp4_matches_singleton(input_dim: i32) {
                 None,
             );
             let actual = window_row(&microbatch, row, out_dim);
-            assert_raw_bits_equal(
-                &actual,
-                &expected,
-                &format!("{dtype:?}: MXFP4 row {row}, input width {input_dim}"),
-            );
+            assert_raw_bits_equal(&actual, &expected, &format!("{dtype:?}: MXFP4 row {row}"));
         }
     }
-}
-
-#[test]
-fn ax_draft_selective_mxfp4_skips_only_the_scoped_shapes() {
-    use super::{invariant_mxfp4_qmv_fast_impl, with_ax_draft_selective_mxfp4};
-
-    let x = astype(
-        &mlx_sys::zeros(&[1, 2, 5120], MlxDtype::Float32, None),
-        MlxDtype::Bfloat16,
-        None,
-    );
-    let gdn_input = mxfp4_quantized_weight(48, 5120);
-    let kept = mxfp4_quantized_weight(32, 5120);
-    assert!(invariant_mxfp4_qmv_fast_impl(&x, &gdn_input).is_some());
-    with_ax_draft_selective_mxfp4(super::AxDraftMxfp4Projection::Selective, || {
-        assert!(invariant_mxfp4_qmv_fast_impl(&x, &gdn_input).is_none());
-        assert!(invariant_mxfp4_qmv_fast_impl(&x, &kept).is_some());
-    });
-    assert!(invariant_mxfp4_qmv_fast_impl(&x, &gdn_input).is_some());
-}
-
-#[test]
-fn ax_draft_batched_attention_output_also_skips_its_projection() {
-    use super::{AxDraftMxfp4Projection, ax_draft_selective_mxfp4_skips};
-
-    let selective = AxDraftMxfp4Projection::Selective;
-    let batched = AxDraftMxfp4Projection::BatchedAttentionOutput;
-    assert!(!ax_draft_selective_mxfp4_skips(selective, 6144, 5120));
-    assert!(ax_draft_selective_mxfp4_skips(batched, 6144, 5120));
-    assert!(ax_draft_selective_mxfp4_skips(batched, 5120, 16480));
-    assert!(!ax_draft_selective_mxfp4_skips(batched, 5120, 12288));
-}
-
-#[test]
-fn ax_draft_invariant_gdn_input_preserves_other_projection_choices() {
-    use super::{
-        AxDraftMxfp4Projection, ax_draft_gdn_input_invariant_active,
-        ax_draft_selective_mxfp4_skips, with_ax_draft_gdn_input_layer,
-        with_ax_draft_selective_mxfp4,
-    };
-
-    let profile = AxDraftMxfp4Projection::InvariantGdnInput { first_layer: 48 };
-    with_ax_draft_selective_mxfp4(profile, || {
-        with_ax_draft_gdn_input_layer(47, || {
-            assert!(ax_draft_selective_mxfp4_skips(profile, 5120, 16480));
-        });
-        with_ax_draft_gdn_input_layer(48, || {
-            assert!(ax_draft_gdn_input_invariant_active());
-            assert!(!ax_draft_selective_mxfp4_skips(profile, 5120, 16384));
-            assert!(!ax_draft_selective_mxfp4_skips(profile, 5120, 16480));
-            assert!(ax_draft_selective_mxfp4_skips(profile, 5120, 96));
-            assert!(ax_draft_selective_mxfp4_skips(profile, 5120, 34816));
-            assert!(ax_draft_selective_mxfp4_skips(profile, 6144, 5120));
-        });
-        assert!(!ax_draft_gdn_input_invariant_active());
-        assert!(ax_draft_selective_mxfp4_skips(profile, 5120, 16480));
-    });
 }

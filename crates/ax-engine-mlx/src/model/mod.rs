@@ -2338,17 +2338,6 @@ pub fn forward_all_positions_with_post_norm_greedy(
     cache: &mut MlxKVCache,
     token_offset: usize,
 ) -> (MlxArray, MlxArray) {
-    forward_greedy_with_hidden_and_schedule(cfg, weights, token_ids, cache, token_offset, false)
-}
-
-pub(crate) fn forward_greedy_with_hidden_and_schedule(
-    cfg: &ModelConfig,
-    weights: &ModelWeights,
-    token_ids: &[u32],
-    cache: &mut MlxKVCache,
-    token_offset: usize,
-    schedule_layers: bool,
-) -> (MlxArray, MlxArray) {
     if cfg.model_family == "qwen4_exp" {
         let output = qwen4_exp_forward_with_cache(
             cfg,
@@ -2432,9 +2421,6 @@ pub(crate) fn forward_greedy_with_hidden_and_schedule(
             pli,
             Some(&masks[li]),
         );
-        if schedule_layers && crate::fastpath::pipeline_hint_should_fire(li, weights.layers.len()) {
-            async_eval(&[&hidden]);
-        }
     }
     let seq_i = seq as i32;
     let normed = rms_norm(&hidden, Some(weights.final_norm()), cfg.rms_norm_eps, None);
@@ -2501,29 +2487,6 @@ pub(crate) fn forward_all_positions_with_post_norm_ids(
     cache: &mut MlxKVCache,
     token_offset: usize,
     native_greedy_logits: bool,
-) -> (MlxArray, MlxArray) {
-    forward_ids_with_draft_readout(
-        cfg,
-        weights,
-        ids_1d,
-        seq,
-        cache,
-        token_offset,
-        native_greedy_logits,
-        None,
-    )
-}
-
-#[allow(clippy::too_many_arguments)]
-pub(crate) fn forward_ids_with_draft_readout(
-    cfg: &ModelConfig,
-    weights: &ModelWeights,
-    ids_1d: &MlxArray,
-    seq: usize,
-    cache: &mut MlxKVCache,
-    token_offset: usize,
-    native_greedy_logits: bool,
-    draft_head: Option<&QuantizedWeight>,
 ) -> (MlxArray, MlxArray) {
     if cfg.model_family == "unlimited_ocr2" {
         mlx_sys::eval(&[ids_1d]);
@@ -2656,25 +2619,6 @@ pub(crate) fn forward_ids_with_draft_readout(
 
     let seq_i = seq as i32;
     let normed = rms_norm(&hidden, Some(weights.final_norm()), cfg.rms_norm_eps, None);
-    if let Some(head) = draft_head {
-        let hidden = cfg.hidden_size as i32;
-        let last = slice(
-            &normed,
-            &[0, seq_i - 1, 0],
-            &[1, seq_i, hidden],
-            &[1, 1, 1],
-            None,
-        );
-        let logits = reshape(&qw(&last, head), &[1, head.weight.shape()[0]], None);
-        return (logits, normed);
-    }
-    // Finish the trunk before timing the head in the scoped AX Draft profile.
-    let profile_head =
-        shared::utils::ax_draft_selective_mxfp4_active() && prefill_profile_enabled();
-    let head_started = profile_head.then(|| {
-        mlx_sys::eval(&[&normed]);
-        Instant::now()
-    });
     let logits = lm_head_verify_window_projection(
         &normed,
         &weights.lm_head,
@@ -2682,9 +2626,6 @@ pub(crate) fn forward_ids_with_draft_readout(
         seq_i,
         cfg.hidden_size as i32,
     );
-    if let Some(started) = head_started {
-        forward_profile_eval_elapsed(false, true, DecodeProfileStage::LmHead, started, &[&logits]);
-    }
     // Plain greedy acceptance only consumes argmax indices. Casting the
     // verify-window vocabulary tensor to f32 (and then applying a monotonic
     // softcap) cannot change those indices, but it does write another

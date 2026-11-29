@@ -2845,19 +2845,6 @@ pub fn put_along_axis(
     }
 }
 
-pub fn max_axis(a: &MlxArray, axis: i32, keepdims: bool, s: Option<&MlxStream>) -> MlxArray {
-    crate::op_count::bump_named("max_axis");
-    unsafe {
-        let stream = s.map(|s| s.inner).unwrap_or_else(default_gpu_raw);
-        let mut res = MlxArray::empty();
-        checked_ffi!(
-            "mlx_max_axis",
-            ffi::mlx_max_axis(&mut res.inner, a.inner, axis, keepdims, stream)
-        );
-        res
-    }
-}
-
 pub fn sum_axis(a: &MlxArray, axis: i32, keepdims: bool, s: Option<&MlxStream>) -> MlxArray {
     crate::op_count::bump_named("sum_axis");
     unsafe {

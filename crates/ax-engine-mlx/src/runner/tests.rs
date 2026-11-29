@@ -12456,7 +12456,6 @@ fn qwen_mtp_releases_verify_pages_before_committed_decode() {
     let head = mlx_sys::reshape(&MlxArray::from_f32_slice(&head), &[16, 8], None);
     weights.lm_head = QuantizedWeight::new(head, None, None);
     weights.mtp = Some(crate::weights::MtpWeights {
-        compact_readout: None,
         fc: dense_qw(&[8, 16]),
         mtp_norm: norm(),
         draft_lm_head: None,

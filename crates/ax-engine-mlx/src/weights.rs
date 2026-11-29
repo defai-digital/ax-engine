@@ -231,7 +231,6 @@ pub struct MtpWeights {
     /// Optional draft-only LM head, re-quantized from the main `lm_head` using
     /// the MTPLX runtime recommendation or an explicit AX override.
     pub draft_lm_head: Option<QuantizedWeight>,
-    pub(crate) compact_readout: Option<crate::mtp::compact_readout::CompactReadout>,
     /// Pre-FC RMSNorm applied to the embedded token (mtp.pre_fc_norm_embedding.weight).
     pub pre_fc_norm_embedding: MlxArray,
     /// Pre-FC RMSNorm applied to the main model hidden state (mtp.pre_fc_norm_hidden.weight).
@@ -4706,7 +4705,6 @@ fn load_mtp(
     let n_kv_heads = k_rows / head_dim;
 
     Some(MtpWeights {
-        compact_readout: None,
         fc,
         mtp_norm,
         draft_lm_head: draft_lm_head_spec
