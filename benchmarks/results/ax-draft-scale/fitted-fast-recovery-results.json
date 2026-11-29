@@ -4411,5 +4411,133 @@
       "fitted-checkpoint-validation-code.jsonl": "dce366814722f8f86eb1f0384f68f506741913364c5b5435db6f790e8739add5",
       "fitted-routing-validation-code.jsonl": "db870e8d71ce2dc7d0d07d2b05068ca0e8f669747657f607065cfdf4934a0afd"
     }
+  },
+  "routed-consensus": {
+    "implementation": "340983e9a",
+    "earlier_python_retest": {
+      "requests": 8,
+      "exact": 8,
+      "mismatches": [],
+      "decode_tok_s": 49.67275153003032,
+      "history_copy_proposed_tokens": 9,
+      "history_copy_accepted_tokens": 1,
+      "service_tok_s": 47.24573730641071,
+      "runs": [
+        {
+          "id": "checkpoint-code-byte-runs",
+          "token_sha256": "cca2abf4716205e15e187f8056c2d88dcdc1f566fe0c52e255a5ffc16522bdfc",
+          "generation_time_us": 5191627,
+          "generation_token_count": 255,
+          "checkpoint_selected_recent": false,
+          "checkpoint_high_acceptance": true,
+          "checkpoint_rejected_adjudications": 0,
+          "checkpoint_local_tie_agreements": 1,
+          "checkpoint_local_margin_recoveries": 1,
+          "checkpoint_recovery_count": 0,
+          "checkpoint_replayed_inputs": 0,
+          "checkpoint_recovery_us": 0
+        },
+        {
+          "id": "checkpoint-code-versioned-values",
+          "token_sha256": "e0e6286bdd34973d777d00e60b2176c7ab93dccae51775ffa67fe161f9d76719",
+          "generation_time_us": 5215994,
+          "generation_token_count": 255,
+          "checkpoint_selected_recent": false,
+          "checkpoint_high_acceptance": true,
+          "checkpoint_rejected_adjudications": 0,
+          "checkpoint_local_tie_agreements": 0,
+          "checkpoint_local_margin_recoveries": 2,
+          "checkpoint_recovery_count": 0,
+          "checkpoint_replayed_inputs": 0,
+          "checkpoint_recovery_us": 0
+        },
+        {
+          "id": "checkpoint-code-station-circuit",
+          "token_sha256": "e8cfbfce18b0c72a84236b616ab3988cf262e718c2216a48210b3cf96fe2db57",
+          "generation_time_us": 5176621,
+          "generation_token_count": 255,
+          "checkpoint_selected_recent": false,
+          "checkpoint_high_acceptance": true,
+          "checkpoint_rejected_adjudications": 0,
+          "checkpoint_local_tie_agreements": 0,
+          "checkpoint_local_margin_recoveries": 2,
+          "checkpoint_recovery_count": 0,
+          "checkpoint_replayed_inputs": 0,
+          "checkpoint_recovery_us": 0
+        },
+        {
+          "id": "checkpoint-code-indent-tree",
+          "token_sha256": "250442ed0f5c3f614e3a7525622ce85655bc40fb4a0e295197cf4c2ee5c60ade",
+          "generation_time_us": 4971226,
+          "generation_token_count": 255,
+          "checkpoint_selected_recent": false,
+          "checkpoint_high_acceptance": true,
+          "checkpoint_rejected_adjudications": 0,
+          "checkpoint_local_tie_agreements": 0,
+          "checkpoint_local_margin_recoveries": 2,
+          "checkpoint_recovery_count": 0,
+          "checkpoint_replayed_inputs": 0,
+          "checkpoint_recovery_us": 0
+        },
+        {
+          "id": "checkpoint-code-color-groups",
+          "token_sha256": "3a6ecd6048e6660258834662cd59314b0ea71ac7c89b6731c4c86ca105228560",
+          "generation_time_us": 5151564,
+          "generation_token_count": 255,
+          "checkpoint_selected_recent": false,
+          "checkpoint_high_acceptance": true,
+          "checkpoint_rejected_adjudications": 0,
+          "checkpoint_local_tie_agreements": 0,
+          "checkpoint_local_margin_recoveries": 1,
+          "checkpoint_recovery_count": 0,
+          "checkpoint_replayed_inputs": 0,
+          "checkpoint_recovery_us": 0
+        },
+        {
+          "id": "checkpoint-code-photo-index",
+          "token_sha256": "e5b47be0a50b9b66398c1c9b3fd0151e977dcbc676facd6f214790f5c9bcfdf1",
+          "generation_time_us": 5364918,
+          "generation_token_count": 255,
+          "checkpoint_selected_recent": false,
+          "checkpoint_high_acceptance": true,
+          "checkpoint_rejected_adjudications": 0,
+          "checkpoint_local_tie_agreements": 0,
+          "checkpoint_local_margin_recoveries": 2,
+          "checkpoint_recovery_count": 0,
+          "checkpoint_replayed_inputs": 0,
+          "checkpoint_recovery_us": 0
+        },
+        {
+          "id": "checkpoint-code-edit-intervals",
+          "token_sha256": "2f92cebde8f8f341a5870d83c00dcaef9fd838d0c5767685b710080434efef6e",
+          "generation_time_us": 5037391,
+          "generation_token_count": 255,
+          "checkpoint_selected_recent": false,
+          "checkpoint_high_acceptance": true,
+          "checkpoint_rejected_adjudications": 0,
+          "checkpoint_local_tie_agreements": 1,
+          "checkpoint_local_margin_recoveries": 1,
+          "checkpoint_recovery_count": 0,
+          "checkpoint_replayed_inputs": 0,
+          "checkpoint_recovery_us": 0
+        },
+        {
+          "id": "checkpoint-code-booklet-order",
+          "token_sha256": "1694322ca90bacf1a933f463ded5e74e8a0a348730ec5a37501ff3030650f90b",
+          "generation_time_us": 4959453,
+          "generation_token_count": 255,
+          "checkpoint_selected_recent": false,
+          "checkpoint_high_acceptance": true,
+          "checkpoint_rejected_adjudications": 0,
+          "checkpoint_local_tie_agreements": 1,
+          "checkpoint_local_margin_recoveries": 0,
+          "checkpoint_recovery_count": 0,
+          "checkpoint_replayed_inputs": 0,
+          "checkpoint_recovery_us": 0
+        }
+      ],
+      "server_sha256": "8559faff65659e06425dde3dfbdafef9dcd558f34daf2577664fabe9a4c497ea",
+      "reference_server_sha256": "29f4a383e904f85705050679bf80eb3c1f4b07338fbe2edfbdd0cbb7338a2bbf"
+    }
   }
 }
