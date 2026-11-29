@@ -64,6 +64,22 @@
         "decode_tok_s": 15.895691351303942,
         "service_tok_s": 15.421766642887427,
         "matching_stops": 8
+      },
+      "wide": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 16.401650961241668,
+        "history_copy_proposed_tokens": 0,
+        "history_copy_accepted_tokens": 0,
+        "service_tok_s": 15.936313015084124,
+        "matching_stops": 8,
+        "accepted_tokens": 1417,
+        "draft_tokens": 2464,
+        "decode_steps": 623,
+        "checkpoint_recovery_count": 31,
+        "checkpoint_replayed_inputs": 1335,
+        "checkpoint_recovery_us": 59438912
       }
     }
   }
