@@ -1,0 +1,56 @@
+{
+  "scope": "M2 Ultra. Long conversation fixture, up to 384 output tokens and native stops. Direct reference is from an earlier run; AX and DFlash2 repetitions share an executable. The fixed-depth-one AX route can still propose a supported history suffix. Rates aggregate measured decode time, excluding the first token. M5 qualification pending.",
+  "fixture_sha256": "3fa604d7970d8e5f310568860abfd92a40d13a7b340a35514f86b9d5f2099f56",
+  "comparison_server_sha256": "72bada44de59f9df775c76b11196de00abd2b51fa191bc3009ee91b4ff16c5d0",
+  "runs": {
+    "direct": {
+      "requests": 8,
+      "exact": 8,
+      "tok_s": 35.46878443772365,
+      "generation_tokens": 3024,
+      "total_generation_us": 85258067,
+      "sha256": "3d409ccda79fa86b8110e13a0a314c16754351b04270e11921b69a88cdffde06",
+      "differing_ids": []
+    },
+    "ax": {
+      "requests": 8,
+      "exact": 8,
+      "tok_s": 28.656922264364617,
+      "generation_tokens": 3024,
+      "total_generation_us": 105524242,
+      "sha256": "179943ca9374aebc5858d80ae77ac8fa204658dfcf769b4768ebc4c8fc69594c",
+      "differing_ids": []
+    },
+    "reverse-ax": {
+      "requests": 8,
+      "exact": 8,
+      "tok_s": 28.561186590364223,
+      "generation_tokens": 3024,
+      "total_generation_us": 105877954,
+      "sha256": "9b7c72eade0df78a89a09bf3e035e0073c2dbca05fa18d58a9ff34bb399a7061",
+      "differing_ids": []
+    },
+    "df": {
+      "requests": 8,
+      "exact": 7,
+      "tok_s": 29.91248491232165,
+      "generation_tokens": 3024,
+      "total_generation_us": 101094911,
+      "sha256": "e21203f0ebf5a5cb9780cb63b7abf682a5727730061fa07f0aa84ae5e4bac4f4",
+      "differing_ids": [
+        "prospective-long-chat-album"
+      ]
+    },
+    "reverse-df": {
+      "requests": 8,
+      "exact": 7,
+      "tok_s": 29.905074233462685,
+      "generation_tokens": 3024,
+      "total_generation_us": 101119963,
+      "sha256": "079f63bb5c82116df9906231683e6186eeb2dd5a683eb2d01b0d5bfbd162125b",
+      "differing_ids": [
+        "prospective-long-chat-album"
+      ]
+    }
+  }
+}
