@@ -5768,5 +5768,490 @@
       "agy": "94be3b3579065739c9654c5e3de5aa9b4374efde44f23f3482a6b042d19e676d",
       "qwen": "cdfaf711f9d20cec1bde89653d1c848d6f949c0236a4bcfd50f728ed38fc88b0"
     }
+  },
+  "fitted_copy_tail_screen": {
+    "implementation": "c46ac9dd7",
+    "native_unit_tests": 5,
+    "reference": "base1 AX, same binary, all eight development coding requests",
+    "M4_Pro": {
+      "server_sha256": "1e1baeea48907b1ea65c338ecc00d1c7efc8b2d4bedb864e3579b19fffc4524c",
+      "arms": {
+        "base1": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 16.802939466693974,
+          "history_copy_proposed_tokens": 31,
+          "history_copy_accepted_tokens": 20,
+          "service_tok_s": 16.356334372639417,
+          "long_windows": 0
+        },
+        "copy1": {
+          "requests": 8,
+          "exact": 5,
+          "mismatches": [
+            {
+              "id": "prospective-code-quoted-record",
+              "first_difference": 82
+            },
+            {
+              "id": "prospective-code-staggered-tiles",
+              "first_difference": 184
+            },
+            {
+              "id": "prospective-code-version-catalog",
+              "first_difference": 125
+            }
+          ],
+          "decode_tok_s": 16.020830472260393,
+          "history_copy_proposed_tokens": 141,
+          "history_copy_accepted_tokens": 34,
+          "service_tok_s": 15.617164370876145,
+          "long_windows": 20
+        },
+        "copy2": {
+          "requests": 8,
+          "exact": 5,
+          "mismatches": [
+            {
+              "id": "prospective-code-quoted-record",
+              "first_difference": 82
+            },
+            {
+              "id": "prospective-code-staggered-tiles",
+              "first_difference": 184
+            },
+            {
+              "id": "prospective-code-version-catalog",
+              "first_difference": 125
+            }
+          ],
+          "decode_tok_s": 16.019949548938296,
+          "history_copy_proposed_tokens": 141,
+          "history_copy_accepted_tokens": 34,
+          "service_tok_s": 15.616268986329223,
+          "long_windows": 20
+        },
+        "base2": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 16.80860808369632,
+          "history_copy_proposed_tokens": 31,
+          "history_copy_accepted_tokens": 20,
+          "service_tok_s": 16.361770767341323,
+          "long_windows": 0
+        }
+      },
+      "matching_base_streams": {
+        "total_requests": 8,
+        "ids": [
+          "prospective-code-sparse-calendar",
+          "prospective-code-folded-config",
+          "prospective-code-first-fit",
+          "prospective-code-sensor-plateau",
+          "prospective-code-prefix-ledger"
+        ],
+        "paired_decode": {
+          "pooled_ratio": 0.9950863920005041,
+          "prompt_bootstrap_95pct": [
+            0.9871322429459489,
+            1.0009830451800041
+          ]
+        }
+      },
+      "per_request": {
+        "base1": [
+          {
+            "id": "prospective-code-quoted-record",
+            "token_sha256": "1de1a213ed3f1d79e7e66150a00cdb8804dda4cc4592f711a54f895ff2c542d8",
+            "finish": "max_output_tokens",
+            "decode_us": 13717222,
+            "long_windows": 0
+          },
+          {
+            "id": "prospective-code-sparse-calendar",
+            "token_sha256": "c55b78cef164f050d4381ed0bb51576604d8eeeeb4337bda399c0c8e8be2828c",
+            "finish": "max_output_tokens",
+            "decode_us": 9617606,
+            "long_windows": 0
+          },
+          {
+            "id": "prospective-code-folded-config",
+            "token_sha256": "b7e321f778c4da9e38973b981d1c3bf0275111f3129d04cd4a113aaab7c847a4",
+            "finish": "max_output_tokens",
+            "decode_us": 10779096,
+            "long_windows": 0
+          },
+          {
+            "id": "prospective-code-first-fit",
+            "token_sha256": "7982eb06f8675e59ed91d51ae79d20cd724df2593a2ae4b3400da75705601a8f",
+            "finish": "max_output_tokens",
+            "decode_us": 22702592,
+            "long_windows": 0
+          },
+          {
+            "id": "prospective-code-staggered-tiles",
+            "token_sha256": "ac6037f87b5c6aaaae5fe723d55b994024c8909d43c7904254b3960b85fdf95a",
+            "finish": "max_output_tokens",
+            "decode_us": 22180112,
+            "long_windows": 0
+          },
+          {
+            "id": "prospective-code-version-catalog",
+            "token_sha256": "b5a1f6d413135bb8588b4167d2c6ea43bbd28acdc68bd36a71f7afe043e77ab3",
+            "finish": "max_output_tokens",
+            "decode_us": 9150882,
+            "long_windows": 0
+          },
+          {
+            "id": "prospective-code-sensor-plateau",
+            "token_sha256": "f17eb21e9df404cbcbbb64842cb0e4cee3676efb50646f8305ec69b34a5903e5",
+            "finish": "max_output_tokens",
+            "decode_us": 23374306,
+            "long_windows": 0
+          },
+          {
+            "id": "prospective-code-prefix-ledger",
+            "token_sha256": "a6e62956d993bb232bb6845e056d84936f079f8145f23f8368d7fdb270f2b6d1",
+            "finish": "max_output_tokens",
+            "decode_us": 9885513,
+            "long_windows": 0
+          }
+        ],
+        "copy1": [
+          {
+            "id": "prospective-code-quoted-record",
+            "token_sha256": "7a5e62e023314dfebd70c5e3eef0fc21bf39daf90d35431b641cc81716d5cc26",
+            "finish": "max_output_tokens",
+            "decode_us": 19552377,
+            "long_windows": 6
+          },
+          {
+            "id": "prospective-code-sparse-calendar",
+            "token_sha256": "c55b78cef164f050d4381ed0bb51576604d8eeeeb4337bda399c0c8e8be2828c",
+            "finish": "max_output_tokens",
+            "decode_us": 9533186,
+            "long_windows": 3
+          },
+          {
+            "id": "prospective-code-folded-config",
+            "token_sha256": "b7e321f778c4da9e38973b981d1c3bf0275111f3129d04cd4a113aaab7c847a4",
+            "finish": "max_output_tokens",
+            "decode_us": 10969226,
+            "long_windows": 3
+          },
+          {
+            "id": "prospective-code-first-fit",
+            "token_sha256": "7982eb06f8675e59ed91d51ae79d20cd724df2593a2ae4b3400da75705601a8f",
+            "finish": "max_output_tokens",
+            "decode_us": 22698030,
+            "long_windows": 0
+          },
+          {
+            "id": "prospective-code-staggered-tiles",
+            "token_sha256": "4e092786a4679b2a1bc1e88098f63a6be904d11a9b796a5c0e3c4977af4550a2",
+            "finish": "max_output_tokens",
+            "decode_us": 10089000,
+            "long_windows": 1
+          },
+          {
+            "id": "prospective-code-version-catalog",
+            "token_sha256": "628543e25da12647c10248fa737866ef90fd9e3bf0d9b4206e56cb6ae3d0e1ff",
+            "finish": "max_output_tokens",
+            "decode_us": 20988491,
+            "long_windows": 1
+          },
+          {
+            "id": "prospective-code-sensor-plateau",
+            "token_sha256": "f17eb21e9df404cbcbbb64842cb0e4cee3676efb50646f8305ec69b34a5903e5",
+            "finish": "max_output_tokens",
+            "decode_us": 23433845,
+            "long_windows": 2
+          },
+          {
+            "id": "prospective-code-prefix-ledger",
+            "token_sha256": "a6e62956d993bb232bb6845e056d84936f079f8145f23f8368d7fdb270f2b6d1",
+            "finish": "max_output_tokens",
+            "decode_us": 10070068,
+            "long_windows": 4
+          }
+        ],
+        "copy2": [
+          {
+            "id": "prospective-code-quoted-record",
+            "token_sha256": "7a5e62e023314dfebd70c5e3eef0fc21bf39daf90d35431b641cc81716d5cc26",
+            "finish": "max_output_tokens",
+            "decode_us": 19550556,
+            "long_windows": 6
+          },
+          {
+            "id": "prospective-code-sparse-calendar",
+            "token_sha256": "c55b78cef164f050d4381ed0bb51576604d8eeeeb4337bda399c0c8e8be2828c",
+            "finish": "max_output_tokens",
+            "decode_us": 9517077,
+            "long_windows": 3
+          },
+          {
+            "id": "prospective-code-folded-config",
+            "token_sha256": "b7e321f778c4da9e38973b981d1c3bf0275111f3129d04cd4a113aaab7c847a4",
+            "finish": "max_output_tokens",
+            "decode_us": 10964617,
+            "long_windows": 3
+          },
+          {
+            "id": "prospective-code-first-fit",
+            "token_sha256": "7982eb06f8675e59ed91d51ae79d20cd724df2593a2ae4b3400da75705601a8f",
+            "finish": "max_output_tokens",
+            "decode_us": 22738761,
+            "long_windows": 0
+          },
+          {
+            "id": "prospective-code-staggered-tiles",
+            "token_sha256": "4e092786a4679b2a1bc1e88098f63a6be904d11a9b796a5c0e3c4977af4550a2",
+            "finish": "max_output_tokens",
+            "decode_us": 10085188,
+            "long_windows": 1
+          },
+          {
+            "id": "prospective-code-version-catalog",
+            "token_sha256": "628543e25da12647c10248fa737866ef90fd9e3bf0d9b4206e56cb6ae3d0e1ff",
+            "finish": "max_output_tokens",
+            "decode_us": 20965768,
+            "long_windows": 1
+          },
+          {
+            "id": "prospective-code-sensor-plateau",
+            "token_sha256": "f17eb21e9df404cbcbbb64842cb0e4cee3676efb50646f8305ec69b34a5903e5",
+            "finish": "max_output_tokens",
+            "decode_us": 23454164,
+            "long_windows": 2
+          },
+          {
+            "id": "prospective-code-prefix-ledger",
+            "token_sha256": "a6e62956d993bb232bb6845e056d84936f079f8145f23f8368d7fdb270f2b6d1",
+            "finish": "max_output_tokens",
+            "decode_us": 10065094,
+            "long_windows": 4
+          }
+        ],
+        "base2": [
+          {
+            "id": "prospective-code-quoted-record",
+            "token_sha256": "1de1a213ed3f1d79e7e66150a00cdb8804dda4cc4592f711a54f895ff2c542d8",
+            "finish": "max_output_tokens",
+            "decode_us": 13709871,
+            "long_windows": 0
+          },
+          {
+            "id": "prospective-code-sparse-calendar",
+            "token_sha256": "c55b78cef164f050d4381ed0bb51576604d8eeeeb4337bda399c0c8e8be2828c",
+            "finish": "max_output_tokens",
+            "decode_us": 9608533,
+            "long_windows": 0
+          },
+          {
+            "id": "prospective-code-folded-config",
+            "token_sha256": "b7e321f778c4da9e38973b981d1c3bf0275111f3129d04cd4a113aaab7c847a4",
+            "finish": "max_output_tokens",
+            "decode_us": 10772894,
+            "long_windows": 0
+          },
+          {
+            "id": "prospective-code-first-fit",
+            "token_sha256": "7982eb06f8675e59ed91d51ae79d20cd724df2593a2ae4b3400da75705601a8f",
+            "finish": "max_output_tokens",
+            "decode_us": 22701893,
+            "long_windows": 0
+          },
+          {
+            "id": "prospective-code-staggered-tiles",
+            "token_sha256": "ac6037f87b5c6aaaae5fe723d55b994024c8909d43c7904254b3960b85fdf95a",
+            "finish": "max_output_tokens",
+            "decode_us": 22182651,
+            "long_windows": 0
+          },
+          {
+            "id": "prospective-code-version-catalog",
+            "token_sha256": "b5a1f6d413135bb8588b4167d2c6ea43bbd28acdc68bd36a71f7afe043e77ab3",
+            "finish": "max_output_tokens",
+            "decode_us": 9142872,
+            "long_windows": 0
+          },
+          {
+            "id": "prospective-code-sensor-plateau",
+            "token_sha256": "f17eb21e9df404cbcbbb64842cb0e4cee3676efb50646f8305ec69b34a5903e5",
+            "finish": "max_output_tokens",
+            "decode_us": 23372702,
+            "long_windows": 0
+          },
+          {
+            "id": "prospective-code-prefix-ledger",
+            "token_sha256": "a6e62956d993bb232bb6845e056d84936f079f8145f23f8368d7fdb270f2b6d1",
+            "finish": "max_output_tokens",
+            "decode_us": 9874969,
+            "long_windows": 0
+          }
+        ]
+      }
+    },
+    "qa": {
+      "grok": {
+        "exit": "0",
+        "reply_sha256": "264728ec31b0144a2af7764d2a195f4fd417e640421c7d79a76d4534a62cd6c3"
+      },
+      "claude": {
+        "exit": "0",
+        "reply_sha256": "40477e1ceba006f3b793a8e414670ea7d62a5fcd02261f8abaacd55b0399a153"
+      },
+      "agy": {
+        "exit": "0",
+        "reply_sha256": "d1b4b2d0fcb86e5ebedb0bc0da0e2bc7fa278652c722770fdded8c71609bb6a6"
+      },
+      "qwen": {
+        "exit": "1",
+        "reply_sha256": null
+      }
+    },
+    "fixed_trace_matches": {
+      "code": {
+        "prospective-code-quoted-record": [
+          13,
+          8,
+          4,
+          5
+        ],
+        "prospective-code-sparse-calendar": [
+          14,
+          11,
+          9,
+          34
+        ],
+        "prospective-code-folded-config": [
+          5,
+          1,
+          0,
+          0
+        ],
+        "prospective-code-first-fit": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "prospective-code-staggered-tiles": [
+          5,
+          4,
+          3,
+          6
+        ],
+        "prospective-code-version-catalog": [
+          25,
+          12,
+          6,
+          16
+        ],
+        "prospective-code-sensor-plateau": [
+          4,
+          1,
+          0,
+          0
+        ],
+        "prospective-code-prefix-ledger": [
+          14,
+          9,
+          7,
+          16
+        ]
+      },
+      "chat": {
+        "prospective-long-chat-radio": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "prospective-long-chat-map": [
+          20,
+          15,
+          12,
+          45
+        ],
+        "prospective-long-chat-\u71c8\u7bb1": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "prospective-long-chat-\u9418\u9336": [
+          6,
+          4,
+          1,
+          1
+        ],
+        "prospective-long-chat-album": [
+          2,
+          1,
+          0,
+          0
+        ],
+        "prospective-long-chat-taller": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "prospective-long-chat-\u4fbf\u7b8b": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "prospective-long-chat-\u98a8\u666f": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "math": {
+        "readout-math-train": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "readout-math-ratio": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "readout-math-gcd": [
+          5,
+          4,
+          3,
+          6
+        ],
+        "readout-math-boxes": [
+          6,
+          5,
+          4,
+          10
+        ],
+        "readout-math-algebra": [
+          3,
+          2,
+          1,
+          1
+        ],
+        "readout-math-area": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
   }
 }
