@@ -427,5 +427,128 @@
     "stock-journal-gather.py": "8ad3bdc815c3d367da644d9edc9ba9a2d32f168a9dc745cd159de43aa0cc8d3a",
     "fitted-journal-qmv.metal": "5cb2b77c4b3ae0b091cca0bbe26330d972313362d9b1c2b00fe8178933983216"
   },
-  "kernel_source": "crates/ax-engine-mlx/src/model/shared/utils.rs, INVARIANT_MXFP4_QMV_FAST_KERNEL_SOURCE"
+  "kernel_source": "crates/ax-engine-mlx/src/model/shared/utils.rs, INVARIANT_MXFP4_QMV_FAST_KERNEL_SOURCE",
+  "real_layer_control": {
+    "layer": "language_model.model.layers.0.mlp.{gate_proj,up_proj,down_proj}",
+    "target_manifest_sha256": "524163237ca2b879bff41f782a5eee6a1266b4f80f5d2c99e07117b7b899127a",
+    "weights_slice_sha256": "488110075b4e40a7414eabdda786ec1f63521bf874b7e213a728a22a3d54db32",
+    "inputs": "Seeded synthetic activations at the actual 5120/17408 dimensions.",
+    "program_sha256": "97763b5f982a8dbbe4dadbdf49adba2974aa413eeafa6ffed3d0dc13a8c183bf",
+    "measurements": [
+      {
+        "dtype": "mlx.core.float16",
+        "m": 2,
+        "h": 5120,
+        "inner": 17408,
+        "total": 81920,
+        "mismatched_elements": {
+          "single": 0,
+          "stock": 272,
+          "gather": 0,
+          "invariant": 0
+        },
+        "median_ms": {
+          "single": 3.2858335180208087,
+          "stock": 2.2428539814427495,
+          "gather": 3.191812022123486,
+          "invariant": 2.538916014600545
+        }
+      },
+      {
+        "dtype": "mlx.core.float16",
+        "m": 4,
+        "h": 5120,
+        "inner": 17408,
+        "total": 163840,
+        "mismatched_elements": {
+          "single": 0,
+          "stock": 730,
+          "gather": 0,
+          "invariant": 0
+        },
+        "median_ms": {
+          "single": 5.889479070901871,
+          "stock": 2.29052099166438,
+          "gather": 5.803749489132315,
+          "invariant": 2.6271665701642632
+        }
+      },
+      {
+        "dtype": "mlx.core.float16",
+        "m": 8,
+        "h": 5120,
+        "inner": 17408,
+        "total": 327680,
+        "mismatched_elements": {
+          "single": 0,
+          "stock": 1859,
+          "gather": 0,
+          "invariant": 0
+        },
+        "median_ms": {
+          "single": 11.3692915183492,
+          "stock": 4.777729511260986,
+          "gather": 11.279500497039407,
+          "invariant": 20.047562080435455
+        }
+      },
+      {
+        "dtype": "mlx.core.bfloat16",
+        "m": 2,
+        "h": 5120,
+        "inner": 17408,
+        "total": 81920,
+        "mismatched_elements": {
+          "single": 0,
+          "stock": 16,
+          "gather": 0,
+          "invariant": 0
+        },
+        "median_ms": {
+          "single": 3.1133960583247244,
+          "stock": 1.6904374933801591,
+          "gather": 3.0767290154471993,
+          "invariant": 1.7534790094941854
+        }
+      },
+      {
+        "dtype": "mlx.core.bfloat16",
+        "m": 4,
+        "h": 5120,
+        "inner": 17408,
+        "total": 163840,
+        "mismatched_elements": {
+          "single": 0,
+          "stock": 65,
+          "gather": 0,
+          "invariant": 0
+        },
+        "median_ms": {
+          "single": 5.846292013302445,
+          "stock": 2.031249925494194,
+          "gather": 5.803291511256248,
+          "invariant": 2.631916489917785
+        }
+      },
+      {
+        "dtype": "mlx.core.bfloat16",
+        "m": 8,
+        "h": 5120,
+        "inner": 17408,
+        "total": 327680,
+        "mismatched_elements": {
+          "single": 0,
+          "stock": 120,
+          "gather": 0,
+          "invariant": 0
+        },
+        "median_ms": {
+          "single": 11.452292033936828,
+          "stock": 3.707125026267022,
+          "gather": 11.331958463415504,
+          "invariant": 20.05897945491597
+        }
+      }
+    ]
+  }
 }
