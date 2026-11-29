@@ -8715,5 +8715,105 @@
         }
       }
     }
+  },
+  "checkpoint_long_chat_first_pass": {
+    "implementation": "ec7215ea3",
+    "server_sha256": "8dda96359202df5559ae8cab4c5aad8de4ce5b9e36d71833c8f55392f64894ad",
+    "platform": "M2 Ultra development",
+    "depth": 1,
+    "tail": "supported",
+    "readout_sha256": "3aef25f224efb279de6cbd56bf1fa5e8e290c4347d700c727e60e8a11689b8c5",
+    "margin": 0,
+    "summary": {
+      "requests": 8,
+      "exact": 8,
+      "mismatches": [],
+      "decode_tok_s": 28.67035619893158,
+      "history_copy_proposed_tokens": 12,
+      "history_copy_accepted_tokens": 9,
+      "service_tok_s": 27.710892043957955,
+      "outputs": [
+        {
+          "id": "prospective-long-chat-radio",
+          "tokens": 384,
+          "finish": "max_output_tokens",
+          "sha256": "5c76baec3618d3096c1fbcb2e2e95962839d81aec2852fac0dee49df43177ec5",
+          "decode_us": 9598926,
+          "generated": 383,
+          "proposed": 240,
+          "accepted": 142
+        },
+        {
+          "id": "prospective-long-chat-map",
+          "tokens": 384,
+          "finish": "max_output_tokens",
+          "sha256": "94dff160f6d1146abfa93c27f3e341d8e9bc777e1a39bca9181785a8166f1d67",
+          "decode_us": 17354885,
+          "generated": 383,
+          "proposed": 229,
+          "accepted": 155
+        },
+        {
+          "id": "prospective-long-chat-\u71c8\u7bb1",
+          "tokens": 384,
+          "finish": "max_output_tokens",
+          "sha256": "6ab5995df4191f7fd65258a2024a5e2ce36bac7571ac1d90f09ebc1aa22b6092",
+          "decode_us": 10103825,
+          "generated": 383,
+          "proposed": 268,
+          "accepted": 115
+        },
+        {
+          "id": "prospective-long-chat-\u9418\u9336",
+          "tokens": 384,
+          "finish": "max_output_tokens",
+          "sha256": "37ae9dc8bdd775392a007b0f4b87357c1989c670aff99e4166257b8be594dda5",
+          "decode_us": 14899291,
+          "generated": 383,
+          "proposed": 263,
+          "accepted": 122
+        },
+        {
+          "id": "prospective-long-chat-album",
+          "tokens": 384,
+          "finish": "max_output_tokens",
+          "sha256": "e4c9da334883ea2881816f95fa1e0a775706864e8bc0f37e42b213ebed8535d0",
+          "decode_us": 9906910,
+          "generated": 383,
+          "proposed": 263,
+          "accepted": 120
+        },
+        {
+          "id": "prospective-long-chat-taller",
+          "tokens": 384,
+          "finish": "max_output_tokens",
+          "sha256": "29342c82cf5587f2c82b6c7e3293af90e5278a6b9191c12ed1b69b03d7c0c2aa",
+          "decode_us": 11353551,
+          "generated": 383,
+          "proposed": 263,
+          "accepted": 119
+        },
+        {
+          "id": "prospective-long-chat-\u4fbf\u7b8b",
+          "tokens": 352,
+          "finish": "stop",
+          "sha256": "440ea54bdee103a5b978dbd0e2354a80cf6aff678ecba14493b4f5e306a103af",
+          "decode_us": 15723169,
+          "generated": 351,
+          "proposed": 258,
+          "accepted": 100
+        },
+        {
+          "id": "prospective-long-chat-\u98a8\u666f",
+          "tokens": 376,
+          "finish": "stop",
+          "sha256": "e5a3597719f0b72bd34d9f1d73ca9e2780ebce702e0bd858576b7e1208a04826",
+          "decode_us": 16534240,
+          "generated": 375,
+          "proposed": 288,
+          "accepted": 89
+        }
+      ]
+    }
   }
 }
