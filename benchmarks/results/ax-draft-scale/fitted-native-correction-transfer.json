@@ -19,6 +19,39 @@
           "corrected_boundaries": 2,
           "history_us": 11908337,
           "matching_stop_reasons": 8
+        },
+        "shallow": {
+          "requests": 8,
+          "exact": 6,
+          "mismatches": [
+            {
+              "id": "recovery-code-javascript-barrier",
+              "first_difference": 151
+            },
+            {
+              "id": "recovery-code-cpp-chunks",
+              "first_difference": 75
+            }
+          ],
+          "decode_tok_s": 36.197911227923115,
+          "history_copy_proposed_tokens": 24,
+          "history_copy_accepted_tokens": 6,
+          "service_tok_s": 34.916907733418206,
+          "corrected_boundaries": 0,
+          "history_us": 14603938,
+          "matching_stop_reasons": 8
+        },
+        "reversed-boundary": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 40.00259860017965,
+          "history_copy_proposed_tokens": 1,
+          "history_copy_accepted_tokens": 0,
+          "service_tok_s": 38.42875335397828,
+          "corrected_boundaries": 2,
+          "history_us": 11876089,
+          "matching_stop_reasons": 8
         }
       }
     }
