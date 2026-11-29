@@ -109,6 +109,22 @@ A third six-function suite was frozen before running the native release. On M2, 
 
 Claude Code Opus 5.5 xhigh, Antigravity and AX Code Qwen 4 Max reviewed arithmetic scope and cache ownership. Grok Build returned HTTP 402. The focused Rust suite passed 21 tests and skipped three model-dependent probes. The native benchmarks used the actual model packs on both hosts.
 
+## Cost of extending the three resident proposals
+
+A diagnostic used the six M2 coding development prompts (653 decode tokens). Each round started with the ordinary three model guesses. The existing independent history-copy path stayed enabled in all arms. The diagnostic supplied known direct tokens at positions four onward, only while the emitted prefix still matched the reference. In the conditional arms it widened the verification window only when the first three guesses also matched. Both the tail tokens and the conditional test use information unavailable during inference. The measurements include native verification and draft cache catch-up. They omit the cost of predicting the extra tokens and computing an actual decision rule.
+
+| M2 development arm | Decode tok/s | Verifier rounds | Drafted tokens |
+| --- | ---: | ---: | ---: |
+| Standard width three | 59.15 | 176 | 609 |
+| Always extend to five | 58.72 | 139 | 720 |
+| Conditionally extend to five | 64.23 | 139 | 620 |
+| Always extend to seven | 61.47 | 110 | 749 |
+| Conditionally extend to seven | 70.21 | 110 | 613 |
+
+All five runs matched direct on 6/6 streams. At width seven the conditional and unconditional runs used the same 110 rounds. Conditional extension avoided evaluating 136 unsuccessful proposal positions and saved 1.32 seconds. This result prioritizes predicting when a longer window will pay for itself. A causal lookup using up to six preceding token IDs, training-source counts and request-local continuations predicted too few extra correct tokens in a separate calibration replay. The calibrated policy selected width three. That screen used an older rank-64 checkpoint and modeled latency.
+
+Two distillation fits also tested changes to existing 0.8B parameters without adding inference operations. They fitted the final normalization gain or the last feedforward projection on 65,839 depth-labeled examples. The MXFP4 arm kept the existing group scales and checked a bit-exact encode/decode round trip on the original packed tensor. The first fit perturbed too many quantization codes. A second fit scaled its updates by each group's quantization step and applied Adam bias correction. Its selected normalization checkpoint improved complete three-token matches on development from 1,409 to 1,412, with 631 rounds for both checkpoints. Earlier and later held-out round counts stayed at 385 and 381. In M2 native serving the selected checkpoint again used 368 later HumanEval rounds and 96 rounds to serve the three resident-selected requests in the six-function transfer suite. The deployed checkpoint is unchanged. [Development timings, token hashes, training ablations and causal screen](resident-extension-dev.json)
+
 ## Reproduction
 
 Use the baseline, matched 27B teacher captures, 0.8B captures and tokenized prompts from the resident readout experiments. The capture program reads the active Python interpreter's standard library. Compare the recorded module, function, source and tokenizer digests when reproducing on a different installation. Generated activations and source snippets stay local.
