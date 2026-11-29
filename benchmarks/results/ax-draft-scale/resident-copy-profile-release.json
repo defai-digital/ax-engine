@@ -1561,6 +1561,323 @@
             }
           ]
         }
+      },
+      "novel": {
+        "ax": {
+          "exact": 6,
+          "requests": 6,
+          "tok_s": 22.046,
+          "details": [
+            {
+              "id": "transfer-event-pairs",
+              "tokens": 78,
+              "decode_us": 4972863,
+              "rounds": 0,
+              "draft": 0,
+              "accepted": 0,
+              "sha256": "77a5d7d2b4d6abe3c9727afa30450cb71f83f5df98dcb01d97a4a2fc9040de5e",
+              "direct_sha256": "77a5d7d2b4d6abe3c9727afa30450cb71f83f5df98dcb01d97a4a2fc9040de5e",
+              "first_difference": null,
+              "resident": false,
+              "function": {
+                "passed": 3,
+                "cases": 3,
+                "all": true
+              }
+            },
+            {
+              "id": "transfer-cap-changes",
+              "tokens": 94,
+              "decode_us": 2785336,
+              "rounds": 29,
+              "draft": 87,
+              "accepted": 66,
+              "sha256": "9d82da03f71d911d164e0c15218011b2a541a7ca4de427301a850bf51bf5aa4d",
+              "direct_sha256": "9d82da03f71d911d164e0c15218011b2a541a7ca4de427301a850bf51bf5aa4d",
+              "first_difference": null,
+              "resident": true,
+              "function": {
+                "passed": 4,
+                "cases": 4,
+                "all": true
+              }
+            },
+            {
+              "id": "transfer-compact-seats",
+              "tokens": 157,
+              "decode_us": 5170852,
+              "rounds": 55,
+              "draft": 165,
+              "accepted": 103,
+              "sha256": "c352cd93a6ab4ab0cb7ca70d5f7c8de4a800ae5134091443e46034cf954f4a08",
+              "direct_sha256": "c352cd93a6ab4ab0cb7ca70d5f7c8de4a800ae5134091443e46034cf954f4a08",
+              "first_difference": null,
+              "resident": true,
+              "function": {
+                "passed": 3,
+                "cases": 3,
+                "all": true
+              }
+            },
+            {
+              "id": "transfer-split-fares",
+              "tokens": 75,
+              "decode_us": 4782996,
+              "rounds": 0,
+              "draft": 0,
+              "accepted": 0,
+              "sha256": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+              "direct_sha256": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+              "first_difference": null,
+              "resident": false,
+              "function": {
+                "passed": 4,
+                "cases": 4,
+                "all": true
+              }
+            },
+            {
+              "id": "transfer-stable-badges",
+              "tokens": 72,
+              "decode_us": 4608279,
+              "rounds": 0,
+              "draft": 0,
+              "accepted": 0,
+              "sha256": "f036acb478353a241ad7898248d452ed720f9a3582e1ba94ef9237096221f188",
+              "direct_sha256": "f036acb478353a241ad7898248d452ed720f9a3582e1ba94ef9237096221f188",
+              "first_difference": null,
+              "resident": false,
+              "function": {
+                "passed": 3,
+                "cases": 3,
+                "all": true
+              }
+            },
+            {
+              "id": "transfer-stride-totals",
+              "tokens": 43,
+              "decode_us": 1221654,
+              "rounds": 13,
+              "draft": 39,
+              "accepted": 31,
+              "sha256": "0905c00bf46440b94eca19340b25b3cdc0aee0d0ee0dcdfe564019366ee65835",
+              "direct_sha256": "0905c00bf46440b94eca19340b25b3cdc0aee0d0ee0dcdfe564019366ee65835",
+              "first_difference": null,
+              "resident": true,
+              "function": {
+                "passed": 4,
+                "cases": 4,
+                "all": true
+              }
+            }
+          ]
+        },
+        "direct": {
+          "exact": 6,
+          "requests": 6,
+          "tok_s": 15.719,
+          "details": [
+            {
+              "id": "transfer-event-pairs",
+              "tokens": 78,
+              "decode_us": 4968223,
+              "rounds": 0,
+              "draft": 0,
+              "accepted": 0,
+              "sha256": "77a5d7d2b4d6abe3c9727afa30450cb71f83f5df98dcb01d97a4a2fc9040de5e",
+              "direct_sha256": "77a5d7d2b4d6abe3c9727afa30450cb71f83f5df98dcb01d97a4a2fc9040de5e",
+              "first_difference": null,
+              "function": {
+                "passed": 3,
+                "cases": 3,
+                "all": true
+              }
+            },
+            {
+              "id": "transfer-cap-changes",
+              "tokens": 94,
+              "decode_us": 5974443,
+              "rounds": 0,
+              "draft": 0,
+              "accepted": 0,
+              "sha256": "9d82da03f71d911d164e0c15218011b2a541a7ca4de427301a850bf51bf5aa4d",
+              "direct_sha256": "9d82da03f71d911d164e0c15218011b2a541a7ca4de427301a850bf51bf5aa4d",
+              "first_difference": null,
+              "function": {
+                "passed": 4,
+                "cases": 4,
+                "all": true
+              }
+            },
+            {
+              "id": "transfer-compact-seats",
+              "tokens": 157,
+              "decode_us": 9938491,
+              "rounds": 0,
+              "draft": 0,
+              "accepted": 0,
+              "sha256": "c352cd93a6ab4ab0cb7ca70d5f7c8de4a800ae5134091443e46034cf954f4a08",
+              "direct_sha256": "c352cd93a6ab4ab0cb7ca70d5f7c8de4a800ae5134091443e46034cf954f4a08",
+              "first_difference": null,
+              "function": {
+                "passed": 3,
+                "cases": 3,
+                "all": true
+              }
+            },
+            {
+              "id": "transfer-split-fares",
+              "tokens": 75,
+              "decode_us": 4778785,
+              "rounds": 0,
+              "draft": 0,
+              "accepted": 0,
+              "sha256": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+              "direct_sha256": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+              "first_difference": null,
+              "function": {
+                "passed": 4,
+                "cases": 4,
+                "all": true
+              }
+            },
+            {
+              "id": "transfer-stable-badges",
+              "tokens": 72,
+              "decode_us": 4591429,
+              "rounds": 0,
+              "draft": 0,
+              "accepted": 0,
+              "sha256": "f036acb478353a241ad7898248d452ed720f9a3582e1ba94ef9237096221f188",
+              "direct_sha256": "f036acb478353a241ad7898248d452ed720f9a3582e1ba94ef9237096221f188",
+              "first_difference": null,
+              "function": {
+                "passed": 3,
+                "cases": 3,
+                "all": true
+              }
+            },
+            {
+              "id": "transfer-stride-totals",
+              "tokens": 43,
+              "decode_us": 2767037,
+              "rounds": 0,
+              "draft": 0,
+              "accepted": 0,
+              "sha256": "0905c00bf46440b94eca19340b25b3cdc0aee0d0ee0dcdfe564019366ee65835",
+              "direct_sha256": "0905c00bf46440b94eca19340b25b3cdc0aee0d0ee0dcdfe564019366ee65835",
+              "first_difference": null,
+              "function": {
+                "passed": 4,
+                "cases": 4,
+                "all": true
+              }
+            }
+          ]
+        },
+        "dflash2": {
+          "exact": 6,
+          "requests": 6,
+          "tok_s": 42.465,
+          "details": [
+            {
+              "id": "transfer-event-pairs",
+              "tokens": 78,
+              "decode_us": 1611149,
+              "rounds": 11,
+              "draft": 75,
+              "accepted": 69,
+              "sha256": "77a5d7d2b4d6abe3c9727afa30450cb71f83f5df98dcb01d97a4a2fc9040de5e",
+              "direct_sha256": "77a5d7d2b4d6abe3c9727afa30450cb71f83f5df98dcb01d97a4a2fc9040de5e",
+              "first_difference": null,
+              "function": {
+                "passed": 3,
+                "cases": 3,
+                "all": true
+              }
+            },
+            {
+              "id": "transfer-cap-changes",
+              "tokens": 94,
+              "decode_us": 2211325,
+              "rounds": 15,
+              "draft": 102,
+              "accepted": 81,
+              "sha256": "9d82da03f71d911d164e0c15218011b2a541a7ca4de427301a850bf51bf5aa4d",
+              "direct_sha256": "9d82da03f71d911d164e0c15218011b2a541a7ca4de427301a850bf51bf5aa4d",
+              "first_difference": null,
+              "function": {
+                "passed": 4,
+                "cases": 4,
+                "all": true
+              }
+            },
+            {
+              "id": "transfer-compact-seats",
+              "tokens": 157,
+              "decode_us": 3889677,
+              "rounds": 28,
+              "draft": 168,
+              "accepted": 131,
+              "sha256": "c352cd93a6ab4ab0cb7ca70d5f7c8de4a800ae5134091443e46034cf954f4a08",
+              "direct_sha256": "c352cd93a6ab4ab0cb7ca70d5f7c8de4a800ae5134091443e46034cf954f4a08",
+              "first_difference": null,
+              "function": {
+                "passed": 3,
+                "cases": 3,
+                "all": true
+              }
+            },
+            {
+              "id": "transfer-split-fares",
+              "tokens": 75,
+              "decode_us": 1930883,
+              "rounds": 13,
+              "draft": 88,
+              "accepted": 64,
+              "sha256": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+              "direct_sha256": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+              "first_difference": null,
+              "function": {
+                "passed": 4,
+                "cases": 4,
+                "all": true
+              }
+            },
+            {
+              "id": "transfer-stable-badges",
+              "tokens": 72,
+              "decode_us": 1598443,
+              "rounds": 11,
+              "draft": 72,
+              "accepted": 63,
+              "sha256": "f036acb478353a241ad7898248d452ed720f9a3582e1ba94ef9237096221f188",
+              "direct_sha256": "f036acb478353a241ad7898248d452ed720f9a3582e1ba94ef9237096221f188",
+              "first_difference": null,
+              "function": {
+                "passed": 3,
+                "cases": 3,
+                "all": true
+              }
+            },
+            {
+              "id": "transfer-stride-totals",
+              "tokens": 43,
+              "decode_us": 980360,
+              "rounds": 7,
+              "draft": 43,
+              "accepted": 38,
+              "sha256": "0905c00bf46440b94eca19340b25b3cdc0aee0d0ee0dcdfe564019366ee65835",
+              "direct_sha256": "0905c00bf46440b94eca19340b25b3cdc0aee0d0ee0dcdfe564019366ee65835",
+              "first_difference": null,
+              "function": {
+                "passed": 4,
+                "cases": 4,
+                "all": true
+              }
+            }
+          ]
+        }
       }
     }
   }
