@@ -25,6 +25,29 @@ from train_resident_adapter import (
 )
 
 
+def validate_source_capture(row, capture):
+    tokens = capture["tokens"]
+    start = row.get("anchor_start", 16)
+    if not isinstance(start, int) or not 1 <= start < len(tokens) - 1:
+        raise ValueError(f"invalid first anchor position for {row['symbol']}")
+    anchors = tokens[start:-1]
+    mask = capture["anchor_match"]
+    digest = hashlib.sha256(tokens.astype("<i4").tobytes()).hexdigest()
+    if digest != row["token_sha256"] or not np.array_equal(anchors, capture["anchor"]):
+        raise ValueError(f"source capture and anchor IDs differ for {row['symbol']}")
+    if (
+        mask.dtype != np.bool_
+        or mask.shape != anchors.shape
+        or capture["target"].shape != anchors.shape
+        or capture["x"].shape[0] != len(anchors)
+        or capture["h"].shape[0] != len(anchors)
+        or row["rows"] != len(anchors)
+        or int(mask.sum()) != row["teacher_anchors"]
+    ):
+        raise ValueError(f"source capture has incorrect row counts for {row['symbol']}")
+    return mask
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for n in ["pack", "baseline", "source", "out"]:
@@ -132,13 +155,8 @@ def main():
     for row in rows_source(args.source):
         with np.load(args.source / row["file"]) as q:
             tokens = q["tokens"]
-            digest = hashlib.sha256(tokens.astype("<i4").tobytes()).hexdigest()
-            if digest != row["token_sha256"] or not np.array_equal(tokens[16:-1], q["anchor"]):
-                raise ValueError(f"source capture and anchor IDs differ for {row['symbol']}")
-            mask = q["anchor_match"]
+            mask = validate_source_capture(row, q)
             count = int(mask.sum())
-            if len(mask) != len(tokens) - 17 or count != row["teacher_anchors"]:
-                raise ValueError(f"source capture has incorrect row counts for {row['symbol']}")
             if grams(tokens.tolist()) & held_grams:
                 excluded_source.append(row["symbol"])
                 continue
