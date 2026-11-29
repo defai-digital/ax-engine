@@ -1,0 +1,340 @@
+{
+  "scope": "Counterfactual on nonterminal, un-rechecked, uncapped four-proposal windows. Gives only one bonus when a verified sibling matches the correction. Main-path tail cost is charged when the fixed-row variant removes a fourth primary. No wall-clock or cache-equivalence claim.",
+  "runs": {
+    "3+sibling": {
+      "fixed_1": {
+        "all": {
+          "windows": 1058,
+          "original_published": 3520,
+          "sibling_bonus_tokens": 86,
+          "lost_primary_tokens": 387,
+          "net_published_delta": -301
+        },
+        "chat": {
+          "windows": 457,
+          "original_published": 1057,
+          "sibling_bonus_tokens": 59,
+          "lost_primary_tokens": 38,
+          "net_published_delta": 21
+        },
+        "coding": {
+          "windows": 331,
+          "original_published": 1386,
+          "sibling_bonus_tokens": 13,
+          "lost_primary_tokens": 211,
+          "net_published_delta": -198
+        },
+        "math": {
+          "windows": 270,
+          "original_published": 1077,
+          "sibling_bonus_tokens": 14,
+          "lost_primary_tokens": 138,
+          "net_published_delta": -124
+        }
+      },
+      "fixed_2": {
+        "all": {
+          "windows": 1058,
+          "original_published": 3520,
+          "sibling_bonus_tokens": 68,
+          "lost_primary_tokens": 387,
+          "net_published_delta": -319
+        },
+        "chat": {
+          "windows": 457,
+          "original_published": 1057,
+          "sibling_bonus_tokens": 20,
+          "lost_primary_tokens": 38,
+          "net_published_delta": -18
+        },
+        "coding": {
+          "windows": 331,
+          "original_published": 1386,
+          "sibling_bonus_tokens": 22,
+          "lost_primary_tokens": 211,
+          "net_published_delta": -189
+        },
+        "math": {
+          "windows": 270,
+          "original_published": 1077,
+          "sibling_bonus_tokens": 26,
+          "lost_primary_tokens": 138,
+          "net_published_delta": -112
+        }
+      },
+      "fixed_3": {
+        "all": {
+          "windows": 1058,
+          "original_published": 3520,
+          "sibling_bonus_tokens": 68,
+          "lost_primary_tokens": 387,
+          "net_published_delta": -319
+        },
+        "chat": {
+          "windows": 457,
+          "original_published": 1057,
+          "sibling_bonus_tokens": 24,
+          "lost_primary_tokens": 38,
+          "net_published_delta": -14
+        },
+        "coding": {
+          "windows": 331,
+          "original_published": 1386,
+          "sibling_bonus_tokens": 20,
+          "lost_primary_tokens": 211,
+          "net_published_delta": -191
+        },
+        "math": {
+          "windows": 270,
+          "original_published": 1077,
+          "sibling_bonus_tokens": 24,
+          "lost_primary_tokens": 138,
+          "net_published_delta": -114
+        }
+      },
+      "oracle_upper_bound": {
+        "all": {
+          "windows": 1058,
+          "original_published": 3520,
+          "sibling_bonus_tokens": 222,
+          "lost_primary_tokens": 387,
+          "net_published_delta": -165
+        },
+        "chat": {
+          "windows": 457,
+          "original_published": 1057,
+          "sibling_bonus_tokens": 103,
+          "lost_primary_tokens": 38,
+          "net_published_delta": 65
+        },
+        "coding": {
+          "windows": 331,
+          "original_published": 1386,
+          "sibling_bonus_tokens": 55,
+          "lost_primary_tokens": 211,
+          "net_published_delta": -156
+        },
+        "math": {
+          "windows": 270,
+          "original_published": 1077,
+          "sibling_bonus_tokens": 64,
+          "lost_primary_tokens": 138,
+          "net_published_delta": -74
+        }
+      },
+      "smallest_margin": {
+        "all": {
+          "windows": 1058,
+          "original_published": 3520,
+          "sibling_bonus_tokens": 145,
+          "lost_primary_tokens": 387,
+          "net_published_delta": -242
+        },
+        "chat": {
+          "windows": 457,
+          "original_published": 1057,
+          "sibling_bonus_tokens": 55,
+          "lost_primary_tokens": 38,
+          "net_published_delta": 17
+        },
+        "coding": {
+          "windows": 331,
+          "original_published": 1386,
+          "sibling_bonus_tokens": 42,
+          "lost_primary_tokens": 211,
+          "net_published_delta": -169
+        },
+        "math": {
+          "windows": 270,
+          "original_published": 1077,
+          "sibling_bonus_tokens": 48,
+          "lost_primary_tokens": 138,
+          "net_published_delta": -90
+        }
+      }
+    },
+    "4+sibling": {
+      "fixed_1": {
+        "all": {
+          "windows": 1058,
+          "original_published": 3520,
+          "sibling_bonus_tokens": 86,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 86
+        },
+        "chat": {
+          "windows": 457,
+          "original_published": 1057,
+          "sibling_bonus_tokens": 59,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 59
+        },
+        "coding": {
+          "windows": 331,
+          "original_published": 1386,
+          "sibling_bonus_tokens": 13,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 13
+        },
+        "math": {
+          "windows": 270,
+          "original_published": 1077,
+          "sibling_bonus_tokens": 14,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 14
+        }
+      },
+      "fixed_2": {
+        "all": {
+          "windows": 1058,
+          "original_published": 3520,
+          "sibling_bonus_tokens": 68,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 68
+        },
+        "chat": {
+          "windows": 457,
+          "original_published": 1057,
+          "sibling_bonus_tokens": 20,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 20
+        },
+        "coding": {
+          "windows": 331,
+          "original_published": 1386,
+          "sibling_bonus_tokens": 22,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 22
+        },
+        "math": {
+          "windows": 270,
+          "original_published": 1077,
+          "sibling_bonus_tokens": 26,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 26
+        }
+      },
+      "fixed_3": {
+        "all": {
+          "windows": 1058,
+          "original_published": 3520,
+          "sibling_bonus_tokens": 68,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 68
+        },
+        "chat": {
+          "windows": 457,
+          "original_published": 1057,
+          "sibling_bonus_tokens": 24,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 24
+        },
+        "coding": {
+          "windows": 331,
+          "original_published": 1386,
+          "sibling_bonus_tokens": 20,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 20
+        },
+        "math": {
+          "windows": 270,
+          "original_published": 1077,
+          "sibling_bonus_tokens": 24,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 24
+        }
+      },
+      "fixed_4": {
+        "all": {
+          "windows": 1058,
+          "original_published": 3520,
+          "sibling_bonus_tokens": 61,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 61
+        },
+        "chat": {
+          "windows": 457,
+          "original_published": 1057,
+          "sibling_bonus_tokens": 12,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 12
+        },
+        "coding": {
+          "windows": 331,
+          "original_published": 1386,
+          "sibling_bonus_tokens": 18,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 18
+        },
+        "math": {
+          "windows": 270,
+          "original_published": 1077,
+          "sibling_bonus_tokens": 31,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 31
+        }
+      },
+      "oracle_upper_bound": {
+        "all": {
+          "windows": 1058,
+          "original_published": 3520,
+          "sibling_bonus_tokens": 283,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 283
+        },
+        "chat": {
+          "windows": 457,
+          "original_published": 1057,
+          "sibling_bonus_tokens": 115,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 115
+        },
+        "coding": {
+          "windows": 331,
+          "original_published": 1386,
+          "sibling_bonus_tokens": 73,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 73
+        },
+        "math": {
+          "windows": 270,
+          "original_published": 1077,
+          "sibling_bonus_tokens": 95,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 95
+        }
+      },
+      "smallest_margin": {
+        "all": {
+          "windows": 1058,
+          "original_published": 3520,
+          "sibling_bonus_tokens": 152,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 152
+        },
+        "chat": {
+          "windows": 457,
+          "original_published": 1057,
+          "sibling_bonus_tokens": 49,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 49
+        },
+        "coding": {
+          "windows": 331,
+          "original_published": 1386,
+          "sibling_bonus_tokens": 50,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 50
+        },
+        "math": {
+          "windows": 270,
+          "original_published": 1077,
+          "sibling_bonus_tokens": 53,
+          "lost_primary_tokens": 0,
+          "net_published_delta": 53
+        }
+      }
+    }
+  },
+  "trace_sha256": "73cff81b34039e69ba516419bcaa3c27f755dc0c7d3df620d52d862697bf96db"
+}

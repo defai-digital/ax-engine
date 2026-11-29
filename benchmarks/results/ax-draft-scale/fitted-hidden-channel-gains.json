@@ -1,0 +1,101 @@
+{
+  "requests": 44,
+  "samples": 3370,
+  "baseline_correct": 2640,
+  "scope": "Disjoint prompt families. Device-rounded BF16 correction, native 3-bit projection across all 49,152 compact logits. Row weights are accepted tokens remaining at an accepted position or one at a first rejection. Ridge penalty 0.35 in mean row loss; multiplier clipped to [0.8,1.2]. Both ordinary and prefix-weighted likelihood are measured.",
+  "models": {
+    "64": {
+      "ordinary": {
+        "correct": 2636,
+        "rescued": 5,
+        "regressed": 9,
+        "observed_prefix_delta": -15,
+        "family_bootstrap95": [
+          -30.0,
+          -2.0
+        ],
+        "folds": [
+          -1,
+          -1,
+          0,
+          0,
+          -2
+        ],
+        "domains": {
+          "chat": -1,
+          "coding": -1,
+          "math": -2
+        }
+      },
+      "prefix": {
+        "correct": 2637,
+        "rescued": 4,
+        "regressed": 7,
+        "observed_prefix_delta": -9,
+        "family_bootstrap95": [
+          -22.0,
+          1.0
+        ],
+        "folds": [
+          0,
+          -1,
+          1,
+          -1,
+          -2
+        ],
+        "domains": {
+          "chat": 0,
+          "coding": 0,
+          "math": -3
+        }
+      }
+    },
+    "16": {
+      "ordinary": {
+        "correct": 2636,
+        "rescued": 6,
+        "regressed": 10,
+        "observed_prefix_delta": -17,
+        "family_bootstrap95": [
+          -32.0,
+          -3.0
+        ],
+        "folds": [
+          2,
+          -2,
+          0,
+          -3,
+          -1
+        ],
+        "domains": {
+          "chat": 1,
+          "coding": -3,
+          "math": -2
+        }
+      },
+      "prefix": {
+        "correct": 2638,
+        "rescued": 3,
+        "regressed": 5,
+        "observed_prefix_delta": -9,
+        "family_bootstrap95": [
+          -22.0,
+          1.0
+        ],
+        "folds": [
+          -1,
+          0,
+          1,
+          0,
+          -2
+        ],
+        "domains": {
+          "chat": 0,
+          "coding": -1,
+          "math": -1
+        }
+      }
+    }
+  },
+  "trace_sha256": "73cff81b34039e69ba516419bcaa3c27f755dc0c7d3df620d52d862697bf96db"
+}

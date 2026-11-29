@@ -1,0 +1,1049 @@
+{
+  "scope": "Actual postnorm hidden states from 44 measured prompts. Y is the verifier state and provides an oracle ceiling only. X is the available student state. All roots use native BF16 arithmetic and parent token biases unless marked no_bias. Partial rescoring evaluates the original eight true competing token IDs using singleton full-width Q8 logits. Same-input candidate decisions; closed-loop dependent generations are unmeasured.",
+  "baseline": 2640,
+  "decisions": 3370,
+  "size": 49152,
+  "runs": {
+    "X3": {
+      "correct": 2640,
+      "rescued": 0,
+      "regressed": 0,
+      "observed_prefix_delta": 0,
+      "family_bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "folds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "domains": {
+        "chat": 0,
+        "coding": 0,
+        "math": 0
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": 0
+        },
+        {
+          "labeled": 943,
+          "net": 0
+        },
+        {
+          "labeled": 719,
+          "net": 0
+        },
+        {
+          "labeled": 541,
+          "net": 0
+        }
+      ]
+    },
+    "X4": {
+      "correct": 2646,
+      "rescued": 48,
+      "regressed": 42,
+      "observed_prefix_delta": -31,
+      "family_bootstrap95": [
+        -64.0,
+        0.0
+      ],
+      "folds": [
+        -1,
+        -2,
+        1,
+        9,
+        -1
+      ],
+      "domains": {
+        "chat": -4,
+        "coding": 3,
+        "math": 7
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": -6
+        },
+        {
+          "labeled": 943,
+          "net": -7
+        },
+        {
+          "labeled": 719,
+          "net": 12
+        },
+        {
+          "labeled": 541,
+          "net": 7
+        }
+      ]
+    },
+    "X6": {
+      "correct": 2640,
+      "rescued": 37,
+      "regressed": 37,
+      "observed_prefix_delta": -27,
+      "family_bootstrap95": [
+        -59.02499999999998,
+        3.0
+      ],
+      "folds": [
+        -1,
+        -3,
+        1,
+        7,
+        -4
+      ],
+      "domains": {
+        "chat": -10,
+        "coding": 5,
+        "math": 5
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": -8
+        },
+        {
+          "labeled": 943,
+          "net": -6
+        },
+        {
+          "labeled": 719,
+          "net": 6
+        },
+        {
+          "labeled": 541,
+          "net": 8
+        }
+      ]
+    },
+    "X8": {
+      "correct": 2641,
+      "rescued": 39,
+      "regressed": 38,
+      "observed_prefix_delta": -26,
+      "family_bootstrap95": [
+        -57.0,
+        3.0
+      ],
+      "folds": [
+        2,
+        -4,
+        2,
+        5,
+        -4
+      ],
+      "domains": {
+        "chat": -9,
+        "coding": 5,
+        "math": 5
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": -8
+        },
+        {
+          "labeled": 943,
+          "net": -5
+        },
+        {
+          "labeled": 719,
+          "net": 7
+        },
+        {
+          "labeled": 541,
+          "net": 7
+        }
+      ]
+    },
+    "X8_no_bias": {
+      "correct": 2640,
+      "rescued": 39,
+      "regressed": 39,
+      "observed_prefix_delta": -31,
+      "family_bootstrap95": [
+        -61.0,
+        -3.0
+      ],
+      "folds": [
+        0,
+        -6,
+        3,
+        6,
+        -3
+      ],
+      "domains": {
+        "chat": -8,
+        "coding": 3,
+        "math": 5
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": -11
+        },
+        {
+          "labeled": 943,
+          "net": -5
+        },
+        {
+          "labeled": 719,
+          "net": 8
+        },
+        {
+          "labeled": 541,
+          "net": 8
+        }
+      ]
+    },
+    "Y3": {
+      "correct": 3231,
+      "rescued": 615,
+      "regressed": 24,
+      "observed_prefix_delta": 563,
+      "family_bootstrap95": [
+        433.0,
+        696.0
+      ],
+      "folds": [
+        152,
+        127,
+        118,
+        90,
+        104
+      ],
+      "domains": {
+        "chat": 352,
+        "coding": 108,
+        "math": 131
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": 153
+        },
+        {
+          "labeled": 943,
+          "net": 165
+        },
+        {
+          "labeled": 719,
+          "net": 147
+        },
+        {
+          "labeled": 541,
+          "net": 126
+        }
+      ]
+    },
+    "Y8": {
+      "correct": 3294,
+      "rescued": 658,
+      "regressed": 4,
+      "observed_prefix_delta": 649,
+      "family_bootstrap95": [
+        517.0,
+        784.0
+      ],
+      "folds": [
+        164,
+        139,
+        131,
+        103,
+        117
+      ],
+      "domains": {
+        "chat": 396,
+        "coding": 125,
+        "math": 133
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": 179
+        },
+        {
+          "labeled": 943,
+          "net": 184
+        },
+        {
+          "labeled": 719,
+          "net": 157
+        },
+        {
+          "labeled": 541,
+          "net": 134
+        }
+      ]
+    },
+    "Y8_no_bias": {
+      "correct": 3306,
+      "rescued": 666,
+      "regressed": 0,
+      "observed_prefix_delta": 666,
+      "family_bootstrap95": [
+        532.0,
+        803.0
+      ],
+      "folds": [
+        168,
+        140,
+        134,
+        104,
+        120
+      ],
+      "domains": {
+        "chat": 405,
+        "coding": 127,
+        "math": 134
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": 183
+        },
+        {
+          "labeled": 943,
+          "net": 190
+        },
+        {
+          "labeled": 719,
+          "net": 159
+        },
+        {
+          "labeled": 541,
+          "net": 134
+        }
+      ]
+    },
+    "(2, 0.5, 0.25)": {
+      "correct": 2638,
+      "rescued": 9,
+      "regressed": 11,
+      "observed_prefix_delta": -13,
+      "family_bootstrap95": [
+        -28.0,
+        1.0
+      ],
+      "folds": [
+        0,
+        -1,
+        1,
+        0,
+        -2
+      ],
+      "domains": {
+        "chat": -2,
+        "coding": -1,
+        "math": 1
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": 1
+        },
+        {
+          "labeled": 943,
+          "net": -7
+        },
+        {
+          "labeled": 719,
+          "net": 1
+        },
+        {
+          "labeled": 541,
+          "net": 3
+        }
+      ]
+    },
+    "(2, 0.5, 1.0)": {
+      "correct": 2648,
+      "rescued": 21,
+      "regressed": 13,
+      "observed_prefix_delta": -4,
+      "family_bootstrap95": [
+        -23.024999999999977,
+        14.0
+      ],
+      "folds": [
+        2,
+        1,
+        3,
+        3,
+        -1
+      ],
+      "domains": {
+        "chat": 0,
+        "coding": 3,
+        "math": 5
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": 0
+        },
+        {
+          "labeled": 943,
+          "net": -2
+        },
+        {
+          "labeled": 719,
+          "net": 5
+        },
+        {
+          "labeled": 541,
+          "net": 5
+        }
+      ]
+    },
+    "(2, 0.5, 9000000000.0)": {
+      "correct": 2648,
+      "rescued": 21,
+      "regressed": 13,
+      "observed_prefix_delta": -4,
+      "family_bootstrap95": [
+        -23.024999999999977,
+        14.0
+      ],
+      "folds": [
+        2,
+        1,
+        3,
+        3,
+        -1
+      ],
+      "domains": {
+        "chat": 0,
+        "coding": 3,
+        "math": 5
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": 0
+        },
+        {
+          "labeled": 943,
+          "net": -2
+        },
+        {
+          "labeled": 719,
+          "net": 5
+        },
+        {
+          "labeled": 541,
+          "net": 5
+        }
+      ]
+    },
+    "(2, 1.0, 0.25)": {
+      "correct": 2639,
+      "rescued": 13,
+      "regressed": 14,
+      "observed_prefix_delta": -13,
+      "family_bootstrap95": [
+        -31.0,
+        4.0
+      ],
+      "folds": [
+        1,
+        -1,
+        2,
+        -1,
+        -2
+      ],
+      "domains": {
+        "chat": -1,
+        "coding": -1,
+        "math": 1
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": 1
+        },
+        {
+          "labeled": 943,
+          "net": -7
+        },
+        {
+          "labeled": 719,
+          "net": 2
+        },
+        {
+          "labeled": 541,
+          "net": 3
+        }
+      ]
+    },
+    "(2, 1.0, 1.0)": {
+      "correct": 2645,
+      "rescued": 37,
+      "regressed": 32,
+      "observed_prefix_delta": -17,
+      "family_bootstrap95": [
+        -50.0,
+        13.0
+      ],
+      "folds": [
+        3,
+        -2,
+        3,
+        5,
+        -4
+      ],
+      "domains": {
+        "chat": -9,
+        "coding": 5,
+        "math": 9
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": -5
+        },
+        {
+          "labeled": 943,
+          "net": -3
+        },
+        {
+          "labeled": 719,
+          "net": 6
+        },
+        {
+          "labeled": 541,
+          "net": 7
+        }
+      ]
+    },
+    "(2, 1.0, 9000000000.0)": {
+      "correct": 2644,
+      "rescued": 38,
+      "regressed": 34,
+      "observed_prefix_delta": -18,
+      "family_bootstrap95": [
+        -50.0,
+        12.0
+      ],
+      "folds": [
+        2,
+        -1,
+        3,
+        5,
+        -5
+      ],
+      "domains": {
+        "chat": -10,
+        "coding": 5,
+        "math": 9
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": -6
+        },
+        {
+          "labeled": 943,
+          "net": -3
+        },
+        {
+          "labeled": 719,
+          "net": 6
+        },
+        {
+          "labeled": 541,
+          "net": 7
+        }
+      ]
+    },
+    "(4, 0.5, 0.25)": {
+      "correct": 2639,
+      "rescued": 10,
+      "regressed": 11,
+      "observed_prefix_delta": -13,
+      "family_bootstrap95": [
+        -28.0,
+        1.0
+      ],
+      "folds": [
+        0,
+        -1,
+        1,
+        0,
+        -1
+      ],
+      "domains": {
+        "chat": -1,
+        "coding": -1,
+        "math": 1
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": 1
+        },
+        {
+          "labeled": 943,
+          "net": -7
+        },
+        {
+          "labeled": 719,
+          "net": 2
+        },
+        {
+          "labeled": 541,
+          "net": 3
+        }
+      ]
+    },
+    "(4, 0.5, 1.0)": {
+      "correct": 2649,
+      "rescued": 22,
+      "regressed": 13,
+      "observed_prefix_delta": -4,
+      "family_bootstrap95": [
+        -23.024999999999977,
+        14.0
+      ],
+      "folds": [
+        2,
+        1,
+        3,
+        3,
+        0
+      ],
+      "domains": {
+        "chat": 1,
+        "coding": 3,
+        "math": 5
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": 0
+        },
+        {
+          "labeled": 943,
+          "net": -2
+        },
+        {
+          "labeled": 719,
+          "net": 6
+        },
+        {
+          "labeled": 541,
+          "net": 5
+        }
+      ]
+    },
+    "(4, 0.5, 9000000000.0)": {
+      "correct": 2649,
+      "rescued": 22,
+      "regressed": 13,
+      "observed_prefix_delta": -4,
+      "family_bootstrap95": [
+        -23.024999999999977,
+        14.0
+      ],
+      "folds": [
+        2,
+        1,
+        3,
+        3,
+        0
+      ],
+      "domains": {
+        "chat": 1,
+        "coding": 3,
+        "math": 5
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": 0
+        },
+        {
+          "labeled": 943,
+          "net": -2
+        },
+        {
+          "labeled": 719,
+          "net": 6
+        },
+        {
+          "labeled": 541,
+          "net": 5
+        }
+      ]
+    },
+    "(4, 1.0, 0.25)": {
+      "correct": 2639,
+      "rescued": 14,
+      "regressed": 15,
+      "observed_prefix_delta": -14,
+      "family_bootstrap95": [
+        -31.0,
+        3.0
+      ],
+      "folds": [
+        1,
+        -3,
+        2,
+        0,
+        -1
+      ],
+      "domains": {
+        "chat": 0,
+        "coding": -1,
+        "math": 0
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": 0
+        },
+        {
+          "labeled": 943,
+          "net": -7
+        },
+        {
+          "labeled": 719,
+          "net": 3
+        },
+        {
+          "labeled": 541,
+          "net": 3
+        }
+      ]
+    },
+    "(4, 1.0, 1.0)": {
+      "correct": 2641,
+      "rescued": 37,
+      "regressed": 36,
+      "observed_prefix_delta": -26,
+      "family_bootstrap95": [
+        -58.0,
+        3.0
+      ],
+      "folds": [
+        2,
+        -5,
+        2,
+        5,
+        -3
+      ],
+      "domains": {
+        "chat": -9,
+        "coding": 5,
+        "math": 5
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": -7
+        },
+        {
+          "labeled": 943,
+          "net": -5
+        },
+        {
+          "labeled": 719,
+          "net": 7
+        },
+        {
+          "labeled": 541,
+          "net": 6
+        }
+      ]
+    },
+    "(4, 1.0, 9000000000.0)": {
+      "correct": 2640,
+      "rescued": 38,
+      "regressed": 38,
+      "observed_prefix_delta": -27,
+      "family_bootstrap95": [
+        -58.0,
+        2.0
+      ],
+      "folds": [
+        1,
+        -4,
+        2,
+        5,
+        -4
+      ],
+      "domains": {
+        "chat": -10,
+        "coding": 5,
+        "math": 5
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": -8
+        },
+        {
+          "labeled": 943,
+          "net": -5
+        },
+        {
+          "labeled": 719,
+          "net": 7
+        },
+        {
+          "labeled": 541,
+          "net": 6
+        }
+      ]
+    },
+    "(8, 0.5, 0.25)": {
+      "correct": 2639,
+      "rescued": 10,
+      "regressed": 11,
+      "observed_prefix_delta": -13,
+      "family_bootstrap95": [
+        -28.0,
+        1.0
+      ],
+      "folds": [
+        0,
+        -1,
+        1,
+        0,
+        -1
+      ],
+      "domains": {
+        "chat": -1,
+        "coding": -1,
+        "math": 1
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": 1
+        },
+        {
+          "labeled": 943,
+          "net": -7
+        },
+        {
+          "labeled": 719,
+          "net": 2
+        },
+        {
+          "labeled": 541,
+          "net": 3
+        }
+      ]
+    },
+    "(8, 0.5, 1.0)": {
+      "correct": 2649,
+      "rescued": 22,
+      "regressed": 13,
+      "observed_prefix_delta": -4,
+      "family_bootstrap95": [
+        -23.024999999999977,
+        14.0
+      ],
+      "folds": [
+        2,
+        1,
+        3,
+        3,
+        0
+      ],
+      "domains": {
+        "chat": 1,
+        "coding": 3,
+        "math": 5
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": 0
+        },
+        {
+          "labeled": 943,
+          "net": -2
+        },
+        {
+          "labeled": 719,
+          "net": 6
+        },
+        {
+          "labeled": 541,
+          "net": 5
+        }
+      ]
+    },
+    "(8, 0.5, 9000000000.0)": {
+      "correct": 2649,
+      "rescued": 22,
+      "regressed": 13,
+      "observed_prefix_delta": -4,
+      "family_bootstrap95": [
+        -23.024999999999977,
+        14.0
+      ],
+      "folds": [
+        2,
+        1,
+        3,
+        3,
+        0
+      ],
+      "domains": {
+        "chat": 1,
+        "coding": 3,
+        "math": 5
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": 0
+        },
+        {
+          "labeled": 943,
+          "net": -2
+        },
+        {
+          "labeled": 719,
+          "net": 6
+        },
+        {
+          "labeled": 541,
+          "net": 5
+        }
+      ]
+    },
+    "(8, 1.0, 0.25)": {
+      "correct": 2639,
+      "rescued": 14,
+      "regressed": 15,
+      "observed_prefix_delta": -14,
+      "family_bootstrap95": [
+        -31.0,
+        3.0
+      ],
+      "folds": [
+        1,
+        -3,
+        2,
+        0,
+        -1
+      ],
+      "domains": {
+        "chat": 0,
+        "coding": -1,
+        "math": 0
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": 0
+        },
+        {
+          "labeled": 943,
+          "net": -7
+        },
+        {
+          "labeled": 719,
+          "net": 3
+        },
+        {
+          "labeled": 541,
+          "net": 3
+        }
+      ]
+    },
+    "(8, 1.0, 1.0)": {
+      "correct": 2642,
+      "rescued": 38,
+      "regressed": 36,
+      "observed_prefix_delta": -25,
+      "family_bootstrap95": [
+        -57.0,
+        4.0
+      ],
+      "folds": [
+        3,
+        -5,
+        2,
+        5,
+        -3
+      ],
+      "domains": {
+        "chat": -8,
+        "coding": 5,
+        "math": 5
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": -7
+        },
+        {
+          "labeled": 943,
+          "net": -5
+        },
+        {
+          "labeled": 719,
+          "net": 7
+        },
+        {
+          "labeled": 541,
+          "net": 7
+        }
+      ]
+    },
+    "(8, 1.0, 9000000000.0)": {
+      "correct": 2641,
+      "rescued": 39,
+      "regressed": 38,
+      "observed_prefix_delta": -26,
+      "family_bootstrap95": [
+        -57.0,
+        3.0
+      ],
+      "folds": [
+        2,
+        -4,
+        2,
+        5,
+        -4
+      ],
+      "domains": {
+        "chat": -9,
+        "coding": 5,
+        "math": 5
+      },
+      "depth": [
+        {
+          "labeled": 1167,
+          "net": -8
+        },
+        {
+          "labeled": 943,
+          "net": -5
+        },
+        {
+          "labeled": 719,
+          "net": 7
+        },
+        {
+          "labeled": 541,
+          "net": 7
+        }
+      ]
+    }
+  },
+  "trace_sha256": "73cff81b34039e69ba516419bcaa3c27f755dc0c7d3df620d52d862697bf96db"
+}
