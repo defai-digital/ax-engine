@@ -1803,5 +1803,119 @@
     "head_sha256": "ffcdaab0d067f6c224d99587801f1a8eaa57c665fba3cca29a04bc295664d67b",
     "requests": 128,
     "source_chat_sequences_sha256": "81fb8b685e2d3b5f3c010ddd133ba449d55311d1b12baf3fdfbace0fb4c92b19"
+  },
+  "keep_exact_ties_chat": {
+    "commit": "c06aeeb82",
+    "server_sha256": "d1439f38836cabfc678ba70f6d70755939a0629283f1f4396de4e9e76877a7a3",
+    "reference_server_sha256": "8fed138508751185308424d5124dfb488fbb30e71977216a0d4d34ee2683b493",
+    "arms": {
+      "chat-narrow": {
+        "requests": 6,
+        "exact": 5,
+        "mismatches": [
+          {
+            "id": "chat-reading-zh",
+            "first_difference": 22
+          }
+        ],
+        "decode_tok_s": 44.688540784807735,
+        "service_tok_s": 38.578671642776285,
+        "receipts": [
+          {
+            "id": "chat-shift",
+            "tokens": 128,
+            "digest": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+            "decode_us": 2680206,
+            "stop": "max_output_tokens"
+          },
+          {
+            "id": "chat-coffee",
+            "tokens": 128,
+            "digest": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+            "decode_us": 2659481,
+            "stop": "max_output_tokens"
+          },
+          {
+            "id": "chat-draft",
+            "tokens": 28,
+            "digest": "b2777645227903b5343fe2a78e2ab6f5c552337ae53f069ee9df7ef53702d820",
+            "decode_us": 628166,
+            "stop": "stop"
+          },
+          {
+            "id": "chat-budget",
+            "tokens": 128,
+            "digest": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d",
+            "decode_us": 2651128,
+            "stop": "max_output_tokens"
+          },
+          {
+            "id": "chat-bus-zh",
+            "tokens": 128,
+            "digest": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+            "decode_us": 3111207,
+            "stop": "max_output_tokens"
+          },
+          {
+            "id": "chat-reading-zh",
+            "tokens": 128,
+            "digest": "5455802c609f003d0deba8575bae99dd03a8c29ea74f64490862d924de4850a5",
+            "decode_us": 3083453,
+            "stop": "max_output_tokens"
+          }
+        ]
+      },
+      "chat-wide": {
+        "requests": 6,
+        "exact": 6,
+        "mismatches": [],
+        "decode_tok_s": 34.643363579641196,
+        "service_tok_s": 30.9019854710707,
+        "receipts": [
+          {
+            "id": "chat-shift",
+            "tokens": 128,
+            "digest": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+            "decode_us": 3413784,
+            "stop": "max_output_tokens"
+          },
+          {
+            "id": "chat-coffee",
+            "tokens": 128,
+            "digest": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+            "decode_us": 3656402,
+            "stop": "max_output_tokens"
+          },
+          {
+            "id": "chat-draft",
+            "tokens": 28,
+            "digest": "b2777645227903b5343fe2a78e2ab6f5c552337ae53f069ee9df7ef53702d820",
+            "decode_us": 729504,
+            "stop": "stop"
+          },
+          {
+            "id": "chat-budget",
+            "tokens": 128,
+            "digest": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d",
+            "decode_us": 2776202,
+            "stop": "max_output_tokens"
+          },
+          {
+            "id": "chat-bus-zh",
+            "tokens": 128,
+            "digest": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+            "decode_us": 4432207,
+            "stop": "max_output_tokens"
+          },
+          {
+            "id": "chat-reading-zh",
+            "tokens": 128,
+            "digest": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c",
+            "decode_us": 4100900,
+            "stop": "max_output_tokens"
+          }
+        ]
+      }
+    }
   }
 }
