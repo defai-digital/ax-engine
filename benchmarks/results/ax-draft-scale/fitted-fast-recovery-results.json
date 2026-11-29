@@ -3908,6 +3908,258 @@
         "exit": "0",
         "reply_sha256": "cfc308f3ea745fa107a535fb5ad118b518c9a2d70a6b03465fb18d6eb28bb77c"
       }
+    },
+    "M4_Pro_full_model_coding": {
+      "control_sha256": "170a98318df9ce9fc2407e81c0893856aa0358b20e3bfa0528fb8bcd220be231",
+      "scatter_sha256": "f0656db36012d190167b37706b642082711649734bc0c00b2c3bce23c483c6b2",
+      "reference": "old1 AX (implementation equivalence only)",
+      "arms": {
+        "old1": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 22.496381308193467,
+          "history_copy_proposed_tokens": 29,
+          "history_copy_accepted_tokens": 18,
+          "service_tok_s": 21.61343854378107
+        },
+        "new1": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 22.666866386944942,
+          "history_copy_proposed_tokens": 29,
+          "history_copy_accepted_tokens": 18,
+          "service_tok_s": 21.81191352658362
+        },
+        "new2": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 22.75113556605394,
+          "history_copy_proposed_tokens": 29,
+          "history_copy_accepted_tokens": 18,
+          "service_tok_s": 21.90950375754943
+        },
+        "old2": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 22.741710267578963,
+          "history_copy_proposed_tokens": 29,
+          "history_copy_accepted_tokens": 18,
+          "service_tok_s": 21.90052171362942
+        }
+      },
+      "paired_scatter_over_control": {
+        "pooled_ratio": 1.0040030376301154,
+        "prompt_bootstrap_95pct": [
+          1.0020434633361435,
+          1.0058750499741018
+        ]
+      },
+      "receipts": {
+        "old1": [
+          {
+            "id": "prospective-code-quoted-record",
+            "token_sha256": "59d968c403618e5221854174a203f5fc3851ca1d6576d1986e98e04bd7d2bb2a",
+            "decode_us": 14273315,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-sparse-calendar",
+            "token_sha256": "c55b78cef164f050d4381ed0bb51576604d8eeeeb4337bda399c0c8e8be2828c",
+            "decode_us": 9678232,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-folded-config",
+            "token_sha256": "b7e321f778c4da9e38973b981d1c3bf0275111f3129d04cd4a113aaab7c847a4",
+            "decode_us": 11961408,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-first-fit",
+            "token_sha256": "7982eb06f8675e59ed91d51ae79d20cd724df2593a2ae4b3400da75705601a8f",
+            "decode_us": 10706949,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-staggered-tiles",
+            "token_sha256": "63bdd3e2f882653f46bfd73bca21cef68b3d8bb0519a4e926089b6e4b94a0854",
+            "decode_us": 12191226,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-version-catalog",
+            "token_sha256": "b5a1f6d413135bb8588b4167d2c6ea43bbd28acdc68bd36a71f7afe043e77ab3",
+            "decode_us": 9341683,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-sensor-plateau",
+            "token_sha256": "f17eb21e9df404cbcbbb64842cb0e4cee3676efb50646f8305ec69b34a5903e5",
+            "decode_us": 12542225,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-prefix-ledger",
+            "token_sha256": "a6e62956d993bb232bb6845e056d84936f079f8145f23f8368d7fdb270f2b6d1",
+            "decode_us": 9986213,
+            "finish": "max_output_tokens"
+          }
+        ],
+        "new1": [
+          {
+            "id": "prospective-code-quoted-record",
+            "token_sha256": "59d968c403618e5221854174a203f5fc3851ca1d6576d1986e98e04bd7d2bb2a",
+            "decode_us": 14302465,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-sparse-calendar",
+            "token_sha256": "c55b78cef164f050d4381ed0bb51576604d8eeeeb4337bda399c0c8e8be2828c",
+            "decode_us": 9668748,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-folded-config",
+            "token_sha256": "b7e321f778c4da9e38973b981d1c3bf0275111f3129d04cd4a113aaab7c847a4",
+            "decode_us": 11852734,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-first-fit",
+            "token_sha256": "7982eb06f8675e59ed91d51ae79d20cd724df2593a2ae4b3400da75705601a8f",
+            "decode_us": 10585076,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-staggered-tiles",
+            "token_sha256": "63bdd3e2f882653f46bfd73bca21cef68b3d8bb0519a4e926089b6e4b94a0854",
+            "decode_us": 12063682,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-version-catalog",
+            "token_sha256": "b5a1f6d413135bb8588b4167d2c6ea43bbd28acdc68bd36a71f7afe043e77ab3",
+            "decode_us": 9193411,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-sensor-plateau",
+            "token_sha256": "f17eb21e9df404cbcbbb64842cb0e4cee3676efb50646f8305ec69b34a5903e5",
+            "decode_us": 12433525,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-prefix-ledger",
+            "token_sha256": "a6e62956d993bb232bb6845e056d84936f079f8145f23f8368d7fdb270f2b6d1",
+            "decode_us": 9899566,
+            "finish": "max_output_tokens"
+          }
+        ],
+        "new2": [
+          {
+            "id": "prospective-code-quoted-record",
+            "token_sha256": "59d968c403618e5221854174a203f5fc3851ca1d6576d1986e98e04bd7d2bb2a",
+            "decode_us": 14251718,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-sparse-calendar",
+            "token_sha256": "c55b78cef164f050d4381ed0bb51576604d8eeeeb4337bda399c0c8e8be2828c",
+            "decode_us": 9612473,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-folded-config",
+            "token_sha256": "b7e321f778c4da9e38973b981d1c3bf0275111f3129d04cd4a113aaab7c847a4",
+            "decode_us": 11800363,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-first-fit",
+            "token_sha256": "7982eb06f8675e59ed91d51ae79d20cd724df2593a2ae4b3400da75705601a8f",
+            "decode_us": 10546313,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-staggered-tiles",
+            "token_sha256": "63bdd3e2f882653f46bfd73bca21cef68b3d8bb0519a4e926089b6e4b94a0854",
+            "decode_us": 12029549,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-version-catalog",
+            "token_sha256": "b5a1f6d413135bb8588b4167d2c6ea43bbd28acdc68bd36a71f7afe043e77ab3",
+            "decode_us": 9154181,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-sensor-plateau",
+            "token_sha256": "f17eb21e9df404cbcbbb64842cb0e4cee3676efb50646f8305ec69b34a5903e5",
+            "decode_us": 12399756,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-prefix-ledger",
+            "token_sha256": "a6e62956d993bb232bb6845e056d84936f079f8145f23f8368d7fdb270f2b6d1",
+            "decode_us": 9871501,
+            "finish": "max_output_tokens"
+          }
+        ],
+        "old2": [
+          {
+            "id": "prospective-code-quoted-record",
+            "token_sha256": "59d968c403618e5221854174a203f5fc3851ca1d6576d1986e98e04bd7d2bb2a",
+            "decode_us": 14251988,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-sparse-calendar",
+            "token_sha256": "c55b78cef164f050d4381ed0bb51576604d8eeeeb4337bda399c0c8e8be2828c",
+            "decode_us": 9619805,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-folded-config",
+            "token_sha256": "b7e321f778c4da9e38973b981d1c3bf0275111f3129d04cd4a113aaab7c847a4",
+            "decode_us": 11806571,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-first-fit",
+            "token_sha256": "7982eb06f8675e59ed91d51ae79d20cd724df2593a2ae4b3400da75705601a8f",
+            "decode_us": 10557400,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-staggered-tiles",
+            "token_sha256": "63bdd3e2f882653f46bfd73bca21cef68b3d8bb0519a4e926089b6e4b94a0854",
+            "decode_us": 12029565,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-version-catalog",
+            "token_sha256": "b5a1f6d413135bb8588b4167d2c6ea43bbd28acdc68bd36a71f7afe043e77ab3",
+            "decode_us": 9158218,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-sensor-plateau",
+            "token_sha256": "f17eb21e9df404cbcbbb64842cb0e4cee3676efb50646f8305ec69b34a5903e5",
+            "decode_us": 12405775,
+            "finish": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-prefix-ledger",
+            "token_sha256": "a6e62956d993bb232bb6845e056d84936f079f8145f23f8368d7fdb270f2b6d1",
+            "decode_us": 9873694,
+            "finish": "max_output_tokens"
+          }
+        ]
+      }
     }
   },
   "local-ties-cross": {
