@@ -37,6 +37,23 @@
           "history_us": 22321976,
           "matching_finish_reasons": 8,
           "replayed_inputs": 567
+        },
+        "overlap": {
+          "requests": 8,
+          "exact": 7,
+          "mismatches": [
+            {
+              "id": "recovery-code-javascript-barrier",
+              "first_difference": 151
+            }
+          ],
+          "decode_tok_s": 24.55941552250891,
+          "history_copy_proposed_tokens": 1,
+          "history_copy_accepted_tokens": 0,
+          "service_tok_s": 23.803305384169366,
+          "history_us": 17270983,
+          "matching_finish_reasons": 8,
+          "replayed_inputs": 567
         }
       }
     }
