@@ -1,0 +1,955 @@
+{
+  "samples": 3370,
+  "requests": 44,
+  "folds": 5,
+  "baseline": 2640,
+  "baseline_teacher_state_mse": 3.8198089599609375,
+  "channel_binding": {
+    "3-bf16": {
+      "matches": 48,
+      "positions": 48,
+      "mean_abs": 0.0,
+      "max_abs": 0.0
+    },
+    "3-fp16": {
+      "matches": 48,
+      "positions": 48,
+      "mean_abs": 0.02905089594423771,
+      "max_abs": 0.10465240478515625
+    },
+    "4-bf16": {
+      "matches": 46,
+      "positions": 48,
+      "mean_abs": 0.34912109375,
+      "max_abs": 1.375
+    },
+    "4-fp16": {
+      "matches": 46,
+      "positions": 48,
+      "mean_abs": 0.3491748869419098,
+      "max_abs": 1.3722896575927734
+    },
+    "8-bf16": {
+      "matches": 46,
+      "positions": 48,
+      "mean_abs": 0.3291015625,
+      "max_abs": 1.25
+    },
+    "8-fp16": {
+      "matches": 46,
+      "positions": 48,
+      "mean_abs": 0.3265632092952728,
+      "max_abs": 1.221099853515625
+    }
+  },
+  "selected_projection": "3-bf16",
+  "full_projection_binding": {
+    "draft_reemits": 3370,
+    "total": 3370,
+    "max_abs_rival_score_error": 0.0,
+    "target_committed": 3370,
+    "target_previous_label": 0,
+    "target_next_label": 0,
+    "adjacent_denominator": 2924
+  },
+  "scope": "Teacher on aligned committed postnorm rows. Surrogate correction projected onto eight true pre-correction candidate logits. Grid is descriptive; 0.25 fixed primary. Family-disjoint frozen folds; closed-loop external timing required. Projection selection screened on 48 evenly spaced examples then rechecked on every reached, nonterminal row. No serving change.",
+  "results": {
+    "mean": {
+      "0.125": {
+        "all": {
+          "samples": 3370,
+          "baseline": 2640,
+          "correct": 2636,
+          "rescued": 5,
+          "regressed": 9
+        },
+        "depth": [
+          {
+            "samples": 1167,
+            "baseline": 959,
+            "correct": 955,
+            "rescued": 2,
+            "regressed": 6
+          },
+          {
+            "samples": 943,
+            "baseline": 734,
+            "correct": 734,
+            "rescued": 0,
+            "regressed": 0
+          },
+          {
+            "samples": 719,
+            "baseline": 548,
+            "correct": 549,
+            "rescued": 2,
+            "regressed": 1
+          },
+          {
+            "samples": 541,
+            "baseline": 399,
+            "correct": 398,
+            "rescued": 1,
+            "regressed": 2
+          }
+        ],
+        "fold": [
+          {
+            "samples": 825,
+            "baseline": 631,
+            "correct": 632,
+            "rescued": 1,
+            "regressed": 0
+          },
+          {
+            "samples": 694,
+            "baseline": 539,
+            "correct": 538,
+            "rescued": 2,
+            "regressed": 3
+          },
+          {
+            "samples": 704,
+            "baseline": 555,
+            "correct": 554,
+            "rescued": 0,
+            "regressed": 1
+          },
+          {
+            "samples": 642,
+            "baseline": 536,
+            "correct": 536,
+            "rescued": 1,
+            "regressed": 1
+          },
+          {
+            "samples": 505,
+            "baseline": 379,
+            "correct": 376,
+            "rescued": 1,
+            "regressed": 4
+          }
+        ],
+        "domains": {
+          "chat": {
+            "samples": 1137,
+            "baseline": 672,
+            "correct": 672,
+            "rescued": 4,
+            "regressed": 4
+          },
+          "coding": {
+            "samples": 1248,
+            "baseline": 1120,
+            "correct": 1117,
+            "rescued": 0,
+            "regressed": 3
+          },
+          "math": {
+            "samples": 985,
+            "baseline": 848,
+            "correct": 847,
+            "rescued": 1,
+            "regressed": 2
+          }
+        },
+        "teacher_state_mse": 3.734635353088379
+      },
+      "0.25": {
+        "all": {
+          "samples": 3370,
+          "baseline": 2640,
+          "correct": 2637,
+          "rescued": 8,
+          "regressed": 11
+        },
+        "depth": [
+          {
+            "samples": 1167,
+            "baseline": 959,
+            "correct": 954,
+            "rescued": 2,
+            "regressed": 7
+          },
+          {
+            "samples": 943,
+            "baseline": 734,
+            "correct": 735,
+            "rescued": 2,
+            "regressed": 1
+          },
+          {
+            "samples": 719,
+            "baseline": 548,
+            "correct": 549,
+            "rescued": 2,
+            "regressed": 1
+          },
+          {
+            "samples": 541,
+            "baseline": 399,
+            "correct": 399,
+            "rescued": 2,
+            "regressed": 2
+          }
+        ],
+        "fold": [
+          {
+            "samples": 825,
+            "baseline": 631,
+            "correct": 633,
+            "rescued": 2,
+            "regressed": 0
+          },
+          {
+            "samples": 694,
+            "baseline": 539,
+            "correct": 538,
+            "rescued": 2,
+            "regressed": 3
+          },
+          {
+            "samples": 704,
+            "baseline": 555,
+            "correct": 554,
+            "rescued": 1,
+            "regressed": 2
+          },
+          {
+            "samples": 642,
+            "baseline": 536,
+            "correct": 536,
+            "rescued": 1,
+            "regressed": 1
+          },
+          {
+            "samples": 505,
+            "baseline": 379,
+            "correct": 376,
+            "rescued": 2,
+            "regressed": 5
+          }
+        ],
+        "domains": {
+          "chat": {
+            "samples": 1137,
+            "baseline": 672,
+            "correct": 672,
+            "rescued": 6,
+            "regressed": 6
+          },
+          "coding": {
+            "samples": 1248,
+            "baseline": 1120,
+            "correct": 1118,
+            "rescued": 1,
+            "regressed": 3
+          },
+          "math": {
+            "samples": 985,
+            "baseline": 848,
+            "correct": 847,
+            "rescued": 1,
+            "regressed": 2
+          }
+        },
+        "teacher_state_mse": 3.661119222640991
+      },
+      "0.5": {
+        "all": {
+          "samples": 3370,
+          "baseline": 2640,
+          "correct": 2642,
+          "rescued": 21,
+          "regressed": 19
+        },
+        "depth": [
+          {
+            "samples": 1167,
+            "baseline": 959,
+            "correct": 958,
+            "rescued": 8,
+            "regressed": 9
+          },
+          {
+            "samples": 943,
+            "baseline": 734,
+            "correct": 735,
+            "rescued": 4,
+            "regressed": 3
+          },
+          {
+            "samples": 719,
+            "baseline": 548,
+            "correct": 550,
+            "rescued": 6,
+            "regressed": 4
+          },
+          {
+            "samples": 541,
+            "baseline": 399,
+            "correct": 399,
+            "rescued": 3,
+            "regressed": 3
+          }
+        ],
+        "fold": [
+          {
+            "samples": 825,
+            "baseline": 631,
+            "correct": 637,
+            "rescued": 6,
+            "regressed": 0
+          },
+          {
+            "samples": 694,
+            "baseline": 539,
+            "correct": 537,
+            "rescued": 3,
+            "regressed": 5
+          },
+          {
+            "samples": 704,
+            "baseline": 555,
+            "correct": 555,
+            "rescued": 4,
+            "regressed": 4
+          },
+          {
+            "samples": 642,
+            "baseline": 536,
+            "correct": 537,
+            "rescued": 3,
+            "regressed": 2
+          },
+          {
+            "samples": 505,
+            "baseline": 379,
+            "correct": 376,
+            "rescued": 5,
+            "regressed": 8
+          }
+        ],
+        "domains": {
+          "chat": {
+            "samples": 1137,
+            "baseline": 672,
+            "correct": 677,
+            "rescued": 16,
+            "regressed": 11
+          },
+          "coding": {
+            "samples": 1248,
+            "baseline": 1120,
+            "correct": 1118,
+            "rescued": 3,
+            "regressed": 5
+          },
+          "math": {
+            "samples": 985,
+            "baseline": 848,
+            "correct": 847,
+            "rescued": 2,
+            "regressed": 3
+          }
+        },
+        "teacher_state_mse": 3.549057960510254
+      },
+      "1.0": {
+        "all": {
+          "samples": 3370,
+          "baseline": 2640,
+          "correct": 2634,
+          "rescued": 35,
+          "regressed": 41
+        },
+        "depth": [
+          {
+            "samples": 1167,
+            "baseline": 959,
+            "correct": 953,
+            "rescued": 14,
+            "regressed": 20
+          },
+          {
+            "samples": 943,
+            "baseline": 734,
+            "correct": 730,
+            "rescued": 7,
+            "regressed": 11
+          },
+          {
+            "samples": 719,
+            "baseline": 548,
+            "correct": 551,
+            "rescued": 9,
+            "regressed": 6
+          },
+          {
+            "samples": 541,
+            "baseline": 399,
+            "correct": 400,
+            "rescued": 5,
+            "regressed": 4
+          }
+        ],
+        "fold": [
+          {
+            "samples": 825,
+            "baseline": 631,
+            "correct": 638,
+            "rescued": 12,
+            "regressed": 5
+          },
+          {
+            "samples": 694,
+            "baseline": 539,
+            "correct": 534,
+            "rescued": 4,
+            "regressed": 9
+          },
+          {
+            "samples": 704,
+            "baseline": 555,
+            "correct": 557,
+            "rescued": 9,
+            "regressed": 7
+          },
+          {
+            "samples": 642,
+            "baseline": 536,
+            "correct": 531,
+            "rescued": 3,
+            "regressed": 8
+          },
+          {
+            "samples": 505,
+            "baseline": 379,
+            "correct": 374,
+            "rescued": 7,
+            "regressed": 12
+          }
+        ],
+        "domains": {
+          "chat": {
+            "samples": 1137,
+            "baseline": 672,
+            "correct": 669,
+            "rescued": 24,
+            "regressed": 27
+          },
+          "coding": {
+            "samples": 1248,
+            "baseline": 1120,
+            "correct": 1118,
+            "rescued": 6,
+            "regressed": 8
+          },
+          "math": {
+            "samples": 985,
+            "baseline": 848,
+            "correct": 847,
+            "rescued": 5,
+            "regressed": 6
+          }
+        },
+        "teacher_state_mse": 3.4648215770721436
+      },
+      "full_q3_primary": {
+        "correct": 2635,
+        "rescued": 6,
+        "regressed": 11,
+        "observed_prefix_delta": -14,
+        "family_bootstrap95": [
+          -28.0,
+          -2.0
+        ],
+        "folds": [
+          2,
+          -4,
+          0,
+          -1,
+          -2
+        ],
+        "domains": {
+          "chat": -1,
+          "coding": -2,
+          "math": -2
+        }
+      }
+    },
+    "ridge64": {
+      "0.125": {
+        "all": {
+          "samples": 3370,
+          "baseline": 2640,
+          "correct": 2636,
+          "rescued": 8,
+          "regressed": 12
+        },
+        "depth": [
+          {
+            "samples": 1167,
+            "baseline": 959,
+            "correct": 957,
+            "rescued": 3,
+            "regressed": 5
+          },
+          {
+            "samples": 943,
+            "baseline": 734,
+            "correct": 733,
+            "rescued": 0,
+            "regressed": 1
+          },
+          {
+            "samples": 719,
+            "baseline": 548,
+            "correct": 548,
+            "rescued": 2,
+            "regressed": 2
+          },
+          {
+            "samples": 541,
+            "baseline": 399,
+            "correct": 398,
+            "rescued": 3,
+            "regressed": 4
+          }
+        ],
+        "fold": [
+          {
+            "samples": 825,
+            "baseline": 631,
+            "correct": 631,
+            "rescued": 1,
+            "regressed": 1
+          },
+          {
+            "samples": 694,
+            "baseline": 539,
+            "correct": 535,
+            "rescued": 1,
+            "regressed": 5
+          },
+          {
+            "samples": 704,
+            "baseline": 555,
+            "correct": 555,
+            "rescued": 2,
+            "regressed": 2
+          },
+          {
+            "samples": 642,
+            "baseline": 536,
+            "correct": 537,
+            "rescued": 2,
+            "regressed": 1
+          },
+          {
+            "samples": 505,
+            "baseline": 379,
+            "correct": 378,
+            "rescued": 2,
+            "regressed": 3
+          }
+        ],
+        "domains": {
+          "chat": {
+            "samples": 1137,
+            "baseline": 672,
+            "correct": 670,
+            "rescued": 5,
+            "regressed": 7
+          },
+          "coding": {
+            "samples": 1248,
+            "baseline": 1120,
+            "correct": 1120,
+            "rescued": 1,
+            "regressed": 1
+          },
+          "math": {
+            "samples": 985,
+            "baseline": 848,
+            "correct": 846,
+            "rescued": 2,
+            "regressed": 4
+          }
+        },
+        "teacher_state_mse": 3.6465823650360107
+      },
+      "0.25": {
+        "all": {
+          "samples": 3370,
+          "baseline": 2640,
+          "correct": 2642,
+          "rescued": 21,
+          "regressed": 19
+        },
+        "depth": [
+          {
+            "samples": 1167,
+            "baseline": 959,
+            "correct": 960,
+            "rescued": 7,
+            "regressed": 6
+          },
+          {
+            "samples": 943,
+            "baseline": 734,
+            "correct": 736,
+            "rescued": 5,
+            "regressed": 3
+          },
+          {
+            "samples": 719,
+            "baseline": 548,
+            "correct": 549,
+            "rescued": 4,
+            "regressed": 3
+          },
+          {
+            "samples": 541,
+            "baseline": 399,
+            "correct": 397,
+            "rescued": 5,
+            "regressed": 7
+          }
+        ],
+        "fold": [
+          {
+            "samples": 825,
+            "baseline": 631,
+            "correct": 635,
+            "rescued": 5,
+            "regressed": 1
+          },
+          {
+            "samples": 694,
+            "baseline": 539,
+            "correct": 535,
+            "rescued": 2,
+            "regressed": 6
+          },
+          {
+            "samples": 704,
+            "baseline": 555,
+            "correct": 557,
+            "rescued": 5,
+            "regressed": 3
+          },
+          {
+            "samples": 642,
+            "baseline": 536,
+            "correct": 535,
+            "rescued": 4,
+            "regressed": 5
+          },
+          {
+            "samples": 505,
+            "baseline": 379,
+            "correct": 380,
+            "rescued": 5,
+            "regressed": 4
+          }
+        ],
+        "domains": {
+          "chat": {
+            "samples": 1137,
+            "baseline": 672,
+            "correct": 673,
+            "rescued": 11,
+            "regressed": 10
+          },
+          "coding": {
+            "samples": 1248,
+            "baseline": 1120,
+            "correct": 1121,
+            "rescued": 3,
+            "regressed": 2
+          },
+          "math": {
+            "samples": 985,
+            "baseline": 848,
+            "correct": 848,
+            "rescued": 7,
+            "regressed": 7
+          }
+        },
+        "teacher_state_mse": 3.499336004257202
+      },
+      "0.5": {
+        "all": {
+          "samples": 3370,
+          "baseline": 2640,
+          "correct": 2637,
+          "rescued": 44,
+          "regressed": 47
+        },
+        "depth": [
+          {
+            "samples": 1167,
+            "baseline": 959,
+            "correct": 956,
+            "rescued": 15,
+            "regressed": 18
+          },
+          {
+            "samples": 943,
+            "baseline": 734,
+            "correct": 732,
+            "rescued": 11,
+            "regressed": 13
+          },
+          {
+            "samples": 719,
+            "baseline": 548,
+            "correct": 550,
+            "rescued": 8,
+            "regressed": 6
+          },
+          {
+            "samples": 541,
+            "baseline": 399,
+            "correct": 399,
+            "rescued": 10,
+            "regressed": 10
+          }
+        ],
+        "fold": [
+          {
+            "samples": 825,
+            "baseline": 631,
+            "correct": 632,
+            "rescued": 9,
+            "regressed": 8
+          },
+          {
+            "samples": 694,
+            "baseline": 539,
+            "correct": 533,
+            "rescued": 5,
+            "regressed": 11
+          },
+          {
+            "samples": 704,
+            "baseline": 555,
+            "correct": 558,
+            "rescued": 11,
+            "regressed": 8
+          },
+          {
+            "samples": 642,
+            "baseline": 536,
+            "correct": 537,
+            "rescued": 11,
+            "regressed": 10
+          },
+          {
+            "samples": 505,
+            "baseline": 379,
+            "correct": 377,
+            "rescued": 8,
+            "regressed": 10
+          }
+        ],
+        "domains": {
+          "chat": {
+            "samples": 1137,
+            "baseline": 672,
+            "correct": 661,
+            "rescued": 18,
+            "regressed": 29
+          },
+          "coding": {
+            "samples": 1248,
+            "baseline": 1120,
+            "correct": 1125,
+            "rescued": 11,
+            "regressed": 6
+          },
+          "math": {
+            "samples": 985,
+            "baseline": 848,
+            "correct": 851,
+            "rescued": 15,
+            "regressed": 12
+          }
+        },
+        "teacher_state_mse": 3.282782793045044
+      },
+      "1.0": {
+        "all": {
+          "samples": 3370,
+          "baseline": 2640,
+          "correct": 2598,
+          "rescued": 71,
+          "regressed": 113
+        },
+        "depth": [
+          {
+            "samples": 1167,
+            "baseline": 959,
+            "correct": 951,
+            "rescued": 27,
+            "regressed": 35
+          },
+          {
+            "samples": 943,
+            "baseline": 734,
+            "correct": 713,
+            "rescued": 18,
+            "regressed": 39
+          },
+          {
+            "samples": 719,
+            "baseline": 548,
+            "correct": 544,
+            "rescued": 12,
+            "regressed": 16
+          },
+          {
+            "samples": 541,
+            "baseline": 399,
+            "correct": 390,
+            "rescued": 14,
+            "regressed": 23
+          }
+        ],
+        "fold": [
+          {
+            "samples": 825,
+            "baseline": 631,
+            "correct": 621,
+            "rescued": 17,
+            "regressed": 27
+          },
+          {
+            "samples": 694,
+            "baseline": 539,
+            "correct": 524,
+            "rescued": 9,
+            "regressed": 24
+          },
+          {
+            "samples": 704,
+            "baseline": 555,
+            "correct": 554,
+            "rescued": 17,
+            "regressed": 18
+          },
+          {
+            "samples": 642,
+            "baseline": 536,
+            "correct": 525,
+            "rescued": 13,
+            "regressed": 24
+          },
+          {
+            "samples": 505,
+            "baseline": 379,
+            "correct": 374,
+            "rescued": 15,
+            "regressed": 20
+          }
+        ],
+        "domains": {
+          "chat": {
+            "samples": 1137,
+            "baseline": 672,
+            "correct": 639,
+            "rescued": 36,
+            "regressed": 69
+          },
+          "coding": {
+            "samples": 1248,
+            "baseline": 1120,
+            "correct": 1118,
+            "rescued": 13,
+            "regressed": 15
+          },
+          "math": {
+            "samples": 985,
+            "baseline": 848,
+            "correct": 841,
+            "rescued": 22,
+            "regressed": 29
+          }
+        },
+        "teacher_state_mse": 3.161435604095459
+      },
+      "full_q3_primary": {
+        "correct": 2643,
+        "rescued": 24,
+        "regressed": 21,
+        "observed_prefix_delta": -9,
+        "family_bootstrap95": [
+          -29.0,
+          10.0
+        ],
+        "folds": [
+          4,
+          -4,
+          2,
+          1,
+          0
+        ],
+        "domains": {
+          "chat": -1,
+          "coding": 1,
+          "math": 3
+        }
+      }
+    },
+    "rival_loss_rank8": {
+      "correct": 2633,
+      "rescued": 34,
+      "regressed": 41,
+      "by_fold": [
+        -2,
+        -4,
+        2,
+        -4,
+        1
+      ],
+      "full_q3_primary": {
+        "correct": 2629,
+        "rescued": 33,
+        "regressed": 44,
+        "observed_prefix_delta": -54,
+        "family_bootstrap95": [
+          -87.0,
+          -24.0
+        ],
+        "folds": [
+          -1,
+          -3,
+          0,
+          -4,
+          -3
+        ],
+        "domains": {
+          "chat": -8,
+          "coding": -1,
+          "math": -2
+        }
+      }
+    }
+  },
+  "capture_source": "96adaa356",
+  "device": "Apple M4 Pro paired capture, Apple M4 offline fit",
+  "fixture_sha256": "02413af70da4976c1ef36a83beef75185275fbd316dece3780eb872b99a0ae20",
+  "capture_sha256": "7fc069690fe7b0779547074be9d65317c554e2b24e505a4f23865ecb62af7f2b",
+  "control_sha256": "a59691aaefd8460cfcd6af529f02f5287266769e8ab1ad6fe3341bdd925da357",
+  "server_sha256": "0f7e1bb3392d74490d6ad807d954aef76eb9ec171a4e1a8d8a55955613fde7b6",
+  "student_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+  "readout_sha256": "3054f56b8371f2425fd0b17097a7ded65891647138dba0823f094226a273d612",
+  "qa": {
+    "grok": "f936089a5368fd41cb3da00d5b6dcdf4e8ca9937379f4815f0919e33dd6b58de",
+    "claude": "e2e4059f2773c01724e41d7a2a3efd51cfc222c3884eb3192391a9cdbdec11af",
+    "qwen": "818723bd45b98bd2ede92a4f06be17771f8cf594163e847259a349d8739e4da5",
+    "agy": "e388b39d5a161f161bfda8bb2dffebd992088fe30724394d9303828fb9477cea"
+  },
+  "complete_binding": true
+}
