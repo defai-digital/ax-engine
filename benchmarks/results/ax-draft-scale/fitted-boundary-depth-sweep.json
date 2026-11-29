@@ -20,6 +20,25 @@
       "steps": 671,
       "draft_tokens": 2673,
       "accepted_tokens": 1369
+    },
+    "boundary-depth-frontier-2": {
+      "requests": 8,
+      "exact": 7,
+      "mismatches": [
+        {
+          "id": "routing-code-cpp-spans",
+          "first_difference": 233
+        }
+      ],
+      "decode_tok_s": 34.72539084321062,
+      "history_copy_proposed_tokens": 3,
+      "history_copy_accepted_tokens": 0,
+      "service_tok_s": 33.55857065985637,
+      "finish_reasons_equal": 8,
+      "recovery_us": 18066964,
+      "steps": 844,
+      "draft_tokens": 1683,
+      "accepted_tokens": 1196
     }
   },
   "transfer": {}
