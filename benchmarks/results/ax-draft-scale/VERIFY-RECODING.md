@@ -29,6 +29,8 @@ A second probe keeps the upper byte of each dequantized FP16 weight. It checks t
 
 Ratios divide the MXFP4 window median by the fastest screened median on that shape and host. Selecting and timing the fastest layout on the same inputs can overstate the gain. The fastest eight-row kernels changed FP16 outputs by up to 0.001953125 relative to the window kernel. Matrix-output argmax measures an intermediate projection and cannot certify vocabulary tokens. Four-row windows account for the ordinary three-proposal path. On M4, the existing window won at four rows on all four shapes. These timings are isolated kernel measurements. The upper-byte and affine paths have no serving default.
 
+A second M2 run with seed 93 executed both published probes. Its best eight-row upper-byte ratios were 1.40×, 1.28×, 1.30× and 1.20× in the table's order. The same numerical checks compare every output value. A separate layout experiment kept the original four-bit storage footprint by interleaving 32 words of codes with two words of E8M0 scales for each eight-channel, 32-input block. Four-row windows won on every sampled projection. At eight rows only the two FFN projections improved, by about 2% each. The receipt records the fastest compact layout and the window for each shape. These tests cover first-layer matrices and exclude packing time.
+
 Run the probes with the pinned 27B target pack and MLX environment. The JSON includes per-shape medians and numerical checks.
 
 ```sh
