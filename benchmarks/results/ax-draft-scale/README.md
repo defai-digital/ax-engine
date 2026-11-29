@@ -1,5 +1,9 @@
 # AX Draft training-data scale
 
+## MLX hardware for AX Draft
+
+Qualify AX Draft speed on Apple M5 or later. Use M2 and M4 for development, debugging and output-equivalence tests. Record the GPU and distinguish development timings from qualifying results. Compare AX and DFlash2 on the same qualifying host, target pack, tokenized prompts, output limits and warm-up settings. Report decode throughput, service throughput and full-token equivalence for each cohort.
+
 This experiment keeps the independently initialized AX Draft model and
 measures the effect of adding 620 templated English prompts. The original
 166 tokenized prompts include 138 training prompts and 28 held-out prompts.

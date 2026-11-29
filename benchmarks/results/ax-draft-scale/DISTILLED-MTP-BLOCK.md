@@ -2,6 +2,8 @@
 
 AX fitted a narrower gated FFN inside the 27B target's supplied recurrent MTP head. Attention and other weights come from that head. The independent AX 0.8B resident uses a separate architecture. Neither candidate uses DFlash2 weights. The trained FFN retains 8,192 of 17,408 channels. Output regression on coding continuations compensates for discarded channels before serving. Width selection used 18 development tasks after fitting on 77 tasks. On 24 other tasks, 2,053 of 2,086 first proposals matched the parent and 2,002 matched the recorded target continuation.
 
+The following measurements are development results. M5-or-later performance qualification is pending.
+
 | Native greedy cohort | GPU | Parent / AX fitted / parent repeat, decode tok/s | Fitted full streams equal to direct |
 | --- | --- | --- | --- |
 | Six independent functions | M2 Ultra | 63.72 / 62.83 / 63.84 | 6/6 |
