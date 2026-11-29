@@ -1,0 +1,256 @@
+"""Fit and requantize two 0.8B transformer blocks against a frozen target."""
+
+import argparse
+import json
+from pathlib import Path
+
+import mlx.core as mx
+import mlx.nn as nn
+import mlx.optimizers as optim
+import numpy as np
+from materialize_resident_lora import apply_fitted_tensors, digest
+from mlx.utils import tree_flatten
+from mlx_lm import load
+from mlx_lm.tuner.lora import LoRALinear
+from train_resident_adapter import normalized, quantized_head, readout
+
+parser = argparse.ArgumentParser(description=__doc__)
+for name in ("resident", "adapter", "readout", "rollouts", "output"):
+    parser.add_argument("--" + name, type=Path, required=True)
+args = parser.parse_args()
+small = args.resident.resolve()
+out = args.output
+out.mkdir(parents=True, exist_ok=False)
+rng = np.random.default_rng(1210)
+mx.random.seed(1210)
+lm = load(str(small))[0].language_model
+net = lm.model
+net.freeze()
+base = mx.load(str(args.adapter))
+pack = quantized_head(small)
+vocab = json.loads(args.readout.read_text())["tokens"]
+bank = {}
+sources = set()
+prompts = set()
+for split in ("fit", "cal"):
+    root = args.rollouts / split
+    for row in json.loads((root / "manifest.json").read_text()):
+        with np.load(root / row["file"]) as f:
+            tokens = f["tokens"].tolist()
+            start = row["anchor_start"]
+            n = min(112, len(tokens) - start - 1, len(f["h"]))
+            if start < 1 or n < 5:
+                continue
+            key = row["symbol"]
+            source = row["source_sha256"]
+            prompt = tuple(tokens[:start])
+            if key in bank or source in sources or prompt in prompts:
+                raise ValueError(f"duplicate task, source or prompt in rollouts: {key}")
+            sources.add(source)
+            prompts.add(prompt)
+            v = np.array(sorted(set(vocab + tokens[:start])), np.int32)
+            mapping = {t: j for j, t in enumerate(v)}
+            labels = np.array(
+                [mapping.get(x, -1) for x in tokens[start + 1 : start + n + 1]], np.int32
+            )
+            bank[key] = (
+                split,
+                mx.array([tokens[: start + n]], mx.int32),
+                mx.array(f["h"][:n]),
+                mx.array(v),
+                mx.array(labels),
+                start,
+            )
+rank = 8
+scale = 2.0
+tuned = []
+for j in (19, 23):
+    layer = net.layers[j]
+    for family, names in [
+        ("mlp", ["gate_proj", "up_proj", "down_proj"]),
+        ("self_attn", ["q_proj", "v_proj", "o_proj"]),
+    ]:
+        branch = getattr(layer, family)
+        for name in names:
+            prev = getattr(branch, name)
+            new = LoRALinear.from_base(prev, r=rank, scale=scale)
+            setattr(branch, name, new)
+            tuned.append((f"language_model.model.layers.{j}.{family}.{name}", branch, name, new))
+net.train()
+# Frozen lower layers use their native prefill kernel. The differentiable GDN reference is
+# required only between adapted layers.
+for mod in net.layers[:19]:
+    mod.eval()
+names = sorted(k for k, v in bank.items() if v[0] == "fit")
+rng.shuffle(names)
+dev = names[:18]
+train = names[18:]
+held = [k for k, v in bank.items() if v[0] == "cal"]
+
+
+def scores(net, key):
+    _, tokens, h, ids, y, start = bank[key]
+    # At rollout depth two the resident consumes its first proposal, while target conditioning
+    # stays at the verified anchor.
+    raw = net(tokens)[0, start:]
+    depth = []
+    for d in range(2):
+        x = raw[d:]
+        th = h[: len(raw) - d]
+        corr = (
+            normalized(x) @ base["hidden"] + (normalized(th) @ base["target"]) * base["depth"][d]
+        ) @ base["project"]
+        z = (x.astype(mx.float32) + corr).astype(mx.float16)
+        head = tuple(v[ids] for v in pack)
+        logits = readout(z, head)
+        depth.append(logits)
+    return depth, y
+
+
+def loss_fn(net, key):
+    depth, y = scores(net, key)
+    terms = []
+    for d, logits in enumerate(depth):
+        yy = y[d:]
+        m = yy >= 0
+        terms.append(
+            (nn.losses.cross_entropy(logits.astype(mx.float32), mx.maximum(yy, 0)) * m).sum()
+            / mx.maximum(1, m.sum())
+        )
+    return (terms[0] + terms[1]) * 0.5
+
+
+def eval_set(group):
+    counts = [0, 0, 0, 0, 0, 0]
+    for key in group:
+        scores0, y = scores(net, key)
+        a, b = [np.array(mx.argmax(s, -1)) for s in scores0]
+        target = np.asarray(y)
+        first = a == target
+        second = b == target[1:]
+        both = first[:-1] & second
+        counts = np.add(
+            counts, [len(first), sum(first), len(both), sum(both), sum(second), sum(target >= 0)]
+        ).tolist()
+    return dict(
+        rows=counts[0],
+        first=counts[1],
+        pairs=counts[2],
+        both=counts[3],
+        second=counts[4],
+        vocab_covered=counts[5],
+    )
+
+
+def fused_layers():
+    return [(prefix, branch, name, mod, mod.fuse()) for prefix, branch, name, mod in tuned]
+
+
+def fused_eval(keys):
+    layers = fused_layers()
+    for _, branch, n, _, q in layers:
+        setattr(branch, n, q)
+    net.eval()
+    result = eval_set(keys)
+    for _, branch, n, m, _ in layers:
+        setattr(branch, n, m)
+    net.train()
+    for layer in net.layers[:19]:
+        layer.eval()
+    return result
+
+
+if not train or not held:
+    raise ValueError("need >18 fit tasks and a separate validation cohort")
+net.eval()
+control = eval_set(dev)
+control_held = eval_set(held)
+print("control", control, "held", control_held, flush=True)
+net.train()
+for mod in net.layers[:19]:
+    mod.eval()
+roundtrip = fused_eval(dev)
+print("zero-update merged control", roundtrip, flush=True)
+best = None
+bestscore = -1
+best_step = None
+reports = []
+# Gradient only flows through LoRA A/B matrices; the resident base and target-state adapter are
+# frozen.
+learn = [k for k, v in tree_flatten(net.trainable_parameters())]
+assert len(learn) == 2 * len(tuned) and all("lora_" in k for k in learn)
+grad = nn.value_and_grad(net, loss_fn)
+opt = optim.AdamW(learning_rate=0.00025, weight_decay=0.01)
+for step in range(1, 97):
+    key = train[int(rng.integers(len(train)))]
+    loss, g = grad(net, key)
+    opt.update(net, g)
+    mx.eval(net.trainable_parameters(), opt.state, loss)
+    if step % 8 == 0:
+        print("update", step, float(loss), flush=True)
+    if step in (24, 48, 96):
+        r = fused_eval(dev)
+        reports.append(dict(step=step, dev=r))
+        score = r["first"] + r["both"]
+        print("candidate", step, r, flush=True)
+        if score > bestscore:
+            bestscore = score
+            best_step = step
+            best = {
+                k: np.asarray(v.astype(mx.float32)).copy()
+                for k, v in tree_flatten(net.trainable_parameters())
+            }
+assert best
+net.load_weights([(k, mx.array(v)) for k, v in best.items()], strict=False)
+held_fused = fused_eval(held)
+layers = fused_layers()
+updates = {}
+for prefix, _, _, module, fused in layers:
+    if (fused.group_size, fused.bits, fused.mode) != (
+        module.linear.group_size,
+        module.linear.bits,
+        module.linear.mode,
+    ):
+        raise ValueError("LoRA fusion changed base quantization")
+    for suffix in ("weight", "scales", "biases"):
+        val = getattr(fused, suffix, None)
+        if val is not None:
+            updates[f"{prefix}.{suffix}"] = val
+patch = out / "fitted-layers.safetensors"
+mx.save_safetensors(str(patch), updates)
+dest = out / "pack"
+dest.mkdir()
+model = small / "model.safetensors"
+result = dest / model.name
+apply_fitted_tensors(model, patch, result)
+for asset in small.iterdir():
+    if asset.is_file() and asset.name != model.name:
+        (dest / asset.name).symlink_to(asset)
+binding = dict(
+    base_sha256=digest(model),
+    fitted_pack_sha256=digest(result),
+    fitted_tensors_sha256=digest(patch),
+    base_format="AXQ MXFP4",
+    layers=[19, 23],
+)
+(out / "binding.json").write_text(json.dumps(binding, indent=2) + "\n")
+# Confirm MLX reload uses exactly the quantized fused tensors for one independent task.
+ref = fused_eval(held[:1])
+reloaded = load(str(dest))[0].language_model.model
+net = reloaded
+net.eval()
+assert eval_set(held[:1]) == ref
+res = dict(
+    control=control,
+    control_holdout=control_held,
+    zero_update_merge=roundtrip,
+    development=reports,
+    quantized_holdout=held_fused,
+    selected_step=best_step,
+    fit_tasks=train,
+    selection_tasks=dev,
+    validation_tasks=held,
+    trainables=learn,
+)
+(out / "fit.json").write_text(json.dumps(res, indent=2) + "\n")
+print("selected", bestscore, held_fused, flush=True)
