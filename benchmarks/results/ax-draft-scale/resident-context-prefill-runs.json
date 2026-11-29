@@ -1,0 +1,692 @@
+{
+  "M2 Ultra": {
+    "fares": {
+      "formal-route-novel": {
+        "output": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+        "reference": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+        "first_difference": null,
+        "first_token_pair": null,
+        "decode_us": 1477430,
+        "service_us": 1893280,
+        "post_anchor_tokens": 75,
+        "rounds": 25,
+        "history_proposals": 0
+      }
+    },
+    "short_prompt_runs": {
+      "formal-1": [
+        {
+          "id": "cal-1-0-0-1",
+          "selected": true,
+          "score": 0.8956353382247497,
+          "ttft_us": 301259,
+          "service_us": 358618,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-0-0-1",
+          "selected": false,
+          "score": -0.36446016875339987,
+          "ttft_us": 199276,
+          "service_us": 262445,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-1-0-3-1",
+          "selected": true,
+          "score": 0.4376658440247121,
+          "ttft_us": 301550,
+          "service_us": 358661,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-0-3-1",
+          "selected": false,
+          "score": -0.4956460107384368,
+          "ttft_us": 200360,
+          "service_us": 263529,
+          "output": "fc2d82c8b7f4f292129c468e48f7980f51fce540e1cb2d9b689ec92a1160ec43"
+        },
+        {
+          "id": "cal-1-1-0-1",
+          "selected": true,
+          "score": 1.3382146359161675,
+          "ttft_us": 178436,
+          "service_us": 236324,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-1-0-1",
+          "selected": false,
+          "score": -0.3893956047107596,
+          "ttft_us": 198235,
+          "service_us": 261535,
+          "output": "358b27329ce4f1ae427209115f26aee2eadce7f0a3c57b148c68066e19e253ca"
+        },
+        {
+          "id": "cal-1-1-3-1",
+          "selected": true,
+          "score": 0.6317179109492843,
+          "ttft_us": 170604,
+          "service_us": 227838,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-1-3-1",
+          "selected": false,
+          "score": -0.49605319806589526,
+          "ttft_us": 199697,
+          "service_us": 262590,
+          "output": "e2ae1c32aa6752c6a4da918f39f87f9b41383a63a44b3ab1fdaeb95905c96a83"
+        },
+        {
+          "id": "cal-1-2-0-1",
+          "selected": true,
+          "score": 1.1128525779881793,
+          "ttft_us": 179144,
+          "service_us": 236690,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-2-0-1",
+          "selected": false,
+          "score": -0.4010166508913943,
+          "ttft_us": 198332,
+          "service_us": 261401,
+          "output": "2e473865dd449358a898e9d5f0d6dc9b15756a7151590b5e2c5e948f84951083"
+        },
+        {
+          "id": "cal-1-2-3-1",
+          "selected": true,
+          "score": 0.7794774395829687,
+          "ttft_us": 178732,
+          "service_us": 236608,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-2-3-1",
+          "selected": false,
+          "score": -0.5358027722791413,
+          "ttft_us": 198304,
+          "service_us": 261380,
+          "output": "e47c5756bff6d8fedca5713c689629693da68bcf28dae94620ac73aaa9405565"
+        },
+        {
+          "id": "cal-1-3-0-1",
+          "selected": true,
+          "score": 0.8411918708285269,
+          "ttft_us": 176976,
+          "service_us": 234784,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-3-0-1",
+          "selected": false,
+          "score": -0.2682407186033263,
+          "ttft_us": 199197,
+          "service_us": 262289,
+          "output": "49163f3bc50fff2105e674241e2217cab89301408bd4de43177999596e896ced"
+        },
+        {
+          "id": "cal-1-3-3-1",
+          "selected": true,
+          "score": 0.03698436993233334,
+          "ttft_us": 177880,
+          "service_us": 235581,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-3-3-1",
+          "selected": false,
+          "score": -0.5172345106451245,
+          "ttft_us": 198555,
+          "service_us": 261748,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        }
+      ],
+      "early-1": [
+        {
+          "id": "cal-1-0-0-1",
+          "selected": true,
+          "score": 0.8956353382247497,
+          "ttft_us": 301629,
+          "service_us": 359180,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-0-0-1",
+          "selected": false,
+          "score": -0.36446016875339987,
+          "ttft_us": 196666,
+          "service_us": 259781,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-1-0-3-1",
+          "selected": true,
+          "score": 0.4376658440247121,
+          "ttft_us": 300810,
+          "service_us": 358576,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-0-3-1",
+          "selected": false,
+          "score": -0.4956460107384368,
+          "ttft_us": 196290,
+          "service_us": 259653,
+          "output": "fc2d82c8b7f4f292129c468e48f7980f51fce540e1cb2d9b689ec92a1160ec43"
+        },
+        {
+          "id": "cal-1-1-0-1",
+          "selected": true,
+          "score": 1.3382146359161675,
+          "ttft_us": 178789,
+          "service_us": 235912,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-1-0-1",
+          "selected": false,
+          "score": -0.3893956047107596,
+          "ttft_us": 195602,
+          "service_us": 258548,
+          "output": "358b27329ce4f1ae427209115f26aee2eadce7f0a3c57b148c68066e19e253ca"
+        },
+        {
+          "id": "cal-1-1-3-1",
+          "selected": true,
+          "score": 0.6317179109492843,
+          "ttft_us": 170826,
+          "service_us": 227899,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-1-3-1",
+          "selected": false,
+          "score": -0.49605319806589526,
+          "ttft_us": 196365,
+          "service_us": 259521,
+          "output": "e2ae1c32aa6752c6a4da918f39f87f9b41383a63a44b3ab1fdaeb95905c96a83"
+        },
+        {
+          "id": "cal-1-2-0-1",
+          "selected": true,
+          "score": 1.1128525779881793,
+          "ttft_us": 179369,
+          "service_us": 237315,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-2-0-1",
+          "selected": false,
+          "score": -0.4010166508913943,
+          "ttft_us": 196502,
+          "service_us": 259630,
+          "output": "2e473865dd449358a898e9d5f0d6dc9b15756a7151590b5e2c5e948f84951083"
+        },
+        {
+          "id": "cal-1-2-3-1",
+          "selected": true,
+          "score": 0.7794774395829687,
+          "ttft_us": 179883,
+          "service_us": 238120,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-2-3-1",
+          "selected": false,
+          "score": -0.5358027722791413,
+          "ttft_us": 196729,
+          "service_us": 260134,
+          "output": "e47c5756bff6d8fedca5713c689629693da68bcf28dae94620ac73aaa9405565"
+        },
+        {
+          "id": "cal-1-3-0-1",
+          "selected": true,
+          "score": 0.8411918708285269,
+          "ttft_us": 178291,
+          "service_us": 235638,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-3-0-1",
+          "selected": false,
+          "score": -0.2682407186033263,
+          "ttft_us": 198960,
+          "service_us": 262334,
+          "output": "49163f3bc50fff2105e674241e2217cab89301408bd4de43177999596e896ced"
+        },
+        {
+          "id": "cal-1-3-3-1",
+          "selected": true,
+          "score": 0.03698436993233334,
+          "ttft_us": 178484,
+          "service_us": 236296,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-3-3-1",
+          "selected": false,
+          "score": -0.5172345106451245,
+          "ttft_us": 197304,
+          "service_us": 260238,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        }
+      ],
+      "early-2": [
+        {
+          "id": "cal-1-0-0-1",
+          "selected": true,
+          "score": 0.8956353382247497,
+          "ttft_us": 302022,
+          "service_us": 360169,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-0-0-1",
+          "selected": false,
+          "score": -0.36446016875339987,
+          "ttft_us": 196674,
+          "service_us": 259655,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-1-0-3-1",
+          "selected": true,
+          "score": 0.4376658440247121,
+          "ttft_us": 301212,
+          "service_us": 359600,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-0-3-1",
+          "selected": false,
+          "score": -0.4956460107384368,
+          "ttft_us": 196270,
+          "service_us": 259583,
+          "output": "fc2d82c8b7f4f292129c468e48f7980f51fce540e1cb2d9b689ec92a1160ec43"
+        },
+        {
+          "id": "cal-1-1-0-1",
+          "selected": true,
+          "score": 1.3382146359161675,
+          "ttft_us": 178732,
+          "service_us": 236485,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-1-0-1",
+          "selected": false,
+          "score": -0.3893956047107596,
+          "ttft_us": 196196,
+          "service_us": 259363,
+          "output": "358b27329ce4f1ae427209115f26aee2eadce7f0a3c57b148c68066e19e253ca"
+        },
+        {
+          "id": "cal-1-1-3-1",
+          "selected": true,
+          "score": 0.6317179109492843,
+          "ttft_us": 171253,
+          "service_us": 229146,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-1-3-1",
+          "selected": false,
+          "score": -0.49605319806589526,
+          "ttft_us": 196830,
+          "service_us": 259943,
+          "output": "e2ae1c32aa6752c6a4da918f39f87f9b41383a63a44b3ab1fdaeb95905c96a83"
+        },
+        {
+          "id": "cal-1-2-0-1",
+          "selected": true,
+          "score": 1.1128525779881793,
+          "ttft_us": 179473,
+          "service_us": 236921,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-2-0-1",
+          "selected": false,
+          "score": -0.4010166508913943,
+          "ttft_us": 196396,
+          "service_us": 259790,
+          "output": "2e473865dd449358a898e9d5f0d6dc9b15756a7151590b5e2c5e948f84951083"
+        },
+        {
+          "id": "cal-1-2-3-1",
+          "selected": true,
+          "score": 0.7794774395829687,
+          "ttft_us": 179421,
+          "service_us": 237151,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-2-3-1",
+          "selected": false,
+          "score": -0.5358027722791413,
+          "ttft_us": 196292,
+          "service_us": 259354,
+          "output": "e47c5756bff6d8fedca5713c689629693da68bcf28dae94620ac73aaa9405565"
+        },
+        {
+          "id": "cal-1-3-0-1",
+          "selected": true,
+          "score": 0.8411918708285269,
+          "ttft_us": 178097,
+          "service_us": 235558,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-3-0-1",
+          "selected": false,
+          "score": -0.2682407186033263,
+          "ttft_us": 196060,
+          "service_us": 259052,
+          "output": "49163f3bc50fff2105e674241e2217cab89301408bd4de43177999596e896ced"
+        },
+        {
+          "id": "cal-1-3-3-1",
+          "selected": true,
+          "score": 0.03698436993233334,
+          "ttft_us": 180676,
+          "service_us": 240185,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-3-3-1",
+          "selected": false,
+          "score": -0.5172345106451245,
+          "ttft_us": 198166,
+          "service_us": 261655,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        }
+      ],
+      "formal-2": [
+        {
+          "id": "cal-1-0-0-1",
+          "selected": true,
+          "score": 0.8956353382247497,
+          "ttft_us": 300578,
+          "service_us": 358892,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-0-0-1",
+          "selected": false,
+          "score": -0.36446016875339987,
+          "ttft_us": 199555,
+          "service_us": 262634,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-1-0-3-1",
+          "selected": true,
+          "score": 0.4376658440247121,
+          "ttft_us": 301499,
+          "service_us": 359149,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-0-3-1",
+          "selected": false,
+          "score": -0.4956460107384368,
+          "ttft_us": 199607,
+          "service_us": 262755,
+          "output": "fc2d82c8b7f4f292129c468e48f7980f51fce540e1cb2d9b689ec92a1160ec43"
+        },
+        {
+          "id": "cal-1-1-0-1",
+          "selected": true,
+          "score": 1.3382146359161675,
+          "ttft_us": 179427,
+          "service_us": 238657,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-1-0-1",
+          "selected": false,
+          "score": -0.3893956047107596,
+          "ttft_us": 200957,
+          "service_us": 264292,
+          "output": "358b27329ce4f1ae427209115f26aee2eadce7f0a3c57b148c68066e19e253ca"
+        },
+        {
+          "id": "cal-1-1-3-1",
+          "selected": true,
+          "score": 0.6317179109492843,
+          "ttft_us": 172137,
+          "service_us": 229856,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-1-3-1",
+          "selected": false,
+          "score": -0.49605319806589526,
+          "ttft_us": 199640,
+          "service_us": 262845,
+          "output": "e2ae1c32aa6752c6a4da918f39f87f9b41383a63a44b3ab1fdaeb95905c96a83"
+        },
+        {
+          "id": "cal-1-2-0-1",
+          "selected": true,
+          "score": 1.1128525779881793,
+          "ttft_us": 179285,
+          "service_us": 237561,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-2-0-1",
+          "selected": false,
+          "score": -0.4010166508913943,
+          "ttft_us": 198920,
+          "service_us": 261978,
+          "output": "2e473865dd449358a898e9d5f0d6dc9b15756a7151590b5e2c5e948f84951083"
+        },
+        {
+          "id": "cal-1-2-3-1",
+          "selected": true,
+          "score": 0.7794774395829687,
+          "ttft_us": 179799,
+          "service_us": 237165,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-2-3-1",
+          "selected": false,
+          "score": -0.5358027722791413,
+          "ttft_us": 199316,
+          "service_us": 262599,
+          "output": "e47c5756bff6d8fedca5713c689629693da68bcf28dae94620ac73aaa9405565"
+        },
+        {
+          "id": "cal-1-3-0-1",
+          "selected": true,
+          "score": 0.8411918708285269,
+          "ttft_us": 180993,
+          "service_us": 238525,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-3-0-1",
+          "selected": false,
+          "score": -0.2682407186033263,
+          "ttft_us": 198464,
+          "service_us": 261845,
+          "output": "49163f3bc50fff2105e674241e2217cab89301408bd4de43177999596e896ced"
+        },
+        {
+          "id": "cal-1-3-3-1",
+          "selected": true,
+          "score": 0.03698436993233334,
+          "ttft_us": 178885,
+          "service_us": 236299,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        },
+        {
+          "id": "cal-0-3-3-1",
+          "selected": false,
+          "score": -0.5172345106451245,
+          "ttft_us": 199394,
+          "service_us": 262706,
+          "output": "dc366be7c13de277d100da72164ef0982d5a9be37a7bf9733b9f3a7f02bf1feb"
+        }
+      ]
+    },
+    "feature_decisions": {
+      "cal": {
+        "count": 96,
+        "agreements": 96,
+        "min_cosine": 0.9996839649215294,
+        "max_absolute_error": 0.039130099171519994
+      },
+      "format-transfer": {
+        "count": 8,
+        "agreements": 8,
+        "min_cosine": 0.999732330509113,
+        "max_absolute_error": 0.0261862801812347
+      }
+    }
+  },
+  "M4 Pro": {
+    "fares": {
+      "shadow-fares-fares": {
+        "output": "d67aefd1ba62ca0f7f8707f091f5c2f552318e527b278cfa60687de61e88addb",
+        "reference": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+        "first_difference": 50,
+        "first_token_pair": [
+          7903,
+          2216
+        ],
+        "decode_us": 7360254,
+        "service_us": 8132254,
+        "post_anchor_tokens": 74,
+        "rounds": 27,
+        "history_proposals": 0
+      },
+      "verified-margin-0.125-fares": {
+        "output": "d67aefd1ba62ca0f7f8707f091f5c2f552318e527b278cfa60687de61e88addb",
+        "reference": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+        "first_difference": 50,
+        "first_token_pair": [
+          7903,
+          2216
+        ],
+        "decode_us": 2576819,
+        "service_us": 3346618,
+        "post_anchor_tokens": 74,
+        "rounds": 27,
+        "history_proposals": 0
+      },
+      "verified-margin-0.25-fares": {
+        "output": "d67aefd1ba62ca0f7f8707f091f5c2f552318e527b278cfa60687de61e88addb",
+        "reference": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+        "first_difference": 50,
+        "first_token_pair": [
+          7903,
+          2216
+        ],
+        "decode_us": 2576586,
+        "service_us": 3346056,
+        "post_anchor_tokens": 74,
+        "rounds": 27,
+        "history_proposals": 0
+      },
+      "verified-margin-0.5-fares": {
+        "output": "d67aefd1ba62ca0f7f8707f091f5c2f552318e527b278cfa60687de61e88addb",
+        "reference": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+        "first_difference": 50,
+        "first_token_pair": [
+          7903,
+          2216
+        ],
+        "decode_us": 2731693,
+        "service_us": 3501336,
+        "post_anchor_tokens": 74,
+        "rounds": 28,
+        "history_proposals": 0
+      },
+      "verified-margin-1.0-fares": {
+        "output": "d67aefd1ba62ca0f7f8707f091f5c2f552318e527b278cfa60687de61e88addb",
+        "reference": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+        "first_difference": 50,
+        "first_token_pair": [
+          7903,
+          2216
+        ],
+        "decode_us": 2732055,
+        "service_us": 3501539,
+        "post_anchor_tokens": 74,
+        "rounds": 28,
+        "history_proposals": 0
+      },
+      "formal-route-novel": {
+        "output": "d67aefd1ba62ca0f7f8707f091f5c2f552318e527b278cfa60687de61e88addb",
+        "reference": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+        "first_difference": 50,
+        "first_token_pair": [
+          7903,
+          2216
+        ],
+        "decode_us": 2579501,
+        "service_us": 3349016,
+        "post_anchor_tokens": 74,
+        "rounds": 27,
+        "history_proposals": 0
+      },
+      "strict-context-novel": {
+        "output": "d67aefd1ba62ca0f7f8707f091f5c2f552318e527b278cfa60687de61e88addb",
+        "reference": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+        "first_difference": 50,
+        "first_token_pair": [
+          7903,
+          2216
+        ],
+        "decode_us": 2649046,
+        "service_us": 3458783,
+        "post_anchor_tokens": 74,
+        "rounds": 27,
+        "history_proposals": 0
+      },
+      "direct-prefill-fares": {
+        "output": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+        "reference": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+        "first_difference": null,
+        "first_token_pair": null,
+        "decode_us": 2507338,
+        "service_us": 3270484,
+        "post_anchor_tokens": 75,
+        "rounds": 26,
+        "history_proposals": 0
+      },
+      "direct-singleton-fares": {
+        "output": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+        "reference": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+        "first_difference": null,
+        "first_token_pair": null,
+        "decode_us": 2411227,
+        "service_us": 3180540,
+        "post_anchor_tokens": 75,
+        "rounds": 25,
+        "history_proposals": 0
+      }
+    },
+    "short_prompt_runs": {},
+    "feature_decisions": {
+      "cal": {
+        "count": 96,
+        "agreements": 96,
+        "min_cosine": 0.999376132035098,
+        "max_absolute_error": 0.03636964097308937
+      },
+      "format-transfer": {
+        "count": 8,
+        "agreements": 8,
+        "min_cosine": 0.9994163197337772,
+        "max_absolute_error": 0.03155930998475487
+      }
+    }
+  }
+}

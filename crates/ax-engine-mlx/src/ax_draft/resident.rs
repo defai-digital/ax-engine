@@ -529,19 +529,15 @@ impl ResidentDraft {
         if !prompt.is_empty() && score < 0.0 {
             // Match normal resident prefill and retain its cache only when admitted.
             let _scope = crate::fastpath::scoped_qwen_linear_mtp_exact(true);
-            let probe = self.prefill(prompt, chunk_size).and_then(|state| {
-                let mtp = state
-                    .mtp
-                    .as_ref()
-                    .ok_or("missing resident MTP hidden state")?;
-                Ok((context_gate.score(&mtp.last_hidden)?, state))
+            let mut context_score = score;
+            let probe = self.prefill_if(prompt, chunk_size, |last_hidden| {
+                context_score = context_gate.score(last_hidden)?;
+                Ok(context_score >= 0.0)
             });
             match probe {
-                Ok((context_score, state)) => {
+                Ok(state) => {
                     score = score.max(context_score);
-                    if context_score >= 0.0 {
-                        *prepared = Some(state);
-                    }
+                    *prepared = state;
                 }
                 Err(error) => {
                     tracing::warn!(%error, "Resident context gate fell back to direct decode")
@@ -558,6 +554,16 @@ impl ResidentDraft {
         prompt: &[u32],
         chunk_size: usize,
     ) -> Result<ResidentState, String> {
+        self.prefill_if(prompt, chunk_size, |_| Ok(true))?
+            .ok_or_else(|| "unconditional resident prefill declined".into())
+    }
+
+    fn prefill_if(
+        &self,
+        prompt: &[u32],
+        chunk_size: usize,
+        admit_mtp: impl FnOnce(&MlxArray) -> Result<bool, String>,
+    ) -> Result<Option<ResidentState>, String> {
         let mut cache = MlxKVCache::new(self.cfg.layer_count);
         let mut rng = Xorshift64::new(0);
         let sampling = MlxSamplingRequest::new(MlxSamplingParams::greedy(), prompt);
@@ -580,6 +586,11 @@ impl ResidentDraft {
                 .len()
                 .checked_sub(1)
                 .ok_or("resident MTP prefill requires a prompt")?;
+            let last_hidden = ResidentMtp::hidden_range(&hidden, count, count + 1);
+            // Rejected prompts need neither an MTP cache nor a gathered vocabulary.
+            if !admit_mtp(&last_hidden)? {
+                return Ok(None);
+            }
             let offset = prompt.len() - tokens.len();
             let mut mtp_cache = MlxKVCache::new(1);
             mtp_cache.rope_offset = offset;
@@ -596,7 +607,7 @@ impl ResidentDraft {
             }
             Some(ResidentMtp {
                 cache: mtp_cache,
-                last_hidden: ResidentMtp::hidden_range(&hidden, count, count + 1),
+                last_hidden,
             })
         } else {
             chunked_prefill(
@@ -631,13 +642,13 @@ impl ResidentDraft {
                 DraftReadout::gather(&head.weight, &ids)
             })
             .transpose()?;
-        Ok(ResidentState {
+        Ok(Some(ResidentState {
             readout,
             cache,
             mtp,
             pending: Vec::new(),
             origin: prompt.len(),
-        })
+        }))
     }
 
     pub(crate) fn propose(

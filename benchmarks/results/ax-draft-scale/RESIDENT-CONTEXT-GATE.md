@@ -29,3 +29,11 @@ Train with `python "$bench/train_resident_context_gate.py" "$small" "$output/res
 The native-to-Python feature check on M2 compared the pilot score decision on 96 calibration and eight mixed-format prompts. All 104 decisions agreed. The minimum hidden-row cosine was 0.99968 and the maximum absolute score difference was 0.03914. Antigravity and Claude Code Opus 5.5 requested the final-row and normalization check. Both reviewed the M4 diagnostic alongside AX Code Qwen 4 Max. Grok Build returned HTTP 402.
 
 [Measured request timings and token digests](resident-context-gate-runs.json) · [Mixed-format prompts and function cases](resident-context-transfer.jsonl) · [Six independent coding prompts](resident-transfer-functions.jsonl)
+
+## Admission before MTP warmup
+
+The context gate reads the final backbone row before preparing the MTP cache or gathering the prompt vocabulary. If it declines, the target can start immediately. On acceptance the same backbone cache and final row continue into the resident.
+
+An M2 comparison ran the same 16 short requests in baseline/candidate/candidate/baseline order with four output tokens. All 64 outputs, selected routes and gate scores matched their corresponding controls. For the eight declined requests the mean time to first token per run was 198.99, 196.80, 196.61 and 199.48 ms. For the eight admitted requests it was 208.07, 208.51, 208.86 and 209.08 ms. The candidate kept 6/6 exact on the separate coding functions at 53.87 decode tok/s and 8/8 exact on the mixed set at 39.16 tok/s. These short-prompt differences measure prefill latency on this host.
+
+The equivalent pilot feature audit on M4 preserved all 96 calibration and eight mixed-format routing decisions. Its minimum native/reference cosine was 0.99937 and its maximum absolute score difference was 0.03637. [Per-request prefill and feature measurements](resident-context-prefill-runs.json)
