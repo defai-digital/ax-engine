@@ -1,0 +1,251 @@
+{
+  "scope": "Fixed reached, nonterminal proposals at the unmodified readout. No live speed or causal downstream acceptance claim.",
+  "requests": 44,
+  "families_by_domain": {
+    "coding": 16,
+    "chat": 16,
+    "math": 4
+  },
+  "folds": 5,
+  "fixture_sha256": "02413af70da4976c1ef36a83beef75185275fbd316dece3780eb872b99a0ae20",
+  "calibration_controls": {
+    "common_prior": 4,
+    "depth_prior": 16,
+    "minimum_occurrences": 3,
+    "terminal_bias": 0
+  },
+  "matching_uncredited_corrections": 15,
+  "modes": {
+    "common": {
+      "overall": {
+        "samples": 3370,
+        "baseline": 2640,
+        "correct": 2642,
+        "rescued": 25,
+        "regressed": 23,
+        "first_rejections_in_top8": 556,
+        "first_rejections": 730,
+        "first_rejections_outside_head": 64
+      },
+      "by_position": [
+        {
+          "samples": 1167,
+          "baseline": 959,
+          "correct": 955,
+          "rescued": 6,
+          "regressed": 10,
+          "first_rejections_in_top8": 158,
+          "first_rejections": 208,
+          "first_rejections_outside_head": 25
+        },
+        {
+          "samples": 943,
+          "baseline": 734,
+          "correct": 733,
+          "rescued": 8,
+          "regressed": 9,
+          "first_rejections_in_top8": 157,
+          "first_rejections": 209,
+          "first_rejections_outside_head": 19
+        },
+        {
+          "samples": 719,
+          "baseline": 548,
+          "correct": 552,
+          "rescued": 5,
+          "regressed": 1,
+          "first_rejections_in_top8": 127,
+          "first_rejections": 171,
+          "first_rejections_outside_head": 12
+        },
+        {
+          "samples": 541,
+          "baseline": 399,
+          "correct": 402,
+          "rescued": 6,
+          "regressed": 3,
+          "first_rejections_in_top8": 114,
+          "first_rejections": 142,
+          "first_rejections_outside_head": 8
+        }
+      ],
+      "by_fold": [
+        {
+          "samples": 825,
+          "baseline": 631,
+          "correct": 633,
+          "rescued": 6,
+          "regressed": 4,
+          "first_rejections_in_top8": 135,
+          "first_rejections": 194,
+          "first_rejections_outside_head": 26
+        },
+        {
+          "samples": 694,
+          "baseline": 539,
+          "correct": 537,
+          "rescued": 1,
+          "regressed": 3,
+          "first_rejections_in_top8": 113,
+          "first_rejections": 155,
+          "first_rejections_outside_head": 15
+        },
+        {
+          "samples": 704,
+          "baseline": 555,
+          "correct": 557,
+          "rescued": 6,
+          "regressed": 4,
+          "first_rejections_in_top8": 112,
+          "first_rejections": 149,
+          "first_rejections_outside_head": 15
+        },
+        {
+          "samples": 642,
+          "baseline": 536,
+          "correct": 542,
+          "rescued": 8,
+          "regressed": 2,
+          "first_rejections_in_top8": 95,
+          "first_rejections": 106,
+          "first_rejections_outside_head": 2
+        },
+        {
+          "samples": 505,
+          "baseline": 379,
+          "correct": 373,
+          "rescued": 4,
+          "regressed": 10,
+          "first_rejections_in_top8": 101,
+          "first_rejections": 126,
+          "first_rejections_outside_head": 6
+        }
+      ],
+      "certified_rescues": 25,
+      "certified_regressions": 23,
+      "uncertified_top8_winners": 18
+    },
+    "common_plus_depth": {
+      "overall": {
+        "samples": 3370,
+        "baseline": 2640,
+        "correct": 2645,
+        "rescued": 29,
+        "regressed": 24,
+        "first_rejections_in_top8": 556,
+        "first_rejections": 730,
+        "first_rejections_outside_head": 64
+      },
+      "by_position": [
+        {
+          "samples": 1167,
+          "baseline": 959,
+          "correct": 958,
+          "rescued": 10,
+          "regressed": 11,
+          "first_rejections_in_top8": 158,
+          "first_rejections": 208,
+          "first_rejections_outside_head": 25
+        },
+        {
+          "samples": 943,
+          "baseline": 734,
+          "correct": 732,
+          "rescued": 7,
+          "regressed": 9,
+          "first_rejections_in_top8": 157,
+          "first_rejections": 209,
+          "first_rejections_outside_head": 19
+        },
+        {
+          "samples": 719,
+          "baseline": 548,
+          "correct": 553,
+          "rescued": 6,
+          "regressed": 1,
+          "first_rejections_in_top8": 127,
+          "first_rejections": 171,
+          "first_rejections_outside_head": 12
+        },
+        {
+          "samples": 541,
+          "baseline": 399,
+          "correct": 402,
+          "rescued": 6,
+          "regressed": 3,
+          "first_rejections_in_top8": 114,
+          "first_rejections": 142,
+          "first_rejections_outside_head": 8
+        }
+      ],
+      "by_fold": [
+        {
+          "samples": 825,
+          "baseline": 631,
+          "correct": 632,
+          "rescued": 5,
+          "regressed": 4,
+          "first_rejections_in_top8": 135,
+          "first_rejections": 194,
+          "first_rejections_outside_head": 26
+        },
+        {
+          "samples": 694,
+          "baseline": 539,
+          "correct": 539,
+          "rescued": 3,
+          "regressed": 3,
+          "first_rejections_in_top8": 113,
+          "first_rejections": 155,
+          "first_rejections_outside_head": 15
+        },
+        {
+          "samples": 704,
+          "baseline": 555,
+          "correct": 558,
+          "rescued": 7,
+          "regressed": 4,
+          "first_rejections_in_top8": 112,
+          "first_rejections": 149,
+          "first_rejections_outside_head": 15
+        },
+        {
+          "samples": 642,
+          "baseline": 536,
+          "correct": 542,
+          "rescued": 9,
+          "regressed": 3,
+          "first_rejections_in_top8": 95,
+          "first_rejections": 106,
+          "first_rejections_outside_head": 2
+        },
+        {
+          "samples": 505,
+          "baseline": 379,
+          "correct": 374,
+          "rescued": 5,
+          "regressed": 10,
+          "first_rejections_in_top8": 101,
+          "first_rejections": 126,
+          "first_rejections_outside_head": 6
+        }
+      ],
+      "certified_rescues": 29,
+      "certified_regressions": 24,
+      "uncertified_top8_winners": 18
+    }
+  },
+  "device": "Apple M4 Pro",
+  "source": "1d91a661c",
+  "qualifying_hardware": false,
+  "server_sha256": "2c44e410d0910d53f01cd247352c0ef0fa39ef9659a6a4269a25dcf4c643ce1e",
+  "readout_sha256": "3054f56b8371f2425fd0b17097a7ded65891647138dba0823f094226a273d612",
+  "student_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+  "qa": {
+    "grok": "ea957788baf96ab44568cce2efbe9eca7754765c8d7a8f6b67f18bc18dafcad4",
+    "claude": "a8a14123c47db18d7ac16ddd5d231c35ce2b3f0b594a262d00e07dbe8d4f0626",
+    "qwen": "e4ae2f8856a772110c07bbeeb6731705c50686b6c5090bb1ef809524672e2c9f",
+    "agy": "02860ff8c0a0c80a8f0fa5ca8ca79faab57b8fb545e7f54a14cfbaf3946d19ad"
+  },
+  "raw_trace_sha256": "73cff81b34039e69ba516419bcaa3c27f755dc0c7d3df620d52d862697bf96db"
+}
