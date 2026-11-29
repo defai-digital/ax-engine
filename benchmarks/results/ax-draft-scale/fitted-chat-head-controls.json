@@ -5010,6 +5010,157 @@
             "service_us": 3840061
           }
         ]
+      },
+      "short": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 37.04025303957781,
+        "service_tok_s": 23.175764023642678,
+        "per_request": [
+          {
+            "id": "prospective-short-chat-locker",
+            "digest": "040728c82251d163517cce38ae3069bd914d26fe9702fc0ec3073770fa375c31",
+            "tokens": 17,
+            "finish_reason": "stop",
+            "decode_us": 292646,
+            "service_us": 684912
+          },
+          {
+            "id": "prospective-short-chat-prints",
+            "digest": "2d096f58e6926c20fedcb51d854f8a20c1002594c633adb8c4e61f3a3873246e",
+            "tokens": 35,
+            "finish_reason": "stop",
+            "decode_us": 731580,
+            "service_us": 1133395
+          },
+          {
+            "id": "prospective-short-chat-umbrella-zh",
+            "digest": "0eee249234ea2c6c893272706c88a6956971b27a5d65278e8bb0096c5c1739d2",
+            "tokens": 14,
+            "finish_reason": "stop",
+            "decode_us": 350014,
+            "service_us": 747243
+          },
+          {
+            "id": "prospective-short-chat-storybook-zh",
+            "digest": "feeaf6dce82a8fc9d79ce1cf1b5f07b875da3a72b804bac94cd85422d0b3d7aa",
+            "tokens": 50,
+            "finish_reason": "stop",
+            "decode_us": 1330401,
+            "service_us": 1728551
+          },
+          {
+            "id": "prospective-short-chat-postcard-es",
+            "digest": "51c23330d38fd51512fdfd2c5cb13aa23abfff7e160ef659897b4ced2f6d2f38",
+            "tokens": 11,
+            "finish_reason": "stop",
+            "decode_us": 453884,
+            "service_us": 858902
+          },
+          {
+            "id": "prospective-short-chat-tray-es",
+            "digest": "54ecaa93a2c21d7106438271ed02203f175252fe381b930df414fe669a8c1901",
+            "tokens": 29,
+            "finish_reason": "stop",
+            "decode_us": 690408,
+            "service_us": 1192053
+          },
+          {
+            "id": "prospective-short-chat-ticket-ja",
+            "digest": "cac61580734152e46064190d5233df32b6ecfd12203625ddb9ecd7b2277ce63b",
+            "tokens": 14,
+            "finish_reason": "stop",
+            "decode_us": 396921,
+            "service_us": 797697
+          },
+          {
+            "id": "prospective-short-chat-window-ja",
+            "digest": "d93760d38599ea84570022c3b23fae8efa689964a62c07ceca34de0578aec131",
+            "tokens": 21,
+            "finish_reason": "stop",
+            "decode_us": 694717,
+            "service_us": 1098615
+          }
+        ]
+      },
+      "new8": {
+        "requests": 8,
+        "exact": 7,
+        "mismatches": [
+          {
+            "id": "prospective-code-quoted-record",
+            "first_difference": 144
+          }
+        ],
+        "decode_tok_s": 50.95613695730715,
+        "service_tok_s": 48.553805463773,
+        "per_request": [
+          {
+            "id": "prospective-code-quoted-record",
+            "digest": "37b9d2107dc7b89140a8374fda1a5fc52537eae7fabd1cc7ddde3b2b16cd81e5",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 4973256,
+            "service_us": 5257162
+          },
+          {
+            "id": "prospective-code-sparse-calendar",
+            "digest": "c55b78cef164f050d4381ed0bb51576604d8eeeeb4337bda399c0c8e8be2828c",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 4946232,
+            "service_us": 5227423
+          },
+          {
+            "id": "prospective-code-folded-config",
+            "digest": "b7e321f778c4da9e38973b981d1c3bf0275111f3129d04cd4a113aaab7c847a4",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5372312,
+            "service_us": 5654355
+          },
+          {
+            "id": "prospective-code-first-fit",
+            "digest": "7982eb06f8675e59ed91d51ae79d20cd724df2593a2ae4b3400da75705601a8f",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5109062,
+            "service_us": 5392364
+          },
+          {
+            "id": "prospective-code-staggered-tiles",
+            "digest": "74f58890b3f00dc35609b23ae7855b06265ae2fbceafb6a4cf2d3a8d289065c6",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 4914203,
+            "service_us": 5079261
+          },
+          {
+            "id": "prospective-code-version-catalog",
+            "digest": "b5a1f6d413135bb8588b4167d2c6ea43bbd28acdc68bd36a71f7afe043e77ab3",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 4663389,
+            "service_us": 4947349
+          },
+          {
+            "id": "prospective-code-sensor-plateau",
+            "digest": "d485412c461470a109965d5d3f3f894eba6fd83366e682fe74f8c329e8496ffb",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5031751,
+            "service_us": 5315129
+          },
+          {
+            "id": "prospective-code-prefix-ledger",
+            "digest": "a6e62956d993bb232bb6845e056d84936f079f8145f23f8368d7fdb270f2b6d1",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5024227,
+            "service_us": 5306967
+          }
+        ]
       }
     },
     "prospective_long_precommit": {
