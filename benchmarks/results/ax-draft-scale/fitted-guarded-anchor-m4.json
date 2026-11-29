@@ -79,6 +79,45 @@
         "AX fitted anchor needs canonical replay": 0,
         "AX fitted verifier divergence": 0
       }
+    },
+    "long-guard": {
+      "requests": 8,
+      "exact": 3,
+      "mismatches": [
+        {
+          "id": "prospective-long-chat-radio",
+          "first_difference": 175
+        },
+        {
+          "id": "prospective-long-chat-\u71c8\u7bb1",
+          "first_difference": 366
+        },
+        {
+          "id": "prospective-long-chat-album",
+          "first_difference": 191
+        },
+        {
+          "id": "prospective-long-chat-taller",
+          "first_difference": 28
+        },
+        {
+          "id": "prospective-long-chat-\u98a8\u666f",
+          "first_difference": 229
+        }
+      ],
+      "decode_tok_s": 11.227198561558515,
+      "history_copy_proposed_tokens": 18,
+      "history_copy_accepted_tokens": 13,
+      "service_tok_s": 10.941767164002117,
+      "matching_stops": 8,
+      "debug_counts_including_warmup": {
+        "AX fitted anchor singleton agrees": 57,
+        "AX fitted anchor needs canonical replay": 5,
+        "AX fitted verifier divergence": 0
+      },
+      "checkpoint_recovery_us": 121890783,
+      "checkpoint_recovery_count": 142,
+      "checkpoint_replayed_inputs": 2635
     }
   },
   "server_sha256": "47959c39def6f6461c01e8d863415b199fa1ee5d1d1b848e3d9734c16f5f7702"
