@@ -1,0 +1,38 @@
+{
+  "scope": "Retrospective first-position chat-training trace, earlier 32,768-entry readout, four-step draft, replay disabled. Labels are live verifier acceptances. Timed results and confidence beyond the first proposed position are unavailable from this trace.",
+  "fixture_sha256": "769f908d9af4ecccc03ae5cfe04f9ab8e22e88333a514950568d0d62386c364c",
+  "trace_sha256": "012c07776e00b3c1135fba45339fdaf4b5ecfb46b8847b7bce73ac888a26b98a",
+  "prompts": 131,
+  "rounds": 1748,
+  "accepted": 1125,
+  "diagnostic_argmax_label_hits_disagree_with_acceptance": 30,
+  "pooled_auc": 0.8142878544676297,
+  "prompts_with_both_classes": 128,
+  "mean_within_prompt_auc": 0.8109592240149346,
+  "quartiles": [
+    {
+      "rounds": 437,
+      "hits": 139,
+      "min_margin": 0.0017740000000010525,
+      "max_margin": 0.7454390000000011
+    },
+    {
+      "rounds": 437,
+      "hits": 226,
+      "min_margin": 0.7495210000000014,
+      "max_margin": 1.9372539999999994
+    },
+    {
+      "rounds": 437,
+      "hits": 342,
+      "min_margin": 1.9385529999999989,
+      "max_margin": 3.8297479999999986
+    },
+    {
+      "rounds": 437,
+      "hits": 418,
+      "min_margin": 3.841929999999998,
+      "max_margin": 17.736168
+    }
+  ]
+}
