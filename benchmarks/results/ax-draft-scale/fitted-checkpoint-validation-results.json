@@ -1,0 +1,969 @@
+{
+  "chip": "Apple M2 Ultra",
+  "qualifying_hardware": false,
+  "macos": "27.2.1",
+  "server_sha256": "154a7461b5da6f9f313b46bf7babed29c780b09829fc9dfbcfa0d89a0c1e9d40",
+  "harness_sha256": "617149720749c8c421b2ab8439c958a2a2e199802fdd445643aca3694fb5f2e4",
+  "target_manifest_sha256": "ee704531cca3bbe083f8acb3e65d34c972d24b95b076aa51b77f21b01cd62bb1",
+  "readout_sha256": "3054f56b8371f2425fd0b17097a7ded65891647138dba0823f094226a273d612",
+  "student": {
+    "format_version": 1,
+    "target_sha256": "ee704531cca3bbe083f8acb3e65d34c972d24b95b076aa51b77f21b01cd62bb1",
+    "teacher_sha256": "914bef4ec6fcfde83925f9c138559253db030d9138b0a375623d6fdc06ebe898",
+    "student_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+    "inner_size": 8192
+  },
+  "depth": 1,
+  "bits": 4,
+  "ax_replay": "checkpoint",
+  "ax_adaptive_width": null,
+  "ax_submit": null,
+  "ax_history_tail": "supported",
+  "ax_argmax_only": false,
+  "ax_margin": 0.0,
+  "ax_margin_rows": null,
+  "ax_keep_ties": false,
+  "ax_selective_pair": false,
+  "ax_serial_core": false,
+  "ax_row_qmv": false,
+  "ax_grouped_replay": true,
+  "ax_deferred_fold": false,
+  "ax_window_arithmetic": "throughput",
+  "suites": [
+    {
+      "prompts_sha256": "157a405e0a3765fb429f5eb4a4bc41f0e782bd4d7ba4458d91f8ade1abcd9f39",
+      "output_cap": 384,
+      "eos_policy": "eos",
+      "arms": {
+        "direct": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 35.551088102894504,
+          "service_tok_s": 34.14987097751872
+        },
+        "dflash1": {
+          "requests": 8,
+          "exact": 6,
+          "mismatches": [
+            {
+              "id": "checkpoint-validation-en-shadow",
+              "first_difference": 124
+            },
+            {
+              "id": "checkpoint-validation-en-captions",
+              "first_difference": 153
+            }
+          ],
+          "decode_tok_s": 30.69751732426012,
+          "service_tok_s": 29.71373227391368,
+          "requests_with_dflash2_proposals": 8
+        },
+        "ax1": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 33.29133272430332,
+          "history_copy_proposed_tokens": 6,
+          "history_copy_accepted_tokens": 3,
+          "service_tok_s": 32.11726112402824
+        },
+        "ax2": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 33.30625714348016,
+          "history_copy_proposed_tokens": 6,
+          "history_copy_accepted_tokens": 3,
+          "service_tok_s": 32.13133045390452
+        },
+        "dflash2": {
+          "requests": 8,
+          "exact": 6,
+          "mismatches": [
+            {
+              "id": "checkpoint-validation-en-shadow",
+              "first_difference": 124
+            },
+            {
+              "id": "checkpoint-validation-en-captions",
+              "first_difference": 153
+            }
+          ],
+          "decode_tok_s": 30.715718238501278,
+          "service_tok_s": 29.73090022175361,
+          "requests_with_dflash2_proposals": 8
+        }
+      },
+      "decode_ratios": [
+        1.084495934073252,
+        1.0843391935315942
+      ],
+      "paired_decode": null,
+      "common_direct_streams": {
+        "total_requests": 8,
+        "ids": [
+          "checkpoint-validation-zh-fans",
+          "checkpoint-validation-zh-post",
+          "checkpoint-validation-es-puppets",
+          "checkpoint-validation-es-shelves",
+          "checkpoint-validation-ja-paper",
+          "checkpoint-validation-ja-buttons"
+        ],
+        "paired_decode": {
+          "pooled_ratio": 1.1103111115647177,
+          "prompt_bootstrap_95pct": [
+            0.9647958764312797,
+            1.3266072826214366
+          ]
+        }
+      },
+      "cold_reversed": {
+        "direct": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 35.512147698545675,
+          "service_tok_s": 34.11135349320247
+        },
+        "ax-draft": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 33.24235408768285,
+          "history_copy_proposed_tokens": 6,
+          "history_copy_accepted_tokens": 3,
+          "service_tok_s": 32.070068087823756
+        }
+      },
+      "both_ax_runs_exact": true,
+      "ax_speed_and_parity_pass": false
+    }
+  ],
+  "selection": {
+    "arms": {
+      "checkpoint-replay": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 28.67035619893158,
+        "history_copy_proposed_tokens": 12,
+        "history_copy_accepted_tokens": 9,
+        "service_tok_s": 27.710892043957955
+      },
+      "trained-checkpoint": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 29.191842378260944,
+        "history_copy_proposed_tokens": 12,
+        "history_copy_accepted_tokens": 9,
+        "service_tok_s": 28.19638031199648
+      },
+      "grouped-checkpoint": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 30.70572447004067,
+        "history_copy_proposed_tokens": 12,
+        "history_copy_accepted_tokens": 9,
+        "service_tok_s": 29.60228981912913
+      }
+    },
+    "chosen": "grouped-checkpoint",
+    "selection_commit": "31f6c9773"
+  },
+  "implementation_commit": "15990f509",
+  "receipts": {
+    "direct": [
+      {
+        "id": "checkpoint-validation-en-shadow",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "94d16e7b82c70a4e817d302072dd3cc6a36dd91b293eb4cc3d6c964d9281d132",
+        "generated": 383,
+        "decode_us": 10757449,
+        "total_us": 11169004
+      },
+      {
+        "id": "checkpoint-validation-en-captions",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "fbe8750a4dbcd5c114af923d69912fe7bdcd95f734db9728a3b43ac466bca8af",
+        "generated": 383,
+        "decode_us": 10777897,
+        "total_us": 11298974
+      },
+      {
+        "id": "checkpoint-validation-zh-fans",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "cb8f657dc8e24a225c3f95b5f364f3bac15fb67c584fdcf9e089d8e091792d3b",
+        "generated": 383,
+        "decode_us": 10772389,
+        "total_us": 11293594
+      },
+      {
+        "id": "checkpoint-validation-zh-post",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "796a4cafa27b499dabd98e067a211844f3284d771650655b094388bbe25b993a",
+        "generated": 383,
+        "decode_us": 10788652,
+        "total_us": 11217975
+      },
+      {
+        "id": "checkpoint-validation-es-puppets",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "2e31cf7b5a5302212974922599e4180ada998e6b4873582bd40a85fa49e7b7a8",
+        "generated": 383,
+        "decode_us": 10779108,
+        "total_us": 11300297
+      },
+      {
+        "id": "checkpoint-validation-es-shelves",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "dd9ee00858a9b1f707ee14eae90de8b7a972922175b3663b27620ba429d41f5c",
+        "generated": 383,
+        "decode_us": 10770748,
+        "total_us": 11293183
+      },
+      {
+        "id": "checkpoint-validation-ja-paper",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "b25e552f65baf3189c7d390ace1456b45cca73ad1ff156cfec9dea0969b12a65",
+        "generated": 383,
+        "decode_us": 10768125,
+        "total_us": 11191986
+      },
+      {
+        "id": "checkpoint-validation-ja-buttons",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "6bcfd3a979dacac23beef355b7d8d823a0180c1cf843565ca9b6d42c3c9825a1",
+        "generated": 383,
+        "decode_us": 10771461,
+        "total_us": 11191403
+      }
+    ],
+    "dflash1": [
+      {
+        "id": "checkpoint-validation-en-shadow",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "6ef616646742f0a75357d42a176bf1e255fee5b66d498f9874f6b74cf6e3c058",
+        "generated": 383,
+        "decode_us": 9775829,
+        "total_us": 10162555,
+        "dflash2_proposed_tokens": 453,
+        "dflash2_accepted_tokens": 234,
+        "mtp": {
+          "draft_tokens": 453,
+          "accepted_tokens": 234,
+          "decode_steps": 150,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-en-captions",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "e0dd102fb1c645d806b4acb3ae132079e27b986fd8368f4483637cc74c02b4ad",
+        "generated": 383,
+        "decode_us": 11049271,
+        "total_us": 11546808,
+        "dflash2_proposed_tokens": 511,
+        "dflash2_accepted_tokens": 213,
+        "mtp": {
+          "draft_tokens": 511,
+          "accepted_tokens": 213,
+          "decode_steps": 169,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-zh-fans",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "cb8f657dc8e24a225c3f95b5f364f3bac15fb67c584fdcf9e089d8e091792d3b",
+        "generated": 383,
+        "decode_us": 14465642,
+        "total_us": 14963560,
+        "dflash2_proposed_tokens": 653,
+        "dflash2_accepted_tokens": 165,
+        "mtp": {
+          "draft_tokens": 653,
+          "accepted_tokens": 165,
+          "decode_steps": 217,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-zh-post",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "796a4cafa27b499dabd98e067a211844f3284d771650655b094388bbe25b993a",
+        "generated": 383,
+        "decode_us": 15667913,
+        "total_us": 16066577,
+        "dflash2_proposed_tokens": 716,
+        "dflash2_accepted_tokens": 145,
+        "mtp": {
+          "draft_tokens": 716,
+          "accepted_tokens": 145,
+          "decode_steps": 238,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-es-puppets",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "2e31cf7b5a5302212974922599e4180ada998e6b4873582bd40a85fa49e7b7a8",
+        "generated": 383,
+        "decode_us": 10886769,
+        "total_us": 11383309,
+        "dflash2_proposed_tokens": 492,
+        "dflash2_accepted_tokens": 221,
+        "mtp": {
+          "draft_tokens": 492,
+          "accepted_tokens": 221,
+          "decode_steps": 163,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-es-shelves",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "dd9ee00858a9b1f707ee14eae90de8b7a972922175b3663b27620ba429d41f5c",
+        "generated": 383,
+        "decode_us": 10327788,
+        "total_us": 10828775,
+        "dflash2_proposed_tokens": 467,
+        "dflash2_accepted_tokens": 228,
+        "mtp": {
+          "draft_tokens": 467,
+          "accepted_tokens": 228,
+          "decode_steps": 155,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-ja-paper",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "b25e552f65baf3189c7d390ace1456b45cca73ad1ff156cfec9dea0969b12a65",
+        "generated": 383,
+        "decode_us": 12354836,
+        "total_us": 12753113,
+        "dflash2_proposed_tokens": 557,
+        "dflash2_accepted_tokens": 199,
+        "mtp": {
+          "draft_tokens": 557,
+          "accepted_tokens": 199,
+          "decode_steps": 185,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-ja-buttons",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "6bcfd3a979dacac23beef355b7d8d823a0180c1cf843565ca9b6d42c3c9825a1",
+        "generated": 383,
+        "decode_us": 15284584,
+        "total_us": 15681844,
+        "dflash2_proposed_tokens": 689,
+        "dflash2_accepted_tokens": 155,
+        "mtp": {
+          "draft_tokens": 689,
+          "accepted_tokens": 155,
+          "decode_steps": 229,
+          "direct_fallback_steps": 0
+        }
+      }
+    ],
+    "ax1": [
+      {
+        "id": "checkpoint-validation-en-shadow",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "94d16e7b82c70a4e817d302072dd3cc6a36dd91b293eb4cc3d6c964d9281d132",
+        "generated": 383,
+        "decode_us": 8074132,
+        "total_us": 8465898,
+        "mtp": {
+          "draft_tokens": 218,
+          "accepted_tokens": 166,
+          "decode_steps": 217,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-en-captions",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "fbe8750a4dbcd5c114af923d69912fe7bdcd95f734db9728a3b43ac466bca8af",
+        "generated": 383,
+        "decode_us": 12835712,
+        "total_us": 13337669,
+        "mtp": {
+          "draft_tokens": 237,
+          "accepted_tokens": 146,
+          "decode_steps": 237,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-zh-fans",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "cb8f657dc8e24a225c3f95b5f364f3bac15fb67c584fdcf9e089d8e091792d3b",
+        "generated": 383,
+        "decode_us": 12703716,
+        "total_us": 13205873,
+        "mtp": {
+          "draft_tokens": 256,
+          "accepted_tokens": 129,
+          "decode_steps": 254,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-zh-post",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "796a4cafa27b499dabd98e067a211844f3284d771650655b094388bbe25b993a",
+        "generated": 383,
+        "decode_us": 9644048,
+        "total_us": 10049165,
+        "mtp": {
+          "draft_tokens": 258,
+          "accepted_tokens": 125,
+          "decode_steps": 258,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-es-puppets",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "2e31cf7b5a5302212974922599e4180ada998e6b4873582bd40a85fa49e7b7a8",
+        "generated": 383,
+        "decode_us": 9595199,
+        "total_us": 10096989,
+        "mtp": {
+          "draft_tokens": 257,
+          "accepted_tokens": 126,
+          "decode_steps": 257,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-es-shelves",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "dd9ee00858a9b1f707ee14eae90de8b7a972922175b3663b27620ba429d41f5c",
+        "generated": 383,
+        "decode_us": 9237186,
+        "total_us": 9741729,
+        "mtp": {
+          "draft_tokens": 248,
+          "accepted_tokens": 135,
+          "decode_steps": 248,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-ja-paper",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "b25e552f65baf3189c7d390ace1456b45cca73ad1ff156cfec9dea0969b12a65",
+        "generated": 383,
+        "decode_us": 12557832,
+        "total_us": 12961775,
+        "mtp": {
+          "draft_tokens": 248,
+          "accepted_tokens": 135,
+          "decode_steps": 248,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-ja-buttons",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "6bcfd3a979dacac23beef355b7d8d823a0180c1cf843565ca9b6d42c3c9825a1",
+        "generated": 383,
+        "decode_us": 17388142,
+        "total_us": 17790403,
+        "mtp": {
+          "draft_tokens": 268,
+          "accepted_tokens": 115,
+          "decode_steps": 268,
+          "direct_fallback_steps": 0
+        }
+      }
+    ],
+    "ax2": [
+      {
+        "id": "checkpoint-validation-en-shadow",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "94d16e7b82c70a4e817d302072dd3cc6a36dd91b293eb4cc3d6c964d9281d132",
+        "generated": 383,
+        "decode_us": 8033627,
+        "total_us": 8427208,
+        "mtp": {
+          "draft_tokens": 218,
+          "accepted_tokens": 166,
+          "decode_steps": 217,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-en-captions",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "fbe8750a4dbcd5c114af923d69912fe7bdcd95f734db9728a3b43ac466bca8af",
+        "generated": 383,
+        "decode_us": 12820058,
+        "total_us": 13321720,
+        "mtp": {
+          "draft_tokens": 237,
+          "accepted_tokens": 146,
+          "decode_steps": 237,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-zh-fans",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "cb8f657dc8e24a225c3f95b5f364f3bac15fb67c584fdcf9e089d8e091792d3b",
+        "generated": 383,
+        "decode_us": 12699358,
+        "total_us": 13201820,
+        "mtp": {
+          "draft_tokens": 256,
+          "accepted_tokens": 129,
+          "decode_steps": 254,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-zh-post",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "796a4cafa27b499dabd98e067a211844f3284d771650655b094388bbe25b993a",
+        "generated": 383,
+        "decode_us": 9645135,
+        "total_us": 10049258,
+        "mtp": {
+          "draft_tokens": 258,
+          "accepted_tokens": 125,
+          "decode_steps": 258,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-es-puppets",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "2e31cf7b5a5302212974922599e4180ada998e6b4873582bd40a85fa49e7b7a8",
+        "generated": 383,
+        "decode_us": 9633582,
+        "total_us": 10135935,
+        "mtp": {
+          "draft_tokens": 257,
+          "accepted_tokens": 126,
+          "decode_steps": 257,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-es-shelves",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "dd9ee00858a9b1f707ee14eae90de8b7a972922175b3663b27620ba429d41f5c",
+        "generated": 383,
+        "decode_us": 9248110,
+        "total_us": 9750223,
+        "mtp": {
+          "draft_tokens": 248,
+          "accepted_tokens": 135,
+          "decode_steps": 248,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-ja-paper",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "b25e552f65baf3189c7d390ace1456b45cca73ad1ff156cfec9dea0969b12a65",
+        "generated": 383,
+        "decode_us": 12545239,
+        "total_us": 12949412,
+        "mtp": {
+          "draft_tokens": 248,
+          "accepted_tokens": 135,
+          "decode_steps": 248,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-ja-buttons",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "6bcfd3a979dacac23beef355b7d8d823a0180c1cf843565ca9b6d42c3c9825a1",
+        "generated": 383,
+        "decode_us": 17369617,
+        "total_us": 17772043,
+        "mtp": {
+          "draft_tokens": 268,
+          "accepted_tokens": 115,
+          "decode_steps": 268,
+          "direct_fallback_steps": 0
+        }
+      }
+    ],
+    "dflash2": [
+      {
+        "id": "checkpoint-validation-en-shadow",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "6ef616646742f0a75357d42a176bf1e255fee5b66d498f9874f6b74cf6e3c058",
+        "generated": 383,
+        "decode_us": 9755144,
+        "total_us": 10142731,
+        "dflash2_proposed_tokens": 453,
+        "dflash2_accepted_tokens": 234,
+        "mtp": {
+          "draft_tokens": 453,
+          "accepted_tokens": 234,
+          "decode_steps": 150,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-en-captions",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "e0dd102fb1c645d806b4acb3ae132079e27b986fd8368f4483637cc74c02b4ad",
+        "generated": 383,
+        "decode_us": 11025062,
+        "total_us": 11521499,
+        "dflash2_proposed_tokens": 511,
+        "dflash2_accepted_tokens": 213,
+        "mtp": {
+          "draft_tokens": 511,
+          "accepted_tokens": 213,
+          "decode_steps": 169,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-zh-fans",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "cb8f657dc8e24a225c3f95b5f364f3bac15fb67c584fdcf9e089d8e091792d3b",
+        "generated": 383,
+        "decode_us": 14439253,
+        "total_us": 14935673,
+        "dflash2_proposed_tokens": 653,
+        "dflash2_accepted_tokens": 165,
+        "mtp": {
+          "draft_tokens": 653,
+          "accepted_tokens": 165,
+          "decode_steps": 217,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-zh-post",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "796a4cafa27b499dabd98e067a211844f3284d771650655b094388bbe25b993a",
+        "generated": 383,
+        "decode_us": 15675349,
+        "total_us": 16073800,
+        "dflash2_proposed_tokens": 716,
+        "dflash2_accepted_tokens": 145,
+        "mtp": {
+          "draft_tokens": 716,
+          "accepted_tokens": 145,
+          "decode_steps": 238,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-es-puppets",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "2e31cf7b5a5302212974922599e4180ada998e6b4873582bd40a85fa49e7b7a8",
+        "generated": 383,
+        "decode_us": 10900288,
+        "total_us": 11397287,
+        "dflash2_proposed_tokens": 492,
+        "dflash2_accepted_tokens": 221,
+        "mtp": {
+          "draft_tokens": 492,
+          "accepted_tokens": 221,
+          "decode_steps": 163,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-es-shelves",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "dd9ee00858a9b1f707ee14eae90de8b7a972922175b3663b27620ba429d41f5c",
+        "generated": 383,
+        "decode_us": 10338029,
+        "total_us": 10839620,
+        "dflash2_proposed_tokens": 467,
+        "dflash2_accepted_tokens": 228,
+        "mtp": {
+          "draft_tokens": 467,
+          "accepted_tokens": 228,
+          "decode_steps": 155,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-ja-paper",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "b25e552f65baf3189c7d390ace1456b45cca73ad1ff156cfec9dea0969b12a65",
+        "generated": 383,
+        "decode_us": 12336726,
+        "total_us": 12735868,
+        "dflash2_proposed_tokens": 557,
+        "dflash2_accepted_tokens": 199,
+        "mtp": {
+          "draft_tokens": 557,
+          "accepted_tokens": 199,
+          "decode_steps": 185,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-ja-buttons",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "6bcfd3a979dacac23beef355b7d8d823a0180c1cf843565ca9b6d42c3c9825a1",
+        "generated": 383,
+        "decode_us": 15283636,
+        "total_us": 15680363,
+        "dflash2_proposed_tokens": 689,
+        "dflash2_accepted_tokens": 155,
+        "mtp": {
+          "draft_tokens": 689,
+          "accepted_tokens": 155,
+          "decode_steps": 229,
+          "direct_fallback_steps": 0
+        }
+      }
+    ],
+    "cold-direct": [
+      {
+        "id": "checkpoint-validation-ja-buttons",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "6bcfd3a979dacac23beef355b7d8d823a0180c1cf843565ca9b6d42c3c9825a1",
+        "generated": 383,
+        "decode_us": 10798698,
+        "total_us": 11221585
+      },
+      {
+        "id": "checkpoint-validation-ja-paper",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "b25e552f65baf3189c7d390ace1456b45cca73ad1ff156cfec9dea0969b12a65",
+        "generated": 383,
+        "decode_us": 10782732,
+        "total_us": 11206713
+      },
+      {
+        "id": "checkpoint-validation-es-shelves",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "dd9ee00858a9b1f707ee14eae90de8b7a972922175b3663b27620ba429d41f5c",
+        "generated": 383,
+        "decode_us": 10789367,
+        "total_us": 11312937
+      },
+      {
+        "id": "checkpoint-validation-es-puppets",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "2e31cf7b5a5302212974922599e4180ada998e6b4873582bd40a85fa49e7b7a8",
+        "generated": 383,
+        "decode_us": 10772819,
+        "total_us": 11295225
+      },
+      {
+        "id": "checkpoint-validation-zh-post",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "796a4cafa27b499dabd98e067a211844f3284d771650655b094388bbe25b993a",
+        "generated": 383,
+        "decode_us": 10770534,
+        "total_us": 11199196
+      },
+      {
+        "id": "checkpoint-validation-zh-fans",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "cb8f657dc8e24a225c3f95b5f364f3bac15fb67c584fdcf9e089d8e091792d3b",
+        "generated": 383,
+        "decode_us": 10800672,
+        "total_us": 11322492
+      },
+      {
+        "id": "checkpoint-validation-en-captions",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "fbe8750a4dbcd5c114af923d69912fe7bdcd95f734db9728a3b43ac466bca8af",
+        "generated": 383,
+        "decode_us": 10767518,
+        "total_us": 11289548
+      },
+      {
+        "id": "checkpoint-validation-en-shadow",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "94d16e7b82c70a4e817d302072dd3cc6a36dd91b293eb4cc3d6c964d9281d132",
+        "generated": 383,
+        "decode_us": 10797995,
+        "total_us": 11210296
+      }
+    ],
+    "cold-ax-draft": [
+      {
+        "id": "checkpoint-validation-ja-buttons",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "6bcfd3a979dacac23beef355b7d8d823a0180c1cf843565ca9b6d42c3c9825a1",
+        "generated": 383,
+        "decode_us": 17408163,
+        "total_us": 17813929,
+        "mtp": {
+          "draft_tokens": 268,
+          "accepted_tokens": 115,
+          "decode_steps": 268,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-ja-paper",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "b25e552f65baf3189c7d390ace1456b45cca73ad1ff156cfec9dea0969b12a65",
+        "generated": 383,
+        "decode_us": 12599181,
+        "total_us": 13003408,
+        "mtp": {
+          "draft_tokens": 248,
+          "accepted_tokens": 135,
+          "decode_steps": 248,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-es-shelves",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "dd9ee00858a9b1f707ee14eae90de8b7a972922175b3663b27620ba429d41f5c",
+        "generated": 383,
+        "decode_us": 9276303,
+        "total_us": 9779622,
+        "mtp": {
+          "draft_tokens": 248,
+          "accepted_tokens": 135,
+          "decode_steps": 248,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-es-puppets",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "2e31cf7b5a5302212974922599e4180ada998e6b4873582bd40a85fa49e7b7a8",
+        "generated": 383,
+        "decode_us": 9601132,
+        "total_us": 10104472,
+        "mtp": {
+          "draft_tokens": 257,
+          "accepted_tokens": 126,
+          "decode_steps": 257,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-zh-post",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "796a4cafa27b499dabd98e067a211844f3284d771650655b094388bbe25b993a",
+        "generated": 383,
+        "decode_us": 9653347,
+        "total_us": 10057375,
+        "mtp": {
+          "draft_tokens": 258,
+          "accepted_tokens": 125,
+          "decode_steps": 258,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-zh-fans",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "cb8f657dc8e24a225c3f95b5f364f3bac15fb67c584fdcf9e089d8e091792d3b",
+        "generated": 383,
+        "decode_us": 12735100,
+        "total_us": 13237331,
+        "mtp": {
+          "draft_tokens": 256,
+          "accepted_tokens": 129,
+          "decode_steps": 254,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-en-captions",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "fbe8750a4dbcd5c114af923d69912fe7bdcd95f734db9728a3b43ac466bca8af",
+        "generated": 383,
+        "decode_us": 12855701,
+        "total_us": 13359533,
+        "mtp": {
+          "draft_tokens": 237,
+          "accepted_tokens": 146,
+          "decode_steps": 237,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-validation-en-shadow",
+        "finish": "max_output_tokens",
+        "tokens": 384,
+        "token_ids_sha256": "94d16e7b82c70a4e817d302072dd3cc6a36dd91b293eb4cc3d6c964d9281d132",
+        "generated": 383,
+        "decode_us": 8042644,
+        "total_us": 8434585,
+        "mtp": {
+          "draft_tokens": 218,
+          "accepted_tokens": 166,
+          "decode_steps": 217,
+          "direct_fallback_steps": 0
+        }
+      }
+    ]
+  }
+}
