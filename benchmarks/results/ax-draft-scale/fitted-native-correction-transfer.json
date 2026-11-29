@@ -1,0 +1,26 @@
+{
+  "implementation": "6e74e760b",
+  "server_sha256": "38294f6e143def2a8ae94f0e2d9f66e59b1881e1adeb1b487a7954a6009e24e7",
+  "device": "Apple M2 Ultra",
+  "qualifying_hardware": false,
+  "selection": "Depth four with boundary adjudication was frozen before the separate recovery-validation suite returned its direct or speculative outputs. The eight-language development stream passed at 256 tokens.",
+  "suites": {
+    "transfer": {
+      "fixture_sha256": "fb75f1bf266e5cbf4ae61e4d93a17ebf9c5e04ab7346af37ce9ec82cacfbb8f7",
+      "runs": {
+        "boundary": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 39.82232527788858,
+          "history_copy_proposed_tokens": 1,
+          "history_copy_accepted_tokens": 0,
+          "service_tok_s": 38.262632843545475,
+          "corrected_boundaries": 2,
+          "history_us": 11908337,
+          "matching_stop_reasons": 8
+        }
+      }
+    }
+  }
+}
