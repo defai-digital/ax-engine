@@ -71,6 +71,20 @@
         "service_tok_s": 35.27628557386464,
         "finish_reasons_equal": 8,
         "history_us": 14548735
+      },
+      "dflash": {
+        "requests": 8,
+        "exact": 7,
+        "mismatches": [
+          {
+            "id": "recovery-code-typescript-tree",
+            "first_difference": 170
+          }
+        ],
+        "decode_tok_s": 50.01063706638387,
+        "service_tok_s": 47.55949209434912,
+        "finish_reasons_equal": 8,
+        "history_us": 0
       }
     }
   }
