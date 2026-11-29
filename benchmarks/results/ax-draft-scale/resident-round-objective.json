@@ -1,0 +1,1105 @@
+{
+  "hardware": "Apple M2 Ultra (development)",
+  "checkpoints": {
+    "probability": {
+      "binding": {
+        "base_sha256": "265e61fe9f79062217cabb4a837648cc4b990bf20aa28589958b4d7fc786e5bb",
+        "fitted_pack_sha256": "f7f794651941a85922ff710e4504e8f8dc4b55034e54599f7a4f657f45c12006",
+        "fitted_tensors_sha256": "17661a8afed7c50f18de65915638d691c8a691da7531bfb7c1d11969221eaf87",
+        "base_format": "AXQ MXFP4",
+        "layers": [
+          19,
+          23
+        ]
+      },
+      "selected_step": 192,
+      "control_holdout": {
+        "rows": 4372,
+        "first": 3854,
+        "pairs": 4324,
+        "both": 3315,
+        "second": 3718,
+        "vocab_covered": 4361,
+        "rounds": 1677
+      },
+      "quantized_holdout": {
+        "rows": 4372,
+        "first": 3906,
+        "pairs": 4324,
+        "both": 3456,
+        "second": 3814,
+        "vocab_covered": 4361,
+        "rounds": 1664
+      },
+      "development": [
+        {
+          "step": 32,
+          "dev": {
+            "rows": 3415,
+            "first": 3126,
+            "pairs": 3379,
+            "both": 2805,
+            "second": 3024,
+            "vocab_covered": 3409,
+            "rounds": 1264
+          }
+        },
+        {
+          "step": 64,
+          "dev": {
+            "rows": 3415,
+            "first": 3143,
+            "pairs": 3379,
+            "both": 2834,
+            "second": 3038,
+            "vocab_covered": 3409,
+            "rounds": 1265
+          }
+        },
+        {
+          "step": 128,
+          "dev": {
+            "rows": 3415,
+            "first": 3140,
+            "pairs": 3379,
+            "both": 2845,
+            "second": 3051,
+            "vocab_covered": 3409,
+            "rounds": 1258
+          }
+        },
+        {
+          "step": 192,
+          "dev": {
+            "rows": 3415,
+            "first": 3150,
+            "pairs": 3379,
+            "both": 2854,
+            "second": 3060,
+            "vocab_covered": 3409,
+            "rounds": 1257
+          }
+        }
+      ]
+    },
+    "margin": {
+      "binding": {
+        "base_sha256": "265e61fe9f79062217cabb4a837648cc4b990bf20aa28589958b4d7fc786e5bb",
+        "fitted_pack_sha256": "f1f5ea1768ea2167df70898b6efadb2fe33d0f57d1396b6935706c75b2991210",
+        "fitted_tensors_sha256": "e1f6fb135a254988ebb95ccbaa31eedf684de52e1d611e4d7a1cae22a1b3bbb4",
+        "base_format": "AXQ MXFP4",
+        "layers": [
+          19,
+          23
+        ]
+      },
+      "selected_step": 192,
+      "control_holdout": {
+        "rows": 4372,
+        "first": 3854,
+        "pairs": 4324,
+        "both": 3315,
+        "second": 3718,
+        "vocab_covered": 4361,
+        "rounds": 1677
+      },
+      "quantized_holdout": {
+        "rows": 4372,
+        "first": 3913,
+        "pairs": 4324,
+        "both": 3470,
+        "second": 3826,
+        "vocab_covered": 4361,
+        "rounds": 1663
+      },
+      "development": [
+        {
+          "step": 32,
+          "dev": {
+            "rows": 3415,
+            "first": 3122,
+            "pairs": 3379,
+            "both": 2799,
+            "second": 3014,
+            "vocab_covered": 3409,
+            "rounds": 1271
+          }
+        },
+        {
+          "step": 64,
+          "dev": {
+            "rows": 3415,
+            "first": 3143,
+            "pairs": 3379,
+            "both": 2837,
+            "second": 3043,
+            "vocab_covered": 3409,
+            "rounds": 1261
+          }
+        },
+        {
+          "step": 128,
+          "dev": {
+            "rows": 3415,
+            "first": 3140,
+            "pairs": 3379,
+            "both": 2843,
+            "second": 3053,
+            "vocab_covered": 3409,
+            "rounds": 1260
+          }
+        },
+        {
+          "step": 192,
+          "dev": {
+            "rows": 3415,
+            "first": 3144,
+            "pairs": 3379,
+            "both": 2850,
+            "second": 3062,
+            "vocab_covered": 3409,
+            "rounds": 1260
+          }
+        }
+      ]
+    }
+  },
+  "native": {
+    "legacy": {
+      "mixed": {
+        "rounds": 226,
+        "exact": 8,
+        "cases": [
+          {
+            "id": "tap-test-code-heap",
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "tap-test-code-uri",
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "tap-test-code-join",
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "tap-test-code-break",
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "proposed": 391,
+            "accepted": 134,
+            "rounds": 121,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "hybrid-code-log",
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "hybrid-code-sort",
+            "proposed": 319,
+            "accepted": 150,
+            "rounds": 105,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          }
+        ]
+      },
+      "probability": {
+        "rounds": 222,
+        "exact": 8,
+        "cases": [
+          {
+            "id": "tap-test-code-heap",
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "tap-test-code-uri",
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "tap-test-code-join",
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "tap-test-code-break",
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "proposed": 388,
+            "accepted": 135,
+            "rounds": 120,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "hybrid-code-log",
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "hybrid-code-sort",
+            "proposed": 308,
+            "accepted": 153,
+            "rounds": 102,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          }
+        ]
+      },
+      "margin": {
+        "rounds": 223,
+        "exact": 8,
+        "cases": [
+          {
+            "id": "tap-test-code-heap",
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "tap-test-code-uri",
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "tap-test-code-join",
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "tap-test-code-break",
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "proposed": 391,
+            "accepted": 134,
+            "rounds": 121,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "hybrid-code-log",
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "hybrid-code-sort",
+            "proposed": 308,
+            "accepted": 153,
+            "rounds": 102,
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          }
+        ]
+      }
+    },
+    "novel": {
+      "base": {
+        "rounds": 166,
+        "exact": 6,
+        "cases": [
+          {
+            "id": "transfer-event-pairs",
+            "proposed": 72,
+            "accepted": 54,
+            "rounds": 25,
+            "tokens": 79,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "transfer-cap-changes",
+            "proposed": 87,
+            "accepted": 66,
+            "rounds": 29,
+            "tokens": 95,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "transfer-compact-seats",
+            "proposed": 162,
+            "accepted": 104,
+            "rounds": 54,
+            "tokens": 158,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "transfer-split-fares",
+            "proposed": 73,
+            "accepted": 51,
+            "rounds": 25,
+            "tokens": 76,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "transfer-stable-badges",
+            "proposed": 60,
+            "accepted": 53,
+            "rounds": 20,
+            "tokens": 73,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "transfer-stride-totals",
+            "proposed": 39,
+            "accepted": 31,
+            "rounds": 13,
+            "tokens": 44,
+            "finish": "stop",
+            "equals_direct": true
+          }
+        ]
+      },
+      "mixed": {
+        "rounds": 170,
+        "exact": 6,
+        "cases": [
+          {
+            "id": "transfer-event-pairs",
+            "proposed": 72,
+            "accepted": 54,
+            "rounds": 25,
+            "tokens": 79,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "transfer-cap-changes",
+            "proposed": 87,
+            "accepted": 66,
+            "rounds": 29,
+            "tokens": 95,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "transfer-compact-seats",
+            "proposed": 168,
+            "accepted": 102,
+            "rounds": 56,
+            "tokens": 158,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "transfer-split-fares",
+            "proposed": 78,
+            "accepted": 50,
+            "rounds": 26,
+            "tokens": 76,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "transfer-stable-badges",
+            "proposed": 63,
+            "accepted": 52,
+            "rounds": 21,
+            "tokens": 73,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "transfer-stride-totals",
+            "proposed": 37,
+            "accepted": 31,
+            "rounds": 13,
+            "tokens": 44,
+            "finish": "stop",
+            "equals_direct": true
+          }
+        ]
+      },
+      "probability": {
+        "rounds": 169,
+        "exact": 6,
+        "cases": [
+          {
+            "id": "transfer-event-pairs",
+            "proposed": 75,
+            "accepted": 54,
+            "rounds": 25,
+            "tokens": 79,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "transfer-cap-changes",
+            "proposed": 84,
+            "accepted": 67,
+            "rounds": 28,
+            "tokens": 95,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "transfer-compact-seats",
+            "proposed": 168,
+            "accepted": 102,
+            "rounds": 56,
+            "tokens": 158,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "transfer-split-fares",
+            "proposed": 75,
+            "accepted": 51,
+            "rounds": 25,
+            "tokens": 76,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "transfer-stable-badges",
+            "proposed": 66,
+            "accepted": 51,
+            "rounds": 22,
+            "tokens": 73,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "transfer-stride-totals",
+            "proposed": 37,
+            "accepted": 31,
+            "rounds": 13,
+            "tokens": 44,
+            "finish": "stop",
+            "equals_direct": true
+          }
+        ]
+      },
+      "margin": {
+        "rounds": 170,
+        "exact": 6,
+        "cases": [
+          {
+            "id": "transfer-event-pairs",
+            "proposed": 75,
+            "accepted": 53,
+            "rounds": 26,
+            "tokens": 79,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "transfer-cap-changes",
+            "proposed": 84,
+            "accepted": 67,
+            "rounds": 28,
+            "tokens": 95,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "transfer-compact-seats",
+            "proposed": 168,
+            "accepted": 102,
+            "rounds": 56,
+            "tokens": 158,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "transfer-split-fares",
+            "proposed": 75,
+            "accepted": 50,
+            "rounds": 26,
+            "tokens": 76,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "transfer-stable-badges",
+            "proposed": 63,
+            "accepted": 52,
+            "rounds": 21,
+            "tokens": 73,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "transfer-stride-totals",
+            "proposed": 37,
+            "accepted": 31,
+            "rounds": 13,
+            "tokens": 44,
+            "finish": "stop",
+            "equals_direct": true
+          }
+        ]
+      }
+    },
+    "later": {
+      "base": {
+        "rounds": 368,
+        "exact": 12,
+        "cases": [
+          {
+            "id": "long-code-data-018",
+            "proposed": 113,
+            "accepted": 101,
+            "rounds": 26,
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-037",
+            "proposed": 120,
+            "accepted": 72,
+            "rounds": 41,
+            "tokens": 113,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-054",
+            "proposed": 84,
+            "accepted": 63,
+            "rounds": 28,
+            "tokens": 91,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-116",
+            "proposed": 138,
+            "accepted": 82,
+            "rounds": 45,
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-009",
+            "proposed": 84,
+            "accepted": 73,
+            "rounds": 28,
+            "tokens": 101,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-024",
+            "proposed": 63,
+            "accepted": 50,
+            "rounds": 22,
+            "tokens": 72,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-028",
+            "proposed": 55,
+            "accepted": 54,
+            "rounds": 12,
+            "tokens": 66,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-129",
+            "proposed": 131,
+            "accepted": 84,
+            "rounds": 43,
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-053",
+            "proposed": 21,
+            "accepted": 16,
+            "rounds": 7,
+            "tokens": 23,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-119",
+            "proposed": 119,
+            "accepted": 86,
+            "rounds": 41,
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-083",
+            "proposed": 155,
+            "accepted": 82,
+            "rounds": 45,
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-029",
+            "proposed": 91,
+            "accepted": 77,
+            "rounds": 30,
+            "tokens": 107,
+            "finish": "stop",
+            "equals_direct": true
+          }
+        ]
+      },
+      "mixed": {
+        "rounds": 367,
+        "exact": 12,
+        "cases": [
+          {
+            "id": "long-code-data-018",
+            "proposed": 113,
+            "accepted": 101,
+            "rounds": 26,
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-037",
+            "proposed": 123,
+            "accepted": 71,
+            "rounds": 42,
+            "tokens": 113,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-054",
+            "proposed": 87,
+            "accepted": 62,
+            "rounds": 29,
+            "tokens": 91,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-116",
+            "proposed": 123,
+            "accepted": 85,
+            "rounds": 42,
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-009",
+            "proposed": 84,
+            "accepted": 73,
+            "rounds": 28,
+            "tokens": 101,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-024",
+            "proposed": 66,
+            "accepted": 50,
+            "rounds": 22,
+            "tokens": 72,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-028",
+            "proposed": 55,
+            "accepted": 54,
+            "rounds": 12,
+            "tokens": 66,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-129",
+            "proposed": 139,
+            "accepted": 81,
+            "rounds": 46,
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-053",
+            "proposed": 21,
+            "accepted": 16,
+            "rounds": 7,
+            "tokens": 23,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-119",
+            "proposed": 113,
+            "accepted": 88,
+            "rounds": 39,
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-083",
+            "proposed": 148,
+            "accepted": 83,
+            "rounds": 44,
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-029",
+            "proposed": 91,
+            "accepted": 77,
+            "rounds": 30,
+            "tokens": 107,
+            "finish": "stop",
+            "equals_direct": true
+          }
+        ]
+      },
+      "probability": {
+        "rounds": 370,
+        "exact": 12,
+        "cases": [
+          {
+            "id": "long-code-data-018",
+            "proposed": 111,
+            "accepted": 101,
+            "rounds": 26,
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-037",
+            "proposed": 123,
+            "accepted": 71,
+            "rounds": 42,
+            "tokens": 113,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-054",
+            "proposed": 87,
+            "accepted": 62,
+            "rounds": 29,
+            "tokens": 91,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-116",
+            "proposed": 129,
+            "accepted": 83,
+            "rounds": 44,
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-009",
+            "proposed": 84,
+            "accepted": 73,
+            "rounds": 28,
+            "tokens": 101,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-024",
+            "proposed": 63,
+            "accepted": 50,
+            "rounds": 22,
+            "tokens": 72,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-028",
+            "proposed": 55,
+            "accepted": 54,
+            "rounds": 12,
+            "tokens": 66,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-129",
+            "proposed": 139,
+            "accepted": 81,
+            "rounds": 46,
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-053",
+            "proposed": 18,
+            "accepted": 16,
+            "rounds": 7,
+            "tokens": 23,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-119",
+            "proposed": 113,
+            "accepted": 88,
+            "rounds": 39,
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-083",
+            "proposed": 155,
+            "accepted": 82,
+            "rounds": 45,
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-029",
+            "proposed": 91,
+            "accepted": 77,
+            "rounds": 30,
+            "tokens": 107,
+            "finish": "stop",
+            "equals_direct": true
+          }
+        ]
+      },
+      "margin": {
+        "rounds": 370,
+        "exact": 12,
+        "cases": [
+          {
+            "id": "long-code-data-018",
+            "proposed": 113,
+            "accepted": 101,
+            "rounds": 26,
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-037",
+            "proposed": 126,
+            "accepted": 70,
+            "rounds": 43,
+            "tokens": 113,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-054",
+            "proposed": 87,
+            "accepted": 62,
+            "rounds": 29,
+            "tokens": 91,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-116",
+            "proposed": 129,
+            "accepted": 83,
+            "rounds": 44,
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-009",
+            "proposed": 84,
+            "accepted": 73,
+            "rounds": 28,
+            "tokens": 101,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-024",
+            "proposed": 63,
+            "accepted": 50,
+            "rounds": 22,
+            "tokens": 72,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-028",
+            "proposed": 55,
+            "accepted": 54,
+            "rounds": 12,
+            "tokens": 66,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-129",
+            "proposed": 136,
+            "accepted": 82,
+            "rounds": 45,
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-053",
+            "proposed": 21,
+            "accepted": 16,
+            "rounds": 7,
+            "tokens": 23,
+            "finish": "stop",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-119",
+            "proposed": 116,
+            "accepted": 87,
+            "rounds": 40,
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-083",
+            "proposed": 152,
+            "accepted": 83,
+            "rounds": 44,
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "equals_direct": true
+          },
+          {
+            "id": "long-code-data-029",
+            "proposed": 91,
+            "accepted": 77,
+            "rounds": 30,
+            "tokens": 107,
+            "finish": "stop",
+            "equals_direct": true
+          }
+        ]
+      }
+    }
+  }
+}

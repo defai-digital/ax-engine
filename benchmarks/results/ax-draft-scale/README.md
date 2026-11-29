@@ -823,3 +823,9 @@ experiment="$adapter_dir/mixed-lora-blocks-19-23"
   --adapter "$adapter_dir/adapter.safetensors" --readout "$experiment/readout.json" \
   --rollouts "$experiment/rollouts" --output mixed-resident-fit
 ```
+
+### Fitting for verification calls
+
+The mixed coding trainer also accepts `--round-objective`. Its loss estimates the number of verifier calls left in each recorded continuation. Each two-proposal round advances by one, two or three tokens. The gradient follows the probabilities of reaching each subsequent boundary. An optional `--round-margin-temperature 0.5` bases the hit probability on the target token’s margin over its best competitor. Requantized development rounds select the checkpoint, with the initial resident eligible.
+
+On 48 separate coding tasks, the two-proposal greedy replay took 1,677 calls with the original resident, 1,664 with the probability objective and 1,663 with the margin objective. Native M2 Ultra decoding also uses a third proposal and history copies. On six functions the corresponding native counts were 166, 169 and 170. On twelve later requests they were 368, 370 and 370. All three matched direct output on both cohorts. The native results give no basis to select either checkpoint for M5 performance. The training command above reproduces these variants by adding the corresponding flags. [Checkpoint identities, selection scores and native per-request results](resident-round-objective.json)

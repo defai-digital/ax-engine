@@ -12,16 +12,38 @@ from materialize_resident_lora import apply_fitted_tensors, digest
 from mlx.utils import tree_flatten
 from mlx_lm import load
 from mlx_lm.tuner.lora import LoRALinear
+from resident_rounds import expected_rounds, greedy_hit_probability, greedy_rounds
 from train_resident_adapter import normalized, quantized_head, readout
 
 parser = argparse.ArgumentParser(description=__doc__)
 for name in ("resident", "adapter", "readout", "rollouts", "output"):
     parser.add_argument("--" + name, type=Path, required=True)
 parser.add_argument(
-    "--mixed-code", action="store_true",
+    "--mixed-code",
+    action="store_true",
     help="stratify MBPP and long-code trajectories and reward consecutive correct proposals",
 )
+parser.add_argument(
+    "--round-objective",
+    action="store_true",
+    help="train for fewer two-proposal verification rounds on mixed coding rollouts",
+)
+parser.add_argument(
+    "--round-margin-temperature",
+    type=float,
+    help="use a smoothed target-versus-runner-up margin for the round loss",
+)
 args = parser.parse_args()
+if args.round_margin_temperature is not None and (
+    not args.round_objective
+    or not np.isfinite(args.round_margin_temperature)
+    or args.round_margin_temperature <= 0
+):
+    parser.error(
+        "--round-margin-temperature needs --round-objective and a finite positive temperature"
+    )
+if args.round_objective and not args.mixed_code:
+    parser.error("--round-objective requires --mixed-code")
 small = args.resident.resolve()
 out = args.output
 out.mkdir(parents=True, exist_ok=False)
@@ -132,9 +154,16 @@ def loss_fn(net, key):
         nll = nn.losses.cross_entropy(logits.astype(mx.float32), mx.maximum(labels, 0))
         terms.append((nll * valid).sum() / mx.maximum(1, valid.sum()))
         if args.mixed_code:
-            likelihoods.append(mx.exp(-nll) * valid)
+            if args.round_margin_temperature is None:
+                likelihoods.append(mx.exp(-nll) * valid)
+            else:
+                likelihoods.append(
+                    greedy_hit_probability(logits, labels, args.round_margin_temperature)
+                )
     if args.mixed_code:
         first, second = likelihoods
+        if args.round_objective:
+            return 0.25 * (terms[0] + terms[1]) + expected_rounds(first, second) / len(first)
         # The second proposal saves a target step only if the first also matches.
         return 0.25 * (terms[0] + terms[1]) - 0.5 * (mx.mean(first) + mx.mean(first[:-1] * second))
     return (terms[0] + terms[1]) * 0.5
@@ -142,12 +171,15 @@ def loss_fn(net, key):
 
 def eval_set(group):
     counts = [0, 0, 0, 0, 0, 0]
+    rounds = 0
     for key in group:
         scores0, y = scores(net, key)
         a, b = [np.array(mx.argmax(s, -1)) for s in scores0]
         target = np.asarray(y)
         first = a == target
         second = b == target[1:]
+        if args.round_objective:
+            rounds += greedy_rounds(first, second)
         both = first[:-1] & second
         counts = np.add(
             counts, [len(first), sum(first), len(both), sum(both), sum(second), sum(target >= 0)]
@@ -159,6 +191,7 @@ def eval_set(group):
         both=counts[3],
         second=counts[4],
         vocab_covered=counts[5],
+        **({"rounds": rounds} if args.round_objective else {}),
     )
 
 
@@ -192,8 +225,16 @@ for mod in net.layers[:19]:
 roundtrip = fused_eval(dev)
 print("zero-update merged control", roundtrip, flush=True)
 best = None
-bestscore = -1
+bestscore = None
 best_step = None
+if args.round_objective:
+    # Leave the initial model eligible if every update increases validation calls.
+    bestscore = (-roundtrip["rounds"], roundtrip["first"] + roundtrip["both"])
+    best_step = 0
+    best = {
+        k: np.asarray(v.astype(mx.float32)).copy()
+        for k, v in tree_flatten(net.trainable_parameters())
+    }
 reports = []
 # Gradient only flows through LoRA A/B matrices; the resident base and target-state adapter are
 # frozen.
@@ -212,9 +253,10 @@ for step in range(1, selections[-1] + 1):
     if step in selections:
         r = fused_eval(dev)
         reports.append(dict(step=step, dev=r))
-        score = r["first"] + r["both"]
+        quality = r["first"] + r["both"]
+        score = (-r["rounds"], quality) if args.round_objective else quality
         print("candidate", step, r, flush=True)
-        if score > bestscore:
+        if bestscore is None or score > bestscore:
             bestscore = score
             best_step = step
             best = {
