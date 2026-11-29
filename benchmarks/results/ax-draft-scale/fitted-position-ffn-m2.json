@@ -67,6 +67,27 @@
       "checkpoint_recovery_count": 5,
       "checkpoint_replayed_inputs": 612,
       "checkpoint_recovery_us": 12592023
+    },
+    "one-wide": {
+      "requests": 8,
+      "exact": 7,
+      "mismatches": [
+        {
+          "id": "recovery-code-python-bursts",
+          "first_difference": 99
+        }
+      ],
+      "decode_tok_s": 34.79042037588969,
+      "history_copy_proposed_tokens": 2,
+      "history_copy_accepted_tokens": 0,
+      "service_tok_s": 33.609137773160604,
+      "matching_stops": 8,
+      "accepted_tokens": 1362,
+      "draft_tokens": 2697,
+      "decode_steps": 678,
+      "checkpoint_recovery_count": 9,
+      "checkpoint_replayed_inputs": 756,
+      "checkpoint_recovery_us": 15721231
     }
   }
 }
