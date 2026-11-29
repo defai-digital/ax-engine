@@ -1,0 +1,75 @@
+{
+  "scope": "Earlier 32768-row chat head and post-verification rival recomputation; first position only. Five disjoint prompt-family folds, identical prompt/offset duplicates removed, inconsistent repeats excluded. Predicts the published target token on a fixed trace; no serving or later-position claim.",
+  "families": 32,
+  "samples": 1680,
+  "excluded_inconsistent_offsets": 0,
+  "actual_accepted": 1083,
+  "recomputed_argmax_correct": 1113,
+  "in_top8": 1598,
+  "modes": {
+    "token_bias": {
+      "correct": 1130,
+      "rescued": 30,
+      "regressed": 13,
+      "baseline_fit_total_by_fold": [
+        [
+          233,
+          239,
+          381
+        ],
+        [
+          240,
+          243,
+          350
+        ],
+        [
+          226,
+          229,
+          321
+        ],
+        [
+          208,
+          209,
+          319
+        ],
+        [
+          206,
+          210,
+          309
+        ]
+      ]
+    },
+    "token_plus_anchor": {
+      "correct": 1132,
+      "rescued": 36,
+      "regressed": 17,
+      "baseline_fit_total_by_fold": [
+        [
+          233,
+          240,
+          381
+        ],
+        [
+          240,
+          246,
+          350
+        ],
+        [
+          226,
+          227,
+          321
+        ],
+        [
+          208,
+          208,
+          319
+        ],
+        [
+          206,
+          211,
+          309
+        ]
+      ]
+    }
+  }
+}
