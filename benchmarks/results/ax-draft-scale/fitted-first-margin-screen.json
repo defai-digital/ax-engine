@@ -34,5 +34,12 @@
       "min_margin": 3.841929999999998,
       "max_margin": 17.736168
     }
-  ]
+  ],
+  "previous_round_first_margin_predicting_next_first_acceptance": {
+    "requests_or_offset_resets": 138,
+    "rounds": 1610,
+    "pooled_auc": 0.5172847393003848,
+    "prompts_with_both_classes": 128,
+    "mean_within_prompt_auc": 0.47690821775364184
+  }
 }
