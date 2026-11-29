@@ -80,6 +80,12 @@ The selected MTP correction ran after the small model's final MTP norm and befor
 
 Both six-task coding suites still matched direct and passed all 34 functional checks on each GPU. Long-code parity stayed at 8/8 on M2 and 7/8 on M4. The last training row for proposal depth two uses `targets[i] = generated_tokens[i + 1]` and target history at `i - 2`. Python and Rust both adjust the post-norm MTP state, and the native tensor loader requires three depth rows. These checks resolve the indexing and norm-order questions raised in QA. Selection used the full vocabulary and the serving comparison used the smaller production vocabulary. [Per-request native metrics and function checks](resident-tail-native-runs.json)
 
+## Why the M4 matrix output diverged
+
+A diagnostic server kept a separate cache from the same prefill and advanced it with one target token per call. The resident route reproduced its original 256-token output exactly. Its first difference from both the saved direct stream and the diagnostic singleton was token index 219. The current round had proposed three tokens. It rejected the first and already performed its low-margin singleton recheck at row zero.
+
+Running that singleton again from the resident's pre-round cache produced token 9057, exactly what the resident emitted. Starting the same verifier block with the independently advanced cache produced token 2397, as did direct decoding. This identifies accumulated differences in the target cache as sufficient to change the decision on this request. Retrying the same singleton from the same cache cannot recover the direct token. Partial cache swaps gave mixed results. The attention-cache swaps could not run on this storage layout, so the experiment does not isolate one responsible layer or tensor. Diagnostic shadow timing includes a second target execution and is excluded from throughput comparisons. [First differing row, cache interventions and output hashes](resident-m4-matrix-shadow.json)
+
 ## Reproduction
 
 Use the baseline, matched 27B teacher captures, 0.8B captures and tokenized prompts from the resident readout experiments. The capture program reads the active Python interpreter's standard library. Compare the recorded module, function, source and tokenizer digests when reproducing on a different installation. Generated activations and source snippets stay local.

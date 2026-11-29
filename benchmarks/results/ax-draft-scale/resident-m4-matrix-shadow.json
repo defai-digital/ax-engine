@@ -1,0 +1,87 @@
+{
+  "system": "M4 Pro",
+  "id": "hybrid-code-matrix",
+  "direct_tokens_sha256": "d51ddb317c485bc49f68a3728b8807fd9f5056ad04b02c76c1d2327eae4c19c8",
+  "resident_tokens_sha256": "6d34a2d4d95ac4b8bec4f7bc4722ee1f08a1b4f501f6947e265995df80ba8568",
+  "shadow_binary_sha256": "0d44077639e9b2e63c1b70cf92ff15c8511ffe1f2358d3f9736695678b2769bf",
+  "at_first_difference": {
+    "anchor": 264,
+    "clean_block": [
+      2397
+    ],
+    "copied": false,
+    "emitted": 9057,
+    "mixed_donor": {
+      "conv": [
+        {
+          "Ok": 2397
+        },
+        {
+          "Ok": 2397
+        }
+      ],
+      "full": [
+        {
+          "Err": "AX Draft audit requires plain contiguous KV at layer 3"
+        },
+        {
+          "Err": "AX Draft audit requires plain contiguous KV at layer 3"
+        }
+      ],
+      "gdn": [
+        {
+          "Ok": 2397
+        },
+        {
+          "Ok": 2397
+        }
+      ],
+      "kv": [
+        {
+          "Err": "AX Draft audit requires plain contiguous KV at layer 3"
+        },
+        {
+          "Err": "AX Draft audit requires plain contiguous KV at layer 3"
+        }
+      ],
+      "lower": [
+        {
+          "Err": "AX Draft audit requires plain contiguous KV at layer 3"
+        },
+        {
+          "Err": "AX Draft audit requires plain contiguous KV at layer 3"
+        }
+      ],
+      "recurrent": [
+        {
+          "Ok": 2397
+        },
+        {
+          "Ok": 9057
+        }
+      ],
+      "upper": [
+        {
+          "Err": "AX Draft audit requires plain contiguous KV at layer 35"
+        },
+        {
+          "Err": "AX Draft audit requires plain contiguous KV at layer 35"
+        }
+      ]
+    },
+    "original_block": [
+      9057
+    ],
+    "position": 219,
+    "proposed": [
+      49693,
+      5979,
+      11
+    ],
+    "rechecked": true,
+    "row": 0,
+    "shadow": 2397,
+    "singleton_from_used": 9057,
+    "tail_rechecked": false
+  }
+}
