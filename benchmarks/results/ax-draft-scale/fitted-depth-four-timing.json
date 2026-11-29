@@ -1,0 +1,352 @@
+{
+  "device": "Apple M2 Ultra",
+  "qualifying_hardware": false,
+  "student_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+  "readout_sha256": "3054f56b8371f2425fd0b17097a7ded65891647138dba0823f094226a273d612",
+  "suites": {
+    "python": {
+      "fixture_sha256": "dce366814722f8f86eb1f0384f68f506741913364c5b5435db6f790e8739add5",
+      "runs": {
+        "shallow": {
+          "exact": 8,
+          "requests": 8,
+          "generation_tokens": 2040,
+          "generation_us": 48513889,
+          "decode_tok_s": 42.0498138172349,
+          "history_us": 7734402,
+          "history_inputs": 384,
+          "by_request": [
+            {
+              "id": "checkpoint-code-byte-runs",
+              "generation_us": 8716287,
+              "history_us": 3605290
+            },
+            {
+              "id": "checkpoint-code-versioned-values",
+              "generation_us": 5192342,
+              "history_us": 0
+            },
+            {
+              "id": "checkpoint-code-station-circuit",
+              "generation_us": 5155951,
+              "history_us": 0
+            },
+            {
+              "id": "checkpoint-code-indent-tree",
+              "generation_us": 4963125,
+              "history_us": 0
+            },
+            {
+              "id": "checkpoint-code-color-groups",
+              "generation_us": 5118911,
+              "history_us": 0
+            },
+            {
+              "id": "checkpoint-code-photo-index",
+              "generation_us": 9430449,
+              "history_us": 4129112
+            },
+            {
+              "id": "checkpoint-code-edit-intervals",
+              "generation_us": 4987391,
+              "history_us": 0
+            },
+            {
+              "id": "checkpoint-code-booklet-order",
+              "generation_us": 4949433,
+              "history_us": 0
+            }
+          ]
+        },
+        "depth_four": {
+          "exact": 8,
+          "requests": 8,
+          "generation_tokens": 2040,
+          "generation_us": 53678102,
+          "decode_tok_s": 38.00432437048538,
+          "history_us": 13143432,
+          "history_inputs": 642,
+          "by_request": [
+            {
+              "id": "checkpoint-code-byte-runs",
+              "generation_us": 7690474,
+              "history_us": 2870586
+            },
+            {
+              "id": "checkpoint-code-versioned-values",
+              "generation_us": 8438798,
+              "history_us": 2939821
+            },
+            {
+              "id": "checkpoint-code-station-circuit",
+              "generation_us": 5157546,
+              "history_us": 0
+            },
+            {
+              "id": "checkpoint-code-indent-tree",
+              "generation_us": 4883852,
+              "history_us": 0
+            },
+            {
+              "id": "checkpoint-code-color-groups",
+              "generation_us": 8342936,
+              "history_us": 3187411
+            },
+            {
+              "id": "checkpoint-code-photo-index",
+              "generation_us": 9470567,
+              "history_us": 4145614
+            },
+            {
+              "id": "checkpoint-code-edit-intervals",
+              "generation_us": 4995859,
+              "history_us": 0
+            },
+            {
+              "id": "checkpoint-code-booklet-order",
+              "generation_us": 4698070,
+              "history_us": 0
+            }
+          ]
+        }
+      }
+    },
+    "multilingual": {
+      "fixture_sha256": "db870e8d71ce2dc7d0d07d2b05068ca0e8f669747657f607065cfdf4934a0afd",
+      "runs": {
+        "ordinary": {
+          "exact": 8,
+          "requests": 8,
+          "generation_tokens": 2040,
+          "generation_us": 61176923,
+          "decode_tok_s": 33.34590724675708,
+          "history_us": 18542434,
+          "history_inputs": 898,
+          "by_request": [
+            {
+              "id": "routing-code-python-postings",
+              "generation_us": 8121392,
+              "history_us": 2586707
+            },
+            {
+              "id": "routing-code-rust-reader",
+              "generation_us": 9635525,
+              "history_us": 4306011
+            },
+            {
+              "id": "routing-code-javascript-events",
+              "generation_us": 5937214,
+              "history_us": 0
+            },
+            {
+              "id": "routing-code-sql-visits",
+              "generation_us": 8142207,
+              "history_us": 2779312
+            },
+            {
+              "id": "routing-code-go-queue",
+              "generation_us": 9139967,
+              "history_us": 4207738
+            },
+            {
+              "id": "routing-code-cpp-spans",
+              "generation_us": 9492183,
+              "history_us": 4662666
+            },
+            {
+              "id": "routing-code-swift-index",
+              "generation_us": 5484838,
+              "history_us": 0
+            },
+            {
+              "id": "routing-code-typescript-tree",
+              "generation_us": 5223597,
+              "history_us": 0
+            }
+          ]
+        },
+        "first_position_route": {
+          "exact": 8,
+          "requests": 8,
+          "generation_tokens": 2040,
+          "generation_us": 57226081,
+          "decode_tok_s": 35.64808151024705,
+          "history_us": 14295691,
+          "history_inputs": 694,
+          "by_request": [
+            {
+              "id": "routing-code-python-postings",
+              "generation_us": 8183677,
+              "history_us": 2576022
+            },
+            {
+              "id": "routing-code-rust-reader",
+              "generation_us": 9771680,
+              "history_us": 4315133
+            },
+            {
+              "id": "routing-code-javascript-events",
+              "generation_us": 5944830,
+              "history_us": 0
+            },
+            {
+              "id": "routing-code-sql-visits",
+              "generation_us": 8132258,
+              "history_us": 2772648
+            },
+            {
+              "id": "routing-code-go-queue",
+              "generation_us": 5199402,
+              "history_us": 0
+            },
+            {
+              "id": "routing-code-cpp-spans",
+              "generation_us": 9403598,
+              "history_us": 4631888
+            },
+            {
+              "id": "routing-code-swift-index",
+              "generation_us": 5408369,
+              "history_us": 0
+            },
+            {
+              "id": "routing-code-typescript-tree",
+              "generation_us": 5182267,
+              "history_us": 0
+            }
+          ]
+        }
+      }
+    },
+    "transfer": {
+      "fixture_sha256": "fb75f1bf266e5cbf4ae61e4d93a17ebf9c5e04ab7346af37ce9ec82cacfbb8f7",
+      "runs": {
+        "depth_four": {
+          "exact": 8,
+          "requests": 8,
+          "generation_tokens": 2040,
+          "generation_us": 51227546,
+          "decode_tok_s": 39.82232527788858,
+          "history_us": 11908337,
+          "history_inputs": 567,
+          "by_request": [
+            {
+              "id": "recovery-code-python-bursts",
+              "generation_us": 7058264,
+              "history_us": 2002704
+            },
+            {
+              "id": "recovery-code-rust-grid",
+              "generation_us": 4466643,
+              "history_us": 0
+            },
+            {
+              "id": "recovery-code-javascript-barrier",
+              "generation_us": 5033717,
+              "history_us": 0
+            },
+            {
+              "id": "recovery-code-sql-gap",
+              "generation_us": 9473297,
+              "history_us": 4259717
+            },
+            {
+              "id": "recovery-code-go-merge",
+              "generation_us": 5857345,
+              "history_us": 635588
+            },
+            {
+              "id": "recovery-code-cpp-chunks",
+              "generation_us": 5905589,
+              "history_us": 1515136
+            },
+            {
+              "id": "recovery-code-swift-ledger",
+              "generation_us": 4739948,
+              "history_us": 0
+            },
+            {
+              "id": "recovery-code-typescript-tree",
+              "generation_us": 8692743,
+              "history_us": 3495192
+            }
+          ]
+        },
+        "dflash2": {
+          "exact": 7,
+          "requests": 8,
+          "generation_tokens": 2040,
+          "generation_us": 40835366,
+          "decode_tok_s": 49.95669684949071
+        }
+      },
+      "required_saved_us_at_measured_dflash_rate": 10392180,
+      "required_fraction_of_history_cost_if_other_costs_are_fixed": 0.8726810469001675
+    },
+    "long": {
+      "fixture_sha256": "3fa604d7970d8e5f310568860abfd92a40d13a7b340a35514f86b9d5f2099f56",
+      "runs": {
+        "depth_four": {
+          "exact": 8,
+          "requests": 8,
+          "generation_tokens": 3024,
+          "generation_us": 139144175,
+          "decode_tok_s": 21.732853710908127,
+          "history_us": 31569550,
+          "history_inputs": 1517,
+          "by_request": [
+            {
+              "id": "prospective-long-chat-radio",
+              "generation_us": 16643949,
+              "history_us": 4301204
+            },
+            {
+              "id": "prospective-long-chat-map",
+              "generation_us": 17426177,
+              "history_us": 6933973
+            },
+            {
+              "id": "prospective-long-chat-\u71c8\u7bb1",
+              "generation_us": 15110926,
+              "history_us": 0
+            },
+            {
+              "id": "prospective-long-chat-\u9418\u9336",
+              "generation_us": 17687032,
+              "history_us": 3998251
+            },
+            {
+              "id": "prospective-long-chat-album",
+              "generation_us": 18740702,
+              "history_us": 4901112
+            },
+            {
+              "id": "prospective-long-chat-taller",
+              "generation_us": 15047396,
+              "history_us": 1122134
+            },
+            {
+              "id": "prospective-long-chat-\u4fbf\u7b8b",
+              "generation_us": 16141141,
+              "history_us": 3225093
+            },
+            {
+              "id": "prospective-long-chat-\u98a8\u666f",
+              "generation_us": 22346852,
+              "history_us": 7087783
+            }
+          ]
+        },
+        "dflash2": {
+          "exact": 7,
+          "requests": 8,
+          "generation_tokens": 3024,
+          "generation_us": 101776437,
+          "decode_tok_s": 29.712181808840487
+        }
+      },
+      "required_saved_us_at_measured_dflash_rate": 37367738,
+      "required_fraction_of_history_cost_if_other_costs_are_fixed": 1.1836639419947386
+    }
+  }
+}
