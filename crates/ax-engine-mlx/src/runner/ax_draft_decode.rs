@@ -77,6 +77,8 @@ pub(super) fn load_ax_draft(
     }
     draft.resident_copy =
         std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_COPY").is_some_and(|value| value == "1");
+    draft.resident_prefix_recheck = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_PREFIX_RECHECK")
+        .is_some_and(|value| value == "1");
     if let Some(path) = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_DIR") {
         if draft.suffix_table.is_some() {
             return Err(MlxRunnerError::UnsupportedFeature(
@@ -124,9 +126,10 @@ pub(super) fn load_ax_draft(
         || adapter.is_some()
         || gate.is_some()
         || draft.resident_copy
+        || draft.resident_prefix_recheck
     {
         return Err(MlxRunnerError::UnsupportedFeature(
-            "AX Draft resident policy, readout, MTP tail, adapter, gate and copy options require a resident model"
+            "AX Draft resident policy, readout, MTP tail, adapter, gate, copy and prefix recheck options require a resident model"
                 .into(),
         ));
     }

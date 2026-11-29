@@ -48,6 +48,10 @@ parser.add_argument("--ax-draft-resident-width", type=int, choices=range(1, 9))
 parser.add_argument("--ax-draft-resident-policy", type=Path)
 parser.add_argument("--ax-draft-resident-readout-bits", type=int, choices=(4, 6))
 parser.add_argument("--ax-draft-resident-copy", action="store_true", help="verify long copies from request history")
+parser.add_argument(
+    "--ax-draft-resident-prefix-recheck", action="store_true",
+    help="retain preceding verified proposals when a later row needs a singleton recheck",
+)
 parser.add_argument("--ax-draft-resident-mtp-tail", action="store_true")
 parser.add_argument("--ax-draft-resident-adapter", type=Path)
 parser.add_argument(
@@ -79,6 +83,7 @@ if not args.ax_draft_resident and (
     or args.ax_draft_resident_adapter
     or args.ax_draft_resident_gate
     or args.ax_draft_resident_copy
+    or args.ax_draft_resident_prefix_recheck
 ):
     parser.error("resident options require --ax-draft-resident")
 if args.ax_draft_resident_readout_bits and args.ax_draft_resident_shortlist:
@@ -175,6 +180,8 @@ if lane == "ax-draft":
             env["AX_DRAFT_EXPERIMENT_RESIDENT_READOUT_BITS"] = str(bits)
         if args.ax_draft_resident_mtp_tail:
             env["AX_DRAFT_EXPERIMENT_RESIDENT_MTP_TAIL"] = "1"
+        if args.ax_draft_resident_prefix_recheck:
+            env["AX_DRAFT_EXPERIMENT_RESIDENT_PREFIX_RECHECK"] = "1"
         if args.ax_draft_resident_copy:
             env["AX_DRAFT_EXPERIMENT_RESIDENT_COPY"] = "1"
         if args.ax_draft_resident_gate:

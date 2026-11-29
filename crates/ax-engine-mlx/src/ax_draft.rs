@@ -216,6 +216,7 @@ pub struct AxDraft {
     pub(crate) suffix_table: Option<suffix::SuffixTable>,
     pub(crate) resident: Option<resident::ResidentDraft>,
     pub(crate) resident_copy: bool,
+    pub(crate) resident_prefix_recheck: bool,
     pub(crate) resident_gate: Option<resident_gate::ResidentGate>,
     selective_pair_config: Option<(u64, ModelConfig, AxDraftMxfp4Projection)>,
     vocabulary: MlxArray,
@@ -281,9 +282,14 @@ fn verifier_top_two(logits: &MlxArray, predicted: &MlxArray) -> MlxArray {
     )
 }
 
+#[cfg(test)]
 fn needs_singleton(scores: &[f32], accepted: usize, minimum: f32) -> bool {
-    // Check the rows that would emit a token, including exact ties at zero.
-    scores.chunks_exact(2).take(accepted + 1).any(|pair| {
+    first_uncertain_row(scores, accepted, minimum).is_some()
+}
+
+fn first_uncertain_row(scores: &[f32], accepted: usize, minimum: f32) -> Option<usize> {
+    // Check only emitted rows, up to and including the correction or bonus.
+    scores.chunks_exact(2).take(accepted + 1).position(|pair| {
         let margin = (pair[0] - pair[1]).abs();
         !margin.is_finite() || margin <= minimum
     })
@@ -561,6 +567,7 @@ impl AxDraft {
             suffix_table: None,
             resident: None,
             resident_copy: false,
+            resident_prefix_recheck: false,
             resident_gate: None,
             selective_pair_config: None,
         };
@@ -1125,17 +1132,16 @@ impl AxDraft {
         let (accepted, tokens) =
             ax_engine_core::speculation::greedy_verify(proposals, predicted.data_u32())
                 .map_err(|error| error.to_string())?;
-        let mut recheck_tail = false;
+        let mut recheck_prefix = None;
         if let (Some(minimum), Some(top)) = (minimum_margin, top.as_ref()) {
             let scores = top.data_f32();
-            let recheck = needs_singleton(scores, accepted, minimum);
-            if recheck {
-                recheck_tail = self.recheck_pair_tail
-                    && early_commit
-                    && accepted == 1
-                    && !needs_singleton(scores, 0, minimum);
-            }
-            if recheck && !recheck_tail {
+            let uncertain = first_uncertain_row(scores, accepted, minimum);
+            recheck_prefix = uncertain.filter(|&row| {
+                row > 0
+                    && ((self.recheck_pair_tail && early_commit)
+                        || (self.resident_prefix_recheck && relaxed_suffix))
+            });
+            if uncertain.is_some() && recheck_prefix.is_none() {
                 drop(verified);
                 drop(qmm_guard);
                 drop(verify_guard);
@@ -1154,7 +1160,7 @@ impl AxDraft {
                 return Ok(round);
             }
         }
-        let keep = if recheck_tail { 1 } else { accepted + 1 };
+        let keep = recheck_prefix.unwrap_or(accepted + 1);
         let mut commit_ready = early_commit;
         if keep < rows {
             // The captured GDN checkpoint covers only the anchor. Longer
@@ -1194,16 +1200,19 @@ impl AxDraft {
             try_eval(&ready)?;
         }
         verified.clear_linear_prefix_checkpoint();
-        if recheck_tail {
-            // Keep the anchor's pair state, then consume the accepted draft
-            // as a singleton so its uncertain next token is never emitted
-            // from the pair. Publish only after both forwards succeed.
+        if let Some(prefix) = recheck_prefix {
+            // Kept state covers the anchor and the first prefix - 1 proposals.
+            // The exact singleton consumes the last trusted proposal, and owns
+            // both the new hidden row and the token at the first uncertain row.
             drop(qmm_guard);
             drop(verify_guard);
+            drop(suffix_scope);
             let direct_start = timing.as_ref().map(|_| Instant::now());
-            let mut round = self.singleton(target, &mut verified, tokens[0], true)?;
-            round.tokens.insert(0, tokens[0]);
-            round.accepted = accepted;
+            let mut round = self.singleton(target, &mut verified, tokens[prefix - 1], true)?;
+            round.tokens.splice(0..0, tokens[..prefix].iter().copied());
+            round.rows = rows + 1;
+            round.accepted = prefix;
+            tracing::debug!(target: "ax_engine_mlx::ax_draft", prefix, rows, "AX Draft retained prefix before singleton");
             round.rechecked_tail = true;
             round.pair_proposal = pair_proposal;
             *cache = verified;
@@ -1362,8 +1371,8 @@ mod small_probe;
 #[cfg(test)]
 mod verify_margin_tests {
     use super::{
-        MlxArray, MlxDtype, argmax, astype, needs_singleton, reshape, topk_axis, try_eval,
-        verifier_top_two,
+        MlxArray, MlxDtype, argmax, astype, first_uncertain_row, needs_singleton, reshape,
+        topk_axis, try_eval, verifier_top_two,
     };
 
     #[test]
@@ -1386,6 +1395,19 @@ mod verify_margin_tests {
         assert!(!needs_singleton(&scores, 0, 0.125));
         assert!(needs_singleton(&scores, 1, 0.125));
         assert!(!needs_singleton(&scores, 1, 0.0625));
+    }
+
+    #[test]
+    fn uncertain_row_bounds_prefix_and_includes_the_bonus() {
+        let mut scores = [2.0, 0.0].repeat(8);
+        assert_eq!(first_uncertain_row(&scores, 7, 0.125), None);
+        for row in (0..8).rev() {
+            scores[row * 2] = 0.125;
+            assert_eq!(first_uncertain_row(&scores, 7, 0.125), Some(row));
+            if row > 0 {
+                assert_eq!(first_uncertain_row(&scores, row - 1, 0.125), None);
+            }
+        }
     }
 
     #[test]
