@@ -8502,6 +8502,218 @@
     "output_readout_sha256": "3054f56b8371f2425fd0b17097a7ded65891647138dba0823f094226a273d612",
     "teacher_platform": "M4 Pro, direct, 192 output tokens",
     "protected_coding_rows": 32768,
-    "total_rows": 49152
+    "total_rows": 49152,
+    "native_short_chain_comparison": {
+      "server_sha256": "50668f924d2cba0a53c2d3c22916665e9ad3cfab317eeabfd44d5bee57ac982e",
+      "implementation": "0fe4140a6",
+      "native_policy": "depth 1, supported history, keep finite ties, margin 0.03125",
+      "platform": "M2 Ultra development",
+      "direct_prompt_sha256": "3fa604d7970d8e5f310568860abfd92a40d13a7b340a35514f86b9d5f2099f56",
+      "trained_exact_vs_parent": 8,
+      "arms": {
+        "parent": {
+          "requests": 8,
+          "exact": 4,
+          "mismatches": [
+            {
+              "id": "prospective-long-chat-\u9418\u9336",
+              "first_difference": 29
+            },
+            {
+              "id": "prospective-long-chat-album",
+              "first_difference": 242
+            },
+            {
+              "id": "prospective-long-chat-\u4fbf\u7b8b",
+              "first_difference": 140
+            },
+            {
+              "id": "prospective-long-chat-\u98a8\u666f",
+              "first_difference": 340
+            }
+          ],
+          "decode_tok_s": 38.38444413094157,
+          "history_copy_proposed_tokens": 18,
+          "history_copy_accepted_tokens": 10,
+          "service_tok_s": 36.64220053185141,
+          "teacher_comparison": "Original M2 Ultra direct streams",
+          "per_request": [
+            {
+              "id": "prospective-long-chat-radio",
+              "tokens": 384,
+              "sha256": "5c76baec3618d3096c1fbcb2e2e95962839d81aec2852fac0dee49df43177ec5",
+              "finish": "max_output_tokens",
+              "decode_us": 9090756,
+              "proposed": 240,
+              "accepted": 142
+            },
+            {
+              "id": "prospective-long-chat-map",
+              "tokens": 384,
+              "sha256": "94dff160f6d1146abfa93c27f3e341d8e9bc777e1a39bca9181785a8166f1d67",
+              "finish": "max_output_tokens",
+              "decode_us": 8667461,
+              "proposed": 229,
+              "accepted": 155
+            },
+            {
+              "id": "prospective-long-chat-\u71c8\u7bb1",
+              "tokens": 384,
+              "sha256": "6ab5995df4191f7fd65258a2024a5e2ce36bac7571ac1d90f09ebc1aa22b6092",
+              "finish": "max_output_tokens",
+              "decode_us": 10303098,
+              "proposed": 269,
+              "accepted": 114
+            },
+            {
+              "id": "prospective-long-chat-\u9418\u9336",
+              "tokens": 384,
+              "sha256": "7c7ddc6fc412d712cea0b3256d588959cf61b40a6c727b386c1c7e8bbda27d38",
+              "finish": "max_output_tokens",
+              "decode_us": 10145180,
+              "proposed": 267,
+              "accepted": 120
+            },
+            {
+              "id": "prospective-long-chat-album",
+              "tokens": 384,
+              "sha256": "9eebc19e30370acf94dde8a191afb457da7b3175b4d59f2203e4133729886018",
+              "finish": "max_output_tokens",
+              "decode_us": 9966448,
+              "proposed": 263,
+              "accepted": 121
+            },
+            {
+              "id": "prospective-long-chat-taller",
+              "tokens": 384,
+              "sha256": "29342c82cf5587f2c82b6c7e3293af90e5278a6b9191c12ed1b69b03d7c0c2aa",
+              "finish": "max_output_tokens",
+              "decode_us": 10098721,
+              "proposed": 263,
+              "accepted": 119
+            },
+            {
+              "id": "prospective-long-chat-\u4fbf\u7b8b",
+              "tokens": 318,
+              "sha256": "7e7b769cd00fe0d207106c6d7513c5ccdf4f17f0f654ca127ccf7af357ec6b7d",
+              "finish": "stop",
+              "decode_us": 8505911,
+              "proposed": 230,
+              "accepted": 98
+            },
+            {
+              "id": "prospective-long-chat-\u98a8\u666f",
+              "tokens": 380,
+              "sha256": "685f73f9a0e4e525b88fd9d3ce6cb1ee98fc40661970d58dd071c12613e0c59b",
+              "finish": "stop",
+              "decode_us": 11222773,
+              "proposed": 291,
+              "accepted": 90
+            }
+          ]
+        },
+        "trained": {
+          "requests": 8,
+          "exact": 4,
+          "mismatches": [
+            {
+              "id": "prospective-long-chat-\u9418\u9336",
+              "first_difference": 29
+            },
+            {
+              "id": "prospective-long-chat-album",
+              "first_difference": 242
+            },
+            {
+              "id": "prospective-long-chat-\u4fbf\u7b8b",
+              "first_difference": 140
+            },
+            {
+              "id": "prospective-long-chat-\u98a8\u666f",
+              "first_difference": 340
+            }
+          ],
+          "decode_tok_s": 39.55154309803776,
+          "history_copy_proposed_tokens": 17,
+          "history_copy_accepted_tokens": 10,
+          "service_tok_s": 37.69513321424919,
+          "teacher_comparison": "Original M2 Ultra direct streams",
+          "per_request": [
+            {
+              "id": "prospective-long-chat-radio",
+              "tokens": 384,
+              "sha256": "5c76baec3618d3096c1fbcb2e2e95962839d81aec2852fac0dee49df43177ec5",
+              "finish": "max_output_tokens",
+              "decode_us": 9120795,
+              "proposed": 240,
+              "accepted": 142
+            },
+            {
+              "id": "prospective-long-chat-map",
+              "tokens": 384,
+              "sha256": "94dff160f6d1146abfa93c27f3e341d8e9bc777e1a39bca9181785a8166f1d67",
+              "finish": "max_output_tokens",
+              "decode_us": 8626543,
+              "proposed": 229,
+              "accepted": 155
+            },
+            {
+              "id": "prospective-long-chat-\u71c8\u7bb1",
+              "tokens": 384,
+              "sha256": "6ab5995df4191f7fd65258a2024a5e2ce36bac7571ac1d90f09ebc1aa22b6092",
+              "finish": "max_output_tokens",
+              "decode_us": 10016847,
+              "proposed": 263,
+              "accepted": 120
+            },
+            {
+              "id": "prospective-long-chat-\u9418\u9336",
+              "tokens": 384,
+              "sha256": "7c7ddc6fc412d712cea0b3256d588959cf61b40a6c727b386c1c7e8bbda27d38",
+              "finish": "max_output_tokens",
+              "decode_us": 9918137,
+              "proposed": 263,
+              "accepted": 124
+            },
+            {
+              "id": "prospective-long-chat-album",
+              "tokens": 384,
+              "sha256": "9eebc19e30370acf94dde8a191afb457da7b3175b4d59f2203e4133729886018",
+              "finish": "max_output_tokens",
+              "decode_us": 9812200,
+              "proposed": 260,
+              "accepted": 124
+            },
+            {
+              "id": "prospective-long-chat-taller",
+              "tokens": 384,
+              "sha256": "29342c82cf5587f2c82b6c7e3293af90e5278a6b9191c12ed1b69b03d7c0c2aa",
+              "finish": "max_output_tokens",
+              "decode_us": 9877127,
+              "proposed": 259,
+              "accepted": 123
+            },
+            {
+              "id": "prospective-long-chat-\u4fbf\u7b8b",
+              "tokens": 318,
+              "sha256": "7e7b769cd00fe0d207106c6d7513c5ccdf4f17f0f654ca127ccf7af357ec6b7d",
+              "finish": "stop",
+              "decode_us": 7935109,
+              "proposed": 217,
+              "accepted": 110
+            },
+            {
+              "id": "prospective-long-chat-\u98a8\u666f",
+              "tokens": 380,
+              "sha256": "685f73f9a0e4e525b88fd9d3ce6cb1ee98fc40661970d58dd071c12613e0c59b",
+              "finish": "stop",
+              "decode_us": 10391932,
+              "proposed": 270,
+              "accepted": 111
+            }
+          ]
+        }
+      }
+    }
   }
 }
