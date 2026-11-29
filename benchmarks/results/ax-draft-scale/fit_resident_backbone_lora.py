@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import shutil
 from pathlib import Path
 
 import mlx.core as mx
@@ -12,7 +13,10 @@ from materialize_resident_lora import apply_fitted_tensors, digest
 from mlx.utils import tree_flatten
 from mlx_lm import load
 from mlx_lm.tuner.lora import LoRALinear
+from probe_resident_mtp_tail import MtpTail
 from resident_rounds import expected_rounds, greedy_hit_probability, greedy_rounds
+from resident_trajectory import replay
+from train_block_continuation import first_eos_end
 from train_resident_adapter import normalized, quantized_head, readout
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -33,7 +37,19 @@ parser.add_argument(
     type=float,
     help="use a smoothed target-versus-runner-up margin for the round loss",
 )
+parser.add_argument(
+    "--depth-fold",
+    type=Path,
+    help="start from a distilled four-block removal and fit the retained late attention layers",
+)
+parser.add_argument(
+    "--trajectory-objective",
+    action="store_true",
+    help="train on width-three round starts with MTP and committed-history copies",
+)
 args = parser.parse_args()
+if args.trajectory_objective and not args.round_objective:
+    parser.error("--trajectory-objective requires --round-objective")
 if args.round_margin_temperature is not None and (
     not args.round_objective
     or not np.isfinite(args.round_margin_temperature)
@@ -51,11 +67,47 @@ rng = np.random.default_rng(1210)
 mx.random.seed(1210)
 lm = load(str(small))[0].language_model
 net = lm.model
+mtp = MtpTail(lm, small / "mtp.safetensors") if args.trajectory_objective else None
+
+
+def load_depth_fold(net, pack, directory):
+    binding = json.loads((directory / "folded-depth.json").read_text())
+    checkpoint = directory / "folded-down.safetensors"
+    if (
+        digest(pack / "model.safetensors") != binding["teacher_sha256"]
+        or digest(checkpoint) != binding["weights_sha256"]
+    ):
+        raise ValueError("Depth fold does not match this model or checkpoint")
+    start = binding["start"]
+    if (
+        len(net.layers) != 24
+        or binding["count"] != 4
+        or start not in (4, 8, 12)
+        or any(layer.is_linear != ((i + 1) % 4 != 0) for i, layer in enumerate(net.layers))
+    ):
+        raise ValueError("Need a four-block fold that retains both late attention layers")
+    down = net.layers[start - 1].mlp.down_proj
+    tensors = mx.load(str(checkpoint))
+    for key in ("weight", "scales"):
+        value = tensors["down." + key]
+        original = getattr(down, key)
+        if value.shape != original.shape or value.dtype != original.dtype:
+            raise ValueError("Incompatible distilled down projection")
+        setattr(down, key, value)
+    retained = [i for i in range(24) if i not in range(start, start + 4)]
+    net.layers = [net.layers[i] for i in retained]
+    return retained, binding
+
+
+source_layers = list(range(len(net.layers)))
+if args.depth_fold:
+    source_layers, fold_binding = load_depth_fold(net, small, args.depth_fold)
 net.freeze()
 base = mx.load(str(args.adapter))
 pack = quantized_head(small)
 vocab = json.loads(args.readout.read_text())["tokens"]
 bank = {}
+continuations = {}
 sources = set()
 prompts = set()
 for split in ("fit", "cal"):
@@ -65,6 +117,8 @@ for split in ("fit", "cal"):
             tokens = f["tokens"].tolist()
             start = row["anchor_start"]
             n = min(112, len(tokens) - start - 1, len(f["h"]))
+            if args.trajectory_objective:
+                n = first_eos_end(tokens[start + 1 : start + n + 1])
             if start < 1 or n < 5:
                 continue
             key = row["symbol"]
@@ -79,6 +133,8 @@ for split in ("fit", "cal"):
             labels = np.array(
                 [mapping.get(x, -1) for x in tokens[start + 1 : start + n + 1]], np.int32
             )
+            if args.trajectory_objective:
+                continuations[key] = tokens[: start + n + 1]
             bank[key] = (
                 split,
                 mx.array([tokens[: start + n]], mx.int32),
@@ -91,7 +147,7 @@ rank = 8
 scale = 2.0
 tuned = []
 for j in (19, 23):
-    layer = net.layers[j]
+    layer = net.layers[source_layers.index(j)]
     for family, names in [
         ("mlp", ["gate_proj", "up_proj", "down_proj"]),
         ("self_attn", ["q_proj", "v_proj", "o_proj"]),
@@ -105,7 +161,7 @@ for j in (19, 23):
 net.train()
 # Frozen lower layers use their native prefill kernel. The differentiable GDN reference is
 # required only between adapted layers.
-for mod in net.layers[:19]:
+for mod in net.layers[: source_layers.index(19)]:
     mod.eval()
 names = sorted(k for k, v in bank.items() if v[0] == "fit")
 if args.mixed_code:
@@ -130,8 +186,10 @@ def scores(net, key):
     _, tokens, h, ids, y, start = bank[key]
     # At rollout depth two the resident consumes its first proposal, while target conditioning
     # stays at the verified anchor.
-    raw = net(tokens)[0, start:]
+    all_hidden = net(tokens)
+    raw = all_hidden[0, start:]
     depth = []
+    head = tuple(v[ids] for v in pack)
     for d in range(2):
         x = raw[d:]
         th = h[: len(raw) - d]
@@ -139,10 +197,21 @@ def scores(net, key):
             normalized(x) @ base["hidden"] + (normalized(th) @ base["target"]) * base["depth"][d]
         ) @ base["project"]
         z = (x.astype(mx.float32) + corr).astype(mx.float16)
-        head = tuple(v[ids] for v in pack)
         logits = readout(z, head)
         depth.append(logits)
+    if mtp is not None:
+        # At anchor t, the tail uses backbone state t+1 and the verified second
+        # candidate at t+2. Earlier prompt rows supply its causal attention cache.
+        z, _, _ = mtp.teacher(all_hidden[:, :-1].astype(mx.float16), tokens[:, 1:])
+        depth.append(readout(z[0, start + 1 :], head))
     return depth, y
+
+
+def trajectory(key, depth):
+    _, _, _, ids, _, start = bank[key]
+    winners = [ids[mx.argmax(mx.stop_gradient(logits), axis=-1)] for logits in depth]
+    mx.eval(winners)
+    return replay(continuations[key], start, [row.tolist() for row in winners])
 
 
 def loss_fn(net, key):
@@ -160,6 +229,19 @@ def loss_fn(net, key):
                 likelihoods.append(
                     greedy_hit_probability(logits, labels, args.round_margin_temperature)
                 )
+    if args.trajectory_objective:
+        starts, _ = trajectory(key, depth)
+        # Minimize CE everywhere, then reward accepted prefixes at the boundaries
+        # actually reached by the resident. Copy rounds have no trainable proposal.
+        reward = mx.array(0.0, mx.float32)
+        prefix = None
+        count = len(y)
+        for d, prob in enumerate(likelihoods):
+            prefix = prob if prefix is None else prefix[: len(prob)] * prob
+            valid_starts = [i for i in starts if i + d + 1 < count]
+            if valid_starts:
+                reward = reward + prefix[mx.array(valid_starts)].sum()
+        return sum(terms) / (4 * len(terms)) - reward / max(1, len(starts))
     if args.mixed_code:
         first, second = likelihoods
         if args.round_objective:
@@ -172,13 +254,18 @@ def loss_fn(net, key):
 def eval_set(group):
     counts = [0, 0, 0, 0, 0, 0]
     rounds = 0
+    trial_costs = {}
     for key in group:
         scores0, y = scores(net, key)
-        a, b = [np.array(mx.argmax(s, -1)) for s in scores0]
+        a, b = [np.array(mx.argmax(s, -1)) for s in scores0[:2]]
         target = np.asarray(y)
         first = a == target
         second = b == target[1:]
-        if args.round_objective:
+        if args.trajectory_objective:
+            _, outcome = trajectory(key, scores0)
+            rounds += outcome["rounds"]
+            trial_costs[key] = outcome
+        elif args.round_objective:
             rounds += greedy_rounds(first, second)
         both = first[:-1] & second
         counts = np.add(
@@ -192,6 +279,7 @@ def eval_set(group):
         second=counts[4],
         vocab_covered=counts[5],
         **({"rounds": rounds} if args.round_objective else {}),
+        **({"trajectories": trial_costs} if args.trajectory_objective else {}),
     )
 
 
@@ -208,7 +296,7 @@ def fused_eval(keys):
     for _, branch, n, m, _ in layers:
         setattr(branch, n, m)
     net.train()
-    for layer in net.layers[:19]:
+    for layer in net.layers[: source_layers.index(19)]:
         layer.eval()
     return result
 
@@ -220,7 +308,7 @@ control = eval_set(dev)
 control_held = eval_set(held)
 print("control", control, "held", control_held, flush=True)
 net.train()
-for mod in net.layers[:19]:
+for mod in net.layers[: source_layers.index(19)]:
     mod.eval()
 roundtrip = fused_eval(dev)
 print("zero-update merged control", roundtrip, flush=True)
@@ -298,8 +386,18 @@ binding = dict(
 )
 (out / "binding.json").write_text(json.dumps(binding, indent=2) + "\n")
 # Confirm MLX reload uses exactly the quantized fused tensors for one independent task.
+if args.depth_fold:
+    deployment_fold = out / "depth-fold"
+    deployment_fold.mkdir()
+    shutil.copy2(args.depth_fold / "folded-down.safetensors", deployment_fold)
+    (deployment_fold / "folded-depth.json").write_text(
+        json.dumps({**fold_binding, "teacher_sha256": binding["fitted_pack_sha256"]}, indent=2)
+        + "\n"
+    )
 ref = fused_eval(held[:1])
 reloaded = load(str(dest))[0].language_model.model
+if args.depth_fold:
+    load_depth_fold(reloaded, dest, deployment_fold)
 net = reloaded
 net.eval()
 assert eval_set(held[:1]) == ref

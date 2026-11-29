@@ -1,0 +1,601 @@
+{
+  "scope": "Development hardware. Coding only. Timing excludes the first token of each request.",
+  "trajectory_fit": [
+    {
+      "chip": "M2 Ultra",
+      "layers": 24,
+      "fit_tasks": 155,
+      "selection_tasks": 36,
+      "held_out_tasks": 48,
+      "selected_step": 192,
+      "control_holdout": {
+        "rows": 4372,
+        "first": 3854,
+        "pairs": 4324,
+        "both": 3315,
+        "second": 3718,
+        "vocab_covered": 4361,
+        "rounds": 1354
+      },
+      "quantized_holdout": {
+        "rows": 4372,
+        "first": 3899,
+        "pairs": 4324,
+        "both": 3431,
+        "second": 3790,
+        "vocab_covered": 4361,
+        "rounds": 1337
+      },
+      "binding": {
+        "base_sha256": "265e61fe9f79062217cabb4a837648cc4b990bf20aa28589958b4d7fc786e5bb",
+        "fitted_pack_sha256": "bb2e653ee48ffc11e32e19acebb67daadca45ec41e678012990d0a5820433ba2",
+        "fitted_tensors_sha256": "b324bd99d64c917f9a144bbfdd16a71f9f20b7078c2e72ee60f0955370c5de17",
+        "base_format": "AXQ MXFP4",
+        "layers": [
+          19,
+          23
+        ]
+      }
+    },
+    {
+      "chip": "M4",
+      "layers": 24,
+      "fit_tasks": 155,
+      "selection_tasks": 36,
+      "held_out_tasks": 48,
+      "selected_step": 192,
+      "control_holdout": {
+        "rows": 4372,
+        "first": 3853,
+        "pairs": 4324,
+        "both": 3311,
+        "second": 3718,
+        "vocab_covered": 4361,
+        "rounds": 1356
+      },
+      "quantized_holdout": {
+        "rows": 4372,
+        "first": 3898,
+        "pairs": 4324,
+        "both": 3424,
+        "second": 3796,
+        "vocab_covered": 4361,
+        "rounds": 1333
+      },
+      "binding": {
+        "base_sha256": "265e61fe9f79062217cabb4a837648cc4b990bf20aa28589958b4d7fc786e5bb",
+        "fitted_pack_sha256": "066328d156dec7e02f35193043d06abd2f6b3e3d22d3ed4da4baa3ceb655b8bc",
+        "fitted_tensors_sha256": "41f551b84503d6f21e45f35b496ea4b10038cd83545e15ce0ddf6b6a39c808bd",
+        "base_format": "AXQ MXFP4",
+        "layers": [
+          19,
+          23
+        ]
+      }
+    },
+    {
+      "chip": "M4",
+      "layers": 20,
+      "fit_tasks": 155,
+      "selection_tasks": 36,
+      "held_out_tasks": 48,
+      "selected_step": 128,
+      "control_holdout": {
+        "rows": 4372,
+        "first": 3789,
+        "pairs": 4324,
+        "both": 3180,
+        "second": 3614,
+        "vocab_covered": 4361,
+        "rounds": 1400
+      },
+      "quantized_holdout": {
+        "rows": 4372,
+        "first": 3823,
+        "pairs": 4324,
+        "both": 3274,
+        "second": 3665,
+        "vocab_covered": 4361,
+        "rounds": 1378
+      },
+      "binding": {
+        "base_sha256": "265e61fe9f79062217cabb4a837648cc4b990bf20aa28589958b4d7fc786e5bb",
+        "fitted_pack_sha256": "e606c05d07f0f70291e3f39f6c8d085945ade525abace457c9a18aa880b2dba9",
+        "fitted_tensors_sha256": "f6bf9ab184bbeef9c38f2e37149adf0c48d3c9759fa3c0cfb5160c41ca61873d",
+        "base_format": "AXQ MXFP4",
+        "layers": [
+          19,
+          23
+        ]
+      }
+    }
+  ],
+  "coding_14_before_trajectory_fit": {
+    "direct": {
+      "chip": "M2 Ultra",
+      "token_cap": 256,
+      "decode_tokens_per_second": 36.08,
+      "exact": 14,
+      "requests": [
+        {
+          "id": "tap-test-code-heap",
+          "generated_tokens": 256,
+          "decode_seconds": 7.057609957992099,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "tap-test-code-uri",
+          "generated_tokens": 256,
+          "decode_seconds": 7.05574520805385,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "tap-test-code-join",
+          "generated_tokens": 256,
+          "decode_seconds": 7.058512084011454,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "tap-test-code-break",
+          "generated_tokens": 256,
+          "decode_seconds": 7.055263707996346,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "hybrid-code-cursor",
+          "generated_tokens": 256,
+          "decode_seconds": 7.065162249957211,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "hybrid-code-matrix",
+          "generated_tokens": 256,
+          "decode_seconds": 7.068264374975115,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "hybrid-code-log",
+          "generated_tokens": 256,
+          "decode_seconds": 7.064427208970301,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "hybrid-code-sort",
+          "generated_tokens": 256,
+          "decode_seconds": 7.063607624964789,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-1",
+          "generated_tokens": 256,
+          "decode_seconds": 7.059887000010349,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-2",
+          "generated_tokens": 256,
+          "decode_seconds": 7.068328374996781,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-3",
+          "generated_tokens": 256,
+          "decode_seconds": 7.064858833036851,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-4",
+          "generated_tokens": 256,
+          "decode_seconds": 7.0719500000122935,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-5",
+          "generated_tokens": 256,
+          "decode_seconds": 7.059901875036303,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-6",
+          "generated_tokens": 256,
+          "decode_seconds": 7.121342667029239,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        }
+      ]
+    },
+    "DFlash2": {
+      "chip": "M2 Ultra",
+      "token_cap": 256,
+      "decode_tokens_per_second": 46.18,
+      "exact": 14,
+      "requests": [
+        {
+          "id": "tap-test-code-heap",
+          "generated_tokens": 256,
+          "decode_seconds": 5.569605625001714,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "tap-test-code-uri",
+          "generated_tokens": 256,
+          "decode_seconds": 7.003454749996308,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "tap-test-code-join",
+          "generated_tokens": 256,
+          "decode_seconds": 4.574265541974455,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "tap-test-code-break",
+          "generated_tokens": 256,
+          "decode_seconds": 5.411055459000636,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "hybrid-code-cursor",
+          "generated_tokens": 256,
+          "decode_seconds": 5.420945749967359,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "hybrid-code-matrix",
+          "generated_tokens": 256,
+          "decode_seconds": 5.403405332996044,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "hybrid-code-log",
+          "generated_tokens": 256,
+          "decode_seconds": 5.7138770839665085,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "hybrid-code-sort",
+          "generated_tokens": 256,
+          "decode_seconds": 4.966135082999244,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-1",
+          "generated_tokens": 256,
+          "decode_seconds": 5.432984332961496,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-2",
+          "generated_tokens": 256,
+          "decode_seconds": 5.936097332974896,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-3",
+          "generated_tokens": 256,
+          "decode_seconds": 5.554741207975894,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-4",
+          "generated_tokens": 256,
+          "decode_seconds": 5.594582624966279,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-5",
+          "generated_tokens": 256,
+          "decode_seconds": 4.994887125038076,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-6",
+          "generated_tokens": 256,
+          "decode_seconds": 5.729038208024576,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        }
+      ]
+    },
+    "AX resident 20": {
+      "chip": "M2 Ultra",
+      "token_cap": 256,
+      "decode_tokens_per_second": 35.73,
+      "exact": 14,
+      "requests": [
+        {
+          "id": "tap-test-code-heap",
+          "generated_tokens": 256,
+          "decode_seconds": 7.10088254197035,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "tap-test-code-uri",
+          "generated_tokens": 256,
+          "decode_seconds": 7.107118542015087,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "tap-test-code-join",
+          "generated_tokens": 256,
+          "decode_seconds": 7.104047707980499,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "tap-test-code-break",
+          "generated_tokens": 256,
+          "decode_seconds": 7.107354250038043,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "hybrid-code-cursor",
+          "generated_tokens": 256,
+          "decode_seconds": 7.094699541979935,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "hybrid-code-matrix",
+          "generated_tokens": 256,
+          "decode_seconds": 7.160814874980133,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "hybrid-code-log",
+          "generated_tokens": 256,
+          "decode_seconds": 7.096501084044576,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "hybrid-code-sort",
+          "generated_tokens": 256,
+          "decode_seconds": 6.4619056670344435,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-1",
+          "generated_tokens": 256,
+          "decode_seconds": 6.875318165984936,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-2",
+          "generated_tokens": 256,
+          "decode_seconds": 7.880666458979249,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-3",
+          "generated_tokens": 256,
+          "decode_seconds": 7.1130131669924594,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-4",
+          "generated_tokens": 256,
+          "decode_seconds": 7.091291917022318,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-5",
+          "generated_tokens": 256,
+          "decode_seconds": 6.843250000034459,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-6",
+          "generated_tokens": 256,
+          "decode_seconds": 7.8738645410048775,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        }
+      ]
+    },
+    "AX resident 24": {
+      "chip": "M2 Ultra",
+      "token_cap": 256,
+      "decode_tokens_per_second": 36.48,
+      "exact": 13,
+      "requests": [
+        {
+          "id": "tap-test-code-heap",
+          "generated_tokens": 256,
+          "decode_seconds": 7.101758750039153,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "tap-test-code-uri",
+          "generated_tokens": 256,
+          "decode_seconds": 7.1133487920160405,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "tap-test-code-join",
+          "generated_tokens": 256,
+          "decode_seconds": 7.1098210829659365,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "tap-test-code-break",
+          "generated_tokens": 256,
+          "decode_seconds": 7.111145583970938,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "hybrid-code-cursor",
+          "generated_tokens": 256,
+          "decode_seconds": 7.114536500012036,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "hybrid-code-matrix",
+          "generated_tokens": 256,
+          "decode_seconds": 7.400540792034008,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "hybrid-code-log",
+          "generated_tokens": 256,
+          "decode_seconds": 7.115516584017314,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "hybrid-code-sort",
+          "generated_tokens": 256,
+          "decode_seconds": 6.061824875010643,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-1",
+          "generated_tokens": 256,
+          "decode_seconds": 6.088162125030067,
+          "finish_reason": "max_output_tokens",
+          "exact": false,
+          "first_difference": 113
+        },
+        {
+          "id": "projection-code-2",
+          "generated_tokens": 256,
+          "decode_seconds": 7.545909875014331,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-3",
+          "generated_tokens": 256,
+          "decode_seconds": 6.923066499992274,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-4",
+          "generated_tokens": 256,
+          "decode_seconds": 7.11431170796277,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-5",
+          "generated_tokens": 256,
+          "decode_seconds": 6.270288916013669,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        },
+        {
+          "id": "projection-code-6",
+          "generated_tokens": 256,
+          "decode_seconds": 7.792333666991908,
+          "finish_reason": "max_output_tokens",
+          "exact": true,
+          "first_difference": null
+        }
+      ]
+    }
+  },
+  "standalone_20_layer_equivalence": {
+    "requests": 48,
+    "backbone_hidden_equal": 48,
+    "mtp_hidden_equal": 48
+  },
+  "standalone_model_sha256": "68504d51d2c6d9152f273f169c684d63d1240573b8b2b803ba80b49ca3cbb428"
+}

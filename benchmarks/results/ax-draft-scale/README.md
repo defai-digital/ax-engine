@@ -844,3 +844,19 @@ Using the model paths above, reproduce the fold in a fresh directory.
   --adapter "$adapter_dir/adapter.safetensors" --vocab "$experiment/readout.json" \
   --rollouts "$experiment/rollouts" --partitions "$experiment/fit.json" --out resident-depth-20
 ```
+
+### Training on the resident's decoding trajectory
+
+With `--trajectory-objective`, the trainer scores a third proposal from the resident's MTP head and replays history copies over committed tokens. It trains on the positions reached during greedy replay. The 24-layer checkpoint reduced held-out simulated verification calls on 48 coding tasks from 1,356 to 1,333 on M4 and from 1,354 to 1,337 on M2 Ultra. The 20-layer checkpoint reduced M4 calls from 1,400 to 1,378. These are offline round counts. The 14-prompt native timings in the receipt measure the candidates before this training. [Training identities and native controls](resident-trajectory-runs.json)
+
+Using the paths and fold from the preceding examples, train and export a standalone MLX resident. The final pack includes the tokenizer, MTP head, native tensor descriptors and 20 renumbered backbone layers. On 48 held-out requests the exported pack reproduced every checked backbone and MTP hidden state from the training representation.
+
+```sh
+.venv/bin/python benchmarks/results/ax-draft-scale/fit_resident_backbone_lora.py \
+  --mixed-code --round-objective --trajectory-objective --round-margin-temperature 0.5 \
+  --resident "$models/AX-Qwen3.5-0.8B-decision-MLX-AXQ-MXFP4-MTP" \
+  --adapter "$adapter_dir/adapter.safetensors" --readout "$experiment/readout.json" \
+  --rollouts "$experiment/rollouts" --depth-fold resident-depth-20 --output trajectory-20
+.venv/bin/python benchmarks/results/ax-draft-scale/materialize_resident_depth.py \
+  trajectory-20/pack trajectory-20/depth-fold trajectory-20-standalone
+```
