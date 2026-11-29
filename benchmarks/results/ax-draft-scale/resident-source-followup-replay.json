@@ -1,0 +1,483 @@
+{
+  "teacher_shortlist": {
+    "teacher_gold_in_bank": 79984,
+    "teacher_rows": 80107,
+    "excluded_source": [],
+    "baseline": {
+      "positions": 2113,
+      "hits": [
+        1945,
+        1759,
+        1409
+      ],
+      "rounds": 631
+    },
+    "counts": {
+      "0": 47608,
+      "1": 16622,
+      "2": 15877
+    },
+    "dev": {
+      "baseline": {
+        "positions": 2113,
+        "hits": [
+          1945,
+          1759,
+          1409
+        ],
+        "rounds": 631
+      },
+      "kl0-150": {
+        "positions": 2113,
+        "hits": [
+          1951,
+          1765,
+          1413
+        ],
+        "rounds": 631
+      },
+      "kl0-350": {
+        "positions": 2113,
+        "hits": [
+          1946,
+          1766,
+          1411
+        ],
+        "rounds": 635
+      },
+      "kl0-600": {
+        "positions": 2113,
+        "hits": [
+          1950,
+          1773,
+          1419
+        ],
+        "rounds": 634
+      },
+      "kl0.5-150": {
+        "positions": 2113,
+        "hits": [
+          1954,
+          1775,
+          1419
+        ],
+        "rounds": 630
+      },
+      "kl0.5-350": {
+        "positions": 2113,
+        "hits": [
+          1949,
+          1779,
+          1418
+        ],
+        "rounds": 633
+      },
+      "kl0.5-600": {
+        "positions": 2113,
+        "hits": [
+          1958,
+          1789,
+          1427
+        ],
+        "rounds": 632
+      },
+      "kl0.9-150": {
+        "positions": 2113,
+        "hits": [
+          1955,
+          1776,
+          1418
+        ],
+        "rounds": 629
+      },
+      "kl0.9-350": {
+        "positions": 2113,
+        "hits": [
+          1955,
+          1784,
+          1423
+        ],
+        "rounds": 633
+      },
+      "kl0.9-600": {
+        "positions": 2113,
+        "hits": [
+          1961,
+          1790,
+          1427
+        ],
+        "rounds": 631
+      }
+    },
+    "selected": "kl0.9-150",
+    "fresh": {
+      "baseline": {
+        "positions": 1298,
+        "hits": [
+          1205,
+          1093,
+          883
+        ],
+        "rounds": 385
+      },
+      "kl0.9-150": {
+        "positions": 1298,
+        "hits": [
+          1208,
+          1099,
+          890
+        ],
+        "rounds": 380
+      }
+    },
+    "later": {
+      "baseline": {
+        "positions": 1208,
+        "hits": [
+          1079,
+          945,
+          737
+        ],
+        "rounds": 381
+      },
+      "kl0.9-150": {
+        "positions": 1208,
+        "hits": [
+          1088,
+          948,
+          740
+        ],
+        "rounds": 384
+      }
+    }
+  },
+  "target_layer": {
+    "rows": 24880,
+    "coding": 4084,
+    "dev_tap_positions": 735,
+    "scores": {
+      "baseline": {
+        "positions": 2113,
+        "hits": [
+          1945,
+          1759,
+          1409
+        ],
+        "rounds": 631
+      },
+      "L15-150": {
+        "positions": 2113,
+        "hits": [
+          1943,
+          1761,
+          1409
+        ],
+        "rounds": 632
+      },
+      "L15-350": {
+        "positions": 2113,
+        "hits": [
+          1947,
+          1762,
+          1411
+        ],
+        "rounds": 628
+      },
+      "L15-500": {
+        "positions": 2113,
+        "hits": [
+          1946,
+          1763,
+          1412
+        ],
+        "rounds": 628
+      },
+      "L31-150": {
+        "positions": 2113,
+        "hits": [
+          1943,
+          1760,
+          1407
+        ],
+        "rounds": 630
+      },
+      "L31-350": {
+        "positions": 2113,
+        "hits": [
+          1944,
+          1762,
+          1409
+        ],
+        "rounds": 630
+      },
+      "L31-500": {
+        "positions": 2113,
+        "hits": [
+          1944,
+          1759,
+          1406
+        ],
+        "rounds": 629
+      },
+      "L47-150": {
+        "positions": 2113,
+        "hits": [
+          1944,
+          1759,
+          1407
+        ],
+        "rounds": 629
+      },
+      "L47-350": {
+        "positions": 2113,
+        "hits": [
+          1944,
+          1760,
+          1406
+        ],
+        "rounds": 630
+      },
+      "L47-500": {
+        "positions": 2113,
+        "hits": [
+          1943,
+          1760,
+          1408
+        ],
+        "rounds": 631
+      },
+      "final-150": {
+        "positions": 2113,
+        "hits": [
+          1943,
+          1761,
+          1408
+        ],
+        "rounds": 631
+      },
+      "final-350": {
+        "positions": 2113,
+        "hits": [
+          1944,
+          1765,
+          1411
+        ],
+        "rounds": 630
+      },
+      "final-500": {
+        "positions": 2113,
+        "hits": [
+          1945,
+          1766,
+          1412
+        ],
+        "rounds": 630
+      }
+    },
+    "selected": "L15-500",
+    "fresh": {
+      "baseline": {
+        "positions": 1298,
+        "hits": [
+          1205,
+          1093,
+          883
+        ],
+        "rounds": 385
+      },
+      "selected": {
+        "positions": 1298,
+        "hits": [
+          1205,
+          1096,
+          885
+        ],
+        "rounds": 386
+      }
+    },
+    "later": {
+      "baseline": {
+        "positions": 1208,
+        "hits": [
+          1079,
+          945,
+          737
+        ],
+        "rounds": 381
+      },
+      "selected": {
+        "positions": 1208,
+        "hits": [
+          1074,
+          934,
+          731
+        ],
+        "rounds": 385
+      }
+    }
+  },
+  "third_token": {
+    "fit_rows": 31713,
+    "reachable": 26106,
+    "dev": {
+      "baseline": {
+        "positions": 2113,
+        "hits": [
+          1945,
+          1759,
+          1409
+        ],
+        "rounds": 631
+      },
+      "uniform-150-x0.5": {
+        "positions": 2113,
+        "hits": [
+          1945,
+          1759,
+          1462
+        ],
+        "rounds": 627
+      },
+      "uniform-150-x1": {
+        "positions": 2113,
+        "hits": [
+          1945,
+          1759,
+          1465
+        ],
+        "rounds": 630
+      },
+      "uniform-350-x0.5": {
+        "positions": 2113,
+        "hits": [
+          1945,
+          1759,
+          1472
+        ],
+        "rounds": 625
+      },
+      "uniform-350-x1": {
+        "positions": 2113,
+        "hits": [
+          1945,
+          1759,
+          1491
+        ],
+        "rounds": 627
+      },
+      "uniform-600-x0.5": {
+        "positions": 2113,
+        "hits": [
+          1945,
+          1759,
+          1482
+        ],
+        "rounds": 624
+      },
+      "uniform-600-x1": {
+        "positions": 2113,
+        "hits": [
+          1945,
+          1759,
+          1492
+        ],
+        "rounds": 629
+      },
+      "prefix-150-x0.5": {
+        "positions": 2113,
+        "hits": [
+          1945,
+          1759,
+          1460
+        ],
+        "rounds": 628
+      },
+      "prefix-150-x1": {
+        "positions": 2113,
+        "hits": [
+          1945,
+          1759,
+          1480
+        ],
+        "rounds": 629
+      },
+      "prefix-350-x0.5": {
+        "positions": 2113,
+        "hits": [
+          1945,
+          1759,
+          1479
+        ],
+        "rounds": 626
+      },
+      "prefix-350-x1": {
+        "positions": 2113,
+        "hits": [
+          1945,
+          1759,
+          1491
+        ],
+        "rounds": 629
+      },
+      "prefix-600-x0.5": {
+        "positions": 2113,
+        "hits": [
+          1945,
+          1759,
+          1485
+        ],
+        "rounds": 627
+      },
+      "prefix-600-x1": {
+        "positions": 2113,
+        "hits": [
+          1945,
+          1759,
+          1493
+        ],
+        "rounds": 626
+      }
+    },
+    "selected": "uniform-600-x0.5",
+    "fresh": {
+      "baseline": {
+        "positions": 1298,
+        "hits": [
+          1205,
+          1093,
+          883
+        ],
+        "rounds": 385
+      },
+      "selected": {
+        "positions": 1298,
+        "hits": [
+          1205,
+          1093,
+          933
+        ],
+        "rounds": 380
+      }
+    },
+    "later": {
+      "baseline": {
+        "positions": 1208,
+        "hits": [
+          1079,
+          945,
+          737
+        ],
+        "rounds": 381
+      },
+      "selected": {
+        "positions": 1208,
+        "hits": [
+          1079,
+          945,
+          783
+        ],
+        "rounds": 380
+      }
+    }
+  }
+}

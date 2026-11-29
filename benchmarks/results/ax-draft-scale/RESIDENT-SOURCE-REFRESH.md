@@ -38,6 +38,21 @@ A separate native test forced the resident on all eight original long coding pro
 
 On the original frozen prompt router the compact head kept 8/8 on M2 and reached 7/8 at 17.23 tok/s on M4. The M4 matrix task first diverged at output token 219. An arithmetic threshold alone could not restore full parity across these fixtures. The extra source training changes proposal quality and does not guarantee parity.
 
+## Follow-up training on coding continuations
+
+Each experiment started from the selected source-refresh adapter. The development set comprises 24 coding prompts. The earlier and later sets each comprise 12 separate prompts. The numbers below count simulated verifier calls. The evaluator counts a third-token hit only when the first and second proposals also matched. Checkpoint selection used development rounds and then the number of three-token prefix hits.
+
+| Training change | Development rounds | Earlier rounds | Later rounds |
+| --- | ---: | ---: | ---: |
+| Source-refresh baseline | 631 | 385 | 381 |
+| Distill target scores on eight competing tokens | 629 | 380 | 384 |
+| Add a layer-15 target signal to the first two guesses | 628 | 386 | 385 |
+| Train the resident MTP third-token correction | 624 | 380 | 380 |
+
+The target-layer experiment compared layers 15, 31, 47 and the final target hidden state on identical training rows. Aligned taps existed at 735 of 2,113 development positions. Missing rows used the source-refresh baseline. The selected layer improved development rounds but increased rounds on both holdouts.
+
+The third-token adapter used 31,713 training positions, of which 26,106 followed two correct guesses. The selected 600-step checkpoint used the ordinary domain-weighted mixture and a residual scale of 0.5. On the two holdouts, the count of fully matched three-token prefixes rose from 883 to 933 and from 737 to 783. The modest change in verifier rounds illustrates why prefix hit counts alone cannot establish native throughput. These are offline coding experiments. [Development checkpoints and held-out replay scores](resident-source-followup-replay.json)
+
 ## Reproduction
 
 Use the baseline, matched 27B teacher captures, 0.8B captures and tokenized prompts from the resident readout experiments. The capture program reads the active Python interpreter's standard library. Compare the recorded module, function, source and tokenizer digests when reproducing on a different installation. Generated activations and source snippets stay local.
