@@ -8458,6 +8458,7 @@ impl MlxRunner {
                     } else {
                         None
                     };
+                    let mut prepared_resident = None;
                     let prefill_tokens = if let Some(head) = rung_head {
                         if head > 0 {
                             chunked_prefill_cache_only(
@@ -8776,16 +8777,23 @@ impl MlxRunner {
                             && ctx
                                 .is_some_and(|ctx| prefill_tokens.len() == ctx.prompt_len as usize)
                             && ax_draft_decode::eligible(ctx, sampling, is_greedy)
-                            && draft
-                                .resident_gate
-                                .as_ref()
-                                .is_none_or(|gate| gate.use_resident(prefill_tokens))
+                            && draft.resident_gate.as_ref().is_none_or(|gate| {
+                                draft.resident.as_ref().is_some_and(|small| {
+                                    small.route(
+                                        gate,
+                                        prefill_tokens,
+                                        prefill_chunk_for_request,
+                                        &mut prepared_resident,
+                                    )
+                                })
+                            })
                     }) {
                         match self.prefill_ax_draft(
                             draft,
                             &mut state,
                             prefill_tokens,
                             prefill_chunk_for_request,
+                            prepared_resident,
                         ) {
                             Ok(token) => Some(token),
                             Err(error) => return errored_item_run(item.request_id, error),

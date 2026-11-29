@@ -372,6 +372,7 @@ pub(super) fn tokenizer_ids(
 }
 
 pub(crate) struct ResidentDraft {
+    context_gate: Option<super::resident_gate::ContextGate>,
     cfg: ModelConfig,
     weights: ModelWeights,
     width: usize,
@@ -491,6 +492,7 @@ impl ResidentDraft {
         Ok(Self {
             cfg,
             weights,
+            context_gate: None,
             width,
             policy: policy.map(WidthModel::load).transpose()?,
             readout,
@@ -498,6 +500,57 @@ impl ResidentDraft {
             adapter,
             vocabulary,
         })
+    }
+
+    pub(crate) fn with_context_gate(mut self, path: Option<&Path>) -> Result<Self, String> {
+        if let Some(path) = path {
+            if !self.mtp_tail {
+                return Err("resident context gate requires resident MTP prefill".into());
+            }
+            self.context_gate = Some(super::resident_gate::ContextGate::load(
+                path,
+                self.cfg.hidden_size,
+            )?);
+        }
+        Ok(self)
+    }
+
+    pub(crate) fn route(
+        &self,
+        gate: &super::resident_gate::ResidentGate,
+        prompt: &[u32],
+        chunk_size: usize,
+        prepared: &mut Option<ResidentState>,
+    ) -> bool {
+        let Some(context_gate) = &self.context_gate else {
+            return gate.use_resident(prompt);
+        };
+        let mut score = gate.score(prompt);
+        if !prompt.is_empty() && score < 0.0 {
+            // Match normal resident prefill and retain its cache only when admitted.
+            let _scope = crate::fastpath::scoped_qwen_linear_mtp_exact(true);
+            let probe = self.prefill(prompt, chunk_size).and_then(|state| {
+                let mtp = state
+                    .mtp
+                    .as_ref()
+                    .ok_or("missing resident MTP hidden state")?;
+                Ok((context_gate.score(&mtp.last_hidden)?, state))
+            });
+            match probe {
+                Ok((context_score, state)) => {
+                    score = score.max(context_score);
+                    if context_score >= 0.0 {
+                        *prepared = Some(state);
+                    }
+                }
+                Err(error) => {
+                    tracing::warn!(%error, "Resident context gate fell back to direct decode")
+                }
+            }
+        }
+        let resident = !prompt.is_empty() && score >= 0.0;
+        tracing::info!(target: "ax_engine_mlx::runner", resident, score, "AX Draft prefill route");
+        resident
     }
 
     pub(crate) fn prefill(

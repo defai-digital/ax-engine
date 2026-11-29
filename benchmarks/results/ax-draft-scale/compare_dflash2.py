@@ -58,6 +58,10 @@ parser.add_argument(
     "--ax-draft-exact-copy-verify", action="store_true",
     help="use the Qwen exact arithmetic profile when verifying resident history copies",
 )
+parser.add_argument(
+    "--ax-draft-resident-context-gate", type=Path,
+    help="score the resident prefill's final hidden row when the prompt gate selects direct decode",
+)
 parser.add_argument("--ax-draft-resident-mtp-tail", action="store_true")
 parser.add_argument("--ax-draft-resident-adapter", type=Path)
 parser.add_argument(
@@ -79,6 +83,11 @@ parser.add_argument(
     "--resident-vocabulary", type=Path, help="compact candidate rows for the independent resident draft"
 )
 args = parser.parse_args()
+if args.ax_draft_resident_context_gate and not (
+    args.lane == "ax-draft" and args.ax_draft_resident
+    and args.ax_draft_resident_gate and args.ax_draft_resident_mtp_tail
+):
+    parser.error("--ax-draft-resident-context-gate requires the AX Draft resident, prompt gate and MTP tail")
 if args.ax_draft_exact_copy_verify and not args.ax_draft_resident_copy:
     parser.error("--ax-draft-exact-copy-verify requires --ax-draft-resident-copy")
 if args.resident_vocabulary and not (
@@ -216,6 +225,9 @@ if lane == "ax-draft":
             env["AX_DRAFT_EXPERIMENT_EXACT_COPY_VERIFY"] = "1"
         if args.ax_draft_resident_copy:
             env["AX_DRAFT_EXPERIMENT_RESIDENT_COPY"] = "1"
+        if args.ax_draft_resident_context_gate:
+            context_gate_path = args.ax_draft_resident_context_gate.resolve()
+            env["AX_DRAFT_EXPERIMENT_RESIDENT_CONTEXT_GATE"] = str(context_gate_path)
         if args.ax_draft_resident_gate:
             env["AX_DRAFT_EXPERIMENT_RESIDENT_GATE"] = str(args.ax_draft_resident_gate.resolve())
         if args.ax_draft_resident_adapter:

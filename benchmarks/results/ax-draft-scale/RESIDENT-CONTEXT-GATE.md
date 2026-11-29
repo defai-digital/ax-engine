@@ -1,0 +1,31 @@
+# Prompt-context admission for the MLX resident draft
+
+AX Draft can use the independent 0.8B resident's final prompt representation to recognize requests that benefit from speculative decoding. The existing lexical gate gets the first decision. On a rejection, the optional gate probes the normal resident prefill and scores its last hidden row. A nonnegative score selects the resident and reuses its prepared state. A second rejection takes the regular target path. The 27B target still verifies each proposed continuation.
+
+The experiment uses greedy single-request serving, the pinned Qwen 3.8 27B MXFP4 target, the source-refresh readout, three proposals and exact arithmetic for request-history copies. In the benchmark runner add `--ax-draft-resident-context-gate "$bench/resident-context-gate.safetensors"` to the existing resident prompt gate and MTP-tail configuration. The corresponding native variable is `AX_DRAFT_EXPERIMENT_RESIDENT_CONTEXT_GATE`.
+
+## Measured coding transfer
+
+The six Python functions stop at EOS or 192 output tokens. Decode throughput pools the tokens after the first over server decode time. Service throughput includes all returned tokens and server prefill time. Each configuration uses a fresh, warmed single-request server. The two lexical-only measurements bracket the candidate on M2.
+
+| GPU and setting | Decode tok/s | Service tok/s | Identical to direct | Executed cases |
+| --- | ---: | ---: | ---: | ---: |
+| M2 Ultra, lexical only | 42.97 | 36.30 | 6/6 | 21/21 |
+| M2 Ultra, fitted context gate | 53.36 | 43.28 | 6/6 | 21/21 |
+| M2 Ultra, lexical only repeat | 43.23 | 36.49 | 6/6 | 21/21 |
+| M2 Ultra, DFlash2 | 61.68 | 49.24 | 6/6 | same tokens |
+| M4 Pro, lexical only, pilot | 22.06 | 18.75 | 6/6 | 21/21 |
+| M4 Pro, context pilot | 32.18 | 25.45 | 5/6 | 21/21 |
+| M4 Pro, DFlash2 | 42.47 | 31.72 | 6/6 | same tokens |
+
+The pilot used separately extracted prompt features and has a different weight-file digest. The M4 pilot first differed on split fares at zero-based output index 50. Both GPUs retained 8/8 exact streams on the earlier long-code set. On M2 the fitted gate also retained 12/12 on later HumanEval. The six math and six chat controls all routed to direct decode and matched the direct streams.
+
+Eight independently frozen mixed-format prompts cover four source-only requests and four other formats. The fitted M2 gate admitted the four coding requests and one prose request. It matched 8/8 direct streams and passed the 12 executable cases, with 38.78 decode and 33.85 service tok/s. The M4 pilot matched 8/8 and passed 12/12. Treat classification, token agreement, functional correctness and throughput as separate measurements.
+
+## Fit and reproduction
+
+Train with `python "$bench/train_resident_context_gate.py" "$small" "$output/resident-context-gate.safetensors"`. The fixture supplies 1,440 tokenized training prompts and 96 calibration prompts. Fit and calibration have distinct task text, and the trainer rejects repeated tokenized inputs. The 0.8B remains frozen. Ridge regression scores its L2-normalized final prompt row. The calibration threshold includes a 0.025 score buffer above the largest negative score. The selected fit classified 40/48 positives and 48/48 negatives on that calibration set. The eight mixed-format prompts and the six function prompts are separate from checkpoint selection.
+
+The native-to-Python feature check on M2 compared the pilot score decision on 96 calibration and eight mixed-format prompts. All 104 decisions agreed. The minimum hidden-row cosine was 0.99968 and the maximum absolute score difference was 0.03914. Antigravity and Claude Code Opus 5.5 requested the final-row and normalization check. Both reviewed the M4 diagnostic alongside AX Code Qwen 4 Max. Grok Build returned HTTP 402.
+
+[Measured request timings and token digests](resident-context-gate-runs.json) · [Mixed-format prompts and function cases](resident-context-transfer.jsonl) · [Six independent coding prompts](resident-transfer-functions.jsonl)

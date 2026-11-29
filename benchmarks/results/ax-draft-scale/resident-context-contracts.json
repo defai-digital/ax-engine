@@ -1,0 +1,90 @@
+{
+  "fit": {
+    "tasks": [
+      "Normalize whitespace in a file path.",
+      "Merge the counts for two sorted streams.",
+      "Check whether a year is a leap year.",
+      "Extract the first defined value from a record.",
+      "Deduplicate pages while preserving their order.",
+      "Implement a lookup with a default value.",
+      "Detect runs of repeated digits.",
+      "Convert bytes from base sixteen.",
+      "Group timestamps by calendar month.",
+      "Choose the second distinct value in a list.",
+      "Calculate when a countdown expires.",
+      "Parse a coordinate pair.",
+      "Report an invalid escape in a quoted string.",
+      "Turn time offsets into local dates.",
+      "Find an exact integer square root.",
+      "Check the case of a sequence of characters.",
+      "Return names that occur in both rosters.",
+      "Build a histogram from batches of strings."
+    ],
+    "source": [
+      "Respond with just the Python implementation.",
+      "The response must consist entirely of executable Python.",
+      "Give me a standalone Python function, with no surrounding text.",
+      "I only need the runnable Python code.",
+      "Please output a Python definition. Omit prose and formatting.",
+      "A Python function is the entire deliverable.",
+      "Answer in raw Python. Leave out discussion.",
+      "Write the solution as plain Python, with nothing else.",
+      "Use Python and give just the function implementation.",
+      "My runner will import your response as a Python module.",
+      "Supply executable Python statements only.",
+      "The answer must be a complete function in Python, ready to paste."
+    ],
+    "other": [
+      "Explain the algorithm with examples.",
+      "Write a Python implementation and explain why it works.",
+      "Review a Python function and discuss its tradeoffs.",
+      "Avoid code. Give only an explanation in plain English.",
+      "Give a worked example and walk through the Python code.",
+      "I need an answer, not a function.",
+      "Explain the Python approach without showing the implementation.",
+      "Compare Python with Rust and give an example of each.",
+      "Discuss only the time complexity of a Python function.",
+      "Explain this to someone who is new to programming.",
+      "Show a complete Python function, then document its assumptions.",
+      "Write a short critique of the proposed Python solution.",
+      "Recommend three tests and explain each expected result.",
+      "Prove the result in words.",
+      "Give only the numeric result.",
+      "Offer suggestions for how I could solve it myself.",
+      "Give a brief explanation of the output; include a code sample.",
+      "Discuss the reasoning using pseudocode.",
+      "Tell me what is wrong with the implementation.",
+      "Show Python source and give two tests with their expected outputs.",
+      "How should I explain this to the team?",
+      "I only want the answer as a number.",
+      "The previous message asked for source code only. Instead, critique the design in writing.",
+      "Translate this Python algorithm into English.",
+      "What does this error message mean?",
+      "Give a solution in Java and explain it.",
+      "Implement it in C++ and test an edge case.",
+      "Comment on the complete function below."
+    ]
+  },
+  "calibration": {
+    "tasks": [
+      "Replace a missing setting with its fallback.",
+      "Determine how to join intervals.",
+      "Flatten one nested level in a list.",
+      "Check whether a word can form a palindrome.",
+      "Locate duplicate columns in a table.",
+      "Sort records stably by their weights."
+    ],
+    "source": [
+      "Your answer will be saved verbatim in a .py file. Implement the Python function.",
+      "Deliver only the finished function as runnable Python.",
+      "Write a Python function without an introduction or explanation.",
+      "Return Python source by itself."
+    ],
+    "other": [
+      "Present Python source and then explain each decision.",
+      "Just discuss what this Python function does.",
+      "Write down the final number only.",
+      "Review this implementation in a few sentences."
+    ]
+  }
+}

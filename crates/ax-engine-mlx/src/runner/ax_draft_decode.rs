@@ -70,6 +70,12 @@ pub(super) fn load_ax_draft(
         std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_MTP_TAIL").is_some_and(|value| value == "1");
     let adapter = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_ADAPTER");
     let gate = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_GATE");
+    let context_gate = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_CONTEXT_GATE");
+    if context_gate.is_some() && (gate.is_none() || !mtp_tail) {
+        return Err(MlxRunnerError::UnsupportedFeature(
+            "resident context gate requires the prompt gate and resident MTP tail".into(),
+        ));
+    }
     if adapter.is_some() && !draft.features().layers().is_empty() {
         return Err(MlxRunnerError::UnsupportedFeature(
             "resident adapter requires the target's final hidden row without layer taps".into(),
@@ -128,7 +134,9 @@ pub(super) fn load_ax_draft(
                 mtp_tail,
                 adapter.as_deref().map(Path::new),
             )
-            .map_err(|err| MlxRunnerError::UnsupportedFeature(err.to_string()))?,
+            .map_err(|err| MlxRunnerError::UnsupportedFeature(err.to_string()))?
+            .with_context_gate(context_gate.as_deref().map(Path::new))
+            .map_err(MlxRunnerError::UnsupportedFeature)?,
         );
     } else if policy.is_some()
         || shortlist.is_some()
@@ -174,6 +182,7 @@ impl MlxRunner {
         state: &mut RequestState,
         prompt: &[u32],
         chunk_size: usize,
+        prepared: Option<ResidentState>,
     ) -> Result<u32, String> {
         let _scope = crate::fastpath::scoped_qwen_linear_mtp_exact(true);
         let (anchor, hidden) = draft.features().capture_last(prompt.len(), || {
@@ -198,11 +207,14 @@ impl MlxRunner {
                 history.feed(&[anchor]);
                 history
             });
-        let resident = draft
-            .resident
-            .as_ref()
-            .map(|small| small.prefill(prompt, chunk_size))
-            .transpose()?;
+        let resident = match prepared {
+            Some(state) => Some(state),
+            None => draft
+                .resident
+                .as_ref()
+                .map(|small| small.prefill(prompt, chunk_size))
+                .transpose()?,
+        };
         state.ax_draft = Some(AxDraftRequest {
             anchor,
             hidden,
