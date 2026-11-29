@@ -2,6 +2,8 @@
 
 AX fitted a narrower gated FFN inside the 27B target's supplied recurrent MTP head. Attention and other weights come from that head. The independent AX 0.8B resident uses a separate architecture. Neither candidate uses DFlash2 weights. The trained FFN retains 8,192 of 17,408 channels. Output regression on coding continuations compensates for discarded channels before serving. Width selection used 18 development tasks after fitting on 77 tasks. On 24 other tasks, 2,053 of 2,086 first proposals matched the parent and 2,002 matched the recorded target continuation.
 
+The selected long-chat candidate uses the `mlx-ffn8192-v1` draft block and its `long-chat-readout-49152.json` head. The selected MLX verifier is implemented on `experiment/mlx-fitted-ax-verifier` at `15990f509`. To reproduce its serving policy with `qualify_fitted_draft.py`, set `--depth 1 --bits 4 --history-tail supported --margin 0 --replay checkpoint --grouped-replay`. The head can be regenerated with `fit_long_chat_readout.py`, using `multilingual-mixed.json` as the parent, `coding-mtp-readout.json` as the protected vocabulary and the frozen training prompts and teacher tokens. Its SHA-256 is `3054f56b8371f2425fd0b17097a7ded65891647138dba0823f094226a273d612`. [Training prompts](fitted-long-chat-training.jsonl) · [Teacher continuations](fitted-long-chat-teacher.jsonl) · [Verifier results](#singleton-checkpoint-recovery-on-the-newer-long-conversations)
+
 The following measurements are development results. M5-or-later performance qualification is pending.
 
 | Native greedy cohort | GPU | Parent / AX fitted / parent repeat, decode tok/s | Fitted full streams equal to direct |
