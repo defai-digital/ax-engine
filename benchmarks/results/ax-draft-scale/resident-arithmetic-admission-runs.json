@@ -576,5 +576,462 @@
         ]
       }
     }
+  },
+  "M2_gsm8k_test_20": {
+    "requests": 20,
+    "equal": 20,
+    "direct": {
+      "complete": 19,
+      "correct": 19,
+      "decode": 35.287
+    },
+    "candidate": {
+      "complete": 19,
+      "correct": 19,
+      "decode": 47.23
+    },
+    "prompts_sha256": "26bfccd1635ebfb81ab1b09f2c92f6566d3e96c533386922cbb0bb184ff7e7a6",
+    "samples": [
+      {
+        "id": "gsm8k-held-906a073ff1d1",
+        "expected": 9,
+        "direct": {
+          "sha256": "dc67b2b15adccbfb7a3f0feaa58130b5db55f44739bdc214cb9fb69eb55760e4",
+          "generated": 175,
+          "decode_us": 4944048,
+          "service_us": 5256814,
+          "finish": "stop",
+          "final_integer": 9
+        },
+        "candidate": {
+          "sha256": "dc67b2b15adccbfb7a3f0feaa58130b5db55f44739bdc214cb9fb69eb55760e4",
+          "generated": 175,
+          "decode_us": 3790784,
+          "service_us": 4101621,
+          "finish": "stop",
+          "final_integer": 9
+        },
+        "resident": true,
+        "admitted": true
+      },
+      {
+        "id": "gsm8k-held-dc337d52a251",
+        "expected": 2,
+        "direct": {
+          "sha256": "31100e7e702f390df4ab5ba36bf39cc4d7189d64af640e6b30f2a56dbf4e20a2",
+          "generated": 59,
+          "decode_us": 1684426,
+          "service_us": 2101200,
+          "finish": "stop",
+          "final_integer": 2
+        },
+        "candidate": {
+          "sha256": "31100e7e702f390df4ab5ba36bf39cc4d7189d64af640e6b30f2a56dbf4e20a2",
+          "generated": 59,
+          "decode_us": 1262969,
+          "service_us": 1679748,
+          "finish": "stop",
+          "final_integer": 2
+        },
+        "resident": true,
+        "admitted": true
+      },
+      {
+        "id": "gsm8k-held-8b5b56f07c0d",
+        "expected": 27,
+        "direct": {
+          "sha256": "298dbdc9da03d892f32607c4d957037ac6cd772ea225e6660c2bad60e2b000a3",
+          "generated": 61,
+          "decode_us": 1753725,
+          "service_us": 2277760,
+          "finish": "stop",
+          "final_integer": 27
+        },
+        "candidate": {
+          "sha256": "298dbdc9da03d892f32607c4d957037ac6cd772ea225e6660c2bad60e2b000a3",
+          "generated": 61,
+          "decode_us": 1239185,
+          "service_us": 1768377,
+          "finish": "stop",
+          "final_integer": 27
+        },
+        "resident": true,
+        "admitted": true
+      },
+      {
+        "id": "gsm8k-held-bece7c4c9a22",
+        "expected": 15,
+        "direct": {
+          "sha256": "db382881b66c8c91fea49fa188f2b5ab291444336f501cf9c1c2ac96a5f44e93",
+          "generated": 77,
+          "decode_us": 2189684,
+          "service_us": 2603900,
+          "finish": "stop",
+          "final_integer": 15
+        },
+        "candidate": {
+          "sha256": "db382881b66c8c91fea49fa188f2b5ab291444336f501cf9c1c2ac96a5f44e93",
+          "generated": 77,
+          "decode_us": 1549189,
+          "service_us": 1963771,
+          "finish": "stop",
+          "final_integer": 15
+        },
+        "resident": true,
+        "admitted": true
+      },
+      {
+        "id": "gsm8k-held-d16951dd9a6e",
+        "expected": 240,
+        "direct": {
+          "sha256": "4a943e28433be18f5ca7a39298e7950cc30f4f5a0da18a39768bd96a370002c2",
+          "generated": 170,
+          "decode_us": 4804117,
+          "service_us": 5224015,
+          "finish": "stop",
+          "final_integer": 240
+        },
+        "candidate": {
+          "sha256": "4a943e28433be18f5ca7a39298e7950cc30f4f5a0da18a39768bd96a370002c2",
+          "generated": 170,
+          "decode_us": 3678322,
+          "service_us": 4101381,
+          "finish": "stop",
+          "final_integer": 240
+        },
+        "resident": true,
+        "admitted": true
+      },
+      {
+        "id": "gsm8k-held-f8fc73f303ad",
+        "expected": 120,
+        "direct": {
+          "sha256": "9b209062d97f9fe78b84e7215a466e686d8808e7a9f3c0c133bc7314f3868cd0",
+          "generated": 66,
+          "decode_us": 1875215,
+          "service_us": 2184120,
+          "finish": "stop",
+          "final_integer": 120
+        },
+        "candidate": {
+          "sha256": "9b209062d97f9fe78b84e7215a466e686d8808e7a9f3c0c133bc7314f3868cd0",
+          "generated": 66,
+          "decode_us": 1402345,
+          "service_us": 1710091,
+          "finish": "stop",
+          "final_integer": 120
+        },
+        "resident": true,
+        "admitted": true
+      },
+      {
+        "id": "gsm8k-held-8cb9405680b0",
+        "expected": 251,
+        "direct": {
+          "sha256": "6a82bfa52e1b2d10e5f83189472207e0ddae9de92b1573a63f96db4bccbfd09e",
+          "generated": 155,
+          "decode_us": 4384766,
+          "service_us": 4909287,
+          "finish": "stop",
+          "final_integer": 251
+        },
+        "candidate": {
+          "sha256": "6a82bfa52e1b2d10e5f83189472207e0ddae9de92b1573a63f96db4bccbfd09e",
+          "generated": 155,
+          "decode_us": 3202612,
+          "service_us": 3731795,
+          "finish": "stop",
+          "final_integer": 251
+        },
+        "resident": true,
+        "admitted": true
+      },
+      {
+        "id": "gsm8k-held-db8209d8cf78",
+        "expected": 296,
+        "direct": {
+          "sha256": "9dc9699ba1df4c9e2f35076548d2f907bb5ae85864f222eb3e41a67b8416b378",
+          "generated": 183,
+          "decode_us": 5184895,
+          "service_us": 5707679,
+          "finish": "stop",
+          "final_integer": 296
+        },
+        "candidate": {
+          "sha256": "9dc9699ba1df4c9e2f35076548d2f907bb5ae85864f222eb3e41a67b8416b378",
+          "generated": 183,
+          "decode_us": 3537954,
+          "service_us": 4066378,
+          "finish": "stop",
+          "final_integer": 296
+        },
+        "resident": true,
+        "admitted": true
+      },
+      {
+        "id": "gsm8k-held-971dabc5c71b",
+        "expected": 5,
+        "direct": {
+          "sha256": "47c79265db0c8e1fc74034c17b3d28a9f1b03072eac86f86f21efc8931d42577",
+          "generated": 99,
+          "decode_us": 2813176,
+          "service_us": 3230754,
+          "finish": "stop",
+          "final_integer": 5
+        },
+        "candidate": {
+          "sha256": "47c79265db0c8e1fc74034c17b3d28a9f1b03072eac86f86f21efc8931d42577",
+          "generated": 99,
+          "decode_us": 2089423,
+          "service_us": 2510771,
+          "finish": "stop",
+          "final_integer": 5
+        },
+        "resident": true,
+        "admitted": true
+      },
+      {
+        "id": "gsm8k-held-a81aa1b5f742",
+        "expected": 9,
+        "direct": {
+          "sha256": "caf59a539379ce42fbccf9a0e2ed7d72accc91c5466c4903ffcad63e76827033",
+          "generated": 178,
+          "decode_us": 5021844,
+          "service_us": 5444283,
+          "finish": "stop",
+          "final_integer": 9
+        },
+        "candidate": {
+          "sha256": "caf59a539379ce42fbccf9a0e2ed7d72accc91c5466c4903ffcad63e76827033",
+          "generated": 178,
+          "decode_us": 3697012,
+          "service_us": 4118110,
+          "finish": "stop",
+          "final_integer": 9
+        },
+        "resident": true,
+        "admitted": true
+      },
+      {
+        "id": "gsm8k-held-d4350e7f863b",
+        "expected": 13,
+        "direct": {
+          "sha256": "7c519882fc0900a40773a409415631eb0f2a49f226b423cad141bb794056252a",
+          "generated": 153,
+          "decode_us": 4332648,
+          "service_us": 4756139,
+          "finish": "stop",
+          "final_integer": 13
+        },
+        "candidate": {
+          "sha256": "7c519882fc0900a40773a409415631eb0f2a49f226b423cad141bb794056252a",
+          "generated": 153,
+          "decode_us": 3437544,
+          "service_us": 3861407,
+          "finish": "stop",
+          "final_integer": 13
+        },
+        "resident": true,
+        "admitted": true
+      },
+      {
+        "id": "gsm8k-held-c6c20bbdc589",
+        "expected": 12,
+        "direct": {
+          "sha256": "8d271571cf13dd59b66a04d0994ce04f28f159e6f61c6da39b72efb99d382788",
+          "generated": 85,
+          "decode_us": 2410946,
+          "service_us": 2824943,
+          "finish": "stop",
+          "final_integer": 12
+        },
+        "candidate": {
+          "sha256": "8d271571cf13dd59b66a04d0994ce04f28f159e6f61c6da39b72efb99d382788",
+          "generated": 85,
+          "decode_us": 1635189,
+          "service_us": 2048202,
+          "finish": "stop",
+          "final_integer": 12
+        },
+        "resident": true,
+        "admitted": true
+      },
+      {
+        "id": "gsm8k-held-d00fb9b48668",
+        "expected": 2,
+        "direct": {
+          "sha256": "cda6760186bdc9e479e93cf4f7177a95233869df6a5a3e5cee7ec7a7a44c4adc",
+          "generated": 69,
+          "decode_us": 1961978,
+          "service_us": 2376057,
+          "finish": "stop",
+          "final_integer": 2
+        },
+        "candidate": {
+          "sha256": "cda6760186bdc9e479e93cf4f7177a95233869df6a5a3e5cee7ec7a7a44c4adc",
+          "generated": 69,
+          "decode_us": 1449333,
+          "service_us": 1864229,
+          "finish": "stop",
+          "final_integer": 2
+        },
+        "resident": true,
+        "admitted": true
+      },
+      {
+        "id": "gsm8k-held-83e7d566aa0f",
+        "expected": 6,
+        "direct": {
+          "sha256": "39ad8f541e007b9a470ffc5087eaea05a30984cf8ff2d46cc229f08150ed75e7",
+          "generated": 128,
+          "decode_us": 3618010,
+          "service_us": 4037848,
+          "finish": "stop",
+          "final_integer": 6
+        },
+        "candidate": {
+          "sha256": "39ad8f541e007b9a470ffc5087eaea05a30984cf8ff2d46cc229f08150ed75e7",
+          "generated": 128,
+          "decode_us": 3052809,
+          "service_us": 3474915,
+          "finish": "stop",
+          "final_integer": 6
+        },
+        "resident": true,
+        "admitted": true
+      },
+      {
+        "id": "gsm8k-held-015e90d26492",
+        "expected": 75,
+        "direct": {
+          "sha256": "1ccd0cf2b20f9a70318af5fb4e18fb70f57f009b5ce1284d89fffc41aac25fdb",
+          "generated": 191,
+          "decode_us": 5349377,
+          "service_us": 5873925,
+          "finish": "max_output_tokens",
+          "final_integer": null
+        },
+        "candidate": {
+          "sha256": "1ccd0cf2b20f9a70318af5fb4e18fb70f57f009b5ce1284d89fffc41aac25fdb",
+          "generated": 191,
+          "decode_us": 4434531,
+          "service_us": 4964498,
+          "finish": "max_output_tokens",
+          "final_integer": null
+        },
+        "resident": true,
+        "admitted": true
+      },
+      {
+        "id": "gsm8k-held-4c528ff4beac",
+        "expected": 80,
+        "direct": {
+          "sha256": "27efb6feeff24d1a64a20581a8db9d1be3295657686d3ef54a3e8b3fa61cbb45",
+          "generated": 180,
+          "decode_us": 5098245,
+          "service_us": 5620995,
+          "finish": "stop",
+          "final_integer": 80
+        },
+        "candidate": {
+          "sha256": "27efb6feeff24d1a64a20581a8db9d1be3295657686d3ef54a3e8b3fa61cbb45",
+          "generated": 180,
+          "decode_us": 3571396,
+          "service_us": 4097849,
+          "finish": "stop",
+          "final_integer": 80
+        },
+        "resident": true,
+        "admitted": true
+      },
+      {
+        "id": "gsm8k-held-471ad40860e8",
+        "expected": 15,
+        "direct": {
+          "sha256": "3cd2540a3911eddef3b6f0d481577b37ba4e07de9b3b560688c1c571c758c0ac",
+          "generated": 79,
+          "decode_us": 2256161,
+          "service_us": 2673731,
+          "finish": "stop",
+          "final_integer": 15
+        },
+        "candidate": {
+          "sha256": "3cd2540a3911eddef3b6f0d481577b37ba4e07de9b3b560688c1c571c758c0ac",
+          "generated": 79,
+          "decode_us": 1890008,
+          "service_us": 2306330,
+          "finish": "stop",
+          "final_integer": 15
+        },
+        "resident": true,
+        "admitted": true
+      },
+      {
+        "id": "gsm8k-held-522e7decf33f",
+        "expected": 90,
+        "direct": {
+          "sha256": "90c81aa8e125620acd2710f1920c4cb45f1dcdb839773480f7d0beb68fa3bb29",
+          "generated": 108,
+          "decode_us": 3080326,
+          "service_us": 3500347,
+          "finish": "stop",
+          "final_integer": 90
+        },
+        "candidate": {
+          "sha256": "90c81aa8e125620acd2710f1920c4cb45f1dcdb839773480f7d0beb68fa3bb29",
+          "generated": 108,
+          "decode_us": 2144791,
+          "service_us": 2565546,
+          "finish": "stop",
+          "final_integer": 90
+        },
+        "resident": true,
+        "admitted": true
+      },
+      {
+        "id": "gsm8k-held-790552b4e7d0",
+        "expected": 280,
+        "direct": {
+          "sha256": "f1ebb322df1599fc0f03c4bb515bbf70d09a6ba08c2ca87cc32abab7c87c9d3a",
+          "generated": 74,
+          "decode_us": 2112715,
+          "service_us": 2421276,
+          "finish": "stop",
+          "final_integer": 280
+        },
+        "candidate": {
+          "sha256": "f1ebb322df1599fc0f03c4bb515bbf70d09a6ba08c2ca87cc32abab7c87c9d3a",
+          "generated": 74,
+          "decode_us": 1465360,
+          "service_us": 1774575,
+          "finish": "stop",
+          "final_integer": 280
+        },
+        "resident": true,
+        "admitted": true
+      },
+      {
+        "id": "gsm8k-held-39fda382b145",
+        "expected": 12,
+        "direct": {
+          "sha256": "32d43205a8d46d4ae244d606f8e1d5268e9a48871022a63d3a94de70073ede79",
+          "generated": 60,
+          "decode_us": 1720705,
+          "service_us": 2019098,
+          "finish": "stop",
+          "final_integer": 12
+        },
+        "candidate": {
+          "sha256": "32d43205a8d46d4ae244d606f8e1d5268e9a48871022a63d3a94de70073ede79",
+          "generated": 60,
+          "decode_us": 1226167,
+          "service_us": 1522183,
+          "finish": "stop",
+          "final_integer": 12
+        },
+        "resident": true,
+        "admitted": true
+      }
+    ]
   }
 }
