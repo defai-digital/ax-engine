@@ -17,6 +17,10 @@ from train_resident_adapter import normalized, quantized_head, readout
 parser = argparse.ArgumentParser(description=__doc__)
 for name in ("resident", "adapter", "readout", "rollouts", "output"):
     parser.add_argument("--" + name, type=Path, required=True)
+parser.add_argument(
+    "--mixed-code", action="store_true",
+    help="stratify MBPP and long-code trajectories and reward consecutive correct proposals",
+)
 args = parser.parse_args()
 small = args.resident.resolve()
 out = args.output
@@ -82,9 +86,21 @@ net.train()
 for mod in net.layers[:19]:
     mod.eval()
 names = sorted(k for k, v in bank.items() if v[0] == "fit")
-rng.shuffle(names)
-dev = names[:18]
-train = names[18:]
+if args.mixed_code:
+    train, dev = [], []
+    for prefix in ("mbpp-", "long-code-data-"):
+        group = [name for name in names if name.startswith(prefix)]
+        if len(group) <= 18:
+            raise ValueError(f"Need training tasks and 18 selection tasks for {prefix}")
+        rng.shuffle(group)
+        dev.extend(group[:18])
+        train.extend(group[18:])
+    if len(train) + len(dev) != len(names):
+        raise ValueError("Unrecognized task source in mixed coding rollouts")
+else:
+    rng.shuffle(names)
+    dev = names[:18]
+    train = names[18:]
 held = [k for k, v in bank.items() if v[0] == "cal"]
 
 
@@ -109,14 +125,18 @@ def scores(net, key):
 
 def loss_fn(net, key):
     depth, y = scores(net, key)
-    terms = []
+    terms, likelihoods = [], []
     for d, logits in enumerate(depth):
-        yy = y[d:]
-        m = yy >= 0
-        terms.append(
-            (nn.losses.cross_entropy(logits.astype(mx.float32), mx.maximum(yy, 0)) * m).sum()
-            / mx.maximum(1, m.sum())
-        )
+        labels = y[d:]
+        valid = labels >= 0
+        nll = nn.losses.cross_entropy(logits.astype(mx.float32), mx.maximum(labels, 0))
+        terms.append((nll * valid).sum() / mx.maximum(1, valid.sum()))
+        if args.mixed_code:
+            likelihoods.append(mx.exp(-nll) * valid)
+    if args.mixed_code:
+        first, second = likelihoods
+        # The second proposal saves a target step only if the first also matches.
+        return 0.25 * (terms[0] + terms[1]) - 0.5 * (mx.mean(first) + mx.mean(first[:-1] * second))
     return (terms[0] + terms[1]) * 0.5
 
 
@@ -180,15 +200,16 @@ reports = []
 learn = [k for k, v in tree_flatten(net.trainable_parameters())]
 assert len(learn) == 2 * len(tuned) and all("lora_" in k for k in learn)
 grad = nn.value_and_grad(net, loss_fn)
-opt = optim.AdamW(learning_rate=0.00025, weight_decay=0.01)
-for step in range(1, 97):
+selections = (32, 64, 128, 192) if args.mixed_code else (24, 48, 96)
+opt = optim.AdamW(learning_rate=0.00012 if args.mixed_code else 0.00025, weight_decay=0.01)
+for step in range(1, selections[-1] + 1):
     key = train[int(rng.integers(len(train)))]
     loss, g = grad(net, key)
     opt.update(net, g)
     mx.eval(net.trainable_parameters(), opt.state, loss)
     if step % 8 == 0:
         print("update", step, float(loss), flush=True)
-    if step in (24, 48, 96):
+    if step in selections:
         r = fused_eval(dev)
         reports.append(dict(step=step, dev=r))
         score = r["first"] + r["both"]

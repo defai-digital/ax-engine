@@ -805,3 +805,21 @@ for arm in control expanded-fixed expanded-learned; do
 done
 python scripts/evaluate_ax_draft.py direct.jsonl control.jsonl expanded-fixed.jsonl expanded-learned.jsonl
 ```
+
+## Mixed coding fit of the independent 0.8B resident
+
+The mixed-code LoRA trainer fits blocks 19 and 23 on target continuations from MBPP and HumanEval. It rewards the probabilities of the first correct token and two consecutive correct tokens. Of 239 coding tasks, 155 trained the model, 36 selected the update, and 48 measured held-out agreement after requantization. Correct successive proposals increased from 3,315/4,324 (76.67%) to 3,470/4,324 (80.25%). A second run reproduced the quantized pack byte for byte.
+
+On M2 Ultra, the routed resident matched direct greedy decoding on 6/6 independent functions, 12/12 later HumanEval requests and 8/8 long coding requests. It proposed tokens on 6, 12 and 2 requests respectively. On the six functions it took 170 verifier rounds versus 166 for the original resident. On the twelve later requests it took 367 versus 368. The held-out proposal improvement has yet to demonstrate an M5 speed gain. [Fit partitions, checkpoint bindings and per-request native evidence](mixed-resident-lora-runs.json)
+
+Reproduce the fit with the archived rollouts and resident pack in the shared model directory. Choose a fresh output directory.
+
+```sh
+models=/Volumes/Ext16TR0/models
+adapter_dir="$models/ax-draft-qwen38-27b-resident-source-refresh-r64"
+experiment="$adapter_dir/mixed-lora-blocks-19-23"
+.venv/bin/python benchmarks/results/ax-draft-scale/fit_resident_backbone_lora.py \
+  --mixed-code --resident "$models/AX-Qwen3.5-0.8B-decision-MLX-AXQ-MXFP4-MTP" \
+  --adapter "$adapter_dir/adapter.safetensors" --readout "$experiment/readout.json" \
+  --rollouts "$experiment/rollouts" --output mixed-resident-fit
+```
