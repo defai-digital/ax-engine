@@ -1,0 +1,1182 @@
+{
+  "implementation": "ed6101d7b",
+  "server_sha256": "d4b8af4a38cc89c5087b02c80965b6e0219211ef86cb0560b1ecdeab706d5602",
+  "student_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+  "python_readout_sha256": "3054f56b8371f2425fd0b17097a7ded65891647138dba0823f094226a273d612",
+  "fixture_sha256": "dce366814722f8f86eb1f0384f68f506741913364c5b5435db6f790e8739add5",
+  "device": "Apple M4 Pro",
+  "qualifying_hardware": false,
+  "native_tests": [
+    "test result: ok. 30 passed; 0 failed; 2 ignored; 0 measured; 2451 filtered out; finished in 0.12s"
+  ],
+  "qa": {
+    "claude": "4e28e706734c68c92ca2afe1938f5ef6b566cf93ab3ccbac13f685783dcf836c",
+    "agy": "06e658636f316407dc0e81af77d195bca961fd9daa81b246de4cab8d1a22964b",
+    "grok": "59965940574f27b4fdd4b489757f0c87d3f63f9469ac1a6c4d284e20194f528a",
+    "qwen": "baea314db0c9842256a395f397e125e940737847915a23587270d09274c83984"
+  },
+  "layer_audit": {
+    "cap": 8,
+    "offset": 37,
+    "modes": {
+      "stock": {
+        "sums": {
+          "projection_input": 0,
+          "qkv": 1,
+          "z": 0,
+          "a": 1,
+          "b": 0,
+          "recurrence": 169,
+          "attention_out": 807
+        },
+        "rows": {
+          "0": {
+            "a": [
+              1,
+              48
+            ],
+            "attention_out": [
+              60,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              15,
+              5120
+            ],
+            "ffn_residual": [
+              16,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              0,
+              10240
+            ],
+            "recurrence": [
+              31,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          },
+          "1": {
+            "a": [
+              0,
+              48
+            ],
+            "attention_out": [
+              190,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              59,
+              5120
+            ],
+            "ffn_residual": [
+              70,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              0,
+              10240
+            ],
+            "recurrence": [
+              47,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          },
+          "2": {
+            "a": [
+              0,
+              48
+            ],
+            "attention_out": [
+              238,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              66,
+              5120
+            ],
+            "ffn_residual": [
+              80,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              0,
+              10240
+            ],
+            "recurrence": [
+              40,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          },
+          "3": {
+            "a": [
+              0,
+              48
+            ],
+            "attention_out": [
+              178,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              50,
+              5120
+            ],
+            "ffn_residual": [
+              57,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              1,
+              10240
+            ],
+            "recurrence": [
+              38,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          },
+          "4": {
+            "a": [
+              0,
+              48
+            ],
+            "attention_out": [
+              141,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              31,
+              5120
+            ],
+            "ffn_residual": [
+              37,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              0,
+              10240
+            ],
+            "recurrence": [
+              13,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          }
+        }
+      },
+      "wide": {
+        "sums": {
+          "projection_input": 0,
+          "qkv": 1,
+          "z": 0,
+          "a": 1,
+          "b": 0,
+          "recurrence": 169,
+          "attention_out": 807
+        },
+        "rows": {
+          "0": {
+            "a": [
+              1,
+              48
+            ],
+            "attention_out": [
+              60,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              15,
+              5120
+            ],
+            "ffn_residual": [
+              16,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              0,
+              10240
+            ],
+            "recurrence": [
+              31,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          },
+          "1": {
+            "a": [
+              0,
+              48
+            ],
+            "attention_out": [
+              190,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              59,
+              5120
+            ],
+            "ffn_residual": [
+              70,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              0,
+              10240
+            ],
+            "recurrence": [
+              47,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          },
+          "2": {
+            "a": [
+              0,
+              48
+            ],
+            "attention_out": [
+              238,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              66,
+              5120
+            ],
+            "ffn_residual": [
+              80,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              0,
+              10240
+            ],
+            "recurrence": [
+              40,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          },
+          "3": {
+            "a": [
+              0,
+              48
+            ],
+            "attention_out": [
+              178,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              50,
+              5120
+            ],
+            "ffn_residual": [
+              57,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              1,
+              10240
+            ],
+            "recurrence": [
+              38,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          },
+          "4": {
+            "a": [
+              0,
+              48
+            ],
+            "attention_out": [
+              141,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              31,
+              5120
+            ],
+            "ffn_residual": [
+              37,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              0,
+              10240
+            ],
+            "recurrence": [
+              13,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          }
+        }
+      },
+      "singleton": {
+        "sums": {
+          "projection_input": 0,
+          "qkv": 0,
+          "z": 0,
+          "a": 0,
+          "b": 0,
+          "recurrence": 0,
+          "attention_out": 3
+        },
+        "rows": {
+          "0": {
+            "a": [
+              0,
+              48
+            ],
+            "attention_out": [
+              2,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              0,
+              5120
+            ],
+            "ffn_residual": [
+              0,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              0,
+              10240
+            ],
+            "recurrence": [
+              0,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          },
+          "1": {
+            "a": [
+              0,
+              48
+            ],
+            "attention_out": [
+              0,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              0,
+              5120
+            ],
+            "ffn_residual": [
+              0,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              0,
+              10240
+            ],
+            "recurrence": [
+              0,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          },
+          "2": {
+            "a": [
+              0,
+              48
+            ],
+            "attention_out": [
+              0,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              0,
+              5120
+            ],
+            "ffn_residual": [
+              0,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              0,
+              10240
+            ],
+            "recurrence": [
+              0,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          },
+          "3": {
+            "a": [
+              0,
+              48
+            ],
+            "attention_out": [
+              0,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              0,
+              5120
+            ],
+            "ffn_residual": [
+              0,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              0,
+              10240
+            ],
+            "recurrence": [
+              0,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          },
+          "4": {
+            "a": [
+              0,
+              48
+            ],
+            "attention_out": [
+              1,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              1,
+              5120
+            ],
+            "ffn_residual": [
+              1,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              0,
+              10240
+            ],
+            "recurrence": [
+              0,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          }
+        }
+      },
+      "wide-core": {
+        "sums": {
+          "projection_input": 0,
+          "qkv": 1,
+          "z": 0,
+          "a": 1,
+          "b": 0,
+          "recurrence": 169,
+          "attention_out": 807
+        },
+        "rows": {
+          "0": {
+            "a": [
+              1,
+              48
+            ],
+            "attention_out": [
+              60,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              15,
+              5120
+            ],
+            "ffn_residual": [
+              16,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              0,
+              10240
+            ],
+            "recurrence": [
+              31,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          },
+          "1": {
+            "a": [
+              0,
+              48
+            ],
+            "attention_out": [
+              190,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              59,
+              5120
+            ],
+            "ffn_residual": [
+              70,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              0,
+              10240
+            ],
+            "recurrence": [
+              47,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          },
+          "2": {
+            "a": [
+              0,
+              48
+            ],
+            "attention_out": [
+              238,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              66,
+              5120
+            ],
+            "ffn_residual": [
+              80,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              0,
+              10240
+            ],
+            "recurrence": [
+              40,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          },
+          "3": {
+            "a": [
+              0,
+              48
+            ],
+            "attention_out": [
+              178,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              50,
+              5120
+            ],
+            "ffn_residual": [
+              57,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              1,
+              10240
+            ],
+            "recurrence": [
+              38,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          },
+          "4": {
+            "a": [
+              0,
+              48
+            ],
+            "attention_out": [
+              141,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              31,
+              5120
+            ],
+            "ffn_residual": [
+              37,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              0,
+              10240
+            ],
+            "recurrence": [
+              13,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          }
+        }
+      },
+      "singleton-core": {
+        "sums": {
+          "projection_input": 0,
+          "qkv": 0,
+          "z": 0,
+          "a": 0,
+          "b": 0,
+          "recurrence": 0,
+          "attention_out": 3
+        },
+        "rows": {
+          "0": {
+            "a": [
+              0,
+              48
+            ],
+            "attention_out": [
+              2,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              0,
+              5120
+            ],
+            "ffn_residual": [
+              0,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              0,
+              10240
+            ],
+            "recurrence": [
+              0,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          },
+          "1": {
+            "a": [
+              0,
+              48
+            ],
+            "attention_out": [
+              0,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              0,
+              5120
+            ],
+            "ffn_residual": [
+              0,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              0,
+              10240
+            ],
+            "recurrence": [
+              0,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          },
+          "2": {
+            "a": [
+              0,
+              48
+            ],
+            "attention_out": [
+              0,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              0,
+              5120
+            ],
+            "ffn_residual": [
+              0,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              0,
+              10240
+            ],
+            "recurrence": [
+              0,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          },
+          "3": {
+            "a": [
+              0,
+              48
+            ],
+            "attention_out": [
+              0,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              0,
+              5120
+            ],
+            "ffn_residual": [
+              0,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              0,
+              10240
+            ],
+            "recurrence": [
+              0,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          },
+          "4": {
+            "a": [
+              0,
+              48
+            ],
+            "attention_out": [
+              1,
+              5120
+            ],
+            "b": [
+              0,
+              48
+            ],
+            "ffn_input": [
+              1,
+              5120
+            ],
+            "ffn_residual": [
+              1,
+              5120
+            ],
+            "projection_input": [
+              0,
+              5120
+            ],
+            "qkv": [
+              0,
+              10240
+            ],
+            "recurrence": [
+              0,
+              6144
+            ],
+            "residual_input": [
+              0,
+              5120
+            ],
+            "z": [
+              0,
+              6144
+            ]
+          }
+        }
+      }
+    },
+    "selected": "singleton"
+  },
+  "python": {
+    "stock": {
+      "requests": 8,
+      "exact": 6,
+      "mismatches": [
+        {
+          "id": "checkpoint-code-versioned-values",
+          "first_difference": 78
+        },
+        {
+          "id": "checkpoint-code-edit-intervals",
+          "first_difference": 145
+        }
+      ],
+      "decode_tok_s": 16.12721284629899,
+      "history_copy_proposed_tokens": 1,
+      "history_copy_accepted_tokens": 0,
+      "service_tok_s": 15.68567488355282,
+      "recovery_us": 59891548,
+      "matching_finish_reasons": 8
+    },
+    "singleton": {
+      "requests": 8,
+      "exact": 6,
+      "mismatches": [
+        {
+          "id": "checkpoint-code-versioned-values",
+          "first_difference": 133
+        },
+        {
+          "id": "checkpoint-code-edit-intervals",
+          "first_difference": 145
+        }
+      ],
+      "decode_tok_s": 13.683996934516372,
+      "history_copy_proposed_tokens": 2,
+      "history_copy_accepted_tokens": 0,
+      "service_tok_s": 13.373031735249075,
+      "recovery_us": 64466840,
+      "matching_finish_reasons": 8
+    }
+  }
+}
