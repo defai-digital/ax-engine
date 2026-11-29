@@ -324,7 +324,61 @@
     },
     "selected": 32768
   },
-  "runs": {},
+  "runs": {
+    "base": {
+      "requests": 12,
+      "exact": 11,
+      "mismatches": [
+        {
+          "id": "prospective-long-chat-radio",
+          "first_difference": 105
+        }
+      ],
+      "decode_tok_s": 15.123645341840787,
+      "history_copy_proposed_tokens": 0,
+      "history_copy_accepted_tokens": 0,
+      "service_tok_s": 13.903888013940676,
+      "matching_stops": 12,
+      "generated": 1288,
+      "decode_steps": 524,
+      "draft_tokens": 2055,
+      "accepted_tokens": 756,
+      "domains": {
+        "code": {
+          "requests": 4,
+          "exact": 4,
+          "mismatches": [],
+          "decode_tok_s": 20.37298442806175,
+          "history_copy_proposed_tokens": 0,
+          "history_copy_accepted_tokens": 0,
+          "service_tok_s": 18.95033993097561
+        },
+        "chat": {
+          "requests": 4,
+          "exact": 3,
+          "mismatches": [
+            {
+              "id": "prospective-long-chat-radio",
+              "first_difference": 105
+            }
+          ],
+          "decode_tok_s": 10.144453017084137,
+          "history_copy_proposed_tokens": 0,
+          "history_copy_accepted_tokens": 0,
+          "service_tok_s": 9.453565627381913
+        },
+        "math": {
+          "requests": 4,
+          "exact": 4,
+          "mismatches": [],
+          "decode_tok_s": 27.77901536852657,
+          "history_copy_proposed_tokens": 0,
+          "history_copy_accepted_tokens": 0,
+          "service_tok_s": 23.03963471706412
+        }
+      }
+    }
+  },
   "primary_sha256": "3054f56b8371f2425fd0b17097a7ded65891647138dba0823f094226a273d612",
   "suffix_sha256": "c353e349409c4f23312fd49a39d918e5ee8559bc19438537f2c4da1c1174fdbb"
 }
