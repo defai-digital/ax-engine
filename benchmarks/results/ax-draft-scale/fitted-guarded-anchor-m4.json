@@ -66,6 +66,19 @@
       "reached_expected": 15,
       "requests": 1,
       "timing": "untimed instrumented engagement probe"
+    },
+    "long-direct": {
+      "requests": 8,
+      "exact": 8,
+      "mismatches": [],
+      "decode_tok_s": 15.847019091797568,
+      "service_tok_s": 15.2453399961086,
+      "matching_stops": 8,
+      "debug_counts_including_warmup": {
+        "AX fitted anchor singleton agrees": 0,
+        "AX fitted anchor needs canonical replay": 0,
+        "AX fitted verifier divergence": 0
+      }
     }
   },
   "server_sha256": "47959c39def6f6461c01e8d863415b199fa1ee5d1d1b848e3d9734c16f5f7702"
