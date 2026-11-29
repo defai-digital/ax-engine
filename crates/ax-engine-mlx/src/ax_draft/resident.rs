@@ -391,6 +391,15 @@ pub(crate) struct ResidentState {
     origin: usize,
 }
 
+/// Only a positive context-gate decision can construct this prepared state.
+pub(crate) struct ContextAdmission(ResidentState);
+
+impl ContextAdmission {
+    pub(crate) fn into_state(self) -> ResidentState {
+        self.0
+    }
+}
+
 impl ResidentState {
     // Limit the next backbone catch-up batch during a long run of copies.
     pub(crate) fn can_defer(&self, offset: usize) -> bool {
@@ -520,7 +529,7 @@ impl ResidentDraft {
         gate: &super::resident_gate::ResidentGate,
         prompt: &[u32],
         chunk_size: usize,
-        prepared: &mut Option<ResidentState>,
+        prepared: &mut Option<ContextAdmission>,
     ) -> bool {
         let Some(context_gate) = &self.context_gate else {
             return gate.use_resident(prompt);
@@ -537,7 +546,7 @@ impl ResidentDraft {
             match probe {
                 Ok(state) => {
                     score = score.max(context_score);
-                    *prepared = state;
+                    *prepared = state.map(ContextAdmission);
                 }
                 Err(error) => {
                     tracing::warn!(%error, "Resident context gate fell back to direct decode")
@@ -545,7 +554,7 @@ impl ResidentDraft {
             }
         }
         let resident = !prompt.is_empty() && score >= 0.0;
-        tracing::info!(target: "ax_engine_mlx::runner", resident, score, "AX Draft prefill route");
+        tracing::info!(target: "ax_engine_mlx::runner", resident, score, context_admitted = prepared.is_some(), "AX Draft prefill route");
         resident
     }
 

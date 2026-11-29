@@ -5,7 +5,9 @@ use std::path::Path;
 use ax_engine_core::runner::RunnerRequestContext;
 use mlx_sys::{MlxArray, try_eval};
 
-use crate::ax_draft::resident::{MAX_RESIDENT_DEPTH, ResidentDraft, ResidentState};
+use crate::ax_draft::resident::{
+    ContextAdmission, MAX_RESIDENT_DEPTH, ResidentDraft, ResidentState,
+};
 use crate::ax_draft::resident_gate::ResidentGate;
 use crate::ax_draft::suffix::{SuffixHistory, SuffixTable};
 use crate::ax_draft::{AxDraft, AxDraftMxfp4Projection, WindowArithmetic};
@@ -25,6 +27,7 @@ pub(super) struct AxDraftRequest {
     ngram: NgramTable,
     suffix_history: Option<SuffixHistory>,
     resident: Option<ResidentState>,
+    context_direct_decode: bool,
 }
 
 pub(super) fn load_ax_draft(
@@ -71,6 +74,13 @@ pub(super) fn load_ax_draft(
     let adapter = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_ADAPTER");
     let gate = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_GATE");
     let context_gate = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_CONTEXT_GATE");
+    draft.context_direct_decode = std::env::var_os("AX_DRAFT_EXPERIMENT_CONTEXT_DIRECT_DECODE")
+        .is_some_and(|value| value == "1");
+    if draft.context_direct_decode && context_gate.is_none() {
+        return Err(MlxRunnerError::UnsupportedFeature(
+            "AX Draft context direct decode requires the resident context gate".into(),
+        ));
+    }
     if context_gate.is_some() && (gate.is_none() || !mtp_tail) {
         return Err(MlxRunnerError::UnsupportedFeature(
             "resident context gate requires the prompt gate and resident MTP tail".into(),
@@ -182,7 +192,7 @@ impl MlxRunner {
         state: &mut RequestState,
         prompt: &[u32],
         chunk_size: usize,
-        prepared: Option<ResidentState>,
+        prepared: Option<ContextAdmission>,
     ) -> Result<u32, String> {
         let _scope = crate::fastpath::scoped_qwen_linear_mtp_exact(true);
         let (anchor, hidden) = draft.features().capture_last(prompt.len(), || {
@@ -207,20 +217,26 @@ impl MlxRunner {
                 history.feed(&[anchor]);
                 history
             });
+        let context_direct_decode = draft.context_direct_decode && prepared.is_some();
         let resident = match prepared {
-            Some(state) => Some(state),
+            Some(admission) => Some(admission.into_state()),
             None => draft
                 .resident
                 .as_ref()
                 .map(|small| small.prefill(prompt, chunk_size))
                 .transpose()?,
         };
+        if draft.context_direct_decode {
+            tracing::info!(target: "ax_engine_mlx::runner", direct_scope = context_direct_decode,
+                           "AX Draft request decode profile");
+        }
         state.ax_draft = Some(AxDraftRequest {
             anchor,
             hidden,
             ngram,
             suffix_history,
             resident,
+            context_direct_decode,
         });
         Ok(anchor)
     }
@@ -244,7 +260,11 @@ impl MlxRunner {
             return Err("AX Draft cache or anchor is out of sync with the request".into());
         }
         let target = (&self.cfg, self.weights.as_ref());
-        let _scope = crate::fastpath::scoped_qwen_linear_mtp_exact(true);
+        // Resident proposals, singletons and partial-block rechecks inherit this
+        // scope. Multi-row resident verification selects its arithmetic explicitly.
+        let _scope = crate::fastpath::scoped_qwen_linear_mtp_exact(
+            !(request.context_direct_decode && request.resident.is_some()),
+        );
         let final_step = remaining <= 1;
         let ngram = (!final_step && request.resident.is_none())
             .then(|| request.ngram.predict(1).into_iter().next())
@@ -313,6 +333,9 @@ impl MlxRunner {
                 let round = match candidate.proposals.as_slice() {
                     [] => draft.singleton(target, &mut staged, anchor, false),
                     [proposal] => {
+                        // The selective two-row MXFP4 verifier requires the exact profile.
+                        // EOS can truncate even a width-three resident to one proposal.
+                        let _pair_scope = crate::fastpath::scoped_qwen_linear_mtp_exact(true);
                         draft.verify_proposed_pair(target, &mut staged, anchor, *proposal, None)
                     }
                     block => draft.verify_resident_window(

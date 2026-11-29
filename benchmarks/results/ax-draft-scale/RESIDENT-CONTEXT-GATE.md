@@ -37,3 +37,22 @@ The context gate reads the final backbone row before preparing the MTP cache or 
 An M2 comparison ran the same 16 short requests in baseline/candidate/candidate/baseline order with four output tokens. All 64 outputs, selected routes and gate scores matched their corresponding controls. For the eight declined requests the mean time to first token per run was 198.99, 196.80, 196.61 and 199.48 ms. For the eight admitted requests it was 208.07, 208.51, 208.86 and 209.08 ms. The candidate kept 6/6 exact on the separate coding functions at 53.87 decode tok/s and 8/8 exact on the mixed set at 39.16 tok/s. These short-prompt differences measure prefill latency on this host.
 
 The equivalent pilot feature audit on M4 preserved all 96 calibration and eight mixed-format routing decisions. Its minimum native/reference cosine was 0.99937 and its maximum absolute score difference was 0.03637. [Per-request prefill and feature measurements](resident-context-prefill-runs.json)
+
+## Decode arithmetic on context-admitted requests
+
+With the context gate loaded, add `--ax-draft-context-direct-decode` to run newly admitted requests with the native direct arithmetic scope during decode. The server flag is `AX_DRAFT_EXPERIMENT_CONTEXT_DIRECT_DECODE=1`. An explicit context admission carries the prepared cache. Lexically admitted and bypassed requests retain their previous profiles. Multi-row model and history-copy verification apply their own arithmetic settings. A proposal truncated to a single token still uses the exact two-row selective verifier. The comparison harness checks each request's admission, actual request profile, speculative activity, terminal status, complete streamed output and timing.
+
+On M4 the original split-fares disagreement survived verifier margins from 0.125 through 1.0 and survived setting the multi-row model verifier to exact. A singleton trace cloned from the ordinary draft prefill reproduced the disagreeing sequence, including token 7903 at zero-based position 50, where direct generated 2216. Independently changing target prefill or the surrounding decode arithmetic recovered all six exact streams. These comparisons establish sensitivity to the arithmetic path. They do not identify one cache component as the cause. An early scope prototype failed the M2 request near EOS when the selected two-row verifier inherited the surrounding direct setting. Giving that verifier its required exact scope allowed the complete response to finish.
+
+| Six independent functions | Decode tok/s | Service tok/s | Token exact | Functional cases |
+| --- | ---: | ---: | ---: | ---: |
+| M2 Ultra, AX with context decode scope | 53.44 | 43.37 | 6/6 | 21/21 |
+| M2 Ultra, DFlash2 | 61.68 | 49.24 | 6/6 | identical outputs |
+| M4 Pro, AX with context decode scope | 32.66 | 25.79 | 6/6 | 21/21 |
+| M4 Pro, DFlash2 | 42.47 | 31.72 | 6/6 | identical outputs |
+
+The same executable also matched 8/8 original long coding streams on both GPUs, at 36.08 tok/s on M2 and 17.14 tok/s on M4. On the six independent functions, three requests per GPU used the new decode scope and the three lexical admissions used the original scope.
+
+Both engines generated the same 519 post-anchor tokens on each GPU. On M4 AX needed 167 verifier rounds, averaging 3.11 emitted tokens per round. DFlash2 needed 85 rounds and averaged 6.11. A wider native AX policy trained on 48 requests and calibrated on 16 reduced the later M2 HumanEval cohort from 368 to 328 rounds. The extra work took its decode rate from 52.11 to 51.79 tok/s. Selecting width from the committed token and prior acceptance before running the GPU proposal also lost throughput, at 51.33 versus 52.09 tok/s. Neither width policy was enabled.
+
+Claude Code Opus 5.5, Antigravity and AX Code Qwen 4 Max reviewed the scope isolation. Their checks led to a distinct context-admission type, a separate native request-scope record and a comparison against lexical-only decisions. Grok Build returned HTTP 402. [Per-request comparisons, measured round cost and width controls](resident-context-decode-runs.json)

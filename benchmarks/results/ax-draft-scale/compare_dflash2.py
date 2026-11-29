@@ -82,7 +82,13 @@ parser.add_argument(
 parser.add_argument(
     "--resident-vocabulary", type=Path, help="compact candidate rows for the independent resident draft"
 )
+parser.add_argument(
+    "--ax-draft-context-direct-decode", action="store_true",
+    help="use the direct arithmetic scope during decode for newly context-admitted requests",
+)
 args = parser.parse_args()
+if args.ax_draft_context_direct_decode and not args.ax_draft_resident_context_gate:
+    parser.error("--ax-draft-context-direct-decode requires the resident context gate")
 if args.ax_draft_resident_context_gate and not (
     args.lane == "ax-draft" and args.ax_draft_resident
     and args.ax_draft_resident_gate and args.ax_draft_resident_mtp_tail
@@ -225,6 +231,8 @@ if lane == "ax-draft":
             env["AX_DRAFT_EXPERIMENT_EXACT_COPY_VERIFY"] = "1"
         if args.ax_draft_resident_copy:
             env["AX_DRAFT_EXPERIMENT_RESIDENT_COPY"] = "1"
+        if args.ax_draft_context_direct_decode:
+            env["AX_DRAFT_EXPERIMENT_CONTEXT_DIRECT_DECODE"] = "1"
         if args.ax_draft_resident_context_gate:
             context_gate_path = args.ax_draft_resident_context_gate.resolve()
             env["AX_DRAFT_EXPERIMENT_RESIDENT_CONTEXT_GATE"] = str(context_gate_path)
@@ -320,7 +328,10 @@ def run(prompt, budget):
             args.respect_eos and result["finish_reason"] == "stop" and 1 <= len(seen) <= budget
         )
     if result["output_tokens"] != seen or not expected_length:
-        raise RuntimeError(f"unexpected output for {prompt['id']}: {len(seen)} tokens")
+        raise RuntimeError(
+            f"unexpected output for {prompt['id']}: finish={result['finish_reason']}, "
+            f"streamed={len(seen)}, returned={len(result['output_tokens'])}, budget={budget}"
+        )
     performance = result["performance"]
     if (
         first is None
@@ -333,15 +344,21 @@ def run(prompt, budget):
     if log_offset is not None:
         with route_log.open("rb") as stream:
             stream.seek(log_offset)
-            decisions = re.findall(
-                rb"AX Draft prefill route resident=(true|false) score=(\S+)", stream.read()
-            )
+            messages = stream.read()
+        decisions = re.findall(rb"AX Draft prefill route resident=(true|false) score=(\S+)", messages)
         if len(decisions) != 1:
             raise RuntimeError(f"expected one prefill route for {prompt['id']}")
         decision, score = decisions[0]
         expected_active = decision == b"true"
         route_name = "compact_mtp" if args.mtp_readout_gate else "resident"
         route = {f"{route_name}_selected": expected_active, f"{route_name}_score": float(score)}
+        if args.ax_draft_context_direct_decode:
+            admission = re.findall(rb"AX Draft prefill route [^\n]*context_admitted=(true|false)", messages)
+            scopes = re.findall(rb"AX Draft request decode profile direct_scope=(true|false)", messages)
+            if len(admission) != 1 or scopes != (admission if expected_active else []):
+                raise RuntimeError(f"unexpected context decode scope for {prompt['id']}")
+            route["context_admitted"] = admission[0] == b"true"
+            route["context_direct_decode"] = scopes == [b"true"]
     if args.ax_draft_resident_copy:
         decisions = result["route"].get("crossover_decisions", {})
         route["history_copy_proposed_tokens"] = decisions.get("ax_mtp_draft_source_ngram_tokens", 0)

@@ -217,6 +217,7 @@ pub struct AxDraft {
     pub(crate) resident: Option<resident::ResidentDraft>,
     pub(crate) resident_copy: Option<WindowArithmetic>,
     pub(crate) resident_prefix_recheck: bool,
+    pub(crate) context_direct_decode: bool,
     pub(crate) resident_gate: Option<resident_gate::ResidentGate>,
     selective_pair_config: Option<(u64, ModelConfig, AxDraftMxfp4Projection)>,
     vocabulary: MlxArray,
@@ -574,6 +575,7 @@ impl AxDraft {
             resident: None,
             resident_copy: None,
             resident_prefix_recheck: false,
+            context_direct_decode: false,
             resident_gate: None,
             selective_pair_config: None,
         };
