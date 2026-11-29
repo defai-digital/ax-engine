@@ -1,0 +1,253 @@
+{
+  "scope": "Offline four-proposal MBPP diagnostic on previously recorded continuations. Task-weighted accepted-prefix length ranges from zero to four. Prompt states were recaptured in a different pass from recorded generation states. This experiment does not qualify a serving configuration or measure throughput.",
+  "context_audit": {
+    "tasks": 119,
+    "generated_rows": 15722,
+    "identical_generated_fp16_rows": 0,
+    "max_absolute_difference": 19.875
+  },
+  "task_counts": {
+    "fit": 77,
+    "selection": 18,
+    "held": 23
+  },
+  "source_hashes": {
+    "context_binding_sha256": "432e746328f7c9a14abbd4cc31dba42518100dca1f33f35836cf200683377b83",
+    "student_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+    "embedding_sha256": "bac92602f002d27cc015093dfaaa068afcf578490751973409352f330baa9712",
+    "head_sha256": "d7bf56528a2a309001e5eac9d21faeb6e3ee57bf5facb3ab9668e64a458a1f65",
+    "readout_sha256": "3054f56b8371f2425fd0b17097a7ded65891647138dba0823f094226a273d612"
+  },
+  "context_controls": {
+    "full": {
+      "anchors": 288,
+      "prefix_hits": [
+        279,
+        258,
+        234,
+        208
+      ],
+      "mean_prefix": 3.3993055555555554
+    },
+    "last12": {
+      "anchors": 288,
+      "prefix_hits": [
+        261,
+        207,
+        152,
+        113
+      ],
+      "mean_prefix": 2.545138888888889
+    },
+    "generated": {
+      "anchors": 288,
+      "prefix_hits": [
+        269,
+        234,
+        193,
+        164
+      ],
+      "mean_prefix": 2.986111111111111
+    },
+    "prompt12": {
+      "anchors": 288,
+      "prefix_hits": [
+        279,
+        253,
+        222,
+        186
+      ],
+      "mean_prefix": 3.263888888888889
+    }
+  },
+  "padding_control": {
+    "same_per_task": true,
+    "single": {
+      "anchors": 32,
+      "prefix_hits": [
+        31,
+        24,
+        22,
+        20
+      ],
+      "mean_prefix": 3.03125,
+      "per_task": {
+        "mbpp-train-802": 3.0,
+        "mbpp-train-756": 3.0625
+      }
+    },
+    "batch": {
+      "anchors": 32,
+      "prefix_hits": [
+        31,
+        24,
+        22,
+        20
+      ],
+      "mean_prefix": 3.03125,
+      "per_task": {
+        "mbpp-train-802": 3.0,
+        "mbpp-train-756": 3.0625
+      }
+    }
+  },
+  "fits": {
+    "state": {
+      "dev": {
+        "0.0": {
+          "anchors": 288,
+          "prefix_hits": [
+            279,
+            258,
+            234,
+            208
+          ],
+          "mean_prefix": 3.3993055555555554
+        },
+        "0.125": {
+          "anchors": 288,
+          "prefix_hits": [
+            278,
+            256,
+            233,
+            207
+          ],
+          "mean_prefix": 3.3819444444444446
+        },
+        "0.5": {
+          "anchors": 288,
+          "prefix_hits": [
+            279,
+            257,
+            222,
+            199
+          ],
+          "mean_prefix": 3.3229166666666665
+        },
+        "1.0": {
+          "anchors": 288,
+          "prefix_hits": [
+            277,
+            246,
+            201,
+            159
+          ],
+          "mean_prefix": 3.0659722222222223
+        }
+      },
+      "selected_scale": 0.0,
+      "held_evaluation_scale": 0.125,
+      "held": {
+        "original": {
+          "anchors": 364,
+          "prefix_hits": [
+            353,
+            327,
+            296,
+            264
+          ],
+          "mean_prefix": 3.402173913043478
+        },
+        "candidate": {
+          "anchors": 364,
+          "prefix_hits": [
+            353,
+            325,
+            292,
+            258
+          ],
+          "mean_prefix": 3.3722826086956523
+        },
+        "shuffled": {
+          "anchors": 364,
+          "prefix_hits": [
+            352,
+            327,
+            292,
+            257
+          ],
+          "mean_prefix": 3.3722826086956523
+        }
+      }
+    },
+    "margin": {
+      "dev": {
+        "0.0": {
+          "anchors": 288,
+          "prefix_hits": [
+            279,
+            258,
+            234,
+            208
+          ],
+          "mean_prefix": 3.3993055555555554
+        },
+        "1.0": {
+          "anchors": 288,
+          "prefix_hits": [
+            279,
+            259,
+            235,
+            209
+          ],
+          "mean_prefix": 3.4097222222222223
+        },
+        "4.0": {
+          "anchors": 288,
+          "prefix_hits": [
+            279,
+            257,
+            233,
+            206
+          ],
+          "mean_prefix": 3.3854166666666665
+        },
+        "16.0": {
+          "anchors": 288,
+          "prefix_hits": [
+            278,
+            259,
+            235,
+            209
+          ],
+          "mean_prefix": 3.40625
+        }
+      },
+      "selected_scale": 1.0,
+      "held_evaluation_scale": 1.0,
+      "held": {
+        "original": {
+          "anchors": 364,
+          "prefix_hits": [
+            353,
+            327,
+            296,
+            264
+          ],
+          "mean_prefix": 3.402173913043478
+        },
+        "candidate": {
+          "anchors": 364,
+          "prefix_hits": [
+            353,
+            327,
+            295,
+            263
+          ],
+          "mean_prefix": 3.3967391304347827
+        },
+        "shuffled": {
+          "anchors": 364,
+          "prefix_hits": [
+            352,
+            327,
+            295,
+            263
+          ],
+          "mean_prefix": 3.3940217391304346
+        }
+      }
+    }
+  },
+  "decision": "Retain the baseline. Neither intervention increased held-task mean accepted-prefix length."
+}
