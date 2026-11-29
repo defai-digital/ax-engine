@@ -76,6 +76,8 @@ On six arithmetic questions at a 128-token ceiling, both AX runs proposed tokens
 
 The six chat requests activated the learned head in every AX run. The AX passes each matched 5/6 direct streams at 32.92 and 32.90 decode tok/s, with a difference on the budget conversation. The DFlash2 passes each matched 4/6 at 35.97 and 36.15 tok/s, with differences on the budget and Chinese reading-group conversations. Direct reached 35.81 tok/s. Five direct answers reached the common 128-token ceiling. This experiment measures captured continuation parity and leaves full-answer quality open.
 
+With four learned proposals per round, the target accepted 357 of 1,214 proposed chat tokens (29.4%) in each pass. The two Chinese conversations accounted for 113 of 561 (20.1%). At the same depth, arithmetic reached 288 of 396 (72.7%), and the six coding functions reached 404 of 500 (80.8%). Each rejected suffix still incurs draft and verifier work. [Chat and arithmetic counters](fitted-domain-controls.json) · [Coding counters](fitted-native-controls.json)
+
 On the two Chinese continuations (256 tokens total), 108 target tokens were absent from the 32,768-row coding shortlist. A 49,152-row readout retaining every existing token and alternating Han and other tokenizer ranks after adding disjoint chat training tokens reduced the missing count to 52. The same-size rank-only control missed 98. This counts representable target tokens and does not measure the head’s probability of choosing them or the cost of the larger projection. [Inputs and measured continuations](fitted-domain-controls.json)
 
 ### Calibrating the single-proposal margin
