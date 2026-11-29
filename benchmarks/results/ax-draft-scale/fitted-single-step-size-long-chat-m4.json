@@ -1,0 +1,21 @@
+{
+  "device": "Apple M4 Pro",
+  "qualifying_hardware": false,
+  "scope": "Long mixed-language conversation set. Native greedy EOS, cap 384. Same executable. One learned proposal, existing supported-history tail. Only student width switches between AX arms.",
+  "model_sha256": {
+    "8192": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+    "2048": "5ad01b79e6908f596ca14a8d0be3fbf3d6f85c1d441113a3ed8b854ff556f6a7"
+  },
+  "server_sha256": "639381959071dc0f3d8cea1052d3aae74d0b316b7375746dd339bb82818bcf58",
+  "fixture_sha256": "3fa604d7970d8e5f310568860abfd92a40d13a7b340a35514f86b9d5f2099f56",
+  "runs": {
+    "direct": {
+      "requests": 8,
+      "exact": 8,
+      "mismatches": [],
+      "decode_tok_s": 15.840046072202203,
+      "service_tok_s": 15.237960080630634,
+      "matching_stops": 8
+    }
+  }
+}
