@@ -1,0 +1,1029 @@
+{
+  "chip": "Apple M2 Ultra",
+  "qualifying_hardware": false,
+  "macos": "27.2.1",
+  "server_sha256": "29f4a383e904f85705050679bf80eb3c1f4b07338fbe2edfbdd0cbb7338a2bbf",
+  "harness_sha256": "617149720749c8c421b2ab8439c958a2a2e199802fdd445643aca3694fb5f2e4",
+  "target_manifest_sha256": "ee704531cca3bbe083f8acb3e65d34c972d24b95b076aa51b77f21b01cd62bb1",
+  "readout_sha256": "3054f56b8371f2425fd0b17097a7ded65891647138dba0823f094226a273d612",
+  "student": {
+    "format_version": 1,
+    "target_sha256": "ee704531cca3bbe083f8acb3e65d34c972d24b95b076aa51b77f21b01cd62bb1",
+    "teacher_sha256": "914bef4ec6fcfde83925f9c138559253db030d9138b0a375623d6fdc06ebe898",
+    "student_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+    "inner_size": 8192
+  },
+  "depth": 1,
+  "bits": 4,
+  "ax_replay": "checkpoint-direct",
+  "ax_adaptive_width": null,
+  "ax_submit": null,
+  "ax_history_tail": "supported",
+  "ax_argmax_only": false,
+  "ax_margin": 0.03125,
+  "ax_margin_rows": null,
+  "ax_keep_ties": false,
+  "ax_selective_pair": false,
+  "ax_serial_core": false,
+  "ax_row_qmv": false,
+  "ax_grouped_replay": true,
+  "ax_deferred_fold": false,
+  "ax_window_arithmetic": "throughput",
+  "suites": [
+    {
+      "prompts_sha256": "dce366814722f8f86eb1f0384f68f506741913364c5b5435db6f790e8739add5",
+      "output_cap": 256,
+      "eos_policy": "fixed",
+      "arms": {
+        "direct": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 35.653411508914246,
+          "service_tok_s": 34.31712153748747
+        },
+        "dflash1": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 47.960744412820134,
+          "service_tok_s": 45.70677674382066,
+          "requests_with_dflash2_proposals": 8
+        },
+        "ax1": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 27.611149902069748,
+          "history_copy_proposed_tokens": 4,
+          "history_copy_accepted_tokens": 1,
+          "service_tok_s": 26.891886213706456
+        },
+        "ax2": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 27.54573161942531,
+          "history_copy_proposed_tokens": 4,
+          "history_copy_accepted_tokens": 1,
+          "service_tok_s": 26.82894475288852
+        },
+        "dflash2": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 48.043818223105035,
+          "service_tok_s": 45.78735845463015,
+          "requests_with_dflash2_proposals": 8
+        }
+      },
+      "decode_ratios": [
+        0.575703113871793,
+        0.573346012831639
+      ],
+      "paired_decode": {
+        "pooled_ratio": 0.574523165543339,
+        "prompt_bootstrap_95pct": [
+          0.5488802831325088,
+          0.5978467520046669
+        ]
+      },
+      "common_direct_streams": {
+        "total_requests": 8,
+        "ids": [
+          "checkpoint-code-byte-runs",
+          "checkpoint-code-versioned-values",
+          "checkpoint-code-station-circuit",
+          "checkpoint-code-indent-tree",
+          "checkpoint-code-color-groups",
+          "checkpoint-code-photo-index",
+          "checkpoint-code-edit-intervals",
+          "checkpoint-code-booklet-order"
+        ],
+        "paired_decode": {
+          "pooled_ratio": 0.574523165543339,
+          "prompt_bootstrap_95pct": [
+            0.5488802831325088,
+            0.5978467520046669
+          ]
+        }
+      },
+      "cold_reversed": {
+        "direct": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 35.63627147753537,
+          "service_tok_s": 34.290208178231396
+        },
+        "ax-draft": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 27.42516462391986,
+          "history_copy_proposed_tokens": 4,
+          "history_copy_accepted_tokens": 1,
+          "service_tok_s": 26.71260260417615
+        }
+      },
+      "both_ax_runs_exact": true,
+      "ax_speed_and_parity_pass": false
+    }
+  ],
+  "selection": {
+    "selection_commit": "8a8ac51ca",
+    "chosen": "near-tie-checkpoint",
+    "arms": {
+      "grouped-checkpoint": {
+        "newcode": {
+          "requests": 8,
+          "exact": 7,
+          "mismatches": [
+            {
+              "id": "prospective-code-quoted-record",
+              "first_difference": 144
+            }
+          ],
+          "decode_tok_s": 46.7184470421784,
+          "history_copy_proposed_tokens": 32,
+          "history_copy_accepted_tokens": 20,
+          "service_tok_s": 44.70612077873697
+        },
+        "math": {
+          "requests": 6,
+          "exact": 6,
+          "mismatches": [],
+          "decode_tok_s": 52.125514912749374,
+          "history_copy_proposed_tokens": 4,
+          "history_copy_accepted_tokens": 2,
+          "service_tok_s": 42.76913344921305
+        },
+        "newlong": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 30.70572447004067,
+          "history_copy_proposed_tokens": 12,
+          "history_copy_accepted_tokens": 9,
+          "service_tok_s": 29.60228981912913
+        }
+      },
+      "checkpoint-direct": {
+        "newcode": {
+          "requests": 8,
+          "exact": 7,
+          "mismatches": [
+            {
+              "id": "prospective-code-quoted-record",
+              "first_difference": 144
+            }
+          ],
+          "decode_tok_s": 44.99201490982443,
+          "history_copy_proposed_tokens": 29,
+          "history_copy_accepted_tokens": 18,
+          "service_tok_s": 43.1318853852703
+        },
+        "math": {
+          "requests": 6,
+          "exact": 6,
+          "mismatches": [],
+          "decode_tok_s": 52.13399268044289,
+          "history_copy_proposed_tokens": 4,
+          "history_copy_accepted_tokens": 2,
+          "service_tok_s": 42.7267591316983
+        },
+        "newlong": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 28.871739122526936,
+          "history_copy_proposed_tokens": 3,
+          "history_copy_accepted_tokens": 2,
+          "service_tok_s": 27.902430207804084
+        }
+      },
+      "near-tie-checkpoint": {
+        "newcode": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 32.85685577381688,
+          "history_copy_proposed_tokens": 18,
+          "history_copy_accepted_tokens": 11,
+          "service_tok_s": 31.886044756454375
+        },
+        "math": {
+          "requests": 6,
+          "exact": 6,
+          "mismatches": [],
+          "decode_tok_s": 51.97170417153095,
+          "history_copy_proposed_tokens": 4,
+          "history_copy_accepted_tokens": 2,
+          "service_tok_s": 42.64627028781879
+        },
+        "newlong": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 32.32602973156653,
+          "history_copy_proposed_tokens": 0,
+          "history_copy_accepted_tokens": 0,
+          "service_tok_s": 31.10543749207937
+        }
+      }
+    }
+  },
+  "implementation_commit": "986c48fc2",
+  "receipts": {
+    "direct": [
+      {
+        "id": "checkpoint-code-byte-runs",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "cca2abf4716205e15e187f8056c2d88dcdc1f566fe0c52e255a5ffc16522bdfc",
+        "generated": 255,
+        "decode_us": 7153277,
+        "total_us": 7464095
+      },
+      {
+        "id": "checkpoint-code-versioned-values",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "e0e6286bdd34973d777d00e60b2176c7ab93dccae51775ffa67fe161f9d76719",
+        "generated": 255,
+        "decode_us": 7142786,
+        "total_us": 7452356
+      },
+      {
+        "id": "checkpoint-code-station-circuit",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "e8cfbfce18b0c72a84236b616ab3988cf262e718c2216a48210b3cf96fe2db57",
+        "generated": 255,
+        "decode_us": 7141116,
+        "total_us": 7448598
+      },
+      {
+        "id": "checkpoint-code-indent-tree",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "250442ed0f5c3f614e3a7525622ce85655bc40fb4a0e295197cf4c2ee5c60ade",
+        "generated": 255,
+        "decode_us": 7145010,
+        "total_us": 7452966
+      },
+      {
+        "id": "checkpoint-code-color-groups",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "3a6ecd6048e6660258834662cd59314b0ea71ac7c89b6731c4c86ca105228560",
+        "generated": 255,
+        "decode_us": 7142596,
+        "total_us": 7449440
+      },
+      {
+        "id": "checkpoint-code-photo-index",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "e5b47be0a50b9b66398c1c9b3fd0151e977dcbc676facd6f214790f5c9bcfdf1",
+        "generated": 255,
+        "decode_us": 7173288,
+        "total_us": 7480317
+      },
+      {
+        "id": "checkpoint-code-edit-intervals",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "2f92cebde8f8f341a5870d83c00dcaef9fd838d0c5767685b710080434efef6e",
+        "generated": 255,
+        "decode_us": 7137243,
+        "total_us": 7441654
+      },
+      {
+        "id": "checkpoint-code-booklet-order",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "1694322ca90bacf1a933f463ded5e74e8a0a348730ec5a37501ff3030650f90b",
+        "generated": 255,
+        "decode_us": 7182210,
+        "total_us": 7489239
+      }
+    ],
+    "dflash1": [
+      {
+        "id": "checkpoint-code-byte-runs",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "cca2abf4716205e15e187f8056c2d88dcdc1f566fe0c52e255a5ffc16522bdfc",
+        "generated": 255,
+        "decode_us": 5286866,
+        "total_us": 5572355,
+        "dflash2_proposed_tokens": 309,
+        "dflash2_accepted_tokens": 190,
+        "mtp": {
+          "draft_tokens": 309,
+          "accepted_tokens": 190,
+          "decode_steps": 64,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-code-versioned-values",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "e0e6286bdd34973d777d00e60b2176c7ab93dccae51775ffa67fe161f9d76719",
+        "generated": 255,
+        "decode_us": 5662663,
+        "total_us": 5947223,
+        "dflash2_proposed_tokens": 285,
+        "dflash2_accepted_tokens": 174,
+        "mtp": {
+          "draft_tokens": 285,
+          "accepted_tokens": 174,
+          "decode_steps": 82,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-code-station-circuit",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "e8cfbfce18b0c72a84236b616ab3988cf262e718c2216a48210b3cf96fe2db57",
+        "generated": 255,
+        "decode_us": 5451662,
+        "total_us": 5735139,
+        "dflash2_proposed_tokens": 273,
+        "dflash2_accepted_tokens": 176,
+        "mtp": {
+          "draft_tokens": 273,
+          "accepted_tokens": 176,
+          "decode_steps": 78,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-code-indent-tree",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "250442ed0f5c3f614e3a7525622ce85655bc40fb4a0e295197cf4c2ee5c60ade",
+        "generated": 255,
+        "decode_us": 4862875,
+        "total_us": 5146075,
+        "dflash2_proposed_tokens": 261,
+        "dflash2_accepted_tokens": 189,
+        "mtp": {
+          "draft_tokens": 261,
+          "accepted_tokens": 189,
+          "decode_steps": 67,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-code-color-groups",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "3a6ecd6048e6660258834662cd59314b0ea71ac7c89b6731c4c86ca105228560",
+        "generated": 255,
+        "decode_us": 5360536,
+        "total_us": 5643946,
+        "dflash2_proposed_tokens": 254,
+        "dflash2_accepted_tokens": 173,
+        "mtp": {
+          "draft_tokens": 254,
+          "accepted_tokens": 173,
+          "decode_steps": 81,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-code-photo-index",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "e5b47be0a50b9b66398c1c9b3fd0151e977dcbc676facd6f214790f5c9bcfdf1",
+        "generated": 255,
+        "decode_us": 5355641,
+        "total_us": 5638441,
+        "dflash2_proposed_tokens": 297,
+        "dflash2_accepted_tokens": 185,
+        "mtp": {
+          "draft_tokens": 297,
+          "accepted_tokens": 185,
+          "decode_steps": 70,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-code-edit-intervals",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "2f92cebde8f8f341a5870d83c00dcaef9fd838d0c5767685b710080434efef6e",
+        "generated": 255,
+        "decode_us": 5232366,
+        "total_us": 5515671,
+        "dflash2_proposed_tokens": 247,
+        "dflash2_accepted_tokens": 176,
+        "mtp": {
+          "draft_tokens": 247,
+          "accepted_tokens": 176,
+          "decode_steps": 80,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-code-booklet-order",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "1694322ca90bacf1a933f463ded5e74e8a0a348730ec5a37501ff3030650f90b",
+        "generated": 255,
+        "decode_us": 5322177,
+        "total_us": 5608510,
+        "dflash2_proposed_tokens": 294,
+        "dflash2_accepted_tokens": 185,
+        "mtp": {
+          "draft_tokens": 294,
+          "accepted_tokens": 185,
+          "decode_steps": 69,
+          "direct_fallback_steps": 0
+        }
+      }
+    ],
+    "ax1": [
+      {
+        "id": "checkpoint-code-byte-runs",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "cca2abf4716205e15e187f8056c2d88dcdc1f566fe0c52e255a5ffc16522bdfc",
+        "generated": 255,
+        "decode_us": 9025803,
+        "total_us": 9309864,
+        "mtp": {
+          "draft_tokens": 76,
+          "accepted_tokens": 67,
+          "decode_steps": 188,
+          "direct_fallback_steps": 112
+        }
+      },
+      {
+        "id": "checkpoint-code-versioned-values",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "e0e6286bdd34973d777d00e60b2176c7ab93dccae51775ffa67fe161f9d76719",
+        "generated": 255,
+        "decode_us": 9210276,
+        "total_us": 9495162,
+        "mtp": {
+          "draft_tokens": 82,
+          "accepted_tokens": 65,
+          "decode_steps": 190,
+          "direct_fallback_steps": 108
+        }
+      },
+      {
+        "id": "checkpoint-code-station-circuit",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "e8cfbfce18b0c72a84236b616ab3988cf262e718c2216a48210b3cf96fe2db57",
+        "generated": 255,
+        "decode_us": 8670484,
+        "total_us": 8953496,
+        "mtp": {
+          "draft_tokens": 57,
+          "accepted_tokens": 51,
+          "decode_steps": 204,
+          "direct_fallback_steps": 146
+        }
+      },
+      {
+        "id": "checkpoint-code-indent-tree",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "250442ed0f5c3f614e3a7525622ce85655bc40fb4a0e295197cf4c2ee5c60ade",
+        "generated": 255,
+        "decode_us": 9000616,
+        "total_us": 9284034,
+        "mtp": {
+          "draft_tokens": 73,
+          "accepted_tokens": 63,
+          "decode_steps": 192,
+          "direct_fallback_steps": 118
+        }
+      },
+      {
+        "id": "checkpoint-code-color-groups",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "3a6ecd6048e6660258834662cd59314b0ea71ac7c89b6731c4c86ca105228560",
+        "generated": 255,
+        "decode_us": 9343425,
+        "total_us": 9626635,
+        "mtp": {
+          "draft_tokens": 88,
+          "accepted_tokens": 72,
+          "decode_steps": 183,
+          "direct_fallback_steps": 95
+        }
+      },
+      {
+        "id": "checkpoint-code-photo-index",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "e5b47be0a50b9b66398c1c9b3fd0151e977dcbc676facd6f214790f5c9bcfdf1",
+        "generated": 255,
+        "decode_us": 9070721,
+        "total_us": 9354546,
+        "mtp": {
+          "draft_tokens": 74,
+          "accepted_tokens": 62,
+          "decode_steps": 193,
+          "direct_fallback_steps": 118
+        }
+      },
+      {
+        "id": "checkpoint-code-edit-intervals",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "2f92cebde8f8f341a5870d83c00dcaef9fd838d0c5767685b710080434efef6e",
+        "generated": 255,
+        "decode_us": 9255911,
+        "total_us": 9539804,
+        "mtp": {
+          "draft_tokens": 85,
+          "accepted_tokens": 75,
+          "decode_steps": 180,
+          "direct_fallback_steps": 95
+        }
+      },
+      {
+        "id": "checkpoint-code-booklet-order",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "1694322ca90bacf1a933f463ded5e74e8a0a348730ec5a37501ff3030650f90b",
+        "generated": 255,
+        "decode_us": 10305960,
+        "total_us": 10593259,
+        "mtp": {
+          "draft_tokens": 134,
+          "accepted_tokens": 118,
+          "decode_steps": 137,
+          "direct_fallback_steps": 2
+        }
+      }
+    ],
+    "ax2": [
+      {
+        "id": "checkpoint-code-byte-runs",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "cca2abf4716205e15e187f8056c2d88dcdc1f566fe0c52e255a5ffc16522bdfc",
+        "generated": 255,
+        "decode_us": 9027491,
+        "total_us": 9314234,
+        "mtp": {
+          "draft_tokens": 76,
+          "accepted_tokens": 67,
+          "decode_steps": 188,
+          "direct_fallback_steps": 112
+        }
+      },
+      {
+        "id": "checkpoint-code-versioned-values",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "e0e6286bdd34973d777d00e60b2176c7ab93dccae51775ffa67fe161f9d76719",
+        "generated": 255,
+        "decode_us": 9280750,
+        "total_us": 9566015,
+        "mtp": {
+          "draft_tokens": 82,
+          "accepted_tokens": 65,
+          "decode_steps": 190,
+          "direct_fallback_steps": 108
+        }
+      },
+      {
+        "id": "checkpoint-code-station-circuit",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "e8cfbfce18b0c72a84236b616ab3988cf262e718c2216a48210b3cf96fe2db57",
+        "generated": 255,
+        "decode_us": 8671137,
+        "total_us": 8954462,
+        "mtp": {
+          "draft_tokens": 57,
+          "accepted_tokens": 51,
+          "decode_steps": 204,
+          "direct_fallback_steps": 146
+        }
+      },
+      {
+        "id": "checkpoint-code-indent-tree",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "250442ed0f5c3f614e3a7525622ce85655bc40fb4a0e295197cf4c2ee5c60ade",
+        "generated": 255,
+        "decode_us": 9026880,
+        "total_us": 9310582,
+        "mtp": {
+          "draft_tokens": 73,
+          "accepted_tokens": 63,
+          "decode_steps": 192,
+          "direct_fallback_steps": 118
+        }
+      },
+      {
+        "id": "checkpoint-code-color-groups",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "3a6ecd6048e6660258834662cd59314b0ea71ac7c89b6731c4c86ca105228560",
+        "generated": 255,
+        "decode_us": 9381549,
+        "total_us": 9664816,
+        "mtp": {
+          "draft_tokens": 88,
+          "accepted_tokens": 72,
+          "decode_steps": 183,
+          "direct_fallback_steps": 95
+        }
+      },
+      {
+        "id": "checkpoint-code-photo-index",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "e5b47be0a50b9b66398c1c9b3fd0151e977dcbc676facd6f214790f5c9bcfdf1",
+        "generated": 255,
+        "decode_us": 9064760,
+        "total_us": 9348467,
+        "mtp": {
+          "draft_tokens": 74,
+          "accepted_tokens": 62,
+          "decode_steps": 193,
+          "direct_fallback_steps": 118
+        }
+      },
+      {
+        "id": "checkpoint-code-edit-intervals",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "2f92cebde8f8f341a5870d83c00dcaef9fd838d0c5767685b710080434efef6e",
+        "generated": 255,
+        "decode_us": 9272488,
+        "total_us": 9555940,
+        "mtp": {
+          "draft_tokens": 85,
+          "accepted_tokens": 75,
+          "decode_steps": 180,
+          "direct_fallback_steps": 95
+        }
+      },
+      {
+        "id": "checkpoint-code-booklet-order",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "1694322ca90bacf1a933f463ded5e74e8a0a348730ec5a37501ff3030650f90b",
+        "generated": 255,
+        "decode_us": 10333606,
+        "total_us": 10620950,
+        "mtp": {
+          "draft_tokens": 134,
+          "accepted_tokens": 118,
+          "decode_steps": 137,
+          "direct_fallback_steps": 2
+        }
+      }
+    ],
+    "dflash2": [
+      {
+        "id": "checkpoint-code-byte-runs",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "cca2abf4716205e15e187f8056c2d88dcdc1f566fe0c52e255a5ffc16522bdfc",
+        "generated": 255,
+        "decode_us": 5292605,
+        "total_us": 5577168,
+        "dflash2_proposed_tokens": 309,
+        "dflash2_accepted_tokens": 190,
+        "mtp": {
+          "draft_tokens": 309,
+          "accepted_tokens": 190,
+          "decode_steps": 64,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-code-versioned-values",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "e0e6286bdd34973d777d00e60b2176c7ab93dccae51775ffa67fe161f9d76719",
+        "generated": 255,
+        "decode_us": 5642029,
+        "total_us": 5925871,
+        "dflash2_proposed_tokens": 285,
+        "dflash2_accepted_tokens": 174,
+        "mtp": {
+          "draft_tokens": 285,
+          "accepted_tokens": 174,
+          "decode_steps": 82,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-code-station-circuit",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "e8cfbfce18b0c72a84236b616ab3988cf262e718c2216a48210b3cf96fe2db57",
+        "generated": 255,
+        "decode_us": 5426299,
+        "total_us": 5708167,
+        "dflash2_proposed_tokens": 273,
+        "dflash2_accepted_tokens": 176,
+        "mtp": {
+          "draft_tokens": 273,
+          "accepted_tokens": 176,
+          "decode_steps": 78,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-code-indent-tree",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "250442ed0f5c3f614e3a7525622ce85655bc40fb4a0e295197cf4c2ee5c60ade",
+        "generated": 255,
+        "decode_us": 4844212,
+        "total_us": 5126176,
+        "dflash2_proposed_tokens": 261,
+        "dflash2_accepted_tokens": 189,
+        "mtp": {
+          "draft_tokens": 261,
+          "accepted_tokens": 189,
+          "decode_steps": 67,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-code-color-groups",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "3a6ecd6048e6660258834662cd59314b0ea71ac7c89b6731c4c86ca105228560",
+        "generated": 255,
+        "decode_us": 5358739,
+        "total_us": 5641865,
+        "dflash2_proposed_tokens": 254,
+        "dflash2_accepted_tokens": 173,
+        "mtp": {
+          "draft_tokens": 254,
+          "accepted_tokens": 173,
+          "decode_steps": 81,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-code-photo-index",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "e5b47be0a50b9b66398c1c9b3fd0151e977dcbc676facd6f214790f5c9bcfdf1",
+        "generated": 255,
+        "decode_us": 5360374,
+        "total_us": 5642957,
+        "dflash2_proposed_tokens": 297,
+        "dflash2_accepted_tokens": 185,
+        "mtp": {
+          "draft_tokens": 297,
+          "accepted_tokens": 185,
+          "decode_steps": 70,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-code-edit-intervals",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "2f92cebde8f8f341a5870d83c00dcaef9fd838d0c5767685b710080434efef6e",
+        "generated": 255,
+        "decode_us": 5225668,
+        "total_us": 5509309,
+        "dflash2_proposed_tokens": 247,
+        "dflash2_accepted_tokens": 176,
+        "mtp": {
+          "draft_tokens": 247,
+          "accepted_tokens": 176,
+          "decode_steps": 80,
+          "direct_fallback_steps": 0
+        }
+      },
+      {
+        "id": "checkpoint-code-booklet-order",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "1694322ca90bacf1a933f463ded5e74e8a0a348730ec5a37501ff3030650f90b",
+        "generated": 255,
+        "decode_us": 5311312,
+        "total_us": 5596990,
+        "dflash2_proposed_tokens": 294,
+        "dflash2_accepted_tokens": 185,
+        "mtp": {
+          "draft_tokens": 294,
+          "accepted_tokens": 185,
+          "decode_steps": 69,
+          "direct_fallback_steps": 0
+        }
+      }
+    ],
+    "cold-direct": [
+      {
+        "id": "checkpoint-code-booklet-order",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "1694322ca90bacf1a933f463ded5e74e8a0a348730ec5a37501ff3030650f90b",
+        "generated": 255,
+        "decode_us": 7148075,
+        "total_us": 7469604
+      },
+      {
+        "id": "checkpoint-code-edit-intervals",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "2f92cebde8f8f341a5870d83c00dcaef9fd838d0c5767685b710080434efef6e",
+        "generated": 255,
+        "decode_us": 7146266,
+        "total_us": 7453631
+      },
+      {
+        "id": "checkpoint-code-photo-index",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "e5b47be0a50b9b66398c1c9b3fd0151e977dcbc676facd6f214790f5c9bcfdf1",
+        "generated": 255,
+        "decode_us": 7151687,
+        "total_us": 7463380
+      },
+      {
+        "id": "checkpoint-code-color-groups",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "3a6ecd6048e6660258834662cd59314b0ea71ac7c89b6731c4c86ca105228560",
+        "generated": 255,
+        "decode_us": 7152928,
+        "total_us": 7460042
+      },
+      {
+        "id": "checkpoint-code-indent-tree",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "250442ed0f5c3f614e3a7525622ce85655bc40fb4a0e295197cf4c2ee5c60ade",
+        "generated": 255,
+        "decode_us": 7151586,
+        "total_us": 7458445
+      },
+      {
+        "id": "checkpoint-code-station-circuit",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "e8cfbfce18b0c72a84236b616ab3988cf262e718c2216a48210b3cf96fe2db57",
+        "generated": 255,
+        "decode_us": 7156001,
+        "total_us": 7462962
+      },
+      {
+        "id": "checkpoint-code-versioned-values",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "e0e6286bdd34973d777d00e60b2176c7ab93dccae51775ffa67fe161f9d76719",
+        "generated": 255,
+        "decode_us": 7142087,
+        "total_us": 7451272
+      },
+      {
+        "id": "checkpoint-code-byte-runs",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "cca2abf4716205e15e187f8056c2d88dcdc1f566fe0c52e255a5ffc16522bdfc",
+        "generated": 255,
+        "decode_us": 7196416,
+        "total_us": 7506169
+      }
+    ],
+    "cold-ax-draft": [
+      {
+        "id": "checkpoint-code-booklet-order",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "1694322ca90bacf1a933f463ded5e74e8a0a348730ec5a37501ff3030650f90b",
+        "generated": 255,
+        "decode_us": 10337797,
+        "total_us": 10630992,
+        "mtp": {
+          "draft_tokens": 134,
+          "accepted_tokens": 118,
+          "decode_steps": 137,
+          "direct_fallback_steps": 2
+        }
+      },
+      {
+        "id": "checkpoint-code-edit-intervals",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "2f92cebde8f8f341a5870d83c00dcaef9fd838d0c5767685b710080434efef6e",
+        "generated": 255,
+        "decode_us": 9285441,
+        "total_us": 9569208,
+        "mtp": {
+          "draft_tokens": 85,
+          "accepted_tokens": 75,
+          "decode_steps": 180,
+          "direct_fallback_steps": 95
+        }
+      },
+      {
+        "id": "checkpoint-code-photo-index",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "e5b47be0a50b9b66398c1c9b3fd0151e977dcbc676facd6f214790f5c9bcfdf1",
+        "generated": 255,
+        "decode_us": 9136079,
+        "total_us": 9420690,
+        "mtp": {
+          "draft_tokens": 74,
+          "accepted_tokens": 62,
+          "decode_steps": 193,
+          "direct_fallback_steps": 118
+        }
+      },
+      {
+        "id": "checkpoint-code-color-groups",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "3a6ecd6048e6660258834662cd59314b0ea71ac7c89b6731c4c86ca105228560",
+        "generated": 255,
+        "decode_us": 9405736,
+        "total_us": 9688995,
+        "mtp": {
+          "draft_tokens": 88,
+          "accepted_tokens": 72,
+          "decode_steps": 183,
+          "direct_fallback_steps": 95
+        }
+      },
+      {
+        "id": "checkpoint-code-indent-tree",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "250442ed0f5c3f614e3a7525622ce85655bc40fb4a0e295197cf4c2ee5c60ade",
+        "generated": 255,
+        "decode_us": 9064587,
+        "total_us": 9348998,
+        "mtp": {
+          "draft_tokens": 73,
+          "accepted_tokens": 63,
+          "decode_steps": 192,
+          "direct_fallback_steps": 118
+        }
+      },
+      {
+        "id": "checkpoint-code-station-circuit",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "e8cfbfce18b0c72a84236b616ab3988cf262e718c2216a48210b3cf96fe2db57",
+        "generated": 255,
+        "decode_us": 8735570,
+        "total_us": 9016870,
+        "mtp": {
+          "draft_tokens": 57,
+          "accepted_tokens": 51,
+          "decode_steps": 204,
+          "direct_fallback_steps": 146
+        }
+      },
+      {
+        "id": "checkpoint-code-versioned-values",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "e0e6286bdd34973d777d00e60b2176c7ab93dccae51775ffa67fe161f9d76719",
+        "generated": 255,
+        "decode_us": 9311104,
+        "total_us": 9597372,
+        "mtp": {
+          "draft_tokens": 82,
+          "accepted_tokens": 65,
+          "decode_steps": 190,
+          "direct_fallback_steps": 108
+        }
+      },
+      {
+        "id": "checkpoint-code-byte-runs",
+        "finish": "max_output_tokens",
+        "tokens": 256,
+        "token_ids_sha256": "cca2abf4716205e15e187f8056c2d88dcdc1f566fe0c52e255a5ffc16522bdfc",
+        "generated": 255,
+        "decode_us": 9107925,
+        "total_us": 9394807,
+        "mtp": {
+          "draft_tokens": 76,
+          "accepted_tokens": 67,
+          "decode_steps": 188,
+          "direct_fallback_steps": 112
+        }
+      }
+    ]
+  }
+}
