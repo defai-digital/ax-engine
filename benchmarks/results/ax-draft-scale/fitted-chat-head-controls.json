@@ -3915,6 +3915,253 @@
           }
         ]
       }
+    },
+    "cross_suite": {
+      "refresh_sha256": "3605669b32bc097adc5a2e02cea04a069f48caf46903278dff5dcdb93711444b",
+      "refresh_commit": "af01c1db5",
+      "runs": {
+        "tail_boundary": {
+          "chat": {
+            "requests": 6,
+            "exact": 6,
+            "mismatches": [],
+            "decode_tok_s": 41.53413023233578,
+            "service_tok_s": 36.22474395125408,
+            "per_request": [
+              {
+                "id": "chat-shift",
+                "digest": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+                "tokens": 128,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 2936362
+              },
+              {
+                "id": "chat-coffee",
+                "digest": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+                "tokens": 128,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 2922742
+              },
+              {
+                "id": "chat-draft",
+                "digest": "b2777645227903b5343fe2a78e2ab6f5c552337ae53f069ee9df7ef53702d820",
+                "tokens": 28,
+                "finish_reason": "stop",
+                "decode_us": 587673
+              },
+              {
+                "id": "chat-budget",
+                "digest": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d",
+                "tokens": 128,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 2716799
+              },
+              {
+                "id": "chat-bus-zh",
+                "digest": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+                "tokens": 128,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 3432171
+              },
+              {
+                "id": "chat-reading-zh",
+                "digest": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c",
+                "tokens": 128,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 3342952
+              }
+            ]
+          },
+          "new8": {
+            "requests": 8,
+            "exact": 8,
+            "mismatches": [],
+            "decode_tok_s": 50.84753240290159,
+            "service_tok_s": 48.45951393356546,
+            "per_request": [
+              {
+                "id": "prospective-code-quoted-record",
+                "digest": "f073e2ebfdfa37eab962472b001da70096d811765b7511629f880fd3f711ca54",
+                "tokens": 256,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 4945912
+              },
+              {
+                "id": "prospective-code-sparse-calendar",
+                "digest": "c55b78cef164f050d4381ed0bb51576604d8eeeeb4337bda399c0c8e8be2828c",
+                "tokens": 256,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 4917017
+              },
+              {
+                "id": "prospective-code-folded-config",
+                "digest": "b7e321f778c4da9e38973b981d1c3bf0275111f3129d04cd4a113aaab7c847a4",
+                "tokens": 256,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 5418472
+              },
+              {
+                "id": "prospective-code-first-fit",
+                "digest": "7982eb06f8675e59ed91d51ae79d20cd724df2593a2ae4b3400da75705601a8f",
+                "tokens": 256,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 5003751
+              },
+              {
+                "id": "prospective-code-staggered-tiles",
+                "digest": "74f58890b3f00dc35609b23ae7855b06265ae2fbceafb6a4cf2d3a8d289065c6",
+                "tokens": 256,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 4951202
+              },
+              {
+                "id": "prospective-code-version-catalog",
+                "digest": "b5a1f6d413135bb8588b4167d2c6ea43bbd28acdc68bd36a71f7afe043e77ab3",
+                "tokens": 256,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 4647493
+              },
+              {
+                "id": "prospective-code-sensor-plateau",
+                "digest": "d485412c461470a109965d5d3f3f894eba6fd83366e682fe74f8c329e8496ffb",
+                "tokens": 256,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 5137676
+              },
+              {
+                "id": "prospective-code-prefix-ledger",
+                "digest": "a6e62956d993bb232bb6845e056d84936f079f8145f23f8368d7fdb270f2b6d1",
+                "tokens": 256,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 5098418
+              }
+            ]
+          }
+        },
+        "refresh": {
+          "chat": {
+            "requests": 6,
+            "exact": 6,
+            "mismatches": [],
+            "decode_tok_s": 41.17646253881131,
+            "service_tok_s": 35.95143757312727,
+            "per_request": [
+              {
+                "id": "chat-shift",
+                "digest": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+                "tokens": 128,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 2945261
+              },
+              {
+                "id": "chat-coffee",
+                "digest": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+                "tokens": 128,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 2925059
+              },
+              {
+                "id": "chat-draft",
+                "digest": "b2777645227903b5343fe2a78e2ab6f5c552337ae53f069ee9df7ef53702d820",
+                "tokens": 28,
+                "finish_reason": "stop",
+                "decode_us": 590455
+              },
+              {
+                "id": "chat-budget",
+                "digest": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d",
+                "tokens": 128,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 2749259
+              },
+              {
+                "id": "chat-bus-zh",
+                "digest": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+                "tokens": 128,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 3530199
+              },
+              {
+                "id": "chat-reading-zh",
+                "digest": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c",
+                "tokens": 128,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 3336913
+              }
+            ]
+          },
+          "held": {
+            "requests": 8,
+            "exact": 7,
+            "mismatches": [
+              {
+                "id": "chat-holdout-theatre-zh",
+                "first_difference": 235
+              }
+            ],
+            "decode_tok_s": 39.237664535393705,
+            "service_tok_s": 36.929711882118696,
+            "per_request": [
+              {
+                "id": "chat-holdout-rehearsal",
+                "digest": "2cc890c9e2cf13b9e717078c2884cefb949ae78aa35552649c9bab15d3bc5160",
+                "tokens": 256,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 5632827
+              },
+              {
+                "id": "chat-holdout-move",
+                "digest": "d6f1760ad50782569627f8a273c83cd86241b9a539a8b22279a547ec22f71b46",
+                "tokens": 256,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 5921353
+              },
+              {
+                "id": "chat-holdout-museum",
+                "digest": "459c92c5e762a373b22c58df0cd786557efab3c0232cf0cda9e8c2bb3001c185",
+                "tokens": 157,
+                "finish_reason": "stop",
+                "decode_us": 3706870
+              },
+              {
+                "id": "chat-holdout-drawing",
+                "digest": "6e5fce42b87a25fbb4ea5a6de2ac1fd127fc8ebe6baf2f0200204cd8147c75c7",
+                "tokens": 256,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 5374210
+              },
+              {
+                "id": "chat-holdout-theatre-zh",
+                "digest": "d64496f9d256675744149100d2d8cf5c8e83be6a1794ffb791aa295311622492",
+                "tokens": 256,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 6165561
+              },
+              {
+                "id": "chat-holdout-seed-zh",
+                "digest": "260dace5c3a1d594f8936974e6125e1c657f97df760e2e4b6ae44527b368fd46",
+                "tokens": 256,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 7271126
+              },
+              {
+                "id": "chat-holdout-market-es",
+                "digest": "3a5b2827bc3b1b06ae4b39bebb79dc9e64d4c1f1d426dd8f780af3d3c91d7b30",
+                "tokens": 256,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 7866946
+              },
+              {
+                "id": "chat-holdout-garden-ja",
+                "digest": "e948e60596771e8aada9de28d6133c1cd9b1ae2d20a867fade9592a563602b99",
+                "tokens": 256,
+                "finish_reason": "max_output_tokens",
+                "decode_us": 7528883
+              }
+            ]
+          }
+        }
+      }
     }
   }
 }
