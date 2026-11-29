@@ -22,5 +22,7 @@
         }
       }
     }
-  }
+  },
+  "timing_valid": false,
+  "timing_exclusion": "Concurrent scatter-margin-server and overlap-recovery-final-server shared this GPU. Repeat in isolation for throughput comparisons."
 }
