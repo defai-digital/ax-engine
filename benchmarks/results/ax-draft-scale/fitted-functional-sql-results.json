@@ -1,0 +1,813 @@
+{
+  "chip": "Apple M2 Ultra",
+  "qualifying_hardware": false,
+  "macos": "27.2.1",
+  "server_sha256": "8559faff65659e06425dde3dfbdafef9dcd558f34daf2577664fabe9a4c497ea",
+  "harness_sha256": "66d441b587d06040e7b4954c26bf4e184c2290a2ff87bb0d90a8232c59c544a8",
+  "qualifier_sha256": "c33cb77af40dea608a3e9aac15d98d3dc006d84bc5d4afe7e97800794a47a5e0",
+  "student_weights_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+  "target_manifest_sha256": "ee704531cca3bbe083f8acb3e65d34c972d24b95b076aa51b77f21b01cd62bb1",
+  "readout_sha256": "3054f56b8371f2425fd0b17097a7ded65891647138dba0823f094226a273d612",
+  "student": {
+    "format_version": 1,
+    "target_sha256": "ee704531cca3bbe083f8acb3e65d34c972d24b95b076aa51b77f21b01cd62bb1",
+    "teacher_sha256": "914bef4ec6fcfde83925f9c138559253db030d9138b0a375623d6fdc06ebe898",
+    "student_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+    "inner_size": 8192
+  },
+  "depth": 1,
+  "bits": 4,
+  "ax_replay": "checkpoint-routed-consensus",
+  "ax_adaptive_width": null,
+  "ax_submit": null,
+  "ax_history_tail": "supported",
+  "ax_argmax_only": false,
+  "ax_margin": 0.03125,
+  "ax_adjacent_margin": false,
+  "ax_margin_rows": null,
+  "ax_keep_ties": false,
+  "ax_selective_pair": false,
+  "ax_serial_core": false,
+  "ax_row_qmv": false,
+  "ax_grouped_replay": true,
+  "ax_deferred_fold": false,
+  "ax_window_arithmetic": "throughput",
+  "suites": [
+    {
+      "prompts_sha256": "e99949d196fa324b61694145c87768816962094290d67084a2489f68613765f9",
+      "output_cap": 384,
+      "eos_policy": "eos",
+      "arms": {
+        "direct": {
+          "requests": 4,
+          "exact": 4,
+          "mismatches": [],
+          "decode_tok_s": 35.43093095448107,
+          "service_tok_s": 30.193167912752
+        },
+        "dflash1": {
+          "requests": 4,
+          "exact": 3,
+          "mismatches": [
+            {
+              "id": "functional-sql-first-backtrack",
+              "first_difference": 31
+            }
+          ],
+          "decode_tok_s": 55.14678440680764,
+          "service_tok_s": 43.74987617959572,
+          "requests_with_dflash2_proposals": 4
+        },
+        "ax1": {
+          "requests": 4,
+          "exact": 3,
+          "mismatches": [
+            {
+              "id": "functional-sql-price-at-cutoff",
+              "first_difference": 13
+            }
+          ],
+          "decode_tok_s": 45.53571334333611,
+          "history_copy_proposed_tokens": 0,
+          "history_copy_accepted_tokens": 0,
+          "service_tok_s": 37.195489281135174
+        },
+        "ax2": {
+          "requests": 4,
+          "exact": 3,
+          "mismatches": [
+            {
+              "id": "functional-sql-price-at-cutoff",
+              "first_difference": 13
+            }
+          ],
+          "decode_tok_s": 45.78577563302246,
+          "history_copy_proposed_tokens": 0,
+          "history_copy_accepted_tokens": 0,
+          "service_tok_s": 37.357966476474736
+        },
+        "dflash2": {
+          "requests": 4,
+          "exact": 3,
+          "mismatches": [
+            {
+              "id": "functional-sql-first-backtrack",
+              "first_difference": 31
+            }
+          ],
+          "decode_tok_s": 55.11704736924051,
+          "service_tok_s": 43.70824608292334,
+          "requests_with_dflash2_proposals": 4
+        }
+      },
+      "decode_ratios": [
+        0.8257183774746968,
+        0.8307008052571117
+      ],
+      "paired_decode": null,
+      "common_direct_streams": {
+        "total_requests": 4,
+        "ids": [
+          "functional-sql-unique-pairs",
+          "functional-sql-group-average"
+        ],
+        "paired_decode": {
+          "pooled_ratio": 0.9333502338550563,
+          "prompt_bootstrap_95pct": [
+            0.8292950493941175,
+            0.9883395300120713
+          ]
+        }
+      },
+      "cold_reversed": {
+        "direct": {
+          "requests": 4,
+          "exact": 4,
+          "mismatches": [],
+          "decode_tok_s": 35.50798239799201,
+          "service_tok_s": 30.249751652392685
+        },
+        "ax-draft": {
+          "requests": 4,
+          "exact": 3,
+          "mismatches": [
+            {
+              "id": "functional-sql-price-at-cutoff",
+              "first_difference": 13
+            }
+          ],
+          "decode_tok_s": 45.632466744584356,
+          "history_copy_proposed_tokens": 0,
+          "history_copy_accepted_tokens": 0,
+          "service_tok_s": 37.22418973826407
+        },
+        "adaptive": {
+          "requests": 4,
+          "exact": 3,
+          "mismatches": [
+            {
+              "id": "functional-sql-first-backtrack",
+              "first_difference": 31
+            }
+          ],
+          "decode_tok_s": 55.08507134920181,
+          "service_tok_s": 43.67852877529114
+        }
+      },
+      "both_ax_runs_exact": false,
+      "ax_speed_and_parity_pass": false
+    }
+  ],
+  "tokenizer_sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+  "evaluator_sha256": "532d1d52265437cdfa7b4c8a1e065c236d77ae6e9e0d8c9082293bb481ae71bd",
+  "executable_sql": {
+    "direct": {
+      "passed": 2,
+      "tasks": [
+        {
+          "id": "functional-sql-price-at-cutoff",
+          "sql": "SELECT p.sku, p.price\nFROM price_changes p\nWHERE p.day <= 10\n  AND p.day = (\n    SELECT MAX(p2.day)\n    FROM price_changes p2\n    WHERE p2.sku = p.sku\n      AND p2.day <= 10\n  )\n  AND EXISTS (\n    SELECT 1\n    FROM price_changes p3\n    WHERE p3.sku = p.sku\n      AND p3.day = 10\n  )\nORDER BY p.sku;",
+          "finish_reason": "stop",
+          "passed": false,
+          "cases": [
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "38adc58b995f77aa26ed92b306bc9fb7d2abe6c227349854c43c485687232aeb",
+          "decode_us": 3176289
+        },
+        {
+          "id": "functional-sql-unique-pairs",
+          "sql": "SELECT a.src, a.dst\nFROM links a\nJOIN links b ON a.src = b.dst AND a.dst = b.src\nWHERE a.src < a.dst\nORDER BY a.src, a.dst",
+          "finish_reason": "stop",
+          "passed": false,
+          "cases": [
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "b7a935431856998160b1539069b75fa772a3e26b53543a4ac517a256e117d666",
+          "decode_us": 1147853
+        },
+        {
+          "id": "functional-sql-group-average",
+          "sql": "SELECT b.batch,\n       SUM(CASE WHEN s.value > b.avg_val THEN 1 ELSE 0 END) AS cnt\nFROM samples s\nJOIN (\n    SELECT batch, AVG(value) AS avg_val\n    FROM samples\n    GROUP BY batch\n) b ON s.batch = b.batch\nGROUP BY b.batch\nORDER BY b.batch;",
+          "finish_reason": "stop",
+          "passed": true,
+          "cases": [
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "b8266ad491d9cd4928d2acaaf701095956370ab7b9ebd664b5b84aaa5d71654e",
+          "decode_us": 2171321
+        },
+        {
+          "id": "functional-sql-first-backtrack",
+          "sql": "SELECT m.track, MIN(m.step) AS earliest_step\nFROM moves m\nJOIN moves prev ON m.track = prev.track AND prev.step = (\n    SELECT MAX(p2.step)\n    FROM moves p2\n    WHERE p2.track = m.track AND p2.step < m.step\n)\nWHERE m.pos < prev.pos\nGROUP BY m.track\nORDER BY m.track;",
+          "finish_reason": "stop",
+          "passed": true,
+          "cases": [
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "2f48c3af7e313698e98707d55735d247f4dee067aa1eed7a6abc688873d4e323",
+          "decode_us": 2366850
+        }
+      ]
+    },
+    "dflash1": {
+      "passed": 2,
+      "tasks": [
+        {
+          "id": "functional-sql-price-at-cutoff",
+          "sql": "SELECT p.sku, p.price\nFROM price_changes p\nWHERE p.day <= 10\n  AND p.day = (\n    SELECT MAX(p2.day)\n    FROM price_changes p2\n    WHERE p2.sku = p.sku\n      AND p2.day <= 10\n  )\n  AND EXISTS (\n    SELECT 1\n    FROM price_changes p3\n    WHERE p3.sku = p.sku\n      AND p3.day = 10\n  )\nORDER BY p.sku;",
+          "finish_reason": "stop",
+          "passed": false,
+          "cases": [
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "38adc58b995f77aa26ed92b306bc9fb7d2abe6c227349854c43c485687232aeb",
+          "decode_us": 1936796
+        },
+        {
+          "id": "functional-sql-unique-pairs",
+          "sql": "SELECT a.src, a.dst\nFROM links a\nJOIN links b ON a.src = b.dst AND a.dst = b.src\nWHERE a.src < a.dst\nORDER BY a.src, a.dst",
+          "finish_reason": "stop",
+          "passed": false,
+          "cases": [
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "b7a935431856998160b1539069b75fa772a3e26b53543a4ac517a256e117d666",
+          "decode_us": 666544
+        },
+        {
+          "id": "functional-sql-group-average",
+          "sql": "SELECT b.batch,\n       SUM(CASE WHEN s.value > b.avg_val THEN 1 ELSE 0 END) AS cnt\nFROM samples s\nJOIN (\n    SELECT batch, AVG(value) AS avg_val\n    FROM samples\n    GROUP BY batch\n) b ON s.batch = b.batch\nGROUP BY b.batch\nORDER BY b.batch;",
+          "finish_reason": "stop",
+          "passed": true,
+          "cases": [
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "b8266ad491d9cd4928d2acaaf701095956370ab7b9ebd664b5b84aaa5d71654e",
+          "decode_us": 1503418
+        },
+        {
+          "id": "functional-sql-first-backtrack",
+          "sql": "SELECT m.track, MIN(m.step) AS earliest_step\nFROM moves m\nJOIN moves prev ON m.track = prev.track AND prev.step < m.step\nWHERE m.pos < (\n    SELECT MAX(p2.pos)\n    FROM moves p2\n    WHERE p2.track = m.track AND p2.step < m.step\n)\nGROUP BY m.track\nORDER BY m.track;",
+          "finish_reason": "stop",
+          "passed": true,
+          "cases": [
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "d9e859803e1b5a542452bb2eb26be3d4d8970badc5eef5649692c7969a745ee2",
+          "decode_us": 1587137
+        }
+      ]
+    },
+    "ax1": {
+      "passed": 2,
+      "tasks": [
+        {
+          "id": "functional-sql-price-at-cutoff",
+          "sql": "SELECT p.sku, p.price\nFROM price_changes p\nJOIN (\n    SELECT sku, MAX(day) AS max_day\n    FROM price_changes\n    WHERE day <= 10\n    GROUP BY sku\n) latest ON p.sku = latest.sku AND p.day = latest.max_day\nWHERE EXISTS (\n    SELECT 1 FROM price_changes p2 WHERE p2.sku = p.sku AND p2.day = 10\n)\nORDER BY p.sku;",
+          "finish_reason": "stop",
+          "passed": false,
+          "cases": [
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "fb3d704415a4dbd9c64a4d8687a7af43d7706b31df5764ae60eade0ccfe2fbf5",
+          "decode_us": 2006525
+        },
+        {
+          "id": "functional-sql-unique-pairs",
+          "sql": "SELECT a.src, a.dst\nFROM links a\nJOIN links b ON a.src = b.dst AND a.dst = b.src\nWHERE a.src < a.dst\nORDER BY a.src, a.dst",
+          "finish_reason": "stop",
+          "passed": false,
+          "cases": [
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "b7a935431856998160b1539069b75fa772a3e26b53543a4ac517a256e117d666",
+          "decode_us": 809002
+        },
+        {
+          "id": "functional-sql-group-average",
+          "sql": "SELECT b.batch,\n       SUM(CASE WHEN s.value > b.avg_val THEN 1 ELSE 0 END) AS cnt\nFROM samples s\nJOIN (\n    SELECT batch, AVG(value) AS avg_val\n    FROM samples\n    GROUP BY batch\n) b ON s.batch = b.batch\nGROUP BY b.batch\nORDER BY b.batch;",
+          "finish_reason": "stop",
+          "passed": true,
+          "cases": [
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "b8266ad491d9cd4928d2acaaf701095956370ab7b9ebd664b5b84aaa5d71654e",
+          "decode_us": 1523492
+        },
+        {
+          "id": "functional-sql-first-backtrack",
+          "sql": "SELECT m.track, MIN(m.step) AS earliest_step\nFROM moves m\nJOIN moves prev ON m.track = prev.track AND prev.step = (\n    SELECT MAX(p2.step)\n    FROM moves p2\n    WHERE p2.track = m.track AND p2.step < m.step\n)\nWHERE m.pos < prev.pos\nGROUP BY m.track\nORDER BY m.track;",
+          "finish_reason": "stop",
+          "passed": true,
+          "cases": [
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "2f48c3af7e313698e98707d55735d247f4dee067aa1eed7a6abc688873d4e323",
+          "decode_us": 2293138
+        }
+      ]
+    },
+    "ax2": {
+      "passed": 2,
+      "tasks": [
+        {
+          "id": "functional-sql-price-at-cutoff",
+          "sql": "SELECT p.sku, p.price\nFROM price_changes p\nJOIN (\n    SELECT sku, MAX(day) AS max_day\n    FROM price_changes\n    WHERE day <= 10\n    GROUP BY sku\n) latest ON p.sku = latest.sku AND p.day = latest.max_day\nWHERE EXISTS (\n    SELECT 1 FROM price_changes p2 WHERE p2.sku = p.sku AND p2.day = 10\n)\nORDER BY p.sku;",
+          "finish_reason": "stop",
+          "passed": false,
+          "cases": [
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "fb3d704415a4dbd9c64a4d8687a7af43d7706b31df5764ae60eade0ccfe2fbf5",
+          "decode_us": 1987548
+        },
+        {
+          "id": "functional-sql-unique-pairs",
+          "sql": "SELECT a.src, a.dst\nFROM links a\nJOIN links b ON a.src = b.dst AND a.dst = b.src\nWHERE a.src < a.dst\nORDER BY a.src, a.dst",
+          "finish_reason": "stop",
+          "passed": false,
+          "cases": [
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "b7a935431856998160b1539069b75fa772a3e26b53543a4ac517a256e117d666",
+          "decode_us": 798983
+        },
+        {
+          "id": "functional-sql-group-average",
+          "sql": "SELECT b.batch,\n       SUM(CASE WHEN s.value > b.avg_val THEN 1 ELSE 0 END) AS cnt\nFROM samples s\nJOIN (\n    SELECT batch, AVG(value) AS avg_val\n    FROM samples\n    GROUP BY batch\n) b ON s.batch = b.batch\nGROUP BY b.batch\nORDER BY b.batch;",
+          "finish_reason": "stop",
+          "passed": true,
+          "cases": [
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "b8266ad491d9cd4928d2acaaf701095956370ab7b9ebd664b5b84aaa5d71654e",
+          "decode_us": 1519267
+        },
+        {
+          "id": "functional-sql-first-backtrack",
+          "sql": "SELECT m.track, MIN(m.step) AS earliest_step\nFROM moves m\nJOIN moves prev ON m.track = prev.track AND prev.step = (\n    SELECT MAX(p2.step)\n    FROM moves p2\n    WHERE p2.track = m.track AND p2.step < m.step\n)\nWHERE m.pos < prev.pos\nGROUP BY m.track\nORDER BY m.track;",
+          "finish_reason": "stop",
+          "passed": true,
+          "cases": [
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "2f48c3af7e313698e98707d55735d247f4dee067aa1eed7a6abc688873d4e323",
+          "decode_us": 2290137
+        }
+      ]
+    },
+    "dflash2": {
+      "passed": 2,
+      "tasks": [
+        {
+          "id": "functional-sql-price-at-cutoff",
+          "sql": "SELECT p.sku, p.price\nFROM price_changes p\nWHERE p.day <= 10\n  AND p.day = (\n    SELECT MAX(p2.day)\n    FROM price_changes p2\n    WHERE p2.sku = p.sku\n      AND p2.day <= 10\n  )\n  AND EXISTS (\n    SELECT 1\n    FROM price_changes p3\n    WHERE p3.sku = p.sku\n      AND p3.day = 10\n  )\nORDER BY p.sku;",
+          "finish_reason": "stop",
+          "passed": false,
+          "cases": [
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "38adc58b995f77aa26ed92b306bc9fb7d2abe6c227349854c43c485687232aeb",
+          "decode_us": 1938903
+        },
+        {
+          "id": "functional-sql-unique-pairs",
+          "sql": "SELECT a.src, a.dst\nFROM links a\nJOIN links b ON a.src = b.dst AND a.dst = b.src\nWHERE a.src < a.dst\nORDER BY a.src, a.dst",
+          "finish_reason": "stop",
+          "passed": false,
+          "cases": [
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "b7a935431856998160b1539069b75fa772a3e26b53543a4ac517a256e117d666",
+          "decode_us": 666950
+        },
+        {
+          "id": "functional-sql-group-average",
+          "sql": "SELECT b.batch,\n       SUM(CASE WHEN s.value > b.avg_val THEN 1 ELSE 0 END) AS cnt\nFROM samples s\nJOIN (\n    SELECT batch, AVG(value) AS avg_val\n    FROM samples\n    GROUP BY batch\n) b ON s.batch = b.batch\nGROUP BY b.batch\nORDER BY b.batch;",
+          "finish_reason": "stop",
+          "passed": true,
+          "cases": [
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "b8266ad491d9cd4928d2acaaf701095956370ab7b9ebd664b5b84aaa5d71654e",
+          "decode_us": 1503861
+        },
+        {
+          "id": "functional-sql-first-backtrack",
+          "sql": "SELECT m.track, MIN(m.step) AS earliest_step\nFROM moves m\nJOIN moves prev ON m.track = prev.track AND prev.step < m.step\nWHERE m.pos < (\n    SELECT MAX(p2.pos)\n    FROM moves p2\n    WHERE p2.track = m.track AND p2.step < m.step\n)\nGROUP BY m.track\nORDER BY m.track;",
+          "finish_reason": "stop",
+          "passed": true,
+          "cases": [
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "d9e859803e1b5a542452bb2eb26be3d4d8970badc5eef5649692c7969a745ee2",
+          "decode_us": 1587253
+        }
+      ]
+    },
+    "cold-direct": {
+      "passed": 2,
+      "tasks": [
+        {
+          "id": "functional-sql-price-at-cutoff",
+          "sql": "SELECT p.sku, p.price\nFROM price_changes p\nWHERE p.day <= 10\n  AND p.day = (\n    SELECT MAX(p2.day)\n    FROM price_changes p2\n    WHERE p2.sku = p.sku\n      AND p2.day <= 10\n  )\n  AND EXISTS (\n    SELECT 1\n    FROM price_changes p3\n    WHERE p3.sku = p.sku\n      AND p3.day = 10\n  )\nORDER BY p.sku;",
+          "finish_reason": "stop",
+          "passed": false,
+          "cases": [
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "38adc58b995f77aa26ed92b306bc9fb7d2abe6c227349854c43c485687232aeb",
+          "decode_us": 3170614
+        },
+        {
+          "id": "functional-sql-unique-pairs",
+          "sql": "SELECT a.src, a.dst\nFROM links a\nJOIN links b ON a.src = b.dst AND a.dst = b.src\nWHERE a.src < a.dst\nORDER BY a.src, a.dst",
+          "finish_reason": "stop",
+          "passed": false,
+          "cases": [
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "b7a935431856998160b1539069b75fa772a3e26b53543a4ac517a256e117d666",
+          "decode_us": 1144562
+        },
+        {
+          "id": "functional-sql-group-average",
+          "sql": "SELECT b.batch,\n       SUM(CASE WHEN s.value > b.avg_val THEN 1 ELSE 0 END) AS cnt\nFROM samples s\nJOIN (\n    SELECT batch, AVG(value) AS avg_val\n    FROM samples\n    GROUP BY batch\n) b ON s.batch = b.batch\nGROUP BY b.batch\nORDER BY b.batch;",
+          "finish_reason": "stop",
+          "passed": true,
+          "cases": [
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "b8266ad491d9cd4928d2acaaf701095956370ab7b9ebd664b5b84aaa5d71654e",
+          "decode_us": 2166143
+        },
+        {
+          "id": "functional-sql-first-backtrack",
+          "sql": "SELECT m.track, MIN(m.step) AS earliest_step\nFROM moves m\nJOIN moves prev ON m.track = prev.track AND prev.step = (\n    SELECT MAX(p2.step)\n    FROM moves p2\n    WHERE p2.track = m.track AND p2.step < m.step\n)\nWHERE m.pos < prev.pos\nGROUP BY m.track\nORDER BY m.track;",
+          "finish_reason": "stop",
+          "passed": true,
+          "cases": [
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "2f48c3af7e313698e98707d55735d247f4dee067aa1eed7a6abc688873d4e323",
+          "decode_us": 2361763
+        }
+      ]
+    },
+    "cold-ax-draft": {
+      "passed": 2,
+      "tasks": [
+        {
+          "id": "functional-sql-price-at-cutoff",
+          "sql": "SELECT p.sku, p.price\nFROM price_changes p\nJOIN (\n    SELECT sku, MAX(day) AS max_day\n    FROM price_changes\n    WHERE day <= 10\n    GROUP BY sku\n) latest ON p.sku = latest.sku AND p.day = latest.max_day\nWHERE EXISTS (\n    SELECT 1 FROM price_changes p2 WHERE p2.sku = p.sku AND p2.day = 10\n)\nORDER BY p.sku;",
+          "finish_reason": "stop",
+          "passed": false,
+          "cases": [
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "fb3d704415a4dbd9c64a4d8687a7af43d7706b31df5764ae60eade0ccfe2fbf5",
+          "decode_us": 1998409
+        },
+        {
+          "id": "functional-sql-unique-pairs",
+          "sql": "SELECT a.src, a.dst\nFROM links a\nJOIN links b ON a.src = b.dst AND a.dst = b.src\nWHERE a.src < a.dst\nORDER BY a.src, a.dst",
+          "finish_reason": "stop",
+          "passed": false,
+          "cases": [
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "b7a935431856998160b1539069b75fa772a3e26b53543a4ac517a256e117d666",
+          "decode_us": 804742
+        },
+        {
+          "id": "functional-sql-group-average",
+          "sql": "SELECT b.batch,\n       SUM(CASE WHEN s.value > b.avg_val THEN 1 ELSE 0 END) AS cnt\nFROM samples s\nJOIN (\n    SELECT batch, AVG(value) AS avg_val\n    FROM samples\n    GROUP BY batch\n) b ON s.batch = b.batch\nGROUP BY b.batch\nORDER BY b.batch;",
+          "finish_reason": "stop",
+          "passed": true,
+          "cases": [
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "b8266ad491d9cd4928d2acaaf701095956370ab7b9ebd664b5b84aaa5d71654e",
+          "decode_us": 1522010
+        },
+        {
+          "id": "functional-sql-first-backtrack",
+          "sql": "SELECT m.track, MIN(m.step) AS earliest_step\nFROM moves m\nJOIN moves prev ON m.track = prev.track AND prev.step = (\n    SELECT MAX(p2.step)\n    FROM moves p2\n    WHERE p2.track = m.track AND p2.step < m.step\n)\nWHERE m.pos < prev.pos\nGROUP BY m.track\nORDER BY m.track;",
+          "finish_reason": "stop",
+          "passed": true,
+          "cases": [
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "2f48c3af7e313698e98707d55735d247f4dee067aa1eed7a6abc688873d4e323",
+          "decode_us": 2292934
+        }
+      ]
+    },
+    "cold-adaptive": {
+      "passed": 2,
+      "tasks": [
+        {
+          "id": "functional-sql-price-at-cutoff",
+          "sql": "SELECT p.sku, p.price\nFROM price_changes p\nWHERE p.day <= 10\n  AND p.day = (\n    SELECT MAX(p2.day)\n    FROM price_changes p2\n    WHERE p2.sku = p.sku\n      AND p2.day <= 10\n  )\n  AND EXISTS (\n    SELECT 1\n    FROM price_changes p3\n    WHERE p3.sku = p.sku\n      AND p3.day = 10\n  )\nORDER BY p.sku;",
+          "finish_reason": "stop",
+          "passed": false,
+          "cases": [
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "38adc58b995f77aa26ed92b306bc9fb7d2abe6c227349854c43c485687232aeb",
+          "decode_us": 1936514
+        },
+        {
+          "id": "functional-sql-unique-pairs",
+          "sql": "SELECT a.src, a.dst\nFROM links a\nJOIN links b ON a.src = b.dst AND a.dst = b.src\nWHERE a.src < a.dst\nORDER BY a.src, a.dst",
+          "finish_reason": "stop",
+          "passed": false,
+          "cases": [
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": false
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "b7a935431856998160b1539069b75fa772a3e26b53543a4ac517a256e117d666",
+          "decode_us": 666836
+        },
+        {
+          "id": "functional-sql-group-average",
+          "sql": "SELECT b.batch,\n       SUM(CASE WHEN s.value > b.avg_val THEN 1 ELSE 0 END) AS cnt\nFROM samples s\nJOIN (\n    SELECT batch, AVG(value) AS avg_val\n    FROM samples\n    GROUP BY batch\n) b ON s.batch = b.batch\nGROUP BY b.batch\nORDER BY b.batch;",
+          "finish_reason": "stop",
+          "passed": true,
+          "cases": [
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "b8266ad491d9cd4928d2acaaf701095956370ab7b9ebd664b5b84aaa5d71654e",
+          "decode_us": 1507186
+        },
+        {
+          "id": "functional-sql-first-backtrack",
+          "sql": "SELECT m.track, MIN(m.step) AS earliest_step\nFROM moves m\nJOIN moves prev ON m.track = prev.track AND prev.step < m.step\nWHERE m.pos < (\n    SELECT MAX(p2.pos)\n    FROM moves p2\n    WHERE p2.track = m.track AND p2.step < m.step\n)\nGROUP BY m.track\nORDER BY m.track;",
+          "finish_reason": "stop",
+          "passed": true,
+          "cases": [
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            },
+            {
+              "matched_rows": true
+            }
+          ],
+          "token_sha256": "d9e859803e1b5a542452bb2eb26be3d4d8970badc5eef5649692c7969a745ee2",
+          "decode_us": 1589738
+        }
+      ]
+    }
+  }
+}
