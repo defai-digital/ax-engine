@@ -21,6 +21,8 @@ Each arm used the same executable, frozen admission logic, target and prompts. D
 | Six independent functions | 54.15 / 54.70 / 54.13 | 32.71 / 32.96 / 32.73 | 6/6 on both GPUs |
 | Twelve later HumanEval requests | 52.92 / 53.50 / 53.03 | 32.23 / 32.66 / 32.26 | 12/12 on both GPUs |
 
-On the six independent functions, the M2 service rate including prefill increased from 43.85 to 44.22 tok/s. AX reduced verifier calls by one on each host. DFlash2's separate same-workload decode rates were 61.68 on M2 and 42.47 on M4. On later HumanEval, the fitted bank saved three M2 verifier calls and four M4 calls. A separate M4 run retained 8/8 exact original long-code outputs.
+On the six independent functions, the M2 service rate including prefill increased from 43.85 to 44.22 tok/s. AX reduced verifier calls by one on each host. DFlash2's separate same-workload decode rates were 61.68 on M2 and 42.47 on M4. On later HumanEval, the fitted bank saved three M2 verifier calls and four M4 calls. Separate M4 runs retained 8/8 exact original long-code outputs and 8/8 exact mixed-format outputs.
 
 The diagnostic exact-arithmetic verifier yielded 4/6 direct-equivalent outputs on M4, diverging on cap changes and split fares. Standard throughput arithmetic gave 6/6 on that host. The alternative is excluded from the selected configuration. Claude Code Opus 5.5, AX Code Qwen 4 Max and Antigravity reviewed causal alignment, vote counting, cache replay and full-stream equivalence. Grok Build returned HTTP 402. [Per-task output hashes, service times, verifier counts and fit records](resident-state-retrieval-runs.json)
+
+On the separate 24-task MBPP calibration cohort, native M2 retrieval used 688 verification rounds versus 741 for the forced resident control. The streams agreed on 23/24 tasks. Task `mbpp-train-743` first differed at output index 17. This comparison uses a forced-resident reference. It does not establish which output agrees with direct greedy decoding.
