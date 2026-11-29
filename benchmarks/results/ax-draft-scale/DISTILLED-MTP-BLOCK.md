@@ -29,3 +29,9 @@ Commit `81ca06e8b` keeps the target on direct greedy prefill. The fitted head ta
 | M4 Pro | 8/8 | 4/8 | 3/8 |
 
 Each cell counts identical token streams and finish reasons against direct greedy decoding from the same binary on the same machine. The singleton control proposed zero tokens. On M2 the remaining row-exact mismatch was the cursor task at index 94. Both four-proposal arms actually proposed tokens on every request. These development results isolate the divergence to multi-token execution or the state that it retains. M5 speed and the preferred arithmetic on M5 remain open. [Per-request hashes, first differences, proposal counts and model identity](fitted-verifier-development.json)
+
+### Replay from the start of a verification block
+
+On the M4 Pro cursor request, AX’s throughput verifier first diverged at output token index 94. Its low-margin tail recheck chose token 8900. Replaying the same inputs one at a time from the start of that block chose 1144, as did a separate singleton trajectory from target prefill and the free-running direct reference. The recorded block started at physical offset 128 and accepted two of four proposals. This identifies a cache-state difference inside that block.
+
+A prototype rebuilt the target state one token at a time for partially accepted or uncertain blocks. With row-exact window arithmetic on M2 Ultra it matched direct on all eight 256-token long-code requests, proposing 2,768 tokens and accepting 1,341. Decode throughput was 21.23 tok/s versus 35.69 for direct. The throughput window with the same recovery matched seven of eight on M2 Ultra and six of eight on M4 Pro. Recovery limited to uncertain tails is under evaluation. These are development measurements.
