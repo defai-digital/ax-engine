@@ -4758,5 +4758,85 @@
         }
       ]
     }
+  },
+  "theatre_width_recheck_audit": {
+    "notes": "All raw widths use a 240-token cap. Compared to the corresponding direct prefix. Trace enabled only at width two on M2 and on all three M4 Pro verification runs. The two hosts drive different direct trajectories.",
+    "m2_raw": {
+      "1": {
+        "first_difference": null,
+        "tokens": 240,
+        "sha256": "dfaad60c01aab7746ac86be7d0c28a949198fc772da1ec97f4052d62f2ada9e1"
+      },
+      "2": {
+        "first_difference": 235,
+        "tokens": 240,
+        "sha256": "d95276fdf1a47e7f27f5e0fb594036d079abf54cf8195e874b9bb8d79fd395ed",
+        "decision": {
+          "offset": 329,
+          "row": 2,
+          "raw": 96114,
+          "same_boundary_singleton": 97578,
+          "from_prefill_singleton": 97578,
+          "top_two": [
+            17.15625,
+            17.15625
+          ]
+        }
+      },
+      "3": {
+        "first_difference": 235,
+        "tokens": 240,
+        "sha256": "d95276fdf1a47e7f27f5e0fb594036d079abf54cf8195e874b9bb8d79fd395ed"
+      },
+      "4": {
+        "first_difference": 235,
+        "tokens": 240,
+        "sha256": "d95276fdf1a47e7f27f5e0fb594036d079abf54cf8195e874b9bb8d79fd395ed"
+      }
+    },
+    "m4_pro": {
+      "raw": {
+        "first_difference": 42,
+        "decision": {
+          "offset": 138,
+          "row": 0,
+          "raw": 129980,
+          "same_boundary_singleton": 108808,
+          "from_prefill_singleton": 108808,
+          "top_two": [
+            17.25,
+            17.125
+          ]
+        }
+      },
+      "frozen": {
+        "first_difference": 42,
+        "decision": {
+          "offset": 138,
+          "row": 0,
+          "raw": 129980,
+          "same_boundary_singleton": 108808,
+          "from_prefill_singleton": 108808,
+          "top_two": [
+            17.25,
+            17.125
+          ]
+        }
+      },
+      "refresh": {
+        "first_difference": 42,
+        "decision": {
+          "offset": 138,
+          "row": 0,
+          "raw": 129980,
+          "same_boundary_singleton": 108808,
+          "from_prefill_singleton": 108808,
+          "top_two": [
+            17.25,
+            17.125
+          ]
+        }
+      }
+    }
   }
 }
