@@ -103,3 +103,5 @@ Branch `experiment/mlx-arithmetic-admission` at `498dc29f5` adds an optional sec
 The new classifier admitted all six arithmetic prompts and one conversational prompt. The coding controls retained their previous routes. The six arithmetic output hashes match the prior direct references with validated final integer answers. This small set uses a consistent answer-format instruction. [Prompt-level routes, token hashes and end-to-end times](resident-arithmetic-admission-runs.json)
 
 A frozen-gate follow-up selected 20 GSM8K test questions by sorting question hashes with prefix `ax-arithmetic-extra-v1/`. Selection used no performance or routing results. At a 192-token cap on M2, direct decoding reached 35.29 tok/s and the candidate reached 47.23 tok/s (+33.8%). All 20 full streams matched. Both produced 19/20 correct final integers on a separate answer line. Both hit the cap before completing the twentieth answer.
+
+On M4 Pro the six arithmetic prompts ran at 15.65 / 28.15 / 15.64 tok/s with the gate off / on / off. The enabled gate matched direct on 5/6 math prompts, 5/6 conversational prompts and 6/6 coding functions.

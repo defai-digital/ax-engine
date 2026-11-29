@@ -1033,5 +1033,571 @@
         "admitted": true
       }
     ]
+  },
+  "M4": {
+    "math": {
+      "base": {
+        "exact": 6,
+        "requests": 6,
+        "decode": 15.649,
+        "service": 13.875,
+        "samples": [
+          {
+            "id": "readout-math-train",
+            "sha256": "7dddeb4372a2e39bc1135044381aaf868636dd20ab4a31f528bc1018f4e8bde2",
+            "direct_sha256": "7dddeb4372a2e39bc1135044381aaf868636dd20ab4a31f528bc1018f4e8bde2",
+            "tokens": 16,
+            "decode_us": 1069087,
+            "service_us": 1651629,
+            "context_admitted": false
+          },
+          {
+            "id": "readout-math-ratio",
+            "sha256": "009000f8f6d09d8f8cf4bc7f0687f0ec433f77e2a750fd8fc0f601d9d7bfb3d3",
+            "direct_sha256": "009000f8f6d09d8f8cf4bc7f0687f0ec433f77e2a750fd8fc0f601d9d7bfb3d3",
+            "tokens": 87,
+            "decode_us": 5532024,
+            "service_us": 6116650,
+            "context_admitted": false
+          },
+          {
+            "id": "readout-math-gcd",
+            "sha256": "34dee77c475097271c8987b7c65419e4228672f7cc1c6200e5f1ac42beafed10",
+            "direct_sha256": "34dee77c475097271c8987b7c65419e4228672f7cc1c6200e5f1ac42beafed10",
+            "tokens": 120,
+            "decode_us": 7612468,
+            "service_us": 8188913,
+            "context_admitted": false
+          },
+          {
+            "id": "readout-math-boxes",
+            "sha256": "0a0a8a9a57ea49cdae8da6f2eb19e927be3604368aaca901f5f2ff3b8d4c833a",
+            "direct_sha256": "0a0a8a9a57ea49cdae8da6f2eb19e927be3604368aaca901f5f2ff3b8d4c833a",
+            "tokens": 37,
+            "decode_us": 2395296,
+            "service_us": 2989803,
+            "context_admitted": false
+          },
+          {
+            "id": "readout-math-algebra",
+            "sha256": "39535e1e072687187f68db3fbb267125dece73f5efc6567494c53f73b0431825",
+            "direct_sha256": "39535e1e072687187f68db3fbb267125dece73f5efc6567494c53f73b0431825",
+            "tokens": 29,
+            "decode_us": 1885765,
+            "service_us": 2468822,
+            "context_admitted": false
+          },
+          {
+            "id": "readout-math-area",
+            "sha256": "a96098e23f20eb80fe75ee6bd24a1daf7f6c03f10058e73bb1127373ad1b7a66",
+            "direct_sha256": "a96098e23f20eb80fe75ee6bd24a1daf7f6c03f10058e73bb1127373ad1b7a66",
+            "tokens": 87,
+            "decode_us": 5532613,
+            "service_us": 6116163,
+            "context_admitted": false
+          }
+        ]
+      },
+      "on": {
+        "exact": 5,
+        "requests": 6,
+        "decode": 28.153,
+        "service": 22.175,
+        "samples": [
+          {
+            "id": "readout-math-train",
+            "sha256": "7dddeb4372a2e39bc1135044381aaf868636dd20ab4a31f528bc1018f4e8bde2",
+            "direct_sha256": "7dddeb4372a2e39bc1135044381aaf868636dd20ab4a31f528bc1018f4e8bde2",
+            "tokens": 16,
+            "decode_us": 791168,
+            "service_us": 1329033,
+            "context_admitted": true
+          },
+          {
+            "id": "readout-math-ratio",
+            "sha256": "6727d6d2b4cf44dcd1a0694ed55302e4b1f46ebe7d9d5bbc1f1cd7a22d54f8d6",
+            "direct_sha256": "009000f8f6d09d8f8cf4bc7f0687f0ec433f77e2a750fd8fc0f601d9d7bfb3d3",
+            "tokens": 18,
+            "decode_us": 851323,
+            "service_us": 1388256,
+            "context_admitted": true
+          },
+          {
+            "id": "readout-math-gcd",
+            "sha256": "34dee77c475097271c8987b7c65419e4228672f7cc1c6200e5f1ac42beafed10",
+            "direct_sha256": "34dee77c475097271c8987b7c65419e4228672f7cc1c6200e5f1ac42beafed10",
+            "tokens": 120,
+            "decode_us": 3845178,
+            "service_us": 4372075,
+            "context_admitted": true
+          },
+          {
+            "id": "readout-math-boxes",
+            "sha256": "0a0a8a9a57ea49cdae8da6f2eb19e927be3604368aaca901f5f2ff3b8d4c833a",
+            "direct_sha256": "0a0a8a9a57ea49cdae8da6f2eb19e927be3604368aaca901f5f2ff3b8d4c833a",
+            "tokens": 37,
+            "decode_us": 1223603,
+            "service_us": 1763471,
+            "context_admitted": true
+          },
+          {
+            "id": "readout-math-algebra",
+            "sha256": "39535e1e072687187f68db3fbb267125dece73f5efc6567494c53f73b0431825",
+            "direct_sha256": "39535e1e072687187f68db3fbb267125dece73f5efc6567494c53f73b0431825",
+            "tokens": 29,
+            "decode_us": 1219276,
+            "service_us": 1752009,
+            "context_admitted": true
+          },
+          {
+            "id": "readout-math-area",
+            "sha256": "a96098e23f20eb80fe75ee6bd24a1daf7f6c03f10058e73bb1127373ad1b7a66",
+            "direct_sha256": "a96098e23f20eb80fe75ee6bd24a1daf7f6c03f10058e73bb1127373ad1b7a66",
+            "tokens": 87,
+            "decode_us": 2974232,
+            "service_us": 3510333,
+            "context_admitted": true
+          }
+        ]
+      },
+      "repeat": {
+        "exact": 6,
+        "requests": 6,
+        "decode": 15.637,
+        "service": 13.866,
+        "samples": [
+          {
+            "id": "readout-math-train",
+            "sha256": "7dddeb4372a2e39bc1135044381aaf868636dd20ab4a31f528bc1018f4e8bde2",
+            "direct_sha256": "7dddeb4372a2e39bc1135044381aaf868636dd20ab4a31f528bc1018f4e8bde2",
+            "tokens": 16,
+            "decode_us": 1077623,
+            "service_us": 1660041,
+            "context_admitted": false
+          },
+          {
+            "id": "readout-math-ratio",
+            "sha256": "009000f8f6d09d8f8cf4bc7f0687f0ec433f77e2a750fd8fc0f601d9d7bfb3d3",
+            "direct_sha256": "009000f8f6d09d8f8cf4bc7f0687f0ec433f77e2a750fd8fc0f601d9d7bfb3d3",
+            "tokens": 87,
+            "decode_us": 5543121,
+            "service_us": 6131623,
+            "context_admitted": false
+          },
+          {
+            "id": "readout-math-gcd",
+            "sha256": "34dee77c475097271c8987b7c65419e4228672f7cc1c6200e5f1ac42beafed10",
+            "direct_sha256": "34dee77c475097271c8987b7c65419e4228672f7cc1c6200e5f1ac42beafed10",
+            "tokens": 120,
+            "decode_us": 7612790,
+            "service_us": 8189347,
+            "context_admitted": false
+          },
+          {
+            "id": "readout-math-boxes",
+            "sha256": "0a0a8a9a57ea49cdae8da6f2eb19e927be3604368aaca901f5f2ff3b8d4c833a",
+            "direct_sha256": "0a0a8a9a57ea49cdae8da6f2eb19e927be3604368aaca901f5f2ff3b8d4c833a",
+            "tokens": 37,
+            "decode_us": 2390939,
+            "service_us": 2980076,
+            "context_admitted": false
+          },
+          {
+            "id": "readout-math-algebra",
+            "sha256": "39535e1e072687187f68db3fbb267125dece73f5efc6567494c53f73b0431825",
+            "direct_sha256": "39535e1e072687187f68db3fbb267125dece73f5efc6567494c53f73b0431825",
+            "tokens": 29,
+            "decode_us": 1887355,
+            "service_us": 2470177,
+            "context_admitted": false
+          },
+          {
+            "id": "readout-math-area",
+            "sha256": "a96098e23f20eb80fe75ee6bd24a1daf7f6c03f10058e73bb1127373ad1b7a66",
+            "direct_sha256": "a96098e23f20eb80fe75ee6bd24a1daf7f6c03f10058e73bb1127373ad1b7a66",
+            "tokens": 87,
+            "decode_us": 5534103,
+            "service_us": 6117156,
+            "context_admitted": false
+          }
+        ]
+      }
+    },
+    "chat": {
+      "base": {
+        "exact": 6,
+        "requests": 6,
+        "decode": 15.971,
+        "service": 14.53,
+        "samples": [
+          {
+            "id": "chat-shift",
+            "sha256": "133b3776aa040044ae79d541aac25f697c3c06d5ffc5b7c52a470024bf74e2ea",
+            "direct_sha256": "133b3776aa040044ae79d541aac25f697c3c06d5ffc5b7c52a470024bf74e2ea",
+            "tokens": 127,
+            "decode_us": 7948667,
+            "service_us": 8771023,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-coffee",
+            "sha256": "bc8339b78cbb63928e604c2c2d88f8c42f8c363e39e4f0dff5c9cf9033a5970d",
+            "direct_sha256": "bc8339b78cbb63928e604c2c2d88f8c42f8c363e39e4f0dff5c9cf9033a5970d",
+            "tokens": 127,
+            "decode_us": 7977511,
+            "service_us": 8801632,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-draft",
+            "sha256": "4a1bc0cf80cf0ca28c33eb61d31fffb03c91c31275c7ac37f52f17888d567014",
+            "direct_sha256": "4a1bc0cf80cf0ca28c33eb61d31fffb03c91c31275c7ac37f52f17888d567014",
+            "tokens": 127,
+            "decode_us": 7942311,
+            "service_us": 8756920,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-budget",
+            "sha256": "9303ccdd17f55feddac5a2784f97b72c8b612a8f9852e3021b37ffcf82dc54f2",
+            "direct_sha256": "9303ccdd17f55feddac5a2784f97b72c8b612a8f9852e3021b37ffcf82dc54f2",
+            "tokens": 127,
+            "decode_us": 7945978,
+            "service_us": 8998778,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-bus-zh",
+            "sha256": "077a20d9f1675f59c4651d4e626950c17e09d7621b2e7ead439d9079fc7a32c1",
+            "direct_sha256": "077a20d9f1675f59c4651d4e626950c17e09d7621b2e7ead439d9079fc7a32c1",
+            "tokens": 127,
+            "decode_us": 7949014,
+            "service_us": 8766496,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-reading-zh",
+            "sha256": "86cebf9ad7930f474d212dc503123ec4f539a40bfb2ac7e32e36372bc17684ff",
+            "direct_sha256": "86cebf9ad7930f474d212dc503123ec4f539a40bfb2ac7e32e36372bc17684ff",
+            "tokens": 127,
+            "decode_us": 7946950,
+            "service_us": 8762386,
+            "context_admitted": false
+          }
+        ]
+      },
+      "on": {
+        "exact": 5,
+        "requests": 6,
+        "decode": 16.751,
+        "service": 15.179,
+        "samples": [
+          {
+            "id": "chat-shift",
+            "sha256": "133b3776aa040044ae79d541aac25f697c3c06d5ffc5b7c52a470024bf74e2ea",
+            "direct_sha256": "133b3776aa040044ae79d541aac25f697c3c06d5ffc5b7c52a470024bf74e2ea",
+            "tokens": 127,
+            "decode_us": 7945728,
+            "service_us": 8768054,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-coffee",
+            "sha256": "bc8339b78cbb63928e604c2c2d88f8c42f8c363e39e4f0dff5c9cf9033a5970d",
+            "direct_sha256": "bc8339b78cbb63928e604c2c2d88f8c42f8c363e39e4f0dff5c9cf9033a5970d",
+            "tokens": 127,
+            "decode_us": 7959574,
+            "service_us": 8783907,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-draft",
+            "sha256": "4a1bc0cf80cf0ca28c33eb61d31fffb03c91c31275c7ac37f52f17888d567014",
+            "direct_sha256": "4a1bc0cf80cf0ca28c33eb61d31fffb03c91c31275c7ac37f52f17888d567014",
+            "tokens": 127,
+            "decode_us": 7944316,
+            "service_us": 8756730,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-budget",
+            "sha256": "d952001005d59c4caeb9a80e74eac88746403d9de367f07df6bf288f70d6d4ed",
+            "direct_sha256": "9303ccdd17f55feddac5a2784f97b72c8b612a8f9852e3021b37ffcf82dc54f2",
+            "tokens": 127,
+            "decode_us": 5752464,
+            "service_us": 6770750,
+            "context_admitted": true
+          },
+          {
+            "id": "chat-bus-zh",
+            "sha256": "077a20d9f1675f59c4651d4e626950c17e09d7621b2e7ead439d9079fc7a32c1",
+            "direct_sha256": "077a20d9f1675f59c4651d4e626950c17e09d7621b2e7ead439d9079fc7a32c1",
+            "tokens": 127,
+            "decode_us": 7944759,
+            "service_us": 8762578,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-reading-zh",
+            "sha256": "86cebf9ad7930f474d212dc503123ec4f539a40bfb2ac7e32e36372bc17684ff",
+            "direct_sha256": "86cebf9ad7930f474d212dc503123ec4f539a40bfb2ac7e32e36372bc17684ff",
+            "tokens": 127,
+            "decode_us": 7943055,
+            "service_us": 8755787,
+            "context_admitted": false
+          }
+        ]
+      },
+      "repeat": {
+        "exact": 6,
+        "requests": 6,
+        "decode": 15.978,
+        "service": 14.536,
+        "samples": [
+          {
+            "id": "chat-shift",
+            "sha256": "133b3776aa040044ae79d541aac25f697c3c06d5ffc5b7c52a470024bf74e2ea",
+            "direct_sha256": "133b3776aa040044ae79d541aac25f697c3c06d5ffc5b7c52a470024bf74e2ea",
+            "tokens": 127,
+            "decode_us": 7964180,
+            "service_us": 8787050,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-coffee",
+            "sha256": "bc8339b78cbb63928e604c2c2d88f8c42f8c363e39e4f0dff5c9cf9033a5970d",
+            "direct_sha256": "bc8339b78cbb63928e604c2c2d88f8c42f8c363e39e4f0dff5c9cf9033a5970d",
+            "tokens": 127,
+            "decode_us": 7946235,
+            "service_us": 8770406,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-draft",
+            "sha256": "4a1bc0cf80cf0ca28c33eb61d31fffb03c91c31275c7ac37f52f17888d567014",
+            "direct_sha256": "4a1bc0cf80cf0ca28c33eb61d31fffb03c91c31275c7ac37f52f17888d567014",
+            "tokens": 127,
+            "decode_us": 7943613,
+            "service_us": 8755858,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-budget",
+            "sha256": "9303ccdd17f55feddac5a2784f97b72c8b612a8f9852e3021b37ffcf82dc54f2",
+            "direct_sha256": "9303ccdd17f55feddac5a2784f97b72c8b612a8f9852e3021b37ffcf82dc54f2",
+            "tokens": 127,
+            "decode_us": 7944171,
+            "service_us": 8996683,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-bus-zh",
+            "sha256": "077a20d9f1675f59c4651d4e626950c17e09d7621b2e7ead439d9079fc7a32c1",
+            "direct_sha256": "077a20d9f1675f59c4651d4e626950c17e09d7621b2e7ead439d9079fc7a32c1",
+            "tokens": 127,
+            "decode_us": 7945572,
+            "service_us": 8763833,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-reading-zh",
+            "sha256": "86cebf9ad7930f474d212dc503123ec4f539a40bfb2ac7e32e36372bc17684ff",
+            "direct_sha256": "86cebf9ad7930f474d212dc503123ec4f539a40bfb2ac7e32e36372bc17684ff",
+            "tokens": 127,
+            "decode_us": 7946624,
+            "service_us": 8761523,
+            "context_admitted": false
+          }
+        ]
+      }
+    },
+    "novel": {
+      "base": {
+        "exact": 6,
+        "requests": 6,
+        "decode": 32.084,
+        "service": 25.299,
+        "samples": [
+          {
+            "id": "transfer-event-pairs",
+            "sha256": "77a5d7d2b4d6abe3c9727afa30450cb71f83f5df98dcb01d97a4a2fc9040de5e",
+            "direct_sha256": "77a5d7d2b4d6abe3c9727afa30450cb71f83f5df98dcb01d97a4a2fc9040de5e",
+            "tokens": 78,
+            "decode_us": 2398425,
+            "service_us": 3188763,
+            "context_admitted": true
+          },
+          {
+            "id": "transfer-cap-changes",
+            "sha256": "9d82da03f71d911d164e0c15218011b2a541a7ca4de427301a850bf51bf5aa4d",
+            "direct_sha256": "9d82da03f71d911d164e0c15218011b2a541a7ca4de427301a850bf51bf5aa4d",
+            "tokens": 94,
+            "decode_us": 2813418,
+            "service_us": 3619845,
+            "context_admitted": false
+          },
+          {
+            "id": "transfer-compact-seats",
+            "sha256": "c352cd93a6ab4ab0cb7ca70d5f7c8de4a800ae5134091443e46034cf954f4a08",
+            "direct_sha256": "c352cd93a6ab4ab0cb7ca70d5f7c8de4a800ae5134091443e46034cf954f4a08",
+            "tokens": 157,
+            "decode_us": 5343355,
+            "service_us": 6144290,
+            "context_admitted": false
+          },
+          {
+            "id": "transfer-split-fares",
+            "sha256": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+            "direct_sha256": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+            "tokens": 75,
+            "decode_us": 2453159,
+            "service_us": 3273709,
+            "context_admitted": true
+          },
+          {
+            "id": "transfer-stable-badges",
+            "sha256": "f036acb478353a241ad7898248d452ed720f9a3582e1ba94ef9237096221f188",
+            "direct_sha256": "f036acb478353a241ad7898248d452ed720f9a3582e1ba94ef9237096221f188",
+            "tokens": 72,
+            "decode_us": 1914368,
+            "service_us": 2713314,
+            "context_admitted": true
+          },
+          {
+            "id": "transfer-stride-totals",
+            "sha256": "0905c00bf46440b94eca19340b25b3cdc0aee0d0ee0dcdfe564019366ee65835",
+            "direct_sha256": "0905c00bf46440b94eca19340b25b3cdc0aee0d0ee0dcdfe564019366ee65835",
+            "tokens": 43,
+            "decode_us": 1253458,
+            "service_us": 1812207,
+            "context_admitted": false
+          }
+        ]
+      },
+      "on": {
+        "exact": 6,
+        "requests": 6,
+        "decode": 32.65,
+        "service": 25.772,
+        "samples": [
+          {
+            "id": "transfer-event-pairs",
+            "sha256": "77a5d7d2b4d6abe3c9727afa30450cb71f83f5df98dcb01d97a4a2fc9040de5e",
+            "direct_sha256": "77a5d7d2b4d6abe3c9727afa30450cb71f83f5df98dcb01d97a4a2fc9040de5e",
+            "tokens": 78,
+            "decode_us": 2382212,
+            "service_us": 3159891,
+            "context_admitted": true
+          },
+          {
+            "id": "transfer-cap-changes",
+            "sha256": "9d82da03f71d911d164e0c15218011b2a541a7ca4de427301a850bf51bf5aa4d",
+            "direct_sha256": "9d82da03f71d911d164e0c15218011b2a541a7ca4de427301a850bf51bf5aa4d",
+            "tokens": 94,
+            "decode_us": 2788745,
+            "service_us": 3582798,
+            "context_admitted": false
+          },
+          {
+            "id": "transfer-compact-seats",
+            "sha256": "c352cd93a6ab4ab0cb7ca70d5f7c8de4a800ae5134091443e46034cf954f4a08",
+            "direct_sha256": "c352cd93a6ab4ab0cb7ca70d5f7c8de4a800ae5134091443e46034cf954f4a08",
+            "tokens": 157,
+            "decode_us": 5191300,
+            "service_us": 5981138,
+            "context_admitted": false
+          },
+          {
+            "id": "transfer-split-fares",
+            "sha256": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+            "direct_sha256": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+            "tokens": 75,
+            "decode_us": 2423329,
+            "service_us": 3205789,
+            "context_admitted": true
+          },
+          {
+            "id": "transfer-stable-badges",
+            "sha256": "f036acb478353a241ad7898248d452ed720f9a3582e1ba94ef9237096221f188",
+            "direct_sha256": "f036acb478353a241ad7898248d452ed720f9a3582e1ba94ef9237096221f188",
+            "tokens": 72,
+            "decode_us": 1883005,
+            "service_us": 2661475,
+            "context_admitted": true
+          },
+          {
+            "id": "transfer-stride-totals",
+            "sha256": "0905c00bf46440b94eca19340b25b3cdc0aee0d0ee0dcdfe564019366ee65835",
+            "direct_sha256": "0905c00bf46440b94eca19340b25b3cdc0aee0d0ee0dcdfe564019366ee65835",
+            "tokens": 43,
+            "decode_us": 1227270,
+            "service_us": 1779550,
+            "context_admitted": false
+          }
+        ]
+      },
+      "repeat": {
+        "exact": 6,
+        "requests": 6,
+        "decode": 31.988,
+        "service": 25.215,
+        "samples": [
+          {
+            "id": "transfer-event-pairs",
+            "sha256": "77a5d7d2b4d6abe3c9727afa30450cb71f83f5df98dcb01d97a4a2fc9040de5e",
+            "direct_sha256": "77a5d7d2b4d6abe3c9727afa30450cb71f83f5df98dcb01d97a4a2fc9040de5e",
+            "tokens": 78,
+            "decode_us": 2404845,
+            "service_us": 3197705,
+            "context_admitted": true
+          },
+          {
+            "id": "transfer-cap-changes",
+            "sha256": "9d82da03f71d911d164e0c15218011b2a541a7ca4de427301a850bf51bf5aa4d",
+            "direct_sha256": "9d82da03f71d911d164e0c15218011b2a541a7ca4de427301a850bf51bf5aa4d",
+            "tokens": 94,
+            "decode_us": 2824315,
+            "service_us": 3634201,
+            "context_admitted": false
+          },
+          {
+            "id": "transfer-compact-seats",
+            "sha256": "c352cd93a6ab4ab0cb7ca70d5f7c8de4a800ae5134091443e46034cf954f4a08",
+            "direct_sha256": "c352cd93a6ab4ab0cb7ca70d5f7c8de4a800ae5134091443e46034cf954f4a08",
+            "tokens": 157,
+            "decode_us": 5353657,
+            "service_us": 6156868,
+            "context_admitted": false
+          },
+          {
+            "id": "transfer-split-fares",
+            "sha256": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+            "direct_sha256": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+            "tokens": 75,
+            "decode_us": 2462434,
+            "service_us": 3287685,
+            "context_admitted": true
+          },
+          {
+            "id": "transfer-stable-badges",
+            "sha256": "f036acb478353a241ad7898248d452ed720f9a3582e1ba94ef9237096221f188",
+            "direct_sha256": "f036acb478353a241ad7898248d452ed720f9a3582e1ba94ef9237096221f188",
+            "tokens": 72,
+            "decode_us": 1920993,
+            "service_us": 2725796,
+            "context_admitted": true
+          },
+          {
+            "id": "transfer-stride-totals",
+            "sha256": "0905c00bf46440b94eca19340b25b3cdc0aee0d0ee0dcdfe564019366ee65835",
+            "direct_sha256": "0905c00bf46440b94eca19340b25b3cdc0aee0d0ee0dcdfe564019366ee65835",
+            "tokens": 43,
+            "decode_us": 1258443,
+            "service_us": 1818707,
+            "context_admitted": false
+          }
+        ]
+      }
+    }
   }
 }

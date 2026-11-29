@@ -4563,5 +4563,382 @@
         }
       }
     }
+  },
+  "native_mbpp_24_direct_reference": {
+    "base": {
+      "equal": 24,
+      "samples": [
+        {
+          "id": "mbpp-train-607",
+          "direct": "34a645a194ffd7147e3f639438d1fa2d39ed7e49c101a3c260e60f3dcfb546da",
+          "actual": "34a645a194ffd7147e3f639438d1fa2d39ed7e49c101a3c260e60f3dcfb546da"
+        },
+        {
+          "id": "mbpp-train-617",
+          "direct": "85f29cc3e2d9a2f460eee1b31a3d9b7316e55d6ba6e73d831eadd22aea59aa22",
+          "actual": "85f29cc3e2d9a2f460eee1b31a3d9b7316e55d6ba6e73d831eadd22aea59aa22"
+        },
+        {
+          "id": "mbpp-train-806",
+          "direct": "35c838eaf042960f303e808cfac4e53ef12a728c3de686e601f0e1482979ce02",
+          "actual": "35c838eaf042960f303e808cfac4e53ef12a728c3de686e601f0e1482979ce02"
+        },
+        {
+          "id": "mbpp-train-798",
+          "direct": "d296806d9e918cc8abbc3f542029915548aa51802f1dd48d1ae264c641e950ed",
+          "actual": "d296806d9e918cc8abbc3f542029915548aa51802f1dd48d1ae264c641e950ed"
+        },
+        {
+          "id": "mbpp-train-728",
+          "direct": "d278b466c23892a33e1adc21a044e0e4f9b4aecd505723401866f4be5da1d116",
+          "actual": "d278b466c23892a33e1adc21a044e0e4f9b4aecd505723401866f4be5da1d116"
+        },
+        {
+          "id": "mbpp-train-805",
+          "direct": "8bc8033dac079d1887c4f9f80272972068c67fc7ae26ca06e9a6db12a2862727",
+          "actual": "8bc8033dac079d1887c4f9f80272972068c67fc7ae26ca06e9a6db12a2862727"
+        },
+        {
+          "id": "mbpp-train-726",
+          "direct": "1826d19e8153bf6f5c50de15050d65fc4dc7cbfcfe8f0918ede06c2556e1f032",
+          "actual": "1826d19e8153bf6f5c50de15050d65fc4dc7cbfcfe8f0918ede06c2556e1f032"
+        },
+        {
+          "id": "mbpp-train-720",
+          "direct": "417fd99e3b5f025d15a4472e65a173010683b1ee224e58e6288abeffc0c7979f",
+          "actual": "417fd99e3b5f025d15a4472e65a173010683b1ee224e58e6288abeffc0c7979f"
+        },
+        {
+          "id": "mbpp-train-781",
+          "direct": "e9267f0b25f72d5a51ab1e1f2081ec0684f445f15c60b3af6d9f7103e27219da",
+          "actual": "e9267f0b25f72d5a51ab1e1f2081ec0684f445f15c60b3af6d9f7103e27219da"
+        },
+        {
+          "id": "mbpp-train-791",
+          "direct": "005ba6d7630d6dbf07e33a50cec4c762c85790be2e644eefe215a2bc1f122740",
+          "actual": "005ba6d7630d6dbf07e33a50cec4c762c85790be2e644eefe215a2bc1f122740"
+        },
+        {
+          "id": "mbpp-train-779",
+          "direct": "d9ac3f8968ec0168df455d5cad20631758161f88765f5a03793e39c1005b0e2d",
+          "actual": "d9ac3f8968ec0168df455d5cad20631758161f88765f5a03793e39c1005b0e2d"
+        },
+        {
+          "id": "mbpp-train-780",
+          "direct": "6c106680fce07cd66087ba5397f3a9ed642587eef09261d961b89c31979fed5c",
+          "actual": "6c106680fce07cd66087ba5397f3a9ed642587eef09261d961b89c31979fed5c"
+        },
+        {
+          "id": "mbpp-train-783",
+          "direct": "35154c3b1a1285568526799fd7b445e89363afb31814dc954baf5007a904f716",
+          "actual": "35154c3b1a1285568526799fd7b445e89363afb31814dc954baf5007a904f716"
+        },
+        {
+          "id": "mbpp-train-784",
+          "direct": "24574488105c8fc76121798feca2d6c18c293f51a7e4103cbb2f06ece45b4db1",
+          "actual": "24574488105c8fc76121798feca2d6c18c293f51a7e4103cbb2f06ece45b4db1"
+        },
+        {
+          "id": "mbpp-train-773",
+          "direct": "3e834ca1b8f026d3fbbd245bbe801db198ed7d48167a97b9e35c9d02d7780cad",
+          "actual": "3e834ca1b8f026d3fbbd245bbe801db198ed7d48167a97b9e35c9d02d7780cad"
+        },
+        {
+          "id": "mbpp-train-733",
+          "direct": "54a67c77d72fb710ccb0bc5ed139daf12fce8c0e5ae822f0bc06415b96141b2a",
+          "actual": "54a67c77d72fb710ccb0bc5ed139daf12fce8c0e5ae822f0bc06415b96141b2a"
+        },
+        {
+          "id": "mbpp-train-807",
+          "direct": "1cefcdb224023b99ae1ae357a62d0fd8f8e137894eaf4b1061e412df26c4db97",
+          "actual": "1cefcdb224023b99ae1ae357a62d0fd8f8e137894eaf4b1061e412df26c4db97"
+        },
+        {
+          "id": "mbpp-train-610",
+          "direct": "a72d9a80dedb014bd13c9596b22379560e9102ae22506228661dc11be66255af",
+          "actual": "a72d9a80dedb014bd13c9596b22379560e9102ae22506228661dc11be66255af"
+        },
+        {
+          "id": "mbpp-train-755",
+          "direct": "36f747f7ba472efa9ee9a46eea5bbcda0d9b0222606f7025aef1357e29ed5d84",
+          "actual": "36f747f7ba472efa9ee9a46eea5bbcda0d9b0222606f7025aef1357e29ed5d84"
+        },
+        {
+          "id": "mbpp-train-747",
+          "direct": "afc141d8c0378e05ffc64252b28041398b069235b366734a7de8eb78dcc3ede4",
+          "actual": "afc141d8c0378e05ffc64252b28041398b069235b366734a7de8eb78dcc3ede4"
+        },
+        {
+          "id": "mbpp-train-790",
+          "direct": "14aef9c795bf0ee6b8c274c4bbd57014ef48f69919392be84c08648ad6601448",
+          "actual": "14aef9c795bf0ee6b8c274c4bbd57014ef48f69919392be84c08648ad6601448"
+        },
+        {
+          "id": "mbpp-train-750",
+          "direct": "6c7fcd34dae54eb2e6e60ffa19cc07669b6f03b6e0805d7b0db29093dcc6ba74",
+          "actual": "6c7fcd34dae54eb2e6e60ffa19cc07669b6f03b6e0805d7b0db29093dcc6ba74"
+        },
+        {
+          "id": "mbpp-train-764",
+          "direct": "4c77f36782ba12358ee94e3944b357c8aa45052d33ac64dc3299015b0e518ebf",
+          "actual": "4c77f36782ba12358ee94e3944b357c8aa45052d33ac64dc3299015b0e518ebf"
+        },
+        {
+          "id": "mbpp-train-743",
+          "direct": "a361b565b26b9d246ebf5c08129cb841e05844169c7711b7573e9b8f6b462dfa",
+          "actual": "a361b565b26b9d246ebf5c08129cb841e05844169c7711b7573e9b8f6b462dfa"
+        }
+      ]
+    },
+    "throughput": {
+      "equal": 23,
+      "samples": [
+        {
+          "id": "mbpp-train-607",
+          "direct": "34a645a194ffd7147e3f639438d1fa2d39ed7e49c101a3c260e60f3dcfb546da",
+          "actual": "34a645a194ffd7147e3f639438d1fa2d39ed7e49c101a3c260e60f3dcfb546da"
+        },
+        {
+          "id": "mbpp-train-617",
+          "direct": "85f29cc3e2d9a2f460eee1b31a3d9b7316e55d6ba6e73d831eadd22aea59aa22",
+          "actual": "85f29cc3e2d9a2f460eee1b31a3d9b7316e55d6ba6e73d831eadd22aea59aa22"
+        },
+        {
+          "id": "mbpp-train-806",
+          "direct": "35c838eaf042960f303e808cfac4e53ef12a728c3de686e601f0e1482979ce02",
+          "actual": "35c838eaf042960f303e808cfac4e53ef12a728c3de686e601f0e1482979ce02"
+        },
+        {
+          "id": "mbpp-train-798",
+          "direct": "d296806d9e918cc8abbc3f542029915548aa51802f1dd48d1ae264c641e950ed",
+          "actual": "d296806d9e918cc8abbc3f542029915548aa51802f1dd48d1ae264c641e950ed"
+        },
+        {
+          "id": "mbpp-train-728",
+          "direct": "d278b466c23892a33e1adc21a044e0e4f9b4aecd505723401866f4be5da1d116",
+          "actual": "d278b466c23892a33e1adc21a044e0e4f9b4aecd505723401866f4be5da1d116"
+        },
+        {
+          "id": "mbpp-train-805",
+          "direct": "8bc8033dac079d1887c4f9f80272972068c67fc7ae26ca06e9a6db12a2862727",
+          "actual": "8bc8033dac079d1887c4f9f80272972068c67fc7ae26ca06e9a6db12a2862727"
+        },
+        {
+          "id": "mbpp-train-726",
+          "direct": "1826d19e8153bf6f5c50de15050d65fc4dc7cbfcfe8f0918ede06c2556e1f032",
+          "actual": "1826d19e8153bf6f5c50de15050d65fc4dc7cbfcfe8f0918ede06c2556e1f032"
+        },
+        {
+          "id": "mbpp-train-720",
+          "direct": "417fd99e3b5f025d15a4472e65a173010683b1ee224e58e6288abeffc0c7979f",
+          "actual": "417fd99e3b5f025d15a4472e65a173010683b1ee224e58e6288abeffc0c7979f"
+        },
+        {
+          "id": "mbpp-train-781",
+          "direct": "e9267f0b25f72d5a51ab1e1f2081ec0684f445f15c60b3af6d9f7103e27219da",
+          "actual": "e9267f0b25f72d5a51ab1e1f2081ec0684f445f15c60b3af6d9f7103e27219da"
+        },
+        {
+          "id": "mbpp-train-791",
+          "direct": "005ba6d7630d6dbf07e33a50cec4c762c85790be2e644eefe215a2bc1f122740",
+          "actual": "005ba6d7630d6dbf07e33a50cec4c762c85790be2e644eefe215a2bc1f122740"
+        },
+        {
+          "id": "mbpp-train-779",
+          "direct": "d9ac3f8968ec0168df455d5cad20631758161f88765f5a03793e39c1005b0e2d",
+          "actual": "d9ac3f8968ec0168df455d5cad20631758161f88765f5a03793e39c1005b0e2d"
+        },
+        {
+          "id": "mbpp-train-780",
+          "direct": "6c106680fce07cd66087ba5397f3a9ed642587eef09261d961b89c31979fed5c",
+          "actual": "6c106680fce07cd66087ba5397f3a9ed642587eef09261d961b89c31979fed5c"
+        },
+        {
+          "id": "mbpp-train-783",
+          "direct": "35154c3b1a1285568526799fd7b445e89363afb31814dc954baf5007a904f716",
+          "actual": "35154c3b1a1285568526799fd7b445e89363afb31814dc954baf5007a904f716"
+        },
+        {
+          "id": "mbpp-train-784",
+          "direct": "24574488105c8fc76121798feca2d6c18c293f51a7e4103cbb2f06ece45b4db1",
+          "actual": "24574488105c8fc76121798feca2d6c18c293f51a7e4103cbb2f06ece45b4db1"
+        },
+        {
+          "id": "mbpp-train-773",
+          "direct": "3e834ca1b8f026d3fbbd245bbe801db198ed7d48167a97b9e35c9d02d7780cad",
+          "actual": "3e834ca1b8f026d3fbbd245bbe801db198ed7d48167a97b9e35c9d02d7780cad"
+        },
+        {
+          "id": "mbpp-train-733",
+          "direct": "54a67c77d72fb710ccb0bc5ed139daf12fce8c0e5ae822f0bc06415b96141b2a",
+          "actual": "54a67c77d72fb710ccb0bc5ed139daf12fce8c0e5ae822f0bc06415b96141b2a"
+        },
+        {
+          "id": "mbpp-train-807",
+          "direct": "1cefcdb224023b99ae1ae357a62d0fd8f8e137894eaf4b1061e412df26c4db97",
+          "actual": "1cefcdb224023b99ae1ae357a62d0fd8f8e137894eaf4b1061e412df26c4db97"
+        },
+        {
+          "id": "mbpp-train-610",
+          "direct": "a72d9a80dedb014bd13c9596b22379560e9102ae22506228661dc11be66255af",
+          "actual": "a72d9a80dedb014bd13c9596b22379560e9102ae22506228661dc11be66255af"
+        },
+        {
+          "id": "mbpp-train-755",
+          "direct": "36f747f7ba472efa9ee9a46eea5bbcda0d9b0222606f7025aef1357e29ed5d84",
+          "actual": "36f747f7ba472efa9ee9a46eea5bbcda0d9b0222606f7025aef1357e29ed5d84"
+        },
+        {
+          "id": "mbpp-train-747",
+          "direct": "afc141d8c0378e05ffc64252b28041398b069235b366734a7de8eb78dcc3ede4",
+          "actual": "afc141d8c0378e05ffc64252b28041398b069235b366734a7de8eb78dcc3ede4"
+        },
+        {
+          "id": "mbpp-train-790",
+          "direct": "14aef9c795bf0ee6b8c274c4bbd57014ef48f69919392be84c08648ad6601448",
+          "actual": "14aef9c795bf0ee6b8c274c4bbd57014ef48f69919392be84c08648ad6601448"
+        },
+        {
+          "id": "mbpp-train-750",
+          "direct": "6c7fcd34dae54eb2e6e60ffa19cc07669b6f03b6e0805d7b0db29093dcc6ba74",
+          "actual": "6c7fcd34dae54eb2e6e60ffa19cc07669b6f03b6e0805d7b0db29093dcc6ba74"
+        },
+        {
+          "id": "mbpp-train-764",
+          "direct": "4c77f36782ba12358ee94e3944b357c8aa45052d33ac64dc3299015b0e518ebf",
+          "actual": "4c77f36782ba12358ee94e3944b357c8aa45052d33ac64dc3299015b0e518ebf"
+        },
+        {
+          "id": "mbpp-train-743",
+          "direct": "a361b565b26b9d246ebf5c08129cb841e05844169c7711b7573e9b8f6b462dfa",
+          "actual": "df18e1cd8c37ccaeb1748b2e449eabcd639a458d284ecad0c70ab997fd117cb0"
+        }
+      ]
+    },
+    "repeat": {
+      "equal": 24,
+      "samples": [
+        {
+          "id": "mbpp-train-607",
+          "direct": "34a645a194ffd7147e3f639438d1fa2d39ed7e49c101a3c260e60f3dcfb546da",
+          "actual": "34a645a194ffd7147e3f639438d1fa2d39ed7e49c101a3c260e60f3dcfb546da"
+        },
+        {
+          "id": "mbpp-train-617",
+          "direct": "85f29cc3e2d9a2f460eee1b31a3d9b7316e55d6ba6e73d831eadd22aea59aa22",
+          "actual": "85f29cc3e2d9a2f460eee1b31a3d9b7316e55d6ba6e73d831eadd22aea59aa22"
+        },
+        {
+          "id": "mbpp-train-806",
+          "direct": "35c838eaf042960f303e808cfac4e53ef12a728c3de686e601f0e1482979ce02",
+          "actual": "35c838eaf042960f303e808cfac4e53ef12a728c3de686e601f0e1482979ce02"
+        },
+        {
+          "id": "mbpp-train-798",
+          "direct": "d296806d9e918cc8abbc3f542029915548aa51802f1dd48d1ae264c641e950ed",
+          "actual": "d296806d9e918cc8abbc3f542029915548aa51802f1dd48d1ae264c641e950ed"
+        },
+        {
+          "id": "mbpp-train-728",
+          "direct": "d278b466c23892a33e1adc21a044e0e4f9b4aecd505723401866f4be5da1d116",
+          "actual": "d278b466c23892a33e1adc21a044e0e4f9b4aecd505723401866f4be5da1d116"
+        },
+        {
+          "id": "mbpp-train-805",
+          "direct": "8bc8033dac079d1887c4f9f80272972068c67fc7ae26ca06e9a6db12a2862727",
+          "actual": "8bc8033dac079d1887c4f9f80272972068c67fc7ae26ca06e9a6db12a2862727"
+        },
+        {
+          "id": "mbpp-train-726",
+          "direct": "1826d19e8153bf6f5c50de15050d65fc4dc7cbfcfe8f0918ede06c2556e1f032",
+          "actual": "1826d19e8153bf6f5c50de15050d65fc4dc7cbfcfe8f0918ede06c2556e1f032"
+        },
+        {
+          "id": "mbpp-train-720",
+          "direct": "417fd99e3b5f025d15a4472e65a173010683b1ee224e58e6288abeffc0c7979f",
+          "actual": "417fd99e3b5f025d15a4472e65a173010683b1ee224e58e6288abeffc0c7979f"
+        },
+        {
+          "id": "mbpp-train-781",
+          "direct": "e9267f0b25f72d5a51ab1e1f2081ec0684f445f15c60b3af6d9f7103e27219da",
+          "actual": "e9267f0b25f72d5a51ab1e1f2081ec0684f445f15c60b3af6d9f7103e27219da"
+        },
+        {
+          "id": "mbpp-train-791",
+          "direct": "005ba6d7630d6dbf07e33a50cec4c762c85790be2e644eefe215a2bc1f122740",
+          "actual": "005ba6d7630d6dbf07e33a50cec4c762c85790be2e644eefe215a2bc1f122740"
+        },
+        {
+          "id": "mbpp-train-779",
+          "direct": "d9ac3f8968ec0168df455d5cad20631758161f88765f5a03793e39c1005b0e2d",
+          "actual": "d9ac3f8968ec0168df455d5cad20631758161f88765f5a03793e39c1005b0e2d"
+        },
+        {
+          "id": "mbpp-train-780",
+          "direct": "6c106680fce07cd66087ba5397f3a9ed642587eef09261d961b89c31979fed5c",
+          "actual": "6c106680fce07cd66087ba5397f3a9ed642587eef09261d961b89c31979fed5c"
+        },
+        {
+          "id": "mbpp-train-783",
+          "direct": "35154c3b1a1285568526799fd7b445e89363afb31814dc954baf5007a904f716",
+          "actual": "35154c3b1a1285568526799fd7b445e89363afb31814dc954baf5007a904f716"
+        },
+        {
+          "id": "mbpp-train-784",
+          "direct": "24574488105c8fc76121798feca2d6c18c293f51a7e4103cbb2f06ece45b4db1",
+          "actual": "24574488105c8fc76121798feca2d6c18c293f51a7e4103cbb2f06ece45b4db1"
+        },
+        {
+          "id": "mbpp-train-773",
+          "direct": "3e834ca1b8f026d3fbbd245bbe801db198ed7d48167a97b9e35c9d02d7780cad",
+          "actual": "3e834ca1b8f026d3fbbd245bbe801db198ed7d48167a97b9e35c9d02d7780cad"
+        },
+        {
+          "id": "mbpp-train-733",
+          "direct": "54a67c77d72fb710ccb0bc5ed139daf12fce8c0e5ae822f0bc06415b96141b2a",
+          "actual": "54a67c77d72fb710ccb0bc5ed139daf12fce8c0e5ae822f0bc06415b96141b2a"
+        },
+        {
+          "id": "mbpp-train-807",
+          "direct": "1cefcdb224023b99ae1ae357a62d0fd8f8e137894eaf4b1061e412df26c4db97",
+          "actual": "1cefcdb224023b99ae1ae357a62d0fd8f8e137894eaf4b1061e412df26c4db97"
+        },
+        {
+          "id": "mbpp-train-610",
+          "direct": "a72d9a80dedb014bd13c9596b22379560e9102ae22506228661dc11be66255af",
+          "actual": "a72d9a80dedb014bd13c9596b22379560e9102ae22506228661dc11be66255af"
+        },
+        {
+          "id": "mbpp-train-755",
+          "direct": "36f747f7ba472efa9ee9a46eea5bbcda0d9b0222606f7025aef1357e29ed5d84",
+          "actual": "36f747f7ba472efa9ee9a46eea5bbcda0d9b0222606f7025aef1357e29ed5d84"
+        },
+        {
+          "id": "mbpp-train-747",
+          "direct": "afc141d8c0378e05ffc64252b28041398b069235b366734a7de8eb78dcc3ede4",
+          "actual": "afc141d8c0378e05ffc64252b28041398b069235b366734a7de8eb78dcc3ede4"
+        },
+        {
+          "id": "mbpp-train-790",
+          "direct": "14aef9c795bf0ee6b8c274c4bbd57014ef48f69919392be84c08648ad6601448",
+          "actual": "14aef9c795bf0ee6b8c274c4bbd57014ef48f69919392be84c08648ad6601448"
+        },
+        {
+          "id": "mbpp-train-750",
+          "direct": "6c7fcd34dae54eb2e6e60ffa19cc07669b6f03b6e0805d7b0db29093dcc6ba74",
+          "actual": "6c7fcd34dae54eb2e6e60ffa19cc07669b6f03b6e0805d7b0db29093dcc6ba74"
+        },
+        {
+          "id": "mbpp-train-764",
+          "direct": "4c77f36782ba12358ee94e3944b357c8aa45052d33ac64dc3299015b0e518ebf",
+          "actual": "4c77f36782ba12358ee94e3944b357c8aa45052d33ac64dc3299015b0e518ebf"
+        },
+        {
+          "id": "mbpp-train-743",
+          "direct": "a361b565b26b9d246ebf5c08129cb841e05844169c7711b7573e9b8f6b462dfa",
+          "actual": "a361b565b26b9d246ebf5c08129cb841e05844169c7711b7573e9b8f6b462dfa"
+        }
+      ]
+    }
   }
 }
