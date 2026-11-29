@@ -1993,6 +1993,1080 @@
         ]
       },
       "interpretation": "Graph node counts identify the routed projections. The residual already differs at layer zero even after running the GDN recurrence sequentially."
+    },
+    "layer_zero_cursor_stage_audit": {
+      "source_binary_sha256": "409f555fdb94ea6de613d56dc98f5efe8cb54d0eee8fae84be7a6eda808c7cb5",
+      "description": "Last five-row window in the cursor audit log after warmup. Compares wide with same-boundary singleton. Counts are only recorded where both paths expose a stage.",
+      "arms": {
+        "baseline": {
+          "id": "hybrid-code-cursor",
+          "raw_log_sha256": "fc2745b8acfa62e704543dbcd53378242655bef13668489e9fbaab12b174ef19",
+          "last_five_row_window": [
+            {
+              "offset": 37,
+              "row": 0,
+              "wide_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "single_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "mismatched_elements": {
+                "a": {
+                  "different": 1,
+                  "total": 48
+                },
+                "attention_out": {
+                  "different": 60,
+                  "total": 5120
+                },
+                "b": {
+                  "different": 0,
+                  "total": 48
+                },
+                "ffn_input": {
+                  "different": 15,
+                  "total": 5120
+                },
+                "ffn_residual": {
+                  "different": 16,
+                  "total": 5120
+                },
+                "projection_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "qkv": {
+                  "different": 0,
+                  "total": 10240
+                },
+                "recurrence": {
+                  "different": 31,
+                  "total": 6144
+                },
+                "residual_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "z": {
+                  "different": 0,
+                  "total": 6144
+                }
+              }
+            },
+            {
+              "offset": 37,
+              "row": 1,
+              "wide_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "single_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "mismatched_elements": {
+                "a": {
+                  "different": 0,
+                  "total": 48
+                },
+                "attention_out": {
+                  "different": 190,
+                  "total": 5120
+                },
+                "b": {
+                  "different": 0,
+                  "total": 48
+                },
+                "ffn_input": {
+                  "different": 59,
+                  "total": 5120
+                },
+                "ffn_residual": {
+                  "different": 70,
+                  "total": 5120
+                },
+                "projection_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "qkv": {
+                  "different": 0,
+                  "total": 10240
+                },
+                "recurrence": {
+                  "different": 47,
+                  "total": 6144
+                },
+                "residual_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "z": {
+                  "different": 0,
+                  "total": 6144
+                }
+              }
+            },
+            {
+              "offset": 37,
+              "row": 2,
+              "wide_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "single_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "mismatched_elements": {
+                "a": {
+                  "different": 0,
+                  "total": 48
+                },
+                "attention_out": {
+                  "different": 238,
+                  "total": 5120
+                },
+                "b": {
+                  "different": 0,
+                  "total": 48
+                },
+                "ffn_input": {
+                  "different": 66,
+                  "total": 5120
+                },
+                "ffn_residual": {
+                  "different": 80,
+                  "total": 5120
+                },
+                "projection_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "qkv": {
+                  "different": 0,
+                  "total": 10240
+                },
+                "recurrence": {
+                  "different": 40,
+                  "total": 6144
+                },
+                "residual_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "z": {
+                  "different": 0,
+                  "total": 6144
+                }
+              }
+            },
+            {
+              "offset": 37,
+              "row": 3,
+              "wide_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "single_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "mismatched_elements": {
+                "a": {
+                  "different": 0,
+                  "total": 48
+                },
+                "attention_out": {
+                  "different": 178,
+                  "total": 5120
+                },
+                "b": {
+                  "different": 0,
+                  "total": 48
+                },
+                "ffn_input": {
+                  "different": 50,
+                  "total": 5120
+                },
+                "ffn_residual": {
+                  "different": 57,
+                  "total": 5120
+                },
+                "projection_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "qkv": {
+                  "different": 1,
+                  "total": 10240
+                },
+                "recurrence": {
+                  "different": 38,
+                  "total": 6144
+                },
+                "residual_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "z": {
+                  "different": 0,
+                  "total": 6144
+                }
+              }
+            },
+            {
+              "offset": 37,
+              "row": 4,
+              "wide_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "single_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "mismatched_elements": {
+                "a": {
+                  "different": 0,
+                  "total": 48
+                },
+                "attention_out": {
+                  "different": 141,
+                  "total": 5120
+                },
+                "b": {
+                  "different": 0,
+                  "total": 48
+                },
+                "ffn_input": {
+                  "different": 31,
+                  "total": 5120
+                },
+                "ffn_residual": {
+                  "different": 37,
+                  "total": 5120
+                },
+                "projection_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "qkv": {
+                  "different": 0,
+                  "total": 10240
+                },
+                "recurrence": {
+                  "different": 13,
+                  "total": 6144
+                },
+                "residual_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "z": {
+                  "different": 0,
+                  "total": 6144
+                }
+              }
+            }
+          ]
+        },
+        "qmv": {
+          "id": "hybrid-code-cursor",
+          "raw_log_sha256": "dde8f007e00df7cbb295063043fff145ade56e6fd8672715afc991a5e38e99b5",
+          "last_five_row_window": [
+            {
+              "offset": 37,
+              "row": 0,
+              "wide_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "single_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "mismatched_elements": {
+                "a": {
+                  "different": 1,
+                  "total": 48
+                },
+                "attention_out": {
+                  "different": 60,
+                  "total": 5120
+                },
+                "b": {
+                  "different": 0,
+                  "total": 48
+                },
+                "ffn_input": {
+                  "different": 15,
+                  "total": 5120
+                },
+                "ffn_residual": {
+                  "different": 16,
+                  "total": 5120
+                },
+                "projection_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "qkv": {
+                  "different": 0,
+                  "total": 10240
+                },
+                "recurrence": {
+                  "different": 31,
+                  "total": 6144
+                },
+                "residual_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "z": {
+                  "different": 0,
+                  "total": 6144
+                }
+              }
+            },
+            {
+              "offset": 37,
+              "row": 1,
+              "wide_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "single_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "mismatched_elements": {
+                "a": {
+                  "different": 0,
+                  "total": 48
+                },
+                "attention_out": {
+                  "different": 190,
+                  "total": 5120
+                },
+                "b": {
+                  "different": 0,
+                  "total": 48
+                },
+                "ffn_input": {
+                  "different": 59,
+                  "total": 5120
+                },
+                "ffn_residual": {
+                  "different": 70,
+                  "total": 5120
+                },
+                "projection_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "qkv": {
+                  "different": 0,
+                  "total": 10240
+                },
+                "recurrence": {
+                  "different": 47,
+                  "total": 6144
+                },
+                "residual_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "z": {
+                  "different": 0,
+                  "total": 6144
+                }
+              }
+            },
+            {
+              "offset": 37,
+              "row": 2,
+              "wide_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "single_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "mismatched_elements": {
+                "a": {
+                  "different": 0,
+                  "total": 48
+                },
+                "attention_out": {
+                  "different": 239,
+                  "total": 5120
+                },
+                "b": {
+                  "different": 0,
+                  "total": 48
+                },
+                "ffn_input": {
+                  "different": 66,
+                  "total": 5120
+                },
+                "ffn_residual": {
+                  "different": 80,
+                  "total": 5120
+                },
+                "projection_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "qkv": {
+                  "different": 0,
+                  "total": 10240
+                },
+                "recurrence": {
+                  "different": 40,
+                  "total": 6144
+                },
+                "residual_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "z": {
+                  "different": 0,
+                  "total": 6144
+                }
+              }
+            },
+            {
+              "offset": 37,
+              "row": 3,
+              "wide_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "single_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "mismatched_elements": {
+                "a": {
+                  "different": 0,
+                  "total": 48
+                },
+                "attention_out": {
+                  "different": 178,
+                  "total": 5120
+                },
+                "b": {
+                  "different": 0,
+                  "total": 48
+                },
+                "ffn_input": {
+                  "different": 50,
+                  "total": 5120
+                },
+                "ffn_residual": {
+                  "different": 57,
+                  "total": 5120
+                },
+                "projection_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "qkv": {
+                  "different": 1,
+                  "total": 10240
+                },
+                "recurrence": {
+                  "different": 38,
+                  "total": 6144
+                },
+                "residual_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "z": {
+                  "different": 0,
+                  "total": 6144
+                }
+              }
+            },
+            {
+              "offset": 37,
+              "row": 4,
+              "wide_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "single_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "mismatched_elements": {
+                "a": {
+                  "different": 0,
+                  "total": 48
+                },
+                "attention_out": {
+                  "different": 141,
+                  "total": 5120
+                },
+                "b": {
+                  "different": 0,
+                  "total": 48
+                },
+                "ffn_input": {
+                  "different": 31,
+                  "total": 5120
+                },
+                "ffn_residual": {
+                  "different": 37,
+                  "total": 5120
+                },
+                "projection_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "qkv": {
+                  "different": 0,
+                  "total": 10240
+                },
+                "recurrence": {
+                  "different": 13,
+                  "total": 6144
+                },
+                "residual_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "z": {
+                  "different": 0,
+                  "total": 6144
+                }
+              }
+            }
+          ]
+        },
+        "core": {
+          "id": "hybrid-code-cursor",
+          "raw_log_sha256": "be890b0631553cd5dd9a48753816fd18b6267a7138ffa69fdce452b44b1b052e",
+          "last_five_row_window": [
+            {
+              "offset": 37,
+              "row": 0,
+              "wide_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "single_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "mismatched_elements": {
+                "a": {
+                  "different": 1,
+                  "total": 48
+                },
+                "attention_out": {
+                  "different": 60,
+                  "total": 5120
+                },
+                "b": {
+                  "different": 0,
+                  "total": 48
+                },
+                "ffn_input": {
+                  "different": 15,
+                  "total": 5120
+                },
+                "ffn_residual": {
+                  "different": 16,
+                  "total": 5120
+                },
+                "projection_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "qkv": {
+                  "different": 0,
+                  "total": 10240
+                },
+                "recurrence": {
+                  "different": 31,
+                  "total": 6144
+                },
+                "residual_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "z": {
+                  "different": 0,
+                  "total": 6144
+                }
+              }
+            },
+            {
+              "offset": 37,
+              "row": 1,
+              "wide_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "single_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "mismatched_elements": {
+                "a": {
+                  "different": 0,
+                  "total": 48
+                },
+                "attention_out": {
+                  "different": 190,
+                  "total": 5120
+                },
+                "b": {
+                  "different": 0,
+                  "total": 48
+                },
+                "ffn_input": {
+                  "different": 59,
+                  "total": 5120
+                },
+                "ffn_residual": {
+                  "different": 70,
+                  "total": 5120
+                },
+                "projection_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "qkv": {
+                  "different": 0,
+                  "total": 10240
+                },
+                "recurrence": {
+                  "different": 47,
+                  "total": 6144
+                },
+                "residual_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "z": {
+                  "different": 0,
+                  "total": 6144
+                }
+              }
+            },
+            {
+              "offset": 37,
+              "row": 2,
+              "wide_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "single_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "mismatched_elements": {
+                "a": {
+                  "different": 0,
+                  "total": 48
+                },
+                "attention_out": {
+                  "different": 239,
+                  "total": 5120
+                },
+                "b": {
+                  "different": 0,
+                  "total": 48
+                },
+                "ffn_input": {
+                  "different": 66,
+                  "total": 5120
+                },
+                "ffn_residual": {
+                  "different": 80,
+                  "total": 5120
+                },
+                "projection_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "qkv": {
+                  "different": 0,
+                  "total": 10240
+                },
+                "recurrence": {
+                  "different": 40,
+                  "total": 6144
+                },
+                "residual_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "z": {
+                  "different": 0,
+                  "total": 6144
+                }
+              }
+            },
+            {
+              "offset": 37,
+              "row": 3,
+              "wide_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "single_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "mismatched_elements": {
+                "a": {
+                  "different": 0,
+                  "total": 48
+                },
+                "attention_out": {
+                  "different": 178,
+                  "total": 5120
+                },
+                "b": {
+                  "different": 0,
+                  "total": 48
+                },
+                "ffn_input": {
+                  "different": 50,
+                  "total": 5120
+                },
+                "ffn_residual": {
+                  "different": 57,
+                  "total": 5120
+                },
+                "projection_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "qkv": {
+                  "different": 1,
+                  "total": 10240
+                },
+                "recurrence": {
+                  "different": 38,
+                  "total": 6144
+                },
+                "residual_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "z": {
+                  "different": 0,
+                  "total": 6144
+                }
+              }
+            },
+            {
+              "offset": 37,
+              "row": 4,
+              "wide_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "single_available": [
+                "a",
+                "attention_out",
+                "b",
+                "ffn_input",
+                "ffn_residual",
+                "projection_input",
+                "qkv",
+                "recurrence",
+                "residual_input",
+                "z"
+              ],
+              "mismatched_elements": {
+                "a": {
+                  "different": 0,
+                  "total": 48
+                },
+                "attention_out": {
+                  "different": 141,
+                  "total": 5120
+                },
+                "b": {
+                  "different": 0,
+                  "total": 48
+                },
+                "ffn_input": {
+                  "different": 31,
+                  "total": 5120
+                },
+                "ffn_residual": {
+                  "different": 37,
+                  "total": 5120
+                },
+                "projection_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "qkv": {
+                  "different": 0,
+                  "total": 10240
+                },
+                "recurrence": {
+                  "different": 13,
+                  "total": 6144
+                },
+                "residual_input": {
+                  "different": 0,
+                  "total": 5120
+                },
+                "z": {
+                  "different": 0,
+                  "total": 6144
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   },
   "m2_projection_126": {
