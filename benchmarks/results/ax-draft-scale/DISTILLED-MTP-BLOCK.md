@@ -229,3 +229,5 @@ Eight additional coding prompts are frozen for the next independent check. Candi
 ### Target singletons after the first checkpoint recovery
 
 On M4 Pro the first-recovery handoff reproduced 7/8 complete direct streams at 15.08 decode tok/s. The repeated-recovery control reproduced 3/8 at 10.00 with the same trained head, server and profiling. The handoff reduced recoveries from 81 to eight and used 2,868 direct steps. It accepted 52/126 draft tokens, compared with 991/2,014 for the control. Most of the handoff output came from target singletons. It cannot correct an incorrect token published before the first recovery. [Per-request hashes, recoveries, fallback steps and QA receipts](fitted-checkpoint-handoff-results.json)
+
+On M2 Ultra the first-recovery handoff matched 8/8 long conversations at 28.87, 7/8 coding outputs at 44.99, 6/6 arithmetic outputs at 52.13, 8/8 short conversations at 40.72 decode tok/s. The coding parser diverged at output index 144 and recorded zero recoveries in 256 tokens, so the exact-tie trigger never ran on that request. [Per-request trigger counts and token hashes](fitted-checkpoint-handoff-results.json)
