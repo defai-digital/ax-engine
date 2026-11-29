@@ -139,3 +139,7 @@ Direct, DFlash2, AX, AX and DFlash2 ran on the same M2 Ultra executable with the
 ### Candidate-row FP32 audit
 
 A native M4 Pro diagnostic gathered the tied target output rows, dequantized them and recomputed their dot products with the batch hidden state in FP32. Across three probed prompts, four emitted positions had a finite tie. The raw tie choice matched the singleton target on the same input history once. Rescoring matched it three times. On the reading-group prompt at offset 98, the singleton selected 97033, outside the pair {102283, 134519}. Rescoring those two output rows could not recover the singleton choice. This small diagnostic retains the existing output policy. [Token IDs, scores and singleton decisions](fitted-chat-head-controls.json)
+
+### Tracing the three multilingual differences
+
+On the museum and Traditional Chinese theatre prompts, the raw verified token matched direct at the first difference. A singleton replay from the start of that same block confirmed the raw choice. The recheck from a partially committed window replaced it with a different token. Both raw top-two margins were 0.015625. The affected rows were the second row of the museum window and the third row of the theatre window. On the Spanish market dialogue, direct selected 10838 and AX emitted 220 at output index 57. The raw window selected 10838 and a singleton from the same block boundary chose 220. [Per-prompt scores, cache comparisons and tied vocabulary rows](fitted-chat-head-controls.json)

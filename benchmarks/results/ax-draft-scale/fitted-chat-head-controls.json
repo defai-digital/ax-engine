@@ -3363,6 +3363,86 @@
           ]
         }
       }
+    },
+    "heldout_drift_probe": {
+      "chat-holdout-museum": {
+        "output_index": 124,
+        "direct": 1324,
+        "candidate": 11,
+        "audited_first_difference": 124,
+        "offset": 214,
+        "row": 1,
+        "local": 1324,
+        "singleton_from_prefill": 1324,
+        "raw": 1324,
+        "top_two": [
+          24.21875,
+          24.203125
+        ],
+        "margin": 0.015625,
+        "fallback": "true",
+        "tail": "true",
+        "tied_rows": {
+          "prompt": "chat-holdout-museum",
+          "rows": [],
+          "matches": {
+            "raw": 0,
+            "fp32": 0
+          }
+        }
+      },
+      "chat-holdout-theatre-zh": {
+        "output_index": 235,
+        "direct": 97578,
+        "candidate": 96114,
+        "audited_first_difference": 235,
+        "offset": 329,
+        "row": 2,
+        "local": 97578,
+        "singleton_from_prefill": 97578,
+        "raw": 97578,
+        "top_two": [
+          17.171875,
+          17.15625
+        ],
+        "margin": 0.015625,
+        "fallback": "true",
+        "tail": "true",
+        "tied_rows": {
+          "prompt": "chat-holdout-theatre-zh",
+          "rows": [],
+          "matches": {
+            "raw": 0,
+            "fp32": 0
+          }
+        }
+      },
+      "chat-holdout-market-es": {
+        "output_index": 57,
+        "direct": 10838,
+        "candidate": 220,
+        "audited_first_difference": 57,
+        "offset": 144,
+        "row": 0,
+        "local": 220,
+        "singleton_from_prefill": 10838,
+        "raw": 10838,
+        "top_two": [
+          20.671875,
+          20.65625
+        ],
+        "margin": 0.015625,
+        "fallback": "true",
+        "tail": "false",
+        "tied_rows": {
+          "prompt": "chat-holdout-market-es",
+          "rows": [],
+          "matches": {
+            "raw": 0,
+            "fp32": 0
+          }
+        }
+      }
     }
   },
   "m4_tie_head_diagnostic": {
