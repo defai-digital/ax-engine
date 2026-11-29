@@ -1,0 +1,580 @@
+{
+  "branch": "experiment/mlx-arithmetic-admission",
+  "commit": "498dc29f5",
+  "weights_sha256": "b3810b6614ad37d2dd6808b2b8e978bc55e5f3b43b6d20b3e707716085bf6f50",
+  "binary_sha256": "d28dd4efea2c9b2ec1187d65c3c8213ad57c8675c5b02dad590aa26309dcc65f",
+  "training": {
+    "measured_admitted": 6,
+    "positive_admissions": 57,
+    "regularization": 5.0,
+    "fit_requests": 1928,
+    "calibration_requests": 224,
+    "gsm8k_train_sha256": "6146bca074f4c6c5e07de7e96cc968adab3833dbdafeda21830f27558eea3d9b"
+  },
+  "M2": {
+    "math": {
+      "base": {
+        "exact": 6,
+        "requests": 6,
+        "decode": 35.425,
+        "service": 30.483,
+        "samples": [
+          {
+            "id": "readout-math-train",
+            "sha256": "7dddeb4372a2e39bc1135044381aaf868636dd20ab4a31f528bc1018f4e8bde2",
+            "tokens": 16,
+            "decode_us": 474496,
+            "service_us": 794144,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "readout-math-ratio",
+            "sha256": "009000f8f6d09d8f8cf4bc7f0687f0ec433f77e2a750fd8fc0f601d9d7bfb3d3",
+            "tokens": 87,
+            "decode_us": 2438263,
+            "service_us": 2757109,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "readout-math-gcd",
+            "sha256": "34dee77c475097271c8987b7c65419e4228672f7cc1c6200e5f1ac42beafed10",
+            "tokens": 120,
+            "decode_us": 3368125,
+            "service_us": 3687491,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "readout-math-boxes",
+            "sha256": "0a0a8a9a57ea49cdae8da6f2eb19e927be3604368aaca901f5f2ff3b8d4c833a",
+            "tokens": 37,
+            "decode_us": 1056120,
+            "service_us": 1377359,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "readout-math-algebra",
+            "sha256": "39535e1e072687187f68db3fbb267125dece73f5efc6567494c53f73b0431825",
+            "tokens": 29,
+            "decode_us": 832237,
+            "service_us": 1152442,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "readout-math-area",
+            "sha256": "a96098e23f20eb80fe75ee6bd24a1daf7f6c03f10058e73bb1127373ad1b7a66",
+            "tokens": 87,
+            "decode_us": 2444776,
+            "service_us": 2763101,
+            "rounds": 0,
+            "context_admitted": false
+          }
+        ]
+      },
+      "on": {
+        "exact": 6,
+        "requests": 6,
+        "decode": 48.274,
+        "service": 39.703,
+        "samples": [
+          {
+            "id": "readout-math-train",
+            "sha256": "7dddeb4372a2e39bc1135044381aaf868636dd20ab4a31f528bc1018f4e8bde2",
+            "tokens": 16,
+            "decode_us": 463270,
+            "service_us": 768899,
+            "rounds": 7,
+            "context_admitted": true
+          },
+          {
+            "id": "readout-math-ratio",
+            "sha256": "009000f8f6d09d8f8cf4bc7f0687f0ec433f77e2a750fd8fc0f601d9d7bfb3d3",
+            "tokens": 87,
+            "decode_us": 1779073,
+            "service_us": 2081617,
+            "rounds": 31,
+            "context_admitted": true
+          },
+          {
+            "id": "readout-math-gcd",
+            "sha256": "34dee77c475097271c8987b7c65419e4228672f7cc1c6200e5f1ac42beafed10",
+            "tokens": 120,
+            "decode_us": 2295899,
+            "service_us": 2598781,
+            "rounds": 38,
+            "context_admitted": true
+          },
+          {
+            "id": "readout-math-boxes",
+            "sha256": "0a0a8a9a57ea49cdae8da6f2eb19e927be3604368aaca901f5f2ff3b8d4c833a",
+            "tokens": 37,
+            "decode_us": 758734,
+            "service_us": 1068749,
+            "rounds": 12,
+            "context_admitted": true
+          },
+          {
+            "id": "readout-math-algebra",
+            "sha256": "39535e1e072687187f68db3fbb267125dece73f5efc6567494c53f73b0431825",
+            "tokens": 29,
+            "decode_us": 753742,
+            "service_us": 1059065,
+            "rounds": 12,
+            "context_admitted": true
+          },
+          {
+            "id": "readout-math-area",
+            "sha256": "a96098e23f20eb80fe75ee6bd24a1daf7f6c03f10058e73bb1127373ad1b7a66",
+            "tokens": 87,
+            "decode_us": 1738108,
+            "service_us": 2044236,
+            "rounds": 30,
+            "context_admitted": true
+          }
+        ]
+      },
+      "repeat": {
+        "exact": 6,
+        "requests": 6,
+        "decode": 35.527,
+        "service": 30.569,
+        "samples": [
+          {
+            "id": "readout-math-train",
+            "sha256": "7dddeb4372a2e39bc1135044381aaf868636dd20ab4a31f528bc1018f4e8bde2",
+            "tokens": 16,
+            "decode_us": 472269,
+            "service_us": 790735,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "readout-math-ratio",
+            "sha256": "009000f8f6d09d8f8cf4bc7f0687f0ec433f77e2a750fd8fc0f601d9d7bfb3d3",
+            "tokens": 87,
+            "decode_us": 2432081,
+            "service_us": 2749242,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "readout-math-gcd",
+            "sha256": "34dee77c475097271c8987b7c65419e4228672f7cc1c6200e5f1ac42beafed10",
+            "tokens": 120,
+            "decode_us": 3352597,
+            "service_us": 3671280,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "readout-math-boxes",
+            "sha256": "0a0a8a9a57ea49cdae8da6f2eb19e927be3604368aaca901f5f2ff3b8d4c833a",
+            "tokens": 37,
+            "decode_us": 1053687,
+            "service_us": 1373895,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "readout-math-algebra",
+            "sha256": "39535e1e072687187f68db3fbb267125dece73f5efc6567494c53f73b0431825",
+            "tokens": 29,
+            "decode_us": 839065,
+            "service_us": 1159550,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "readout-math-area",
+            "sha256": "a96098e23f20eb80fe75ee6bd24a1daf7f6c03f10058e73bb1127373ad1b7a66",
+            "tokens": 87,
+            "decode_us": 2433828,
+            "service_us": 2751586,
+            "rounds": 0,
+            "context_admitted": false
+          }
+        ]
+      }
+    },
+    "chat": {
+      "base": {
+        "exact": 6,
+        "requests": 6,
+        "decode": 36.044,
+        "service": 32.211,
+        "samples": [
+          {
+            "id": "chat-shift",
+            "sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+            "tokens": 127,
+            "decode_us": 3551661,
+            "service_us": 3986391,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-coffee",
+            "sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+            "tokens": 127,
+            "decode_us": 3516169,
+            "service_us": 3950390,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-draft",
+            "sha256": "0f81c6318cd95c329184b0e07252f459e1317a056e57a359cf49feb6667240de",
+            "tokens": 127,
+            "decode_us": 3515956,
+            "service_us": 3949452,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-budget",
+            "sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d",
+            "tokens": 127,
+            "decode_us": 3517690,
+            "service_us": 4053919,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-bus-zh",
+            "sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+            "tokens": 127,
+            "decode_us": 3515053,
+            "service_us": 3947655,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-reading-zh",
+            "sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c",
+            "tokens": 127,
+            "decode_us": 3524073,
+            "service_us": 3955085,
+            "rounds": 0,
+            "context_admitted": false
+          }
+        ]
+      },
+      "on": {
+        "exact": 6,
+        "requests": 6,
+        "decode": 36.376,
+        "service": 32.486,
+        "samples": [
+          {
+            "id": "chat-shift",
+            "sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+            "tokens": 127,
+            "decode_us": 3518034,
+            "service_us": 3953275,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-coffee",
+            "sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+            "tokens": 127,
+            "decode_us": 3518431,
+            "service_us": 3953617,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-draft",
+            "sha256": "0f81c6318cd95c329184b0e07252f459e1317a056e57a359cf49feb6667240de",
+            "tokens": 127,
+            "decode_us": 3515117,
+            "service_us": 3947880,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-budget",
+            "sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d",
+            "tokens": 127,
+            "decode_us": 3366653,
+            "service_us": 3891780,
+            "rounds": 55,
+            "context_admitted": true
+          },
+          {
+            "id": "chat-bus-zh",
+            "sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+            "tokens": 127,
+            "decode_us": 3517410,
+            "service_us": 3951289,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-reading-zh",
+            "sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c",
+            "tokens": 127,
+            "decode_us": 3512461,
+            "service_us": 3942937,
+            "rounds": 0,
+            "context_admitted": false
+          }
+        ]
+      },
+      "repeat": {
+        "exact": 6,
+        "requests": 6,
+        "decode": 36.16,
+        "service": 32.304,
+        "samples": [
+          {
+            "id": "chat-shift",
+            "sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+            "tokens": 127,
+            "decode_us": 3512647,
+            "service_us": 3947887,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-coffee",
+            "sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+            "tokens": 127,
+            "decode_us": 3512708,
+            "service_us": 3948020,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-draft",
+            "sha256": "0f81c6318cd95c329184b0e07252f459e1317a056e57a359cf49feb6667240de",
+            "tokens": 127,
+            "decode_us": 3508257,
+            "service_us": 3941175,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-budget",
+            "sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d",
+            "tokens": 127,
+            "decode_us": 3515155,
+            "service_us": 4051264,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-bus-zh",
+            "sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+            "tokens": 127,
+            "decode_us": 3514121,
+            "service_us": 3946153,
+            "rounds": 0,
+            "context_admitted": false
+          },
+          {
+            "id": "chat-reading-zh",
+            "sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c",
+            "tokens": 127,
+            "decode_us": 3509842,
+            "service_us": 3939981,
+            "rounds": 0,
+            "context_admitted": false
+          }
+        ]
+      }
+    },
+    "novel": {
+      "base": {
+        "exact": 6,
+        "requests": 6,
+        "decode": 54.316,
+        "service": 43.977,
+        "samples": [
+          {
+            "id": "transfer-event-pairs",
+            "sha256": "77a5d7d2b4d6abe3c9727afa30450cb71f83f5df98dcb01d97a4a2fc9040de5e",
+            "tokens": 78,
+            "decode_us": 1409018,
+            "service_us": 1823810,
+            "rounds": 25,
+            "context_admitted": true
+          },
+          {
+            "id": "transfer-cap-changes",
+            "sha256": "9d82da03f71d911d164e0c15218011b2a541a7ca4de427301a850bf51bf5aa4d",
+            "tokens": 94,
+            "decode_us": 1691605,
+            "service_us": 2110608,
+            "rounds": 29,
+            "context_admitted": false
+          },
+          {
+            "id": "transfer-compact-seats",
+            "sha256": "c352cd93a6ab4ab0cb7ca70d5f7c8de4a800ae5134091443e46034cf954f4a08",
+            "tokens": 157,
+            "decode_us": 3094592,
+            "service_us": 3511382,
+            "rounds": 54,
+            "context_admitted": false
+          },
+          {
+            "id": "transfer-split-fares",
+            "sha256": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+            "tokens": 75,
+            "decode_us": 1460007,
+            "service_us": 1873323,
+            "rounds": 25,
+            "context_admitted": true
+          },
+          {
+            "id": "transfer-stable-badges",
+            "sha256": "f036acb478353a241ad7898248d452ed720f9a3582e1ba94ef9237096221f188",
+            "tokens": 72,
+            "decode_us": 1148539,
+            "service_us": 1559077,
+            "rounds": 20,
+            "context_admitted": true
+          },
+          {
+            "id": "transfer-stride-totals",
+            "sha256": "0905c00bf46440b94eca19340b25b3cdc0aee0d0ee0dcdfe564019366ee65835",
+            "tokens": 43,
+            "decode_us": 751376,
+            "service_us": 1059796,
+            "rounds": 13,
+            "context_admitted": false
+          }
+        ]
+      },
+      "on": {
+        "exact": 6,
+        "requests": 6,
+        "decode": 54.316,
+        "service": 43.966,
+        "samples": [
+          {
+            "id": "transfer-event-pairs",
+            "sha256": "77a5d7d2b4d6abe3c9727afa30450cb71f83f5df98dcb01d97a4a2fc9040de5e",
+            "tokens": 78,
+            "decode_us": 1435207,
+            "service_us": 1851184,
+            "rounds": 25,
+            "context_admitted": true
+          },
+          {
+            "id": "transfer-cap-changes",
+            "sha256": "9d82da03f71d911d164e0c15218011b2a541a7ca4de427301a850bf51bf5aa4d",
+            "tokens": 94,
+            "decode_us": 1687320,
+            "service_us": 2107688,
+            "rounds": 29,
+            "context_admitted": false
+          },
+          {
+            "id": "transfer-compact-seats",
+            "sha256": "c352cd93a6ab4ab0cb7ca70d5f7c8de4a800ae5134091443e46034cf954f4a08",
+            "tokens": 157,
+            "decode_us": 3091725,
+            "service_us": 3509478,
+            "rounds": 54,
+            "context_admitted": false
+          },
+          {
+            "id": "transfer-split-fares",
+            "sha256": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+            "tokens": 75,
+            "decode_us": 1448729,
+            "service_us": 1860536,
+            "rounds": 25,
+            "context_admitted": true
+          },
+          {
+            "id": "transfer-stable-badges",
+            "sha256": "f036acb478353a241ad7898248d452ed720f9a3582e1ba94ef9237096221f188",
+            "tokens": 72,
+            "decode_us": 1146232,
+            "service_us": 1558475,
+            "rounds": 20,
+            "context_admitted": true
+          },
+          {
+            "id": "transfer-stride-totals",
+            "sha256": "0905c00bf46440b94eca19340b25b3cdc0aee0d0ee0dcdfe564019366ee65835",
+            "tokens": 43,
+            "decode_us": 745976,
+            "service_us": 1053752,
+            "rounds": 13,
+            "context_admitted": false
+          }
+        ]
+      },
+      "repeat": {
+        "exact": 6,
+        "requests": 6,
+        "decode": 54.539,
+        "service": 44.134,
+        "samples": [
+          {
+            "id": "transfer-event-pairs",
+            "sha256": "77a5d7d2b4d6abe3c9727afa30450cb71f83f5df98dcb01d97a4a2fc9040de5e",
+            "tokens": 78,
+            "decode_us": 1404602,
+            "service_us": 1818229,
+            "rounds": 25,
+            "context_admitted": true
+          },
+          {
+            "id": "transfer-cap-changes",
+            "sha256": "9d82da03f71d911d164e0c15218011b2a541a7ca4de427301a850bf51bf5aa4d",
+            "tokens": 94,
+            "decode_us": 1685954,
+            "service_us": 2105186,
+            "rounds": 29,
+            "context_admitted": false
+          },
+          {
+            "id": "transfer-compact-seats",
+            "sha256": "c352cd93a6ab4ab0cb7ca70d5f7c8de4a800ae5134091443e46034cf954f4a08",
+            "tokens": 157,
+            "decode_us": 3086611,
+            "service_us": 3500886,
+            "rounds": 54,
+            "context_admitted": false
+          },
+          {
+            "id": "transfer-split-fares",
+            "sha256": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+            "tokens": 75,
+            "decode_us": 1445165,
+            "service_us": 1857898,
+            "rounds": 25,
+            "context_admitted": true
+          },
+          {
+            "id": "transfer-stable-badges",
+            "sha256": "f036acb478353a241ad7898248d452ed720f9a3582e1ba94ef9237096221f188",
+            "tokens": 72,
+            "decode_us": 1146329,
+            "service_us": 1557870,
+            "rounds": 20,
+            "context_admitted": true
+          },
+          {
+            "id": "transfer-stride-totals",
+            "sha256": "0905c00bf46440b94eca19340b25b3cdc0aee0d0ee0dcdfe564019366ee65835",
+            "tokens": 43,
+            "decode_us": 747504,
+            "service_us": 1055534,
+            "rounds": 13,
+            "context_admitted": false
+          }
+        ]
+      }
+    }
+  }
+}

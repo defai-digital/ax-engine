@@ -89,3 +89,15 @@ A separate run recorded the actual 256 input channels directly from the M2 servi
 | Eight original long-code requests | 36.17 / 36.54 / 36.53 | 17.12 / 17.11 / 17.12 |
 
 Every arm matched direct greedy output on its own host. On the six independent functions the model avoided one verifier round per host. The first M2 control on later HumanEval ran much slower than the repeat with the same 368 rounds. The 42.39 tok/s control cannot support an isolated treatment estimate. The six-function M2 rate fell within the two controls and the M4 rate rose by under 0.3%. Claude Code Opus 5.5, Antigravity and AX Code Qwen 4 Max reviewed the assumptions and checks. Grok Build returned HTTP 402. [Per-prompt exactness, times and fit results](resident-variable-tail-runs.json)
+
+## Supplemental arithmetic admission
+
+Branch `experiment/mlx-arithmetic-admission` at `498dc29f5` adds an optional second classifier after both the original lexical and context gates decline a request. It scores token counts from the full prompt and its last 32 tokens, then uses the existing resident prefill and context decode arithmetic for newly admitted requests. The frozen 0.8B draft and full 27B verifier serve these requests. Fitting used GSM8K training stories, numeric stories paired with non-computational instructions and measured direct/resident examples. Calibration admitted six measured positive requests and no negative calibration examples. The evaluation also included ordinary conversational prompts.
+
+| M2 Ultra | Off / on / off, decode tok/s | Full streams equal to direct |
+| --- | --- | --- |
+| Six arithmetic requests | 35.42 / 48.27 / 35.53 | 6/6 |
+| Six conversational requests | 36.04 / 36.38 / 36.16 | 6/6 |
+| Six independent coding functions | 54.32 / 54.32 / 54.54 | 6/6 |
+
+The new classifier admitted all six arithmetic prompts and one conversational prompt. The coding controls retained their previous routes. The six arithmetic output hashes match the prior direct references with validated final integer answers. This small set uses a consistent answer-format instruction. [Prompt-level routes, token hashes and end-to-end times](resident-arithmetic-admission-runs.json)
