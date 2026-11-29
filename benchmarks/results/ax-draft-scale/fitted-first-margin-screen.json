@@ -41,5 +41,16 @@
     "pooled_auc": 0.5172847393003848,
     "prompts_with_both_classes": 128,
     "mean_within_prompt_auc": 0.47690821775364184
+  },
+  "scope_of_original_counts": "Original top-level statistics include every prompt fingerprint appearing in the server log. Three fingerprints do not belong to the named 128-prompt chat fixture.",
+  "fixture_only_unique_prompt_offsets": {
+    "prompt_count": 128,
+    "excluded_nonfixture_fingerprints": 3,
+    "excluded_conflicting_repeats": 0,
+    "labeled": 1680,
+    "hits": 1083,
+    "auc": 0.8113157353402902,
+    "within_prompt_auc": 0.8122000231690708,
+    "prompts_with_both_classes": 125
   }
 }
