@@ -4103,5 +4103,313 @@
         "reply_sha256": "0bd6f76f46043aab9b5d8e6074a07e916506dee4e43c7ad0560f0e52b89da496"
       }
     }
+  },
+  "primary_qualification_lock": {
+    "selection": {
+      "selected": "acceptance-checkpoint",
+      "candidates": {
+        "near-tie-checkpoint": {
+          "newcode": {
+            "requests": 8,
+            "exact": 8,
+            "mismatches": [],
+            "decode_tok_s": 32.85685577381688,
+            "history_copy_proposed_tokens": 18,
+            "history_copy_accepted_tokens": 11,
+            "service_tok_s": 31.886044756454375
+          },
+          "newlong": {
+            "requests": 8,
+            "exact": 8,
+            "mismatches": [],
+            "decode_tok_s": 32.32602973156653,
+            "history_copy_proposed_tokens": 0,
+            "history_copy_accepted_tokens": 0,
+            "service_tok_s": 31.10543749207937
+          },
+          "math": {
+            "requests": 6,
+            "exact": 6,
+            "mismatches": [],
+            "decode_tok_s": 51.97170417153095,
+            "history_copy_proposed_tokens": 4,
+            "history_copy_accepted_tokens": 2,
+            "service_tok_s": 42.64627028781879
+          }
+        },
+        "prefill-checkpoint": {
+          "newcode": {
+            "requests": 8,
+            "exact": 8,
+            "mismatches": [],
+            "decode_tok_s": 44.503400299752215,
+            "history_copy_proposed_tokens": 31,
+            "history_copy_accepted_tokens": 20,
+            "service_tok_s": 42.67648047899015
+          },
+          "newlong": {
+            "requests": 8,
+            "exact": 6,
+            "mismatches": [
+              {
+                "id": "prospective-long-chat-album",
+                "first_difference": 54
+              },
+              {
+                "id": "prospective-long-chat-\u98a8\u666f",
+                "first_difference": 174
+              }
+            ],
+            "decode_tok_s": 33.24322057815356,
+            "history_copy_proposed_tokens": 12,
+            "history_copy_accepted_tokens": 8,
+            "service_tok_s": 31.950378460291564
+          },
+          "math": {
+            "requests": 6,
+            "exact": 6,
+            "mismatches": [],
+            "decode_tok_s": 51.97879541629969,
+            "history_copy_proposed_tokens": 4,
+            "history_copy_accepted_tokens": 2,
+            "service_tok_s": 42.626977900143736
+          }
+        },
+        "recent-checkpoint": {
+          "newcode": {
+            "requests": 8,
+            "exact": 8,
+            "mismatches": [],
+            "decode_tok_s": 47.09740102688957,
+            "history_copy_proposed_tokens": 31,
+            "history_copy_accepted_tokens": 20,
+            "service_tok_s": 45.04248509243298
+          },
+          "newlong": {
+            "requests": 8,
+            "exact": 6,
+            "mismatches": [
+              {
+                "id": "prospective-long-chat-\u9418\u9336",
+                "first_difference": 29
+              },
+              {
+                "id": "prospective-long-chat-album",
+                "first_difference": 54
+              }
+            ],
+            "decode_tok_s": 35.25518798628172,
+            "history_copy_proposed_tokens": 13,
+            "history_copy_accepted_tokens": 9,
+            "service_tok_s": 33.79814439492498
+          },
+          "math": {
+            "requests": 6,
+            "exact": 6,
+            "mismatches": [],
+            "decode_tok_s": 52.57727215967718,
+            "history_copy_proposed_tokens": 4,
+            "history_copy_accepted_tokens": 2,
+            "service_tok_s": 43.01184717417794
+          }
+        },
+        "local-margin": {
+          "newcode": {
+            "requests": 8,
+            "exact": 8,
+            "mismatches": [],
+            "decode_tok_s": 46.05433128794911,
+            "history_copy_proposed_tokens": 31,
+            "history_copy_accepted_tokens": 20,
+            "service_tok_s": 44.08980283376013
+          },
+          "newlong": {
+            "requests": 8,
+            "exact": 7,
+            "mismatches": [
+              {
+                "id": "prospective-long-chat-radio",
+                "first_difference": 314
+              }
+            ],
+            "decode_tok_s": 29.8965218501162,
+            "history_copy_proposed_tokens": 12,
+            "history_copy_accepted_tokens": 9,
+            "service_tok_s": 28.853988019409254
+          },
+          "math": {
+            "requests": 6,
+            "exact": 6,
+            "mismatches": [],
+            "decode_tok_s": 52.071727696993506,
+            "history_copy_proposed_tokens": 4,
+            "history_copy_accepted_tokens": 2,
+            "service_tok_s": 42.6865387776475
+          }
+        },
+        "consensus-margin": {
+          "newcode": {
+            "requests": 8,
+            "exact": 8,
+            "mismatches": [],
+            "decode_tok_s": 50.16503188909928,
+            "history_copy_proposed_tokens": 31,
+            "history_copy_accepted_tokens": 20,
+            "service_tok_s": 47.83775451822686
+          },
+          "newlong": {
+            "requests": 8,
+            "exact": 6,
+            "mismatches": [
+              {
+                "id": "prospective-long-chat-taller",
+                "first_difference": 375
+              },
+              {
+                "id": "prospective-long-chat-\u4fbf\u7b8b",
+                "first_difference": 140
+              }
+            ],
+            "decode_tok_s": 37.19778325098026,
+            "history_copy_proposed_tokens": 15,
+            "history_copy_accepted_tokens": 9,
+            "service_tok_s": 35.5543605537581
+          },
+          "math": {
+            "requests": 6,
+            "exact": 6,
+            "mismatches": [],
+            "decode_tok_s": 52.51882227099768,
+            "history_copy_proposed_tokens": 4,
+            "history_copy_accepted_tokens": 2,
+            "service_tok_s": 42.973573277367194
+          }
+        },
+        "acceptance-checkpoint": {
+          "newcode": {
+            "requests": 8,
+            "exact": 8,
+            "mismatches": [],
+            "decode_tok_s": 48.05949086482135,
+            "history_copy_proposed_tokens": 31,
+            "history_copy_accepted_tokens": 20,
+            "service_tok_s": 45.9244309900213
+          },
+          "newlong": {
+            "requests": 8,
+            "exact": 8,
+            "mismatches": [],
+            "decode_tok_s": 31.093046115295586,
+            "history_copy_proposed_tokens": 12,
+            "history_copy_accepted_tokens": 9,
+            "service_tok_s": 29.962985336745465
+          },
+          "math": {
+            "requests": 6,
+            "exact": 6,
+            "mismatches": [],
+            "decode_tok_s": 52.656565755586705,
+            "history_copy_proposed_tokens": 4,
+            "history_copy_accepted_tokens": 2,
+            "service_tok_s": 43.0894844512385
+          }
+        },
+        "rejected-draft": {
+          "newcode": {
+            "requests": 8,
+            "exact": 8,
+            "mismatches": [],
+            "decode_tok_s": 46.6980923463017,
+            "history_copy_proposed_tokens": 31,
+            "history_copy_accepted_tokens": 20,
+            "service_tok_s": 44.68507961046218
+          },
+          "newlong": {
+            "requests": 8,
+            "exact": 8,
+            "mismatches": [],
+            "decode_tok_s": 28.337428719629788,
+            "history_copy_proposed_tokens": 12,
+            "history_copy_accepted_tokens": 9,
+            "service_tok_s": 27.403781882779544
+          },
+          "math": {
+            "requests": 6,
+            "exact": 6,
+            "mismatches": [],
+            "decode_tok_s": 52.656558381348596,
+            "history_copy_proposed_tokens": 4,
+            "history_copy_accepted_tokens": 2,
+            "service_tok_s": 43.03528544166989
+          }
+        },
+        "width-2-acceptance-checkpoint": {
+          "newcode": {
+            "requests": 8,
+            "exact": 8,
+            "mismatches": [],
+            "decode_tok_s": 44.74940334128878,
+            "history_copy_proposed_tokens": 11,
+            "history_copy_accepted_tokens": 7,
+            "service_tok_s": 42.90402064722475
+          },
+          "newlong": {
+            "requests": 8,
+            "exact": 8,
+            "mismatches": [],
+            "decode_tok_s": 29.143659254340587,
+            "history_copy_proposed_tokens": 3,
+            "history_copy_accepted_tokens": 1,
+            "service_tok_s": 28.15580124051006
+          },
+          "math": {
+            "requests": 6,
+            "exact": 6,
+            "mismatches": [],
+            "decode_tok_s": 57.35393356462019,
+            "history_copy_proposed_tokens": 2,
+            "history_copy_accepted_tokens": 0,
+            "service_tok_s": 46.10458499235412
+          }
+        },
+        "width-4-acceptance-checkpoint": {
+          "newcode": {
+            "requests": 8,
+            "exact": 8,
+            "mismatches": [],
+            "decode_tok_s": 46.19919766940448,
+            "history_copy_proposed_tokens": 4,
+            "history_copy_accepted_tokens": 0,
+            "service_tok_s": 44.227858471543954
+          },
+          "newlong": {
+            "requests": 8,
+            "exact": 8,
+            "mismatches": [],
+            "decode_tok_s": 24.428399484628628,
+            "history_copy_proposed_tokens": 0,
+            "history_copy_accepted_tokens": 0,
+            "service_tok_s": 23.739919411273174
+          },
+          "math": {
+            "requests": 6,
+            "exact": 6,
+            "mismatches": [],
+            "decode_tok_s": 61.763235237108404,
+            "history_copy_proposed_tokens": 1,
+            "history_copy_accepted_tokens": 0,
+            "service_tok_s": 48.84315873566287
+          }
+        }
+      }
+    },
+    "server_sha256": "170a98318df9ce9fc2407e81c0893856aa0358b20e3bfa0528fb8bcd220be231",
+    "qualifier_sha256": "e7462a42a24cc5b83e857b2d0c9ec1006cc7d36aa35ae9a7bdc2300bad987589",
+    "comparator_sha256": "a69ad7b2e4ca74502303d7e93dba299a8acfab57d9834c96e35ef53e1d745fa0",
+    "student_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+    "fixtures": {
+      "fitted-checkpoint-validation-code.jsonl": "dce366814722f8f86eb1f0384f68f506741913364c5b5435db6f790e8739add5",
+      "fitted-routing-validation-code.jsonl": "db870e8d71ce2dc7d0d07d2b05068ca0e8f669747657f607065cfdf4934a0afd"
+    }
   }
 }
