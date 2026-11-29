@@ -388,8 +388,220 @@
           "accepted": 117
         }
       ]
+    },
+    "novel": {
+      "requests": 6,
+      "exact": 6,
+      "mismatches": [],
+      "decode_tok_s": 52.11678497879781,
+      "service_tok_s": 42.93912679482483,
+      "per_request": [
+        {
+          "id": "transfer-event-pairs",
+          "output_hash": "77a5d7d2b4d6abe3c9727afa30450cb71f83f5df98dcb01d97a4a2fc9040de5e",
+          "tokens": 79,
+          "finish_reason": "stop",
+          "decode_us": 1465996,
+          "service_us": 1862616,
+          "proposed": 40,
+          "accepted": 39
+        },
+        {
+          "id": "transfer-cap-changes",
+          "output_hash": "9d82da03f71d911d164e0c15218011b2a541a7ca4de427301a850bf51bf5aa4d",
+          "tokens": 95,
+          "finish_reason": "stop",
+          "decode_us": 1808806,
+          "service_us": 2208291,
+          "proposed": 49,
+          "accepted": 46
+        },
+        {
+          "id": "transfer-compact-seats",
+          "output_hash": "c352cd93a6ab4ab0cb7ca70d5f7c8de4a800ae5134091443e46034cf954f4a08",
+          "tokens": 158,
+          "finish_reason": "stop",
+          "decode_us": 2911777,
+          "service_us": 3308421,
+          "proposed": 80,
+          "accepted": 78
+        },
+        {
+          "id": "transfer-split-fares",
+          "output_hash": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+          "tokens": 76,
+          "finish_reason": "stop",
+          "decode_us": 1539201,
+          "service_us": 1933154,
+          "proposed": 41,
+          "accepted": 35
+        },
+        {
+          "id": "transfer-stable-badges",
+          "output_hash": "f036acb478353a241ad7898248d452ed720f9a3582e1ba94ef9237096221f188",
+          "tokens": 73,
+          "finish_reason": "stop",
+          "decode_us": 1352149,
+          "service_us": 1745019,
+          "proposed": 37,
+          "accepted": 36
+        },
+        {
+          "id": "transfer-stride-totals",
+          "output_hash": "0905c00bf46440b94eca19340b25b3cdc0aee0d0ee0dcdfe564019366ee65835",
+          "tokens": 44,
+          "finish_reason": "stop",
+          "decode_us": 880475,
+          "service_us": 1169110,
+          "proposed": 24,
+          "accepted": 20
+        }
+      ]
+    },
+    "later": {
+      "requests": 12,
+      "exact": 12,
+      "mismatches": [],
+      "decode_tok_s": 52.48887747138045,
+      "service_tok_s": 39.21847822087653,
+      "per_request": [
+        {
+          "id": "long-code-data-018",
+          "output_hash": "b3510cc2ccb3dcfd6112630174be83e937b155d11ed6c0f9d8f45313c4655a04",
+          "tokens": 128,
+          "finish_reason": "max_output_tokens",
+          "decode_us": 2375332,
+          "service_us": 2871595,
+          "proposed": 65,
+          "accepted": 62
+        },
+        {
+          "id": "long-code-data-037",
+          "output_hash": "c63aa5f44dd131e6bdd9e512f6730a3aa45ec9c35f4e02141c9e884c3c5c6128",
+          "tokens": 113,
+          "finish_reason": "stop",
+          "decode_us": 2153739,
+          "service_us": 2873969,
+          "proposed": 59,
+          "accepted": 54
+        },
+        {
+          "id": "long-code-data-054",
+          "output_hash": "01d62668bc16945656324c0deefe15d32deac224084dd6a8f362dc6d8a409f70",
+          "tokens": 91,
+          "finish_reason": "stop",
+          "decode_us": 1723363,
+          "service_us": 2455829,
+          "proposed": 47,
+          "accepted": 44
+        },
+        {
+          "id": "long-code-data-116",
+          "output_hash": "73b9e8e0d44835ded7a4d8fc2e2d96d865620133e4f93cb1b6c99689fd71445d",
+          "tokens": 128,
+          "finish_reason": "max_output_tokens",
+          "decode_us": 2472830,
+          "service_us": 3311166,
+          "proposed": 67,
+          "accepted": 60
+        },
+        {
+          "id": "long-code-data-009",
+          "output_hash": "6ba6d2a2050f58a7d029927517159b7e83f03879cf2f1b796a0b508922c076ec",
+          "tokens": 101,
+          "finish_reason": "stop",
+          "decode_us": 1903867,
+          "service_us": 2514872,
+          "proposed": 52,
+          "accepted": 49
+        },
+        {
+          "id": "long-code-data-024",
+          "output_hash": "135039e627732de71071156a969f34628afc6786fb9ece6147c4ab1a9aa0619f",
+          "tokens": 72,
+          "finish_reason": "stop",
+          "decode_us": 1309504,
+          "service_us": 1713287,
+          "proposed": 36,
+          "accepted": 36
+        },
+        {
+          "id": "long-code-data-028",
+          "output_hash": "7b1ba9c70364e927e8a4250321f7f50d354e2908dc7422d6ff12d5812381ce8f",
+          "tokens": 66,
+          "finish_reason": "stop",
+          "decode_us": 1210180,
+          "service_us": 1710112,
+          "proposed": 33,
+          "accepted": 33
+        },
+        {
+          "id": "long-code-data-129",
+          "output_hash": "02f2c40898780d0ef4ff13cb8eda9f69768c247a8022a8f0d40db83e1c21c8cd",
+          "tokens": 128,
+          "finish_reason": "max_output_tokens",
+          "decode_us": 2474921,
+          "service_us": 4087879,
+          "proposed": 67,
+          "accepted": 60
+        },
+        {
+          "id": "long-code-data-053",
+          "output_hash": "edf0d5e4820e17066dc48fd6d292b194cbb3a66440da792d5e03e267113ffcde",
+          "tokens": 23,
+          "finish_reason": "stop",
+          "decode_us": 451766,
+          "service_us": 855510,
+          "proposed": 12,
+          "accepted": 11
+        },
+        {
+          "id": "long-code-data-119",
+          "output_hash": "0b5bebf3ea1e3b2b4d125595427acf96300c5361d6e37c6a1b9e2e1ee821a71d",
+          "tokens": 128,
+          "finish_reason": "max_output_tokens",
+          "decode_us": 2376822,
+          "service_us": 3209813,
+          "proposed": 64,
+          "accepted": 62
+        },
+        {
+          "id": "long-code-data-083",
+          "output_hash": "417befdf9e92103bc905a4dc2142f4b4f9e306a647622b2e7bb6a043b2c8c3f5",
+          "tokens": 128,
+          "finish_reason": "max_output_tokens",
+          "decode_us": 2440222,
+          "service_us": 2839778,
+          "proposed": 66,
+          "accepted": 60
+        },
+        {
+          "id": "long-code-data-029",
+          "output_hash": "4933b6fa767b95ef153eaf5b3a14fb5e4ee72a5e52d1f1d5a9239485d8fa3bd8",
+          "tokens": 107,
+          "finish_reason": "stop",
+          "decode_us": 1988492,
+          "service_us": 2485488,
+          "proposed": 54,
+          "accepted": 53
+        }
+      ]
     }
   },
+  "student_manifest": {
+    "format_version": 1,
+    "target_sha256": "ee704531cca3bbe083f8acb3e65d34c972d24b95b076aa51b77f21b01cd62bb1",
+    "teacher_sha256": "914bef4ec6fcfde83925f9c138559253db030d9138b0a375623d6fdc06ebe898",
+    "student_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+    "inner_size": 8192
+  },
+  "readout_sha256": "1101bb2f3d9bb62116646ea9e54ec065b820bfeb0d910bfa09ccb93cb2967267",
+  "target_manifest_sha256": "ee704531cca3bbe083f8acb3e65d34c972d24b95b076aa51b77f21b01cd62bb1",
+  "matched_harness_sha256": "80e85213b785df69b0af8fa121213c9936bc50f6e654406f3682d56e2809d29f",
+  "full14_prompts_sha256": "b9615ae40cc797702fd3213b7370f33ef92a71013b83a8611fc8b93ba88049c4",
+  "full14_output_cap": 256,
+  "full14_respect_eos": false,
+  "dflash2_snapshot": "50307d4c4cde6860d4eee73e2547cd786fe8e8a4",
   "selected": "0.03125",
   "other_twelve_raw_prompts": {
     "requests": 12,
@@ -519,5 +731,870 @@
         "accepted": 117
       }
     ]
+  },
+  "same_executable_full14": {
+    "order": [
+      "direct",
+      "ax1",
+      "dflash1",
+      "dflash2",
+      "ax2"
+    ],
+    "arms": {
+      "direct": {
+        "requests": 14,
+        "exact": 14,
+        "mismatches": [],
+        "decode_tok_s": 35.69639287949953,
+        "service_tok_s": 34.52827996670064,
+        "per_request": [
+          {
+            "id": "tap-test-code-heap",
+            "output_hash": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 7127108,
+            "service_us": 7312315,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "tap-test-code-uri",
+            "output_hash": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 7136329,
+            "service_us": 7319442,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "tap-test-code-join",
+            "output_hash": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 7144520,
+            "service_us": 7330454,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "tap-test-code-break",
+            "output_hash": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 7131177,
+            "service_us": 7315765,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "output_hash": "fa644185708d482cbf5c2912f31896e596694081cf6b46c499ad0f597d695c81",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 7132094,
+            "service_us": 7434583,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "output_hash": "4fdb38ce5d814d1bcd94fff10cbf79b52e7683cf31b08923ec94fba1f3bb9f1e",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 7138149,
+            "service_us": 7442682,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "hybrid-code-log",
+            "output_hash": "c36e8a44e74c3b30310f40728e56e68a9c4e9a41dbe8e52e826102c712374624",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 7138910,
+            "service_us": 7444356,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "hybrid-code-sort",
+            "output_hash": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 7154671,
+            "service_us": 7458885,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "projection-code-1",
+            "output_hash": "bfaad427b4b3cfdc028abc820381433dbde8f2f1343c2d723098b3eacc8f04e9",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 7157597,
+            "service_us": 7462804,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "projection-code-2",
+            "output_hash": "b9f5a9034339bbd2a36838ecf7857c42733d57cb2a43a0af34af396ef2c27ed3",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 7146301,
+            "service_us": 7452816,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "projection-code-3",
+            "output_hash": "4d67119a6fcf1f3b0929a3fe609af361502fafcdfb57aceff9226ac846440541",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 7150686,
+            "service_us": 7455766,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "projection-code-4",
+            "output_hash": "8577ba6688227f8adb28d97aac0a8d6b055d8c14814d0c1a368105612db34ead",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 7156432,
+            "service_us": 7464947,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "projection-code-5",
+            "output_hash": "4af3b5d1a12d129d732d759a6c280993d4766dd8784253ee2f02080c41201fb9",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 7149152,
+            "service_us": 7452191,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "projection-code-6",
+            "output_hash": "496f35a04c13a3442d9a5a587593415a59cff21d8e56528d2f43d3368dd4bb2a",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 7146979,
+            "service_us": 7451967,
+            "proposed": 0,
+            "accepted": 0
+          }
+        ]
+      },
+      "ax1": {
+        "requests": 14,
+        "exact": 14,
+        "mismatches": [],
+        "decode_tok_s": 48.86379561892136,
+        "service_tok_s": 46.835088205146256,
+        "per_request": [
+          {
+            "id": "tap-test-code-heap",
+            "output_hash": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5306298,
+            "service_us": 5468042,
+            "proposed": 141,
+            "accepted": 113
+          },
+          {
+            "id": "tap-test-code-uri",
+            "output_hash": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5970724,
+            "service_us": 6130464,
+            "proposed": 157,
+            "accepted": 97
+          },
+          {
+            "id": "tap-test-code-join",
+            "output_hash": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5085020,
+            "service_us": 5245620,
+            "proposed": 138,
+            "accepted": 116
+          },
+          {
+            "id": "tap-test-code-break",
+            "output_hash": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5133226,
+            "service_us": 5291806,
+            "proposed": 137,
+            "accepted": 117
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "output_hash": "fa644185708d482cbf5c2912f31896e596694081cf6b46c499ad0f597d695c81",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5254699,
+            "service_us": 5536524,
+            "proposed": 141,
+            "accepted": 113
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "output_hash": "4fdb38ce5d814d1bcd94fff10cbf79b52e7683cf31b08923ec94fba1f3bb9f1e",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5073355,
+            "service_us": 5355102,
+            "proposed": 138,
+            "accepted": 117
+          },
+          {
+            "id": "hybrid-code-log",
+            "output_hash": "c36e8a44e74c3b30310f40728e56e68a9c4e9a41dbe8e52e826102c712374624",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5085449,
+            "service_us": 5365341,
+            "proposed": 138,
+            "accepted": 117
+          },
+          {
+            "id": "hybrid-code-sort",
+            "output_hash": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 4852525,
+            "service_us": 5133701,
+            "proposed": 131,
+            "accepted": 123
+          },
+          {
+            "id": "projection-code-1",
+            "output_hash": "bfaad427b4b3cfdc028abc820381433dbde8f2f1343c2d723098b3eacc8f04e9",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5328329,
+            "service_us": 5611452,
+            "proposed": 142,
+            "accepted": 112
+          },
+          {
+            "id": "projection-code-2",
+            "output_hash": "b9f5a9034339bbd2a36838ecf7857c42733d57cb2a43a0af34af396ef2c27ed3",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5524279,
+            "service_us": 5806463,
+            "proposed": 146,
+            "accepted": 108
+          },
+          {
+            "id": "projection-code-3",
+            "output_hash": "4d67119a6fcf1f3b0929a3fe609af361502fafcdfb57aceff9226ac846440541",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5246301,
+            "service_us": 5530000,
+            "proposed": 138,
+            "accepted": 116
+          },
+          {
+            "id": "projection-code-4",
+            "output_hash": "8577ba6688227f8adb28d97aac0a8d6b055d8c14814d0c1a368105612db34ead",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5034681,
+            "service_us": 5319213,
+            "proposed": 137,
+            "accepted": 118
+          },
+          {
+            "id": "projection-code-5",
+            "output_hash": "4af3b5d1a12d129d732d759a6c280993d4766dd8784253ee2f02080c41201fb9",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5079479,
+            "service_us": 5361530,
+            "proposed": 138,
+            "accepted": 117
+          },
+          {
+            "id": "projection-code-6",
+            "output_hash": "496f35a04c13a3442d9a5a587593415a59cff21d8e56528d2f43d3368dd4bb2a",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5085862,
+            "service_us": 5368565,
+            "proposed": 137,
+            "accepted": 117
+          }
+        ]
+      },
+      "dflash1": {
+        "requests": 14,
+        "exact": 14,
+        "mismatches": [],
+        "decode_tok_s": 46.07287166724236,
+        "service_tok_s": 44.28326631494254,
+        "per_request": [
+          {
+            "id": "tap-test-code-heap",
+            "output_hash": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5583896,
+            "service_us": 5744258,
+            "proposed": 269,
+            "accepted": 170,
+            "dflash2_proposed": 269,
+            "dflash2_accepted": 170
+          },
+          {
+            "id": "tap-test-code-uri",
+            "output_hash": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 7011233,
+            "service_us": 7169325,
+            "proposed": 327,
+            "accepted": 146,
+            "dflash2_proposed": 327,
+            "dflash2_accepted": 146
+          },
+          {
+            "id": "tap-test-code-join",
+            "output_hash": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 4585034,
+            "service_us": 4744813,
+            "proposed": 247,
+            "accepted": 192,
+            "dflash2_proposed": 247,
+            "dflash2_accepted": 192
+          },
+          {
+            "id": "tap-test-code-break",
+            "output_hash": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5429016,
+            "service_us": 5588548,
+            "proposed": 267,
+            "accepted": 174,
+            "dflash2_proposed": 267,
+            "dflash2_accepted": 174
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "output_hash": "fa644185708d482cbf5c2912f31896e596694081cf6b46c499ad0f597d695c81",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5451383,
+            "service_us": 5730816,
+            "proposed": 257,
+            "accepted": 171,
+            "dflash2_proposed": 257,
+            "dflash2_accepted": 171
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "output_hash": "4fdb38ce5d814d1bcd94fff10cbf79b52e7683cf31b08923ec94fba1f3bb9f1e",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5414211,
+            "service_us": 5694275,
+            "proposed": 301,
+            "accepted": 185,
+            "dflash2_proposed": 301,
+            "dflash2_accepted": 185
+          },
+          {
+            "id": "hybrid-code-log",
+            "output_hash": "c36e8a44e74c3b30310f40728e56e68a9c4e9a41dbe8e52e826102c712374624",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5706149,
+            "service_us": 5986817,
+            "proposed": 297,
+            "accepted": 174,
+            "dflash2_proposed": 297,
+            "dflash2_accepted": 174
+          },
+          {
+            "id": "hybrid-code-sort",
+            "output_hash": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 4975542,
+            "service_us": 5254215,
+            "proposed": 264,
+            "accepted": 186,
+            "dflash2_proposed": 264,
+            "dflash2_accepted": 186
+          },
+          {
+            "id": "projection-code-1",
+            "output_hash": "bfaad427b4b3cfdc028abc820381433dbde8f2f1343c2d723098b3eacc8f04e9",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5446279,
+            "service_us": 5728584,
+            "proposed": 269,
+            "accepted": 174,
+            "dflash2_proposed": 269,
+            "dflash2_accepted": 174
+          },
+          {
+            "id": "projection-code-2",
+            "output_hash": "b9f5a9034339bbd2a36838ecf7857c42733d57cb2a43a0af34af396ef2c27ed3",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5946727,
+            "service_us": 6226555,
+            "proposed": 282,
+            "accepted": 164,
+            "dflash2_proposed": 282,
+            "dflash2_accepted": 164
+          },
+          {
+            "id": "projection-code-3",
+            "output_hash": "4d67119a6fcf1f3b0929a3fe609af361502fafcdfb57aceff9226ac846440541",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5572402,
+            "service_us": 5854945,
+            "proposed": 308,
+            "accepted": 181,
+            "dflash2_proposed": 308,
+            "dflash2_accepted": 181
+          },
+          {
+            "id": "projection-code-4",
+            "output_hash": "8577ba6688227f8adb28d97aac0a8d6b055d8c14814d0c1a368105612db34ead",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5614751,
+            "service_us": 5897320,
+            "proposed": 283,
+            "accepted": 173,
+            "dflash2_proposed": 283,
+            "dflash2_accepted": 173
+          },
+          {
+            "id": "projection-code-5",
+            "output_hash": "4af3b5d1a12d129d732d759a6c280993d4766dd8784253ee2f02080c41201fb9",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5012135,
+            "service_us": 5294455,
+            "proposed": 261,
+            "accepted": 184,
+            "dflash2_proposed": 261,
+            "dflash2_accepted": 184
+          },
+          {
+            "id": "projection-code-6",
+            "output_hash": "496f35a04c13a3442d9a5a587593415a59cff21d8e56528d2f43d3368dd4bb2a",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5737187,
+            "service_us": 6018580,
+            "proposed": 304,
+            "accepted": 176,
+            "dflash2_proposed": 304,
+            "dflash2_accepted": 176
+          }
+        ]
+      },
+      "dflash2": {
+        "requests": 14,
+        "exact": 14,
+        "mismatches": [],
+        "decode_tok_s": 46.020523477653654,
+        "service_tok_s": 44.23554559114783,
+        "per_request": [
+          {
+            "id": "tap-test-code-heap",
+            "output_hash": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5583100,
+            "service_us": 5743450,
+            "proposed": 269,
+            "accepted": 170,
+            "dflash2_proposed": 269,
+            "dflash2_accepted": 170
+          },
+          {
+            "id": "tap-test-code-uri",
+            "output_hash": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 7011177,
+            "service_us": 7169277,
+            "proposed": 327,
+            "accepted": 146,
+            "dflash2_proposed": 327,
+            "dflash2_accepted": 146
+          },
+          {
+            "id": "tap-test-code-join",
+            "output_hash": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 4590719,
+            "service_us": 4750372,
+            "proposed": 247,
+            "accepted": 192,
+            "dflash2_proposed": 247,
+            "dflash2_accepted": 192
+          },
+          {
+            "id": "tap-test-code-break",
+            "output_hash": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5441528,
+            "service_us": 5600691,
+            "proposed": 267,
+            "accepted": 174,
+            "dflash2_proposed": 267,
+            "dflash2_accepted": 174
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "output_hash": "fa644185708d482cbf5c2912f31896e596694081cf6b46c499ad0f597d695c81",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5462629,
+            "service_us": 5740634,
+            "proposed": 257,
+            "accepted": 171,
+            "dflash2_proposed": 257,
+            "dflash2_accepted": 171
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "output_hash": "4fdb38ce5d814d1bcd94fff10cbf79b52e7683cf31b08923ec94fba1f3bb9f1e",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5417229,
+            "service_us": 5696765,
+            "proposed": 301,
+            "accepted": 185,
+            "dflash2_proposed": 301,
+            "dflash2_accepted": 185
+          },
+          {
+            "id": "hybrid-code-log",
+            "output_hash": "c36e8a44e74c3b30310f40728e56e68a9c4e9a41dbe8e52e826102c712374624",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5715930,
+            "service_us": 5997235,
+            "proposed": 297,
+            "accepted": 174,
+            "dflash2_proposed": 297,
+            "dflash2_accepted": 174
+          },
+          {
+            "id": "hybrid-code-sort",
+            "output_hash": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 4979390,
+            "service_us": 5254816,
+            "proposed": 264,
+            "accepted": 186,
+            "dflash2_proposed": 264,
+            "dflash2_accepted": 186
+          },
+          {
+            "id": "projection-code-1",
+            "output_hash": "bfaad427b4b3cfdc028abc820381433dbde8f2f1343c2d723098b3eacc8f04e9",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5449520,
+            "service_us": 5731881,
+            "proposed": 269,
+            "accepted": 174,
+            "dflash2_proposed": 269,
+            "dflash2_accepted": 174
+          },
+          {
+            "id": "projection-code-2",
+            "output_hash": "b9f5a9034339bbd2a36838ecf7857c42733d57cb2a43a0af34af396ef2c27ed3",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5952949,
+            "service_us": 6233809,
+            "proposed": 282,
+            "accepted": 164,
+            "dflash2_proposed": 282,
+            "dflash2_accepted": 164
+          },
+          {
+            "id": "projection-code-3",
+            "output_hash": "4d67119a6fcf1f3b0929a3fe609af361502fafcdfb57aceff9226ac846440541",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5578783,
+            "service_us": 5861779,
+            "proposed": 308,
+            "accepted": 181,
+            "dflash2_proposed": 308,
+            "dflash2_accepted": 181
+          },
+          {
+            "id": "projection-code-4",
+            "output_hash": "8577ba6688227f8adb28d97aac0a8d6b055d8c14814d0c1a368105612db34ead",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5622983,
+            "service_us": 5905692,
+            "proposed": 283,
+            "accepted": 173,
+            "dflash2_proposed": 283,
+            "dflash2_accepted": 173
+          },
+          {
+            "id": "projection-code-5",
+            "output_hash": "4af3b5d1a12d129d732d759a6c280993d4766dd8784253ee2f02080c41201fb9",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5021496,
+            "service_us": 5305370,
+            "proposed": 261,
+            "accepted": 184,
+            "dflash2_proposed": 261,
+            "dflash2_accepted": 184
+          },
+          {
+            "id": "projection-code-6",
+            "output_hash": "496f35a04c13a3442d9a5a587593415a59cff21d8e56528d2f43d3368dd4bb2a",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5746652,
+            "service_us": 6029045,
+            "proposed": 304,
+            "accepted": 176,
+            "dflash2_proposed": 304,
+            "dflash2_accepted": 176
+          }
+        ]
+      },
+      "ax2": {
+        "requests": 14,
+        "exact": 14,
+        "mismatches": [],
+        "decode_tok_s": 49.06130604604875,
+        "service_tok_s": 47.018962981290876,
+        "per_request": [
+          {
+            "id": "tap-test-code-heap",
+            "output_hash": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5292369,
+            "service_us": 5452005,
+            "proposed": 141,
+            "accepted": 113
+          },
+          {
+            "id": "tap-test-code-uri",
+            "output_hash": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5881446,
+            "service_us": 6040276,
+            "proposed": 157,
+            "accepted": 97
+          },
+          {
+            "id": "tap-test-code-join",
+            "output_hash": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5074746,
+            "service_us": 5233849,
+            "proposed": 138,
+            "accepted": 116
+          },
+          {
+            "id": "tap-test-code-break",
+            "output_hash": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5112920,
+            "service_us": 5272780,
+            "proposed": 137,
+            "accepted": 117
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "output_hash": "fa644185708d482cbf5c2912f31896e596694081cf6b46c499ad0f597d695c81",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5234928,
+            "service_us": 5517542,
+            "proposed": 141,
+            "accepted": 113
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "output_hash": "4fdb38ce5d814d1bcd94fff10cbf79b52e7683cf31b08923ec94fba1f3bb9f1e",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5059916,
+            "service_us": 5342090,
+            "proposed": 138,
+            "accepted": 117
+          },
+          {
+            "id": "hybrid-code-log",
+            "output_hash": "c36e8a44e74c3b30310f40728e56e68a9c4e9a41dbe8e52e826102c712374624",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5074464,
+            "service_us": 5353533,
+            "proposed": 138,
+            "accepted": 117
+          },
+          {
+            "id": "hybrid-code-sort",
+            "output_hash": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 4830085,
+            "service_us": 5111626,
+            "proposed": 131,
+            "accepted": 123
+          },
+          {
+            "id": "projection-code-1",
+            "output_hash": "bfaad427b4b3cfdc028abc820381433dbde8f2f1343c2d723098b3eacc8f04e9",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5314606,
+            "service_us": 5595994,
+            "proposed": 142,
+            "accepted": 112
+          },
+          {
+            "id": "projection-code-2",
+            "output_hash": "b9f5a9034339bbd2a36838ecf7857c42733d57cb2a43a0af34af396ef2c27ed3",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5502471,
+            "service_us": 5784512,
+            "proposed": 146,
+            "accepted": 108
+          },
+          {
+            "id": "projection-code-3",
+            "output_hash": "4d67119a6fcf1f3b0929a3fe609af361502fafcdfb57aceff9226ac846440541",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5208176,
+            "service_us": 5491691,
+            "proposed": 138,
+            "accepted": 116
+          },
+          {
+            "id": "projection-code-4",
+            "output_hash": "8577ba6688227f8adb28d97aac0a8d6b055d8c14814d0c1a368105612db34ead",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5010409,
+            "service_us": 5294026,
+            "proposed": 137,
+            "accepted": 118
+          },
+          {
+            "id": "projection-code-5",
+            "output_hash": "4af3b5d1a12d129d732d759a6c280993d4766dd8784253ee2f02080c41201fb9",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5084403,
+            "service_us": 5366532,
+            "proposed": 138,
+            "accepted": 117
+          },
+          {
+            "id": "projection-code-6",
+            "output_hash": "496f35a04c13a3442d9a5a587593415a59cff21d8e56528d2f43d3368dd4bb2a",
+            "tokens": 256,
+            "finish_reason": "max_output_tokens",
+            "decode_us": 5085163,
+            "service_us": 5368109,
+            "proposed": 137,
+            "accepted": 117
+          }
+        ]
+      }
+    },
+    "paired_decode": {
+      "pooled_ratio": 1.0633198480913553,
+      "prompt_bootstrap_95pct": [
+        1.0257976174308236,
+        1.0983398141235838
+      ]
+    }
+  },
+  "same_executable_other_twelve": {
+    "arms": {
+      "direct": {
+        "requests": 12,
+        "exact": 12,
+        "mismatches": [],
+        "decode_tok_s": 35.69921146391745,
+        "service_tok_s": 34.51036792219961
+      },
+      "ax1": {
+        "requests": 12,
+        "exact": 12,
+        "mismatches": [],
+        "decode_tok_s": 49.545690306988014,
+        "service_tok_s": 47.42064786700398
+      },
+      "dflash1": {
+        "requests": 12,
+        "exact": 12,
+        "mismatches": [],
+        "decode_tok_s": 47.05633918627564,
+        "service_tok_s": 45.152833743782686
+      },
+      "dflash2": {
+        "requests": 12,
+        "exact": 12,
+        "mismatches": [],
+        "decode_tok_s": 46.99494365121962,
+        "service_tok_s": 45.097114257385144
+      },
+      "ax2": {
+        "requests": 12,
+        "exact": 12,
+        "mismatches": [],
+        "decode_tok_s": 49.69948863124198,
+        "service_tok_s": 47.56279756262338
+      }
+    },
+    "paired_decode": {
+      "pooled_ratio": 1.055222001202226,
+      "prompt_bootstrap_95pct": [
+        1.020004207851153,
+        1.0861754483753352
+      ]
+    }
   }
 }
