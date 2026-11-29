@@ -1,0 +1,25 @@
+{
+  "implementation": "a28422a59",
+  "device": "Apple M2 Ultra",
+  "qualifying_hardware": false,
+  "threshold": 4.0,
+  "threshold_source": "Frozen on 12 M4 Pro development prompts before the M2 test.",
+  "server_sha256": "72bada44de59f9df775c76b11196de00abd2b51fa191bc3009ee91b4ff16c5d0",
+  "readout_sha256": "3054f56b8371f2425fd0b17097a7ded65891647138dba0823f094226a273d612",
+  "student_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+  "runs": {
+    "transfer": {
+      "selected": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 38.607270718043004,
+        "history_copy_proposed_tokens": 6,
+        "history_copy_accepted_tokens": 1,
+        "service_tok_s": 37.14891711178706,
+        "finish_reasons_equal": 8,
+        "history_us": 15314849
+      }
+    }
+  }
+}
