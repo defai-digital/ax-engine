@@ -1,0 +1,19 @@
+{
+  "device": "Apple M2 Ultra",
+  "qualifying_hardware": false,
+  "scope": "Eight frozen multilingual code requests, 256 output tokens, respect_eos disabled as in the original fixed-length baseline. Same executable and native direct greedy. AX off/on then on/off in reversed prompt order.",
+  "fixture_sha256": "fb75f1bf266e5cbf4ae61e4d93a17ebf9c5e04ab7346af37ce9ec82cacfbb8f7",
+  "server_sha256": "e73f0d67d8fde4870b418803cd10c242588946af242e6b514430ff4f0c10138f",
+  "readout_sha256": "3054f56b8371f2425fd0b17097a7ded65891647138dba0823f094226a273d612",
+  "student_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+  "runs": {
+    "direct": {
+      "requests": 8,
+      "exact": 8,
+      "mismatches": [],
+      "decode_tok_s": 36.00259515177053,
+      "service_tok_s": 34.64076863264869,
+      "stop_equal": 8
+    }
+  }
+}
