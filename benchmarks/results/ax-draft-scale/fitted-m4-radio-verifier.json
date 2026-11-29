@@ -220,6 +220,34 @@
           "tail_recheck": "false"
         }
       ]
+    },
+    "direct-repeat": {
+      "tokens": [
+        332,
+        9723,
+        220,
+        16,
+        25,
+        561,
+        17349,
+        332,
+        271,
+        6391,
+        15629,
+        314,
+        264,
+        8545,
+        11,
+        27264,
+        505,
+        8551
+      ],
+      "first_difference_vs_short_direct": null,
+      "first_difference_vs_full_length_direct_prefix": null,
+      "matching_full_length_wide_prefix": false,
+      "stop": "max_output_tokens",
+      "audit_includes_warmup": true,
+      "divergences": []
     }
   }
 }
