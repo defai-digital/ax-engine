@@ -75,3 +75,17 @@ The trainer takes three pairs of arguments, each consisting of a teacher capture
 Claude Code Opus 5.5, Antigravity and AX Code Qwen 4 Max reviewed the method. Their comments prompted validation on real resident guesses and an independent check of the MBPP capture boundary. For one sampled position per request where anchor and successor differed, the full 27B readout of the stored row predicted the anchor on 95/95 fit and 24/24 calibration requests. Grok Build returned HTTP 402. [Per-request exactness, timings, offline fit and native acceptance](resident-block-tail-runs.json)
 
 The standalone MLX continuation and CLI are available on branch `experiment/mlx-resident-block-continuation` at `bd4ed4219`. The release CLI accepted the fitted file via `--ax-draft-resident-block-tail` and reproduced the six M2 direct outputs at 53.60 decode tok/s. This run checked integration. The off/on/off measurements above establish the speed comparison. An independent trace on M4 also accepted two of twelve extra guesses on the six functions and 54 of 96 on later HumanEval.
+
+## Variable continuation length from actual resident proposals
+
+The optional continuation on branch `experiment/mlx-online-tail-width` at `66542ce7e` can stop after any of four extra guesses. The full target verifies the resulting prefix. Fitting used 48 MBPP requests and recorded both successful and rejected resident prefixes. The classifier receives the causal hidden row that emitted the anchor, the five committed IDs ending at that anchor and the three proposed IDs. The number accepted by the target is a training label. The policy requires 0.97 cumulative confidence. On 24 separate requests it offered 64 extra tokens and 55 agreed with the recorded continuation. The production Rust predictor matched all 568 held-out reference decisions, including shorter budgets and terminal-token handling.
+
+A separate run recorded the actual 256 input channels directly from the M2 serving process on 119 requests. This allowed calibration to use every eligible generation position, including those after divergence from a Python rollout. Fitting on 95 requests selected the same checkpoint, limit and confidence threshold. On the remaining 24 requests the policy offered 88 extra tokens over 683 rounds, of which 71 matched. These are fixed-trajectory counts. The native comparisons below include the changed round boundaries.
+
+| Coding suite | M2 Ultra off / adaptive / off, decode tok/s | M4 Pro off / adaptive / off, decode tok/s |
+| --- | --- | --- |
+| Six independent functions | 53.36 / 53.53 / 54.29 | 32.74 / 32.81 / 32.73 |
+| Twelve later HumanEval requests | 42.39 / 52.89 / 52.60 | 32.27 / 32.46 / 32.13 |
+| Eight original long-code requests | 36.17 / 36.54 / 36.53 | 17.12 / 17.11 / 17.12 |
+
+Every arm matched direct greedy output on its own host. On the six independent functions the model avoided one verifier round per host. The first M2 control on later HumanEval ran much slower than the repeat with the same 368 rounds. The 42.39 tok/s control cannot support an isolated treatment estimate. The six-function M2 rate fell within the two controls and the M4 rate rose by under 0.3%. Claude Code Opus 5.5, Antigravity and AX Code Qwen 4 Max reviewed the assumptions and checks. Grok Build returned HTTP 402. [Per-prompt exactness, times and fit results](resident-variable-tail-runs.json)
