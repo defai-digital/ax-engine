@@ -177,3 +177,17 @@ Diagnostic runs reproduced the first three long-chat divergences and the earlier
 On 128 separate chat-training requests, the native 4-bit draft recorded the contributions of 80 channel groups to its top eight first-proposal scores. The bounded normalization fit used 1,345 positions and selected on 462 positions from disjoint prompt families. The unchanged weights won 312 development positions. Half and full adjustments each won 311. Selection retained the original checkpoint. [Training split, hashes and selection](fitted-chat-head-controls.json)
 
 An M4 Pro ABBA comparison restricted runner-up reductions to rows eligible for verification. All eight outputs and stop reasons matched the original AX implementation in each run on both suites. The trial/base pooled decode ratios were 0.9975 on short chat and 1.0002 on longer mixed chat. The narrower reduction provided no material end-to-end speedup there. [Per-prompt times and output digests](fitted-chat-head-controls.json)
+
+### Short learned chains and FP32 tied candidates
+
+Each M2 Ultra development run below compares all output tokens and stop reasons against the original host-local direct reference. The supported short-chain arm used one learned proposal, an optional request-local continuation, a 0.03125 margin and retained finite ties. The FP32 arm used two learned proposals, a zero margin and resolved reached ties from their target head rows.
+
+| Suite | Short chain, exact / decode tok/s | FP32 tie, exact / decode tok/s |
+|---|---:|---:|
+| Newer long multilingual | 4/8 · 38.38 | 7/8 · 33.22 |
+| Newer long raw code | 8/8 · 49.79 | 7/8 · 51.43 |
+| Earlier long multilingual | 7/8 · 42.46 | 7/8 · 39.44 |
+| Short multilingual | 8/8 · 39.76 | 8/8 · 37.25 |
+| Arithmetic | 6/6 · 52.20 | 6/6 · 57.18 |
+
+The FP32 arm recovered all three earlier first divergences on the newer long multilingual suite. A different Japanese response diverged at output index 174. The frozen tail-replay policy matched 5/8 at 33.01 and DFlash2 matched 7/8 at 29.71–29.79. The new settings were chosen after inspecting these cases. [Per-request output hashes, counters and timings](fitted-chat-head-controls.json)
