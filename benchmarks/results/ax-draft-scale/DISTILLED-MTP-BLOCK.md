@@ -131,3 +131,7 @@ At output index 22 of the reading-group conversation, one-proposal verification 
 ### Replicated two-proposal chat result
 
 Direct, DFlash2, AX, AX and DFlash2 ran on the same M2 Ultra executable with the previously selected two-proposal bilingual head. AX matched 6/6 and 6/6 direct token streams and stop reasons at 41.63 and 41.60 decode tok/s. DFlash2 matched 4/6 and 4/6 at 36.21 and 36.20. Service throughput including prefill was 36.30/36.28 for AX and 32.17/32.18 for DFlash2. 5 of 6 direct answers reached the 128-token cap. On the 4 requests whose outputs matched direct in every pass, the paired AX/DFlash2 decode ratio was 1.186 (95% prompt-bootstrap interval 1.134–1.218). [All timings, output hashes and mismatches](fitted-chat-head-controls.json)
+
+### Separate multilingual evaluation
+
+Direct, DFlash2, AX, AX and DFlash2 ran on the same M2 Ultra executable with the previously selected two-proposal bilingual head. AX matched 5/8 and 5/8 direct token streams and stop reasons at 39.45 and 39.44 decode tok/s. DFlash2 matched 7/8 and 7/8 at 35.89 and 35.90. Service throughput including prefill was 37.13/37.13 for AX and 33.98/33.99 for DFlash2. 7 of 8 direct answers reached the 256-token cap. On the 4 requests whose outputs matched direct in every pass, the paired AX/DFlash2 decode ratio was 1.125 (95% prompt-bootstrap interval 1.069–1.179). [All timings, output hashes and mismatches](fitted-chat-head-controls.json)
