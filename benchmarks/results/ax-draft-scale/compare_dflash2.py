@@ -71,7 +71,14 @@ parser.add_argument(
 parser.add_argument(
     "--mtp-readout-gate", type=Path, help="use the fitted prompt gate with the compact MTP head"
 )
+parser.add_argument(
+    "--resident-vocabulary", type=Path, help="compact candidate rows for the independent resident draft"
+)
 args = parser.parse_args()
+if args.resident_vocabulary and not (
+    args.ax_draft_resident_adapter and args.ax_draft_resident_mtp_tail
+):
+    parser.error("--resident-vocabulary requires a resident adapter and MTP tail")
 if args.mtp_readout_gate and not args.mtp_readout:
     parser.error("--mtp-readout-gate requires --mtp-readout")
 if args.lane != "target-mtp" and (args.mtp_readout or args.mtp_depth):
@@ -110,7 +117,7 @@ if args.ax_draft_resident_mtp_tail and (
     or args.ax_draft_resident_policy
     or args.ax_draft_resident_shortlist
 ):
-    parser.error("resident MTP tail requires fixed width three and full vocabulary")
+    parser.error("resident MTP tail requires fixed width three without the tail-only shortlist")
 if args.ax_draft_resident_adapter and (
     (args.ax_draft_resident_width or 3) != 3
     or args.ax_draft_resident_policy
@@ -162,6 +169,8 @@ env.update(
 if args.direct_default_memory_prefix_budget:
     del env["AX_MLX_PREFIX_CACHE_MAX_BYTES"]
 if lane == "ax-draft":
+    if args.resident_vocabulary:
+        env["AX_DRAFT_EXPERIMENT_RESIDENT_VOCABULARY"] = str(args.resident_vocabulary.resolve())
     env.update(
         AX_MLX_DFLASH2="0",
         AX_MLX_INVARIANT_MXFP4_QMV_FAST="1",

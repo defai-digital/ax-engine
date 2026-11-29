@@ -81,7 +81,11 @@ impl DraftReadout {
         if tokens.windows(2).any(|pair| pair[0] == pair[1]) {
             return Err("resident AX Draft shortlist contains duplicate IDs".into());
         }
-        let tokens = ids(&tokens);
+        Self::gather(head, &tokens).map_err(Into::into)
+    }
+
+    fn gather(head: &QuantizedWeight, tokens: &[u32]) -> Result<Self, String> {
+        let tokens = ids(tokens);
         let gather = |array: &MlxArray| contiguous(&take(array, &tokens, 0, None), None);
         let weight = QuantizedWeight {
             weight: gather(&head.weight),
@@ -105,6 +109,42 @@ impl DraftReadout {
             tokens: Some(tokens),
             weight,
         })
+    }
+
+    fn winner(&self, logits: &MlxArray) -> MlxArray {
+        let winner = argmax(logits, None);
+        self.tokens
+            .as_ref()
+            .map_or_else(|| winner.clone(), |tokens| take(tokens, &winner, 0, None))
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CandidateVocabulary {
+    tokens: Vec<u32>,
+    include_prompt_tokens: bool,
+    #[serde(default)]
+    pad: bool,
+}
+
+impl CandidateVocabulary {
+    fn rows(&self, prompt: &[u32], vocab: usize) -> Result<Vec<u32>, String> {
+        let mut ids = self.tokens.clone();
+        if self.include_prompt_tokens {
+            if prompt.iter().any(|&t| t as usize >= vocab) {
+                return Err("resident vocabulary received an out-of-range prompt token".into());
+            }
+            ids.extend_from_slice(prompt);
+            ids.sort_unstable();
+            ids.dedup();
+        }
+        // Repeating the largest ID preserves the winner and tie order.
+        if self.pad {
+            let length = ids.len().next_multiple_of(256);
+            ids.resize(length, *ids.last().ok_or("empty resident vocabulary")?);
+        }
+        Ok(ids)
     }
 }
 
@@ -159,17 +199,18 @@ impl ResidentMtp {
             None,
         );
         let normalized = mtp_hidden_post_norm(&hidden, head, cfg);
-        let logits = readout.map_or_else(
-            || mtp_post_norm_to_logits(&normalized, head, weights, cfg),
-            |readout| {
-                reshape(
-                    &qw(&normalized, &readout.weight),
-                    &[cfg.vocab_size as i32],
-                    None,
-                )
-            },
-        );
-        reshape(&argmax(&logits, None), &[1], None)
+        let token = match readout {
+            Some(readout) => readout.winner(&reshape(
+                &qw(&normalized, &readout.weight),
+                &[1, readout.weight.weight.shape()[0]],
+                None,
+            )),
+            None => argmax(
+                &mtp_post_norm_to_logits(&normalized, head, weights, cfg),
+                None,
+            ),
+        };
+        reshape(&token, &[1], None)
     }
 }
 
@@ -229,7 +270,9 @@ fn lazy_draft_with_readout(
             break;
         }
         let offset = cache.seq_len();
-        let tail = readout.filter(|r| step > 0 || (r.tokens.is_none() && policy.is_none()));
+        let tail = readout.filter(|r| {
+            step > 0 || (policy.is_none() && (r.tokens.is_none() || adapter.is_some()))
+        });
         let (logits, hidden) = forward_ids_with_draft_readout(
             cfg,
             weights,
@@ -246,15 +289,9 @@ fn lazy_draft_with_readout(
         token_ids = if let (Some((adapter, context)), Some(head)) = (adapter, tail) {
             let row = ResidentMtp::hidden_range(&hidden, input_len - 1, input_len);
             let row = reshape(&row, &[1, cfg.hidden_size as i32], None);
-            argmax(
-                &qw(&adapter.adjust(&row, context, step), &head.weight),
-                None,
-            )
+            head.winner(&qw(&adapter.adjust(&row, context, step), &head.weight))
         } else if let Some(head) = tail {
-            let winners = argmax(&logits, None);
-            head.tokens
-                .as_ref()
-                .map_or_else(|| winners.clone(), |tokens| take(tokens, &winners, 0, None))
+            head.winner(&logits)
         } else if input_len == 1 {
             argmax(&logits, None)
         } else {
@@ -339,12 +376,14 @@ pub(crate) struct ResidentDraft {
     weights: ModelWeights,
     width: usize,
     policy: Option<WidthModel>,
+    vocabulary: Option<CandidateVocabulary>,
     readout: Option<DraftReadout>,
     mtp_tail: bool,
     adapter: Option<ResidentAdapter>,
 }
 
 pub(crate) struct ResidentState {
+    readout: Option<DraftReadout>,
     cache: MlxKVCache,
     mtp: Option<ResidentMtp>,
     pending: Vec<u32>,
@@ -387,7 +426,10 @@ impl ResidentDraft {
             );
         }
         if mtp_tail && (width != 3 || policy.is_some() || shortlist.is_some()) {
-            return Err("resident MTP tail requires fixed width three and full vocabulary".into());
+            return Err(
+                "resident MTP tail requires fixed width three without the tail-only shortlist"
+                    .into(),
+            );
         }
         if adapter_path.is_some() && (width != 3 || policy.is_some() || readout_bits != Some(6)) {
             return Err(
@@ -419,6 +461,33 @@ impl ResidentDraft {
         let adapter = adapter_path
             .map(|path| ResidentAdapter::load(path, cfg.hidden_size, target_cfg.hidden_size))
             .transpose()?;
+        let vocabulary =
+            if let Some(path) = std::env::var_os("AX_DRAFT_EXPERIMENT_RESIDENT_VOCABULARY") {
+                if adapter.is_none() || !mtp_tail || readout_bits != Some(6) {
+                    return Err(
+                        "resident prompt vocabulary requires the 6-bit adapter and MTP tail".into(),
+                    );
+                }
+                if readout.as_ref().is_none_or(|head| {
+                    head.tokens.is_some() || head.weight.weight.shape()[0] != cfg.vocab_size as i32
+                }) {
+                    return Err("resident vocabulary requires a full source projection".into());
+                }
+                let vocabulary: CandidateVocabulary =
+                    serde_json::from_reader(BufReader::new(File::open(path)?))?;
+                if vocabulary.tokens.len() < 2
+                    || vocabulary.tokens.windows(2).any(|pair| pair[0] >= pair[1])
+                    || vocabulary
+                        .tokens
+                        .iter()
+                        .any(|&t| t as usize >= cfg.vocab_size)
+                {
+                    return Err("invalid resident candidate vocabulary".into());
+                }
+                Some(vocabulary)
+            } else {
+                None
+            };
         Ok(Self {
             cfg,
             weights,
@@ -427,6 +496,7 @@ impl ResidentDraft {
             readout,
             mtp_tail,
             adapter,
+            vocabulary,
         })
     }
 
@@ -496,7 +566,20 @@ impl ResidentDraft {
         if cache.seq_len() != prompt.len() || cache.hard_cap_exhausted() {
             return Err("resident AX Draft prefill did not cover the prompt".into());
         }
+        let readout = self
+            .vocabulary
+            .as_ref()
+            .map(|v| {
+                let ids = v.rows(prompt, self.cfg.vocab_size)?;
+                let head = self
+                    .readout
+                    .as_ref()
+                    .ok_or("missing 6-bit resident projection")?;
+                DraftReadout::gather(&head.weight, &ids)
+            })
+            .transpose()?;
         Ok(ResidentState {
+            readout,
             cache,
             mtp,
             pending: Vec::new(),
@@ -531,7 +614,7 @@ impl ResidentDraft {
             width,
             eos,
             self.policy.as_ref().map(|p| (p, offset - state.origin)),
-            self.readout.as_ref(),
+            state.readout.as_ref().or(self.readout.as_ref()),
             state.mtp.clone(),
             self.adapter.as_ref().zip(context.as_ref()),
         )?;
@@ -577,8 +660,87 @@ mod tests {
     use super::*;
 
     #[test]
+    fn candidate_vocabulary_sorts_prompt_ids_and_preserves_padding_ties() {
+        let mut vocabulary = CandidateVocabulary {
+            tokens: vec![2, 8],
+            include_prompt_tokens: true,
+            pad: false,
+        };
+        assert_eq!(vocabulary.rows(&[8, 5, 1, 5], 10).unwrap(), [1, 2, 5, 8]);
+        assert!(vocabulary.rows(&[10], 10).is_err());
+        vocabulary.pad = true;
+        let rows = vocabulary.rows(&[1], 10).unwrap();
+        assert_eq!(rows.len(), 256);
+        assert_eq!(rows[..3], [1, 2, 8]);
+        assert!(rows[3..].iter().all(|&id| id == 8));
+        vocabulary.include_prompt_tokens = false;
+        vocabulary.pad = false;
+        assert_eq!(vocabulary.rows(&[1], 10).unwrap(), [2, 8]);
+    }
+
+    #[test]
+    fn candidate_vocabulary_quantized_projection_matches_selected_full_rows() {
+        let values: Vec<f32> = (0..32 * 1024)
+            .map(|i| ((i * 19 % 113) as f32 - 50.0) / 16.0)
+            .collect();
+        let half = |x: &MlxArray| astype(x, MlxDtype::Float16, None);
+        let dense = half(&reshape(
+            &MlxArray::from_f32_slice(&values),
+            &[32, 1024],
+            None,
+        ));
+        let [packed, scales, biases]: [MlxArray; 3] = mlx_sys::quantize(
+            &dense,
+            Some(64),
+            Some(6),
+            mlx_sys::MlxQuantizationMode::Affine,
+            None,
+            None,
+        )
+        .try_into()
+        .ok()
+        .unwrap();
+        let mut head = QuantizedWeight::new(packed, Some(scales), Some(biases));
+        head.group_size = 64;
+        head.bits = 6;
+        for pad in [false, true] {
+            let vocabulary = CandidateVocabulary {
+                tokens: vec![1, 5, 9, 19, 23, 27, 31],
+                include_prompt_tokens: false,
+                pad,
+            };
+            let tokens = vocabulary.rows(&[], 32).unwrap();
+            let compact = DraftReadout::gather(&head, &tokens).unwrap();
+            for col in [11, 291, 1001] {
+                let mut activation = vec![0.0; 1024];
+                activation[col] = 1.0;
+                let x = half(&reshape(
+                    &MlxArray::from_f32_slice(&activation),
+                    &[1, 1024],
+                    None,
+                ));
+                let reference = astype(
+                    &take(&qw(&x, &head), &ids(&tokens), -1, None),
+                    MlxDtype::Float32,
+                    None,
+                );
+                let result = astype(&qw(&x, &compact.weight), MlxDtype::Float32, None);
+                let pick = compact.winner(&result);
+                let expected_index = argmax(&reference, None);
+                try_eval(&[&reference, &result, &pick, &expected_index]).unwrap();
+                assert_eq!(reference.data_f32(), result.data_f32());
+                assert_eq!(
+                    pick.data_u32(),
+                    &[tokens[expected_index.data_u32()[0] as usize]]
+                );
+            }
+        }
+    }
+
+    #[test]
     fn deferred_copy_queues_anchors_and_only_verified_tokens() {
         let mut state = ResidentState {
+            readout: None,
             cache: MlxKVCache::new(1),
             mtp: None,
             pending: vec![8, 9],
@@ -616,6 +778,7 @@ mod tests {
                     })
                     .collect();
                 let mut state = ResidentState {
+                    readout: None,
                     cache: at(20),
                     mtp: None,
                     pending: Vec::new(),
