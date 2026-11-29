@@ -2943,6 +2943,25 @@ impl MlxRunner {
         }));
         let load_weights = || {
             crate::weights::load_weights_with_session_budget(artifacts, session_budget)
+                .and_then(|mut weights| {
+                    if let Some(path) = std::env::var_os("AX_MLX_EXPERIMENT_MTP_READOUT") {
+                        let head = weights.mtp.as_mut().ok_or_else(|| {
+                            crate::weights::WeightLoadError::InvalidLayer(
+                                "AX draft readout requires MTP".into(),
+                            )
+                        })?;
+                        head.compact_readout = Some(
+                            crate::mtp::compact_readout::CompactReadout::load(
+                                std::path::Path::new(&path),
+                                artifacts.root_dir(),
+                                head.draft_lm_head.as_ref().unwrap_or(&weights.lm_head),
+                                &cfg,
+                            )
+                            .map_err(crate::weights::WeightLoadError::InvalidLayer)?,
+                        );
+                    }
+                    Ok(weights)
+                })
                 .map(Arc::new)
                 .map_err(MlxRunnerError::Weights)
         };

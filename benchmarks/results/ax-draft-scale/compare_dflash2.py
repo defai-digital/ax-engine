@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Record native MLX serving timings and exact tokens for three decode routes."""
+"""Record native MLX serving timings and exact tokens for native decode routes."""
 
 import argparse
 import json
@@ -13,7 +13,7 @@ import urllib.request
 from pathlib import Path
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("lane", choices=("direct", "adaptive", "ax-draft"))
+parser.add_argument("lane", choices=("direct", "adaptive", "ax-draft", "target-mtp"))
 parser.add_argument("--server", type=Path, required=True)
 parser.add_argument("--target", type=Path, required=True)
 parser.add_argument("--drafter", type=Path)
@@ -47,7 +47,9 @@ parser.add_argument("--ax-draft-resident", type=Path, help="use a resident Qwen 
 parser.add_argument("--ax-draft-resident-width", type=int, choices=range(1, 9))
 parser.add_argument("--ax-draft-resident-policy", type=Path)
 parser.add_argument("--ax-draft-resident-readout-bits", type=int, choices=(4, 6))
-parser.add_argument("--ax-draft-resident-copy", action="store_true", help="verify long copies from request history")
+parser.add_argument(
+    "--ax-draft-resident-copy", action="store_true", help="verify long copies from request history"
+)
 parser.add_argument(
     "--ax-draft-resident-prefix-recheck", action="store_true",
     help="retain preceding verified proposals when a later row needs a singleton recheck",
@@ -60,7 +62,15 @@ parser.add_argument(
 parser.add_argument(
     "--ax-draft-resident-shortlist", type=Path, help="token IDs for guesses after the first",
 )
+parser.add_argument(
+    "--mtp-readout", type=Path, help="compact greedy draft vocabulary for target-mtp"
+)
+parser.add_argument(
+    "--mtp-depth", type=int, choices=range(1, 8), help="recurrent proposal depth for target-mtp"
+)
 args = parser.parse_args()
+if args.lane != "target-mtp" and (args.mtp_readout or args.mtp_depth):
+    parser.error("--mtp-readout and --mtp-depth require target-mtp")
 lane = args.lane
 if args.direct_default_memory_prefix_budget and lane != "direct":
     parser.error("--direct-default-memory-prefix-budget requires the direct lane")
@@ -107,7 +117,7 @@ if args.ax_draft_pipeline is not None:
         parser.error("--ax-draft-pipeline requires the ax-draft lane")
     if not re.fullmatch(r"off|layer|block:[1-9][0-9]*", args.ax_draft_pipeline):
         parser.error("--ax-draft-pipeline must be off, layer, or block:N with N >= 1")
-if lane != "direct" and args.drafter is None:
+if lane in ("adaptive", "ax-draft") and args.drafter is None:
     parser.error("--drafter is required for speculative lanes")
 if (args.prompts is None) != (args.output_tokens is None):
     parser.error("--prompts and --output-tokens must be supplied together")
@@ -189,6 +199,12 @@ if lane == "ax-draft":
         if args.ax_draft_resident_adapter:
             adapter_path = args.ax_draft_resident_adapter.resolve()
             env["AX_DRAFT_EXPERIMENT_RESIDENT_ADAPTER"] = str(adapter_path)
+elif lane == "target-mtp":
+    env.update(AX_MLX_DFLASH2="0", AX_MLX_INVARIANT_MXFP4_QMV_FAST="1")
+    if args.mtp_readout:
+        env["AX_MLX_EXPERIMENT_MTP_READOUT"] = str(args.mtp_readout.resolve())
+    if args.mtp_depth:
+        env["AX_MLX_QWEN_LINEAR_THROUGHPUT_MTP_DEPTH"] = str(args.mtp_depth)
 elif lane == "direct":
     env.update(
         AX_NO_SPEC="1",
@@ -215,9 +231,9 @@ server = [
     "--api-key", "",
     "--port", str(port),
     "--max-concurrent-requests", "1",
-    "--mlx-mtp-policy", "auto" if lane == "adaptive" else "disabled",
+    "--mlx-mtp-policy", {"target-mtp": "required", "adaptive": "auto"}.get(lane, "disabled"),
 ]
-if args.ax_draft_resident_gate:
+if lane == "target-mtp" or args.ax_draft_resident_gate:
     server.append("--disable-ngram-acceleration")
 
 
@@ -287,7 +303,9 @@ def run(prompt, budget):
     if args.ax_draft_resident_copy:
         decisions = result["route"].get("crossover_decisions", {})
         route["history_copy_proposed_tokens"] = decisions.get("ax_mtp_draft_source_ngram_tokens", 0)
-        route["history_copy_accepted_tokens"] = decisions.get("ax_mtp_accepted_source_ngram_tokens", 0)
+        route["history_copy_accepted_tokens"] = decisions.get(
+            "ax_mtp_accepted_source_ngram_tokens", 0
+        )
     if bool(performance["mtp"]["active"]) != expected_active:
         raise RuntimeError(f"unexpected speculation route for {prompt['id']}")
     return {
