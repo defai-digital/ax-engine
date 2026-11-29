@@ -5180,5 +5180,200 @@
         "cold-AX-reversed"
       ]
     }
+  },
+  "prospective_long_chat_first_pass": {
+    "frozen_policy_commit": "dbe67a871",
+    "stage": "First completed warm pass per arm. Repeats and reverse-order cold controls were pending at capture.",
+    "arms": {
+      "direct": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 35.46878443772365,
+        "service_tok_s": 33.93507655762225,
+        "outputs": [
+          {
+            "id": "prospective-long-chat-radio",
+            "tokens": 384,
+            "sha256": "5c76baec3618d3096c1fbcb2e2e95962839d81aec2852fac0dee49df43177ec5",
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-long-chat-map",
+            "tokens": 384,
+            "sha256": "94dff160f6d1146abfa93c27f3e341d8e9bc777e1a39bca9181785a8166f1d67",
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-long-chat-\u71c8\u7bb1",
+            "tokens": 384,
+            "sha256": "6ab5995df4191f7fd65258a2024a5e2ce36bac7571ac1d90f09ebc1aa22b6092",
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-long-chat-\u9418\u9336",
+            "tokens": 384,
+            "sha256": "37ae9dc8bdd775392a007b0f4b87357c1989c670aff99e4166257b8be594dda5",
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-long-chat-album",
+            "tokens": 384,
+            "sha256": "e4c9da334883ea2881816f95fa1e0a775706864e8bc0f37e42b213ebed8535d0",
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-long-chat-taller",
+            "tokens": 384,
+            "sha256": "29342c82cf5587f2c82b6c7e3293af90e5278a6b9191c12ed1b69b03d7c0c2aa",
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-long-chat-\u4fbf\u7b8b",
+            "tokens": 352,
+            "sha256": "440ea54bdee103a5b978dbd0e2354a80cf6aff678ecba14493b4f5e306a103af",
+            "finish_reason": "stop"
+          },
+          {
+            "id": "prospective-long-chat-\u98a8\u666f",
+            "tokens": 376,
+            "sha256": "e5a3597719f0b72bd34d9f1d73ca9e2780ebce702e0bd858576b7e1208a04826",
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      "dflash1": {
+        "requests": 8,
+        "exact": 7,
+        "mismatches": [
+          {
+            "id": "prospective-long-chat-album",
+            "first_difference": 54
+          }
+        ],
+        "decode_tok_s": 29.712181808840487,
+        "service_tok_s": 28.69554192799138,
+        "outputs": [
+          {
+            "id": "prospective-long-chat-radio",
+            "tokens": 384,
+            "sha256": "5c76baec3618d3096c1fbcb2e2e95962839d81aec2852fac0dee49df43177ec5",
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-long-chat-map",
+            "tokens": 384,
+            "sha256": "94dff160f6d1146abfa93c27f3e341d8e9bc777e1a39bca9181785a8166f1d67",
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-long-chat-\u71c8\u7bb1",
+            "tokens": 384,
+            "sha256": "6ab5995df4191f7fd65258a2024a5e2ce36bac7571ac1d90f09ebc1aa22b6092",
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-long-chat-\u9418\u9336",
+            "tokens": 384,
+            "sha256": "37ae9dc8bdd775392a007b0f4b87357c1989c670aff99e4166257b8be594dda5",
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-long-chat-album",
+            "tokens": 384,
+            "sha256": "1e7ec0e899c4ab96331bfabbdbdb55cb1c3ae472575cf3345f875a849a3ff9b1",
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-long-chat-taller",
+            "tokens": 384,
+            "sha256": "29342c82cf5587f2c82b6c7e3293af90e5278a6b9191c12ed1b69b03d7c0c2aa",
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-long-chat-\u4fbf\u7b8b",
+            "tokens": 352,
+            "sha256": "440ea54bdee103a5b978dbd0e2354a80cf6aff678ecba14493b4f5e306a103af",
+            "finish_reason": "stop"
+          },
+          {
+            "id": "prospective-long-chat-\u98a8\u666f",
+            "tokens": 376,
+            "sha256": "e5a3597719f0b72bd34d9f1d73ca9e2780ebce702e0bd858576b7e1208a04826",
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      "ax1": {
+        "requests": 8,
+        "exact": 5,
+        "mismatches": [
+          {
+            "id": "prospective-long-chat-map",
+            "first_difference": 180
+          },
+          {
+            "id": "prospective-long-chat-\u9418\u9336",
+            "first_difference": 29
+          },
+          {
+            "id": "prospective-long-chat-\u4fbf\u7b8b",
+            "first_difference": 140
+          }
+        ],
+        "decode_tok_s": 33.00797369977645,
+        "service_tok_s": 31.72100716081104,
+        "outputs": [
+          {
+            "id": "prospective-long-chat-radio",
+            "tokens": 384,
+            "sha256": "5c76baec3618d3096c1fbcb2e2e95962839d81aec2852fac0dee49df43177ec5",
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-long-chat-map",
+            "tokens": 384,
+            "sha256": "8b3d200062ad53ce343c34d8874f42ff33102269f62b62bf63152abebf59e428",
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-long-chat-\u71c8\u7bb1",
+            "tokens": 384,
+            "sha256": "6ab5995df4191f7fd65258a2024a5e2ce36bac7571ac1d90f09ebc1aa22b6092",
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-long-chat-\u9418\u9336",
+            "tokens": 384,
+            "sha256": "7c7ddc6fc412d712cea0b3256d588959cf61b40a6c727b386c1c7e8bbda27d38",
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-long-chat-album",
+            "tokens": 384,
+            "sha256": "e4c9da334883ea2881816f95fa1e0a775706864e8bc0f37e42b213ebed8535d0",
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-long-chat-taller",
+            "tokens": 384,
+            "sha256": "29342c82cf5587f2c82b6c7e3293af90e5278a6b9191c12ed1b69b03d7c0c2aa",
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-long-chat-\u4fbf\u7b8b",
+            "tokens": 318,
+            "sha256": "7e7b769cd00fe0d207106c6d7513c5ccdf4f17f0f654ca127ccf7af357ec6b7d",
+            "finish_reason": "stop"
+          },
+          {
+            "id": "prospective-long-chat-\u98a8\u666f",
+            "tokens": 376,
+            "sha256": "e5a3597719f0b72bd34d9f1d73ca9e2780ebce702e0bd858576b7e1208a04826",
+            "finish_reason": "stop"
+          }
+        ]
+      }
+    }
   }
 }

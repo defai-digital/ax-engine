@@ -165,3 +165,7 @@ With the bilingual head and two learned proposals, rebuilding from the block bou
 Independent CLI reviews of the identical short answers separated output parity from instruction following. Claude Code, AGY and Grok all flagged the Traditional Chinese storybook answer for proposing stickers after the venue prohibited sticking things up. They differed over two Spanish answers. All three passed the remaining five. These responses were identical under direct, AX and DFlash2. [Per-reviewer judgments](fitted-chat-head-controls.json)
 
 The same two-proposal tail-tie policy matched 8/8 naturally stopping short chats at 37.04 decode tok/s and 7/8 newer long raw-code streams at 50.96 tok/s. These were one-pass comparisons to existing direct outputs. [Per-request digests and timings](fitted-chat-head-controls.json)
+
+### First pass on unseen long multilingual conversations
+
+Using the configuration frozen at `dbe67a871`, AX matched 5/8 direct streams at 33.01 decode tok/s and DFlash2 matched 7/8 at 29.71 on M2 Ultra. Direct responses spanned 352–384 tokens. Six reached the cap. The first AX discrepancies occurred at zero-based indices 180 on the English map prompt, 29 on Traditional Chinese watchmaking and 140 on Japanese stationery. The earlier eight long development streams had all matched. These are first-pass observations. [Output hashes, stop reasons and throughput](fitted-chat-head-controls.json)
