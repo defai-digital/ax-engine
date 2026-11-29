@@ -266,5 +266,39 @@
       "exit": 0,
       "sha256": "f3bbfe800afdb3a2005a1c12be585578c198f872b0b24b98d01fff318f0942a1"
     }
+  },
+  "reversed_runs": {
+    "three": {
+      "requests": 8,
+      "exact": 7,
+      "mismatches": [
+        {
+          "id": "prospective-long-chat-album",
+          "first_difference": 97
+        }
+      ],
+      "decode_tok_s": 13.931585985186501,
+      "history_copy_proposed_tokens": 1,
+      "history_copy_accepted_tokens": 0,
+      "service_tok_s": 12.907907037203097,
+      "matching_stop_reasons": 8,
+      "decode_steps": 460
+    },
+    "wide": {
+      "requests": 8,
+      "exact": 7,
+      "mismatches": [
+        {
+          "id": "prospective-long-chat-radio",
+          "first_difference": 105
+        }
+      ],
+      "decode_tok_s": 13.505844261956325,
+      "history_copy_proposed_tokens": 0,
+      "history_copy_accepted_tokens": 0,
+      "service_tok_s": 12.580995688502606,
+      "matching_stop_reasons": 8,
+      "decode_steps": 455
+    }
   }
 }
