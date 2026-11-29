@@ -143,6 +143,39 @@
         "checkpoint_recovery_count": 30,
         "checkpoint_replayed_inputs": 1418,
         "checkpoint_recovery_us": 61937342
+      },
+      "dflash": {
+        "requests": 8,
+        "exact": 2,
+        "mismatches": [
+          {
+            "id": "recovery-code-python-bursts",
+            "first_difference": 47
+          },
+          {
+            "id": "recovery-code-rust-grid",
+            "first_difference": 88
+          },
+          {
+            "id": "recovery-code-javascript-barrier",
+            "first_difference": 151
+          },
+          {
+            "id": "recovery-code-go-merge",
+            "first_difference": 30
+          },
+          {
+            "id": "recovery-code-cpp-chunks",
+            "first_difference": 75
+          },
+          {
+            "id": "recovery-code-swift-ledger",
+            "first_difference": 248
+          }
+        ],
+        "decode_tok_s": 32.73312285400483,
+        "service_tok_s": 30.862123628453244,
+        "matching_stops": 8
       }
     }
   }
