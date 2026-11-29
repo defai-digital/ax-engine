@@ -58,3 +58,18 @@ Both engines generated the same 519 post-anchor tokens on each GPU. On M4 AX nee
 Claude Code Opus 5.5, Antigravity and AX Code Qwen 4 Max reviewed the scope isolation. Their checks led to a distinct context-admission type, a separate native request-scope record and a comparison against lexical-only decisions. Grok Build returned HTTP 402. [Per-request comparisons, measured round cost and width controls](resident-context-decode-runs.json)
 
 The same release subsequently matched direct on both GPUs for the two additional six-function coding suites (18/18 and 16/16 executable cases), the twelve later HumanEval requests and the eight mixed-format requests (12/12 executable cases). The M2 six-request math and chat controls also matched their direct references, with no context admissions. These measurements use the previously selected gate and decode arithmetic.
+
+## Predicting the continuation after three resident guesses
+
+A separate AX head uses 256 channels of the target state available before the committed anchor, five committed token IDs including the anchor, and three resident guesses. A 192-wide recurrent classifier predicts the next positions over a training-only vocabulary. Verification still uses the full target. Training used 28,460 positions. The coding development partition selected three extra guesses at joint probability 0.7. The model and policy were frozen before evaluating either transfer partition. Canonical replay assumes the first three guesses are correct and excludes windows without four observable future labels before EOS.
+
+| Coding cohort | M2 Ultra off / on / off, decode tok/s | M4 Pro off / on / off, decode tok/s |
+| --- | --- | --- |
+| Six independent functions | 53.39 / 52.84 / 53.62 | 32.74 / 32.63 / 32.74 |
+| Twelve later HumanEval requests | 51.92 / 51.13 / 52.47 | 32.25 / 32.37 / 32.26 |
+
+Every output matched direct token-for-token. In a separate instrumented M2 run on the six functions, the extended block fired four times. All four resident prefixes matched, but the target accepted just two of the twelve additional guesses. On later HumanEval it accepted 57 of 99 additional guesses. The candidate reduced verifier calls from 368 to 354 there. The CPU classifier took about 0.12 ms per eligible round, while the wider target passes reduced end-to-end decode throughput on M2. The independent resident continues to use three model proposals in the main configuration.
+
+The trainer takes three pairs of arguments, each consisting of a teacher capture directory and its prompt JSONL. Run `train_resident_block_tail.py --train TRAIN TRAIN_PROMPTS --earlier EARLIER EARLIER_PROMPTS --later LATER LATER_PROMPTS --output OUTPUT --reference-fixture` with NumPy, CPU PyTorch and safetensors. The fixture checks abstention, proposal IDs, EOS and remaining budget. The native prototype matched all 101 reference decisions, including all 51 extensions. A second fit reproduced every model tensor and its selected policy.
+
+Claude Code Opus 5.5, Antigravity and AX Code Qwen 4 Max reviewed the method. Their comments prompted validation on real resident guesses and an independent check of the MBPP capture boundary. For one sampled position per request where anchor and successor differed, the full 27B readout of the stored row predicted the anchor on 95/95 fit and 24/24 calibration requests. Grok Build returned HTTP 402. [Per-request exactness, timings, offline fit and native acceptance](resident-block-tail-runs.json)
