@@ -1,0 +1,243 @@
+{
+  "implementation": "f0fc3a8b1",
+  "harness": "89cda0f9f",
+  "server_sha256": "de279efec20af88c48d237a4d0415a70ad47359c4d0d4f2cf53114ba895fe3b3",
+  "weights_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+  "decision": "Two mirrored repeats on a fixed known native divergence. Test first intermediate prefix (16 then 48) that passes both Rust repeats only if zero layers fails and 64 passes. No tuning on unopened validation set.",
+  "qa": {
+    "grok": {
+      "exit": 0,
+      "answer_sha256": "f0c28f7ce4cfb4c06219a6f0f3735acd7087840fcca2e33737e99520d155c6b7"
+    },
+    "claude": {
+      "exit": 0,
+      "answer_sha256": "d59715d36b984ee7935acd48b426aded2e8ef0cfaaa766865da7092174d18ab3"
+    },
+    "agy": {
+      "exit": 0,
+      "answer_sha256": "a0e66d8c2276698abd01e0868a6823bf2e4ec4775c664923316a99ed267f42fc"
+    },
+    "qwen": {
+      "exit": 1,
+      "answer_sha256": null,
+      "error": "HTTP 403 upstream permission denied"
+    }
+  },
+  "native_tests": [
+    "running 1 test",
+    "test model::tests::fitted_witness_serial_layers_preserve_prefix_caches_across_chunks ... ok",
+    "",
+    "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2479 filtered out; finished in 0.21s",
+    "",
+    "",
+    "running 1 test",
+    "test model::tests::fitted_layer_major_journal_reproduces_singleton_attention_and_recurrent_state ... ok",
+    "",
+    "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2479 filtered out; finished in 0.04s",
+    "",
+    "",
+    "running 1 test",
+    "test model::tests::fitted_journal_ffn_matches_singleton_rows_for_split_and_packed_mxfp4 ... ok",
+    "",
+    "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2479 filtered out; finished in 0.28s",
+    ""
+  ],
+  "m2_ultra": {
+    "cap": 98,
+    "qualifying_hardware": false,
+    "runs": {
+      "a-0": {
+        "prompt": "routing-code-rust-reader",
+        "exact": true,
+        "first_difference": null,
+        "decode_us": 5155434,
+        "generation_tokens": 97,
+        "checkpoint_recovery_count": 1,
+        "request_witness_attempts": 1,
+        "request_witness_us": 1302105,
+        "token_93": 421,
+        "probes_including_warmup": [
+          {
+            "offset": 137,
+            "row": 1,
+            "recorded": 91,
+            "agreement": false,
+            "source": "None",
+            "wide": 1510,
+            "local": 1510,
+            "witness": 421,
+            "elapsed_us": 1302105
+          }
+        ]
+      },
+      "a-16": {
+        "prompt": "routing-code-rust-reader",
+        "exact": true,
+        "first_difference": null,
+        "decode_us": 5334283,
+        "generation_tokens": 97,
+        "checkpoint_recovery_count": 1,
+        "request_witness_attempts": 1,
+        "request_witness_us": 1469671,
+        "token_93": 421,
+        "probes_including_warmup": [
+          {
+            "offset": 137,
+            "row": 1,
+            "recorded": 91,
+            "agreement": false,
+            "source": "None",
+            "wide": 1510,
+            "local": 1510,
+            "witness": 421,
+            "elapsed_us": 1469671
+          }
+        ]
+      },
+      "a-48": {
+        "prompt": "routing-code-rust-reader",
+        "exact": true,
+        "first_difference": null,
+        "decode_us": 5698597,
+        "generation_tokens": 97,
+        "checkpoint_recovery_count": 1,
+        "request_witness_attempts": 1,
+        "request_witness_us": 1846392,
+        "token_93": 421,
+        "probes_including_warmup": [
+          {
+            "offset": 137,
+            "row": 1,
+            "recorded": 91,
+            "agreement": false,
+            "source": "None",
+            "wide": 1510,
+            "local": 1510,
+            "witness": 421,
+            "elapsed_us": 1846392
+          }
+        ]
+      },
+      "a-64": {
+        "prompt": "routing-code-rust-reader",
+        "exact": true,
+        "first_difference": null,
+        "decode_us": 5878413,
+        "generation_tokens": 97,
+        "checkpoint_recovery_count": 1,
+        "request_witness_attempts": 1,
+        "request_witness_us": 2016113,
+        "token_93": 421,
+        "probes_including_warmup": [
+          {
+            "offset": 137,
+            "row": 1,
+            "recorded": 91,
+            "agreement": false,
+            "source": "None",
+            "wide": 1510,
+            "local": 1510,
+            "witness": 421,
+            "elapsed_us": 2016113
+          }
+        ]
+      },
+      "b-0": {
+        "prompt": "routing-code-rust-reader",
+        "exact": true,
+        "first_difference": null,
+        "decode_us": 5160653,
+        "generation_tokens": 97,
+        "checkpoint_recovery_count": 1,
+        "request_witness_attempts": 1,
+        "request_witness_us": 1295710,
+        "token_93": 421,
+        "probes_including_warmup": [
+          {
+            "offset": 137,
+            "row": 1,
+            "recorded": 91,
+            "agreement": false,
+            "source": "None",
+            "wide": 1510,
+            "local": 1510,
+            "witness": 421,
+            "elapsed_us": 1295710
+          }
+        ]
+      },
+      "b-16": {
+        "prompt": "routing-code-rust-reader",
+        "exact": true,
+        "first_difference": null,
+        "decode_us": 5332146,
+        "generation_tokens": 97,
+        "checkpoint_recovery_count": 1,
+        "request_witness_attempts": 1,
+        "request_witness_us": 1467606,
+        "token_93": 421,
+        "probes_including_warmup": [
+          {
+            "offset": 137,
+            "row": 1,
+            "recorded": 91,
+            "agreement": false,
+            "source": "None",
+            "wide": 1510,
+            "local": 1510,
+            "witness": 421,
+            "elapsed_us": 1467606
+          }
+        ]
+      },
+      "b-48": {
+        "prompt": "routing-code-rust-reader",
+        "exact": true,
+        "first_difference": null,
+        "decode_us": 5705170,
+        "generation_tokens": 97,
+        "checkpoint_recovery_count": 1,
+        "request_witness_attempts": 1,
+        "request_witness_us": 1836471,
+        "token_93": 421,
+        "probes_including_warmup": [
+          {
+            "offset": 137,
+            "row": 1,
+            "recorded": 91,
+            "agreement": false,
+            "source": "None",
+            "wide": 1510,
+            "local": 1510,
+            "witness": 421,
+            "elapsed_us": 1836471
+          }
+        ]
+      },
+      "b-64": {
+        "prompt": "routing-code-rust-reader",
+        "exact": true,
+        "first_difference": null,
+        "decode_us": 5902893,
+        "generation_tokens": 97,
+        "checkpoint_recovery_count": 1,
+        "request_witness_attempts": 1,
+        "request_witness_us": 2025941,
+        "token_93": 421,
+        "probes_including_warmup": [
+          {
+            "offset": 137,
+            "row": 1,
+            "recorded": 91,
+            "agreement": false,
+            "source": "None",
+            "wide": 1510,
+            "local": 1510,
+            "witness": 421,
+            "elapsed_us": 2025941
+          }
+        ]
+      }
+    }
+  }
+}
