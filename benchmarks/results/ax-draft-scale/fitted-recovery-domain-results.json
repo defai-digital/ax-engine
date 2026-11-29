@@ -1,0 +1,405 @@
+{
+  "chip": "Apple M2 Ultra",
+  "qualifying_hardware": false,
+  "tokenizer_sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+  "math_grading": "Compare the entire final nonblank decoded line to the expected integer.",
+  "conversation_grading": "Compare output token IDs and stopping reason to native direct.",
+  "frozen_coding_selection": "fitted-recovery-candidate-selection.json",
+  "domains": {
+    "math": {
+      "fixture": "compact-mtp-math",
+      "fixture_sha256": "6962eb16b9b2e459f7fc59beb6e0c452e3cebf2482437c06c81cbbc789f3d5a6",
+      "runs": {
+        "direct": {
+          "requests": 6,
+          "exact": 6,
+          "mismatches": [],
+          "decode_tok_s": 35.06722414848433,
+          "service_tok_s": 30.39224211764869,
+          "per_request": [
+            {
+              "id": "readout-math-train",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 17,
+              "final_line": "72",
+              "expected": 72,
+              "correct": true
+            },
+            {
+              "id": "readout-math-ratio",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 88,
+              "final_line": "56",
+              "expected": 56,
+              "correct": true
+            },
+            {
+              "id": "readout-math-gcd",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 121,
+              "final_line": "126",
+              "expected": 126,
+              "correct": true
+            },
+            {
+              "id": "readout-math-boxes",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 38,
+              "final_line": "246",
+              "expected": 246,
+              "correct": true
+            },
+            {
+              "id": "readout-math-algebra",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 30,
+              "final_line": "18",
+              "expected": 18,
+              "correct": true
+            },
+            {
+              "id": "readout-math-area",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 88,
+              "final_line": "312",
+              "expected": 312,
+              "correct": true
+            }
+          ],
+          "matching_finishes": 6,
+          "natural_stops": 6,
+          "correct_answers": 6
+        },
+        "canonical": {
+          "requests": 6,
+          "exact": 6,
+          "mismatches": [],
+          "decode_tok_s": 52.24765667175479,
+          "history_copy_proposed_tokens": 4,
+          "history_copy_accepted_tokens": 2,
+          "service_tok_s": 42.80653061809941,
+          "per_request": [
+            {
+              "id": "readout-math-train",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 17,
+              "final_line": "72",
+              "expected": 72,
+              "correct": true
+            },
+            {
+              "id": "readout-math-ratio",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 88,
+              "final_line": "56",
+              "expected": 56,
+              "correct": true
+            },
+            {
+              "id": "readout-math-gcd",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 121,
+              "final_line": "126",
+              "expected": 126,
+              "correct": true
+            },
+            {
+              "id": "readout-math-boxes",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 38,
+              "final_line": "246",
+              "expected": 246,
+              "correct": true
+            },
+            {
+              "id": "readout-math-algebra",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 30,
+              "final_line": "18",
+              "expected": 18,
+              "correct": true
+            },
+            {
+              "id": "readout-math-area",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 88,
+              "final_line": "312",
+              "expected": 312,
+              "correct": true
+            }
+          ],
+          "matching_finishes": 6,
+          "natural_stops": 6,
+          "correct_answers": 6
+        },
+        "journal-ffn": {
+          "requests": 6,
+          "exact": 6,
+          "mismatches": [],
+          "decode_tok_s": 52.5597801100093,
+          "history_copy_proposed_tokens": 4,
+          "history_copy_accepted_tokens": 2,
+          "service_tok_s": 43.025537796696,
+          "per_request": [
+            {
+              "id": "readout-math-train",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 17,
+              "final_line": "72",
+              "expected": 72,
+              "correct": true
+            },
+            {
+              "id": "readout-math-ratio",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 88,
+              "final_line": "56",
+              "expected": 56,
+              "correct": true
+            },
+            {
+              "id": "readout-math-gcd",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 121,
+              "final_line": "126",
+              "expected": 126,
+              "correct": true
+            },
+            {
+              "id": "readout-math-boxes",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 38,
+              "final_line": "246",
+              "expected": 246,
+              "correct": true
+            },
+            {
+              "id": "readout-math-algebra",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 30,
+              "final_line": "18",
+              "expected": 18,
+              "correct": true
+            },
+            {
+              "id": "readout-math-area",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 88,
+              "final_line": "312",
+              "expected": 312,
+              "correct": true
+            }
+          ],
+          "matching_finishes": 6,
+          "natural_stops": 6,
+          "correct_answers": 6
+        }
+      }
+    },
+    "long": {
+      "fixture": "fitted-prospective-long-chat",
+      "fixture_sha256": "3fa604d7970d8e5f310568860abfd92a40d13a7b340a35514f86b9d5f2099f56",
+      "runs": {
+        "direct": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 35.46878443772365,
+          "service_tok_s": 33.93507655762225,
+          "per_request": [
+            {
+              "id": "prospective-long-chat-radio",
+              "finish": "max_output_tokens",
+              "same_stop": true,
+              "tokens": 384
+            },
+            {
+              "id": "prospective-long-chat-map",
+              "finish": "max_output_tokens",
+              "same_stop": true,
+              "tokens": 384
+            },
+            {
+              "id": "prospective-long-chat-燈箱",
+              "finish": "max_output_tokens",
+              "same_stop": true,
+              "tokens": 384
+            },
+            {
+              "id": "prospective-long-chat-鐘錶",
+              "finish": "max_output_tokens",
+              "same_stop": true,
+              "tokens": 384
+            },
+            {
+              "id": "prospective-long-chat-album",
+              "finish": "max_output_tokens",
+              "same_stop": true,
+              "tokens": 384
+            },
+            {
+              "id": "prospective-long-chat-taller",
+              "finish": "max_output_tokens",
+              "same_stop": true,
+              "tokens": 384
+            },
+            {
+              "id": "prospective-long-chat-便箋",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 352
+            },
+            {
+              "id": "prospective-long-chat-風景",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 376
+            }
+          ],
+          "matching_finishes": 8,
+          "natural_stops": 2
+        },
+        "canonical": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 28.130811660336786,
+          "history_copy_proposed_tokens": 12,
+          "history_copy_accepted_tokens": 9,
+          "service_tok_s": 27.21167999976163,
+          "per_request": [
+            {
+              "id": "prospective-long-chat-radio",
+              "finish": "max_output_tokens",
+              "same_stop": true,
+              "tokens": 384
+            },
+            {
+              "id": "prospective-long-chat-map",
+              "finish": "max_output_tokens",
+              "same_stop": true,
+              "tokens": 384
+            },
+            {
+              "id": "prospective-long-chat-燈箱",
+              "finish": "max_output_tokens",
+              "same_stop": true,
+              "tokens": 384
+            },
+            {
+              "id": "prospective-long-chat-鐘錶",
+              "finish": "max_output_tokens",
+              "same_stop": true,
+              "tokens": 384
+            },
+            {
+              "id": "prospective-long-chat-album",
+              "finish": "max_output_tokens",
+              "same_stop": true,
+              "tokens": 384
+            },
+            {
+              "id": "prospective-long-chat-taller",
+              "finish": "max_output_tokens",
+              "same_stop": true,
+              "tokens": 384
+            },
+            {
+              "id": "prospective-long-chat-便箋",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 352
+            },
+            {
+              "id": "prospective-long-chat-風景",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 376
+            }
+          ],
+          "matching_finishes": 8,
+          "natural_stops": 2
+        },
+        "journal-ffn": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 28.565024921142253,
+          "history_copy_proposed_tokens": 12,
+          "history_copy_accepted_tokens": 9,
+          "service_tok_s": 27.61465821031513,
+          "per_request": [
+            {
+              "id": "prospective-long-chat-radio",
+              "finish": "max_output_tokens",
+              "same_stop": true,
+              "tokens": 384
+            },
+            {
+              "id": "prospective-long-chat-map",
+              "finish": "max_output_tokens",
+              "same_stop": true,
+              "tokens": 384
+            },
+            {
+              "id": "prospective-long-chat-燈箱",
+              "finish": "max_output_tokens",
+              "same_stop": true,
+              "tokens": 384
+            },
+            {
+              "id": "prospective-long-chat-鐘錶",
+              "finish": "max_output_tokens",
+              "same_stop": true,
+              "tokens": 384
+            },
+            {
+              "id": "prospective-long-chat-album",
+              "finish": "max_output_tokens",
+              "same_stop": true,
+              "tokens": 384
+            },
+            {
+              "id": "prospective-long-chat-taller",
+              "finish": "max_output_tokens",
+              "same_stop": true,
+              "tokens": 384
+            },
+            {
+              "id": "prospective-long-chat-便箋",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 352
+            },
+            {
+              "id": "prospective-long-chat-風景",
+              "finish": "stop",
+              "same_stop": true,
+              "tokens": 376
+            }
+          ],
+          "matching_finishes": 8,
+          "natural_stops": 2
+        }
+      }
+    }
+  }
+}
