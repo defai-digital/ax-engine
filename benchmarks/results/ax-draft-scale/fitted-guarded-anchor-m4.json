@@ -1,0 +1,23 @@
+{
+  "implementation": "4d808140c",
+  "base_change": "d4bfa0e4e",
+  "device": "Apple M4 Pro, development",
+  "scope": "An opt-in BF16 rejected-first-proposal near-tie guard compares the candidate correction with a target singleton starting at the live boundary. Only disagreement forces full history recovery. This is measured on a same-build reproducer and a longer greedy suite; greedy equivalence for other inputs or hardware is open.",
+  "runs": {
+    "short-direct": {
+      "requests": 1,
+      "exact": 1,
+      "mismatches": [],
+      "decode_tok_s": 16.66320333420897,
+      "service_tok_s": 8.81258280155924,
+      "matching_stops": 1,
+      "debug_counts_including_warmup": {
+        "AX fitted anchor singleton agrees": 0,
+        "AX fitted anchor needs canonical replay": 0,
+        "AX fitted verifier divergence": 0
+      },
+      "token_at_zero_based_index_13": 8545
+    }
+  },
+  "server_sha256": "47959c39def6f6461c01e8d863415b199fa1ee5d1d1b848e3d9734c16f5f7702"
+}
