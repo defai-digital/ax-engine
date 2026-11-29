@@ -80,6 +80,23 @@
         "checkpoint_recovery_count": 31,
         "checkpoint_replayed_inputs": 1335,
         "checkpoint_recovery_us": 59438912
+      },
+      "sham": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 16.488388925014267,
+        "history_copy_proposed_tokens": 0,
+        "history_copy_accepted_tokens": 0,
+        "service_tok_s": 16.021580067001498,
+        "matching_stops": 8,
+        "accepted_tokens": 1417,
+        "draft_tokens": 2464,
+        "decode_steps": 623,
+        "checkpoint_recovery_count": 31,
+        "checkpoint_replayed_inputs": 1335,
+        "checkpoint_recovery_us": 58939358,
+        "requests_identical_to_wide_in_tokens_stops_and_work_counters": 8
       }
     }
   }
