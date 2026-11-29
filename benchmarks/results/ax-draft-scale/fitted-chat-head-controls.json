@@ -4981,6 +4981,23 @@
           }
         ]
       }
+    },
+    "prospective_long_precommit": {
+      "input_commit": "4ebe8fad5",
+      "selected_after": "40cb59b02",
+      "rule": "First tested setting to match all eight earlier long multilingual streams and both shorter conversation suites in full on M2 Ultra. Freeze before observing any output on the new eight long prompts.",
+      "output_cap": 384,
+      "respect_eos": true,
+      "cold_reversed": true,
+      "run_order": [
+        "direct",
+        "DFlash2",
+        "AX",
+        "AX",
+        "DFlash2",
+        "cold-direct-reversed",
+        "cold-AX-reversed"
+      ]
     }
   }
 }
