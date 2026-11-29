@@ -700,5 +700,145 @@
         }
       ]
     }
+  },
+  "mirror": {
+    "order": [
+      "grouped FFN",
+      "ordinary",
+      "ordinary",
+      "grouped FFN"
+    ],
+    "both_arms_use_ax_draft": true,
+    "interval": {
+      "pooled_ratio": 1.018602674701692,
+      "prompt_bootstrap_95pct": [
+        1.0126067940295564,
+        1.0224193140950093
+      ]
+    },
+    "per_arm": {
+      "ffn1": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 32.15481775555621,
+        "history_copy_proposed_tokens": 6,
+        "history_copy_accepted_tokens": 0,
+        "service_tok_s": 31.161634683970586,
+        "timings_us": [
+          7728347,
+          9568544,
+          8180607,
+          9490145,
+          5176054,
+          9464065,
+          5092569,
+          8742728
+        ],
+        "checkpoint_replay_us": [
+          2510489,
+          4297125,
+          2711912,
+          4271847,
+          0,
+          4645635,
+          0,
+          3728514
+        ]
+      },
+      "ordinary1": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 31.564232865746874,
+        "history_copy_proposed_tokens": 6,
+        "history_copy_accepted_tokens": 0,
+        "service_tok_s": 30.608725345964533,
+        "timings_us": [
+          7829964,
+          9793308,
+          8338127,
+          9715335,
+          5187656,
+          9690154,
+          5122994,
+          8952577
+        ],
+        "checkpoint_replay_us": [
+          2641891,
+          4517427,
+          2860144,
+          4495230,
+          0,
+          4868507,
+          0,
+          3927565
+        ]
+      },
+      "ordinary2": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 31.594217743972447,
+        "history_copy_proposed_tokens": 6,
+        "history_copy_accepted_tokens": 0,
+        "service_tok_s": 30.634053864329584,
+        "timings_us": [
+          7837162,
+          9782881,
+          8318738,
+          9720568,
+          5181903,
+          9681532,
+          5096019,
+          8949974
+        ],
+        "checkpoint_replay_us": [
+          2651352,
+          4509625,
+          2850886,
+          4507317,
+          0,
+          4875821,
+          0,
+          3928148
+        ]
+      },
+      "ffn2": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 32.17854321488443,
+        "history_copy_proposed_tokens": 6,
+        "history_copy_accepted_tokens": 0,
+        "service_tok_s": 31.181613225827412,
+        "timings_us": [
+          7708888,
+          9567646,
+          8181003,
+          9504010,
+          5176254,
+          9447271,
+          5075747,
+          8735463
+        ],
+        "checkpoint_replay_us": [
+          2519877,
+          4296528,
+          2723065,
+          4282923,
+          0,
+          4639502,
+          0,
+          3729275
+        ]
+      }
+    }
+  },
+  "trace": {
+    "id": "routing-code-rust-reader",
+    "cap": 98,
+    "body_includes_warmup": true,
+    "grouped_ffn_marker_count": 1104
   }
 }
