@@ -1,0 +1,83 @@
+{
+  "device": "Apple M2 Ultra",
+  "qualifying_hardware": false,
+  "threshold": 4.0,
+  "qa": {
+    "grok": "c7ffdec7aad0864b881ae003890635ab82db59c32aa7d001d8c583406074819f",
+    "claude": "c8a701210df1ec26637c156c56f83bbf53d6e3eec43698bbf6c0b1f92ff8a213",
+    "agy": "16efa32474e69b59109c812c2d9fca45af80a00fdfed5f87ac371d452547fb49",
+    "qwen": "ba64e333a14344b13d8d960cc39232488c29640012bac3c8f8e148a1ba3cfe89"
+  },
+  "runs": {
+    "selected": {
+      "generation_tokens": 2040,
+      "generation_us": 52839788,
+      "decode_tok_s": 38.607270718043004,
+      "decode_steps": 734,
+      "emitted_per_step": 2.779291553133515,
+      "ms_per_step": 71.98881198910082,
+      "ms_per_step_excluding_timed_history": 51.12389509536785,
+      "accepted": 1306,
+      "proposed": 1846,
+      "history_us": 15314849,
+      "replay_inputs": 743,
+      "source_sha256": "1e5d4d1240a4c7e49c3b26cbb49ad38d154b971371d534a537b9b482d930a69c"
+    },
+    "wide": {
+      "generation_tokens": 2040,
+      "generation_us": 51744923,
+      "decode_tok_s": 39.42415761252558,
+      "decode_steps": 635,
+      "emitted_per_step": 3.2125984251968505,
+      "ms_per_step": 81.48806771653543,
+      "ms_per_step_excluding_timed_history": 62.815456692913386,
+      "accepted": 1405,
+      "proposed": 2505,
+      "history_us": 11857108,
+      "replay_inputs": 567,
+      "source_sha256": "102ac0a96bd49f6b05d47f9156505df101b3ca8e86254a858e02ca0a2c1580a0"
+    },
+    "zero": {
+      "generation_tokens": 2040,
+      "generation_us": 51906122,
+      "decode_tok_s": 39.30172244422344,
+      "decode_steps": 635,
+      "emitted_per_step": 3.2125984251968505,
+      "ms_per_step": 81.74192440944883,
+      "ms_per_step_excluding_timed_history": 63.063426771653546,
+      "accepted": 1405,
+      "proposed": 2505,
+      "history_us": 11860846,
+      "replay_inputs": 567,
+      "source_sha256": "831464eb55fdbbd3dc59b8698f4373e16bcb0b799cc8ed569185381c05f1be6e"
+    },
+    "shallow": {
+      "generation_tokens": 2040,
+      "generation_us": 55764230,
+      "decode_tok_s": 36.58259066788872,
+      "decode_steps": 1113,
+      "emitted_per_step": 1.8328840970350404,
+      "ms_per_step": 50.10263252470799,
+      "ms_per_step_excluding_timed_history": 37.03099281221923,
+      "accepted": 927,
+      "proposed": 1133,
+      "history_us": 14548735,
+      "replay_inputs": 714,
+      "source_sha256": "22f8a9bdea5ba4a9d7aa3a39e979fbf68c9ff32eb1b3fbf8631422fe2361e556"
+    },
+    "dflash": {
+      "generation_tokens": 2040,
+      "generation_us": 40791322,
+      "decode_tok_s": 50.01063706638387,
+      "decode_steps": 565,
+      "emitted_per_step": 3.6106194690265485,
+      "ms_per_step": 72.19703008849558,
+      "ms_per_step_excluding_timed_history": 72.19703008849558,
+      "accepted": 1473,
+      "proposed": 2171,
+      "history_us": 0,
+      "replay_inputs": 0,
+      "source_sha256": "0db5dbf6034e6aae2e2c2bbb20a308bf857f00707b7c27192391c0ecc33b93a6"
+    }
+  }
+}
