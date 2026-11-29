@@ -1,0 +1,39 @@
+{
+  "fixture_sha256": "fb75f1bf266e5cbf4ae61e4d93a17ebf9c5e04ab7346af37ce9ec82cacfbb8f7",
+  "server_sha256": "c720a005ab7aafce00f75bce6c40f454991f0bb3acbe8afacab29ccf1819fcb4",
+  "diagnostic": "Replay only the observed failing prompts, at the frozen depth-one settings, capped five tokens beyond their first differing output. Timings are not throughput comparisons.",
+  "failures": [
+    {
+      "id": "recovery-code-javascript-barrier",
+      "index": 151,
+      "direct": 4844,
+      "original_ax": 561,
+      "profiled_ax": 561,
+      "reproduced_full_prefix": true,
+      "recorded_inputs": 48,
+      "offset": 198,
+      "row": 0,
+      "round": [
+        "pre-recheck scores offset=198 accepted=1 logit_dtype=Float16 proposals=[4844] predicted=[4844, 567] scores=[27.203125, 27.1875, 30.484375, 26.015625]",
+        "local margin replay offset=198 row=0 gap=0.015625",
+        "post-recheck decision offset=198 emitted=[561] fallback=true tail=true"
+      ]
+    },
+    {
+      "id": "recovery-code-cpp-chunks",
+      "index": 75,
+      "direct": 886,
+      "original_ax": 10672,
+      "profiled_ax": 10672,
+      "reproduced_full_prefix": true,
+      "recorded_inputs": 45,
+      "offset": 119,
+      "row": 0,
+      "round": [
+        "pre-recheck scores offset=119 accepted=0 logit_dtype=Float16 proposals=[2880] predicted=[10672] scores=[21.203125, 21.1875]",
+        "local margin replay offset=119 row=0 gap=0.015625",
+        "post-recheck decision offset=119 emitted=[10672] fallback=true tail=true"
+      ]
+    }
+  ]
+}
