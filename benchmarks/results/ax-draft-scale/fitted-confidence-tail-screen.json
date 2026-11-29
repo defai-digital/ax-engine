@@ -1,0 +1,25 @@
+{
+  "device": "Apple M4 Pro",
+  "scope": "Offline continuation matches on the fixed-depth control stream after a low-margin first proposal. Conditional history uses only committed inputs and the learned first ID. Actual verifier arithmetic and the generated trajectory may change when width changes. No speed claim.",
+  "threshold": 4.0,
+  "domains": {
+    "code": {
+      "rounds": 38,
+      "lead_matched": 28,
+      "learned_extra_accepted": 62,
+      "repeat": 0,
+      "history": 0,
+      "history_loose": 0,
+      "recent_suffix": 0
+    },
+    "chat": {
+      "rounds": 140,
+      "lead_matched": 60,
+      "learned_extra_accepted": 58,
+      "repeat": 0,
+      "history": 0,
+      "history_loose": 0,
+      "recent_suffix": 0
+    }
+  }
+}
