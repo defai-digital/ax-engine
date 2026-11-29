@@ -86,6 +86,12 @@ A diagnostic server kept a separate cache from the same prefill and advanced it 
 
 Running that singleton again from the resident's pre-round cache produced token 9057, exactly what the resident emitted. Starting the same verifier block with the independently advanced cache produced token 2397, as did direct decoding. This identifies accumulated differences in the target cache as sufficient to change the decision on this request. Retrying the same singleton from the same cache cannot recover the direct token. Partial cache swaps gave mixed results. The attention-cache swaps could not run on this storage layout, so the experiment does not isolate one responsible layer or tensor. Diagnostic shadow timing includes a second target execution and is excluded from throughput comparisons. [First differing row, cache interventions and output hashes](resident-m4-matrix-shadow.json)
 
+## Verifier arithmetic for copied spans
+
+The resident proposes up to three model tokens. The history-copy branch proposes four to seven previously seen tokens. A prototype selected the Qwen exact arithmetic profile on the longer copy windows and kept the usual throughput arithmetic for model proposals. On the original eight fixed-length coding prompts, this configuration matched the direct stream on 8/8 requests on both M2 Ultra and M4 Pro. Decode rates were 36.19 and 17.13 tok/s, compared with 36.52 and 17.22 on the refreshed control. The control had matched 8/8 and 7/8 respectively.
+
+On the M4 matrix prompt by itself, applying the profile to all multi-token windows first differed from direct at index 180. Applying it only to model-sized windows first differed at index 51. Applying it only to copy-sized windows matched all 256 tokens at 20.80 tok/s. The control first differed at 219 and decoded this prompt at 21.13 tok/s. These are results on known regression cases. The profile name describes kernel selection and does not guarantee token parity across workloads. [Matched output hashes, rates and window controls](resident-copy-arithmetic-runs.json)
+
 ## Reproduction
 
 Use the baseline, matched 27B teacher captures, 0.8B captures and tokenized prompts from the resident readout experiments. The capture program reads the active Python interpreter's standard library. Compare the recorded module, function, source and tokenizer digests when reproducing on a different installation. Generated activations and source snippets stay local.

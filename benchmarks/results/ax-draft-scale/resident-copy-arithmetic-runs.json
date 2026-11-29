@@ -1,0 +1,382 @@
+{
+  "server_sha256": "5267163bbbbccd502eb5e907c4005751456f6150e50c5c0fa753e256f3ed8373",
+  "long_code": {
+    "M2 Ultra": {
+      "refit": {
+        "requests": 8,
+        "exact": 8,
+        "decode_tok_s": 36.52142454179576,
+        "rounds": 219,
+        "rows": [
+          {
+            "id": "tap-test-code-heap",
+            "sha256": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+            "direct_sha256": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 7106216,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-uri",
+            "sha256": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf",
+            "direct_sha256": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 7112429,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-join",
+            "sha256": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+            "direct_sha256": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 7114803,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-break",
+            "sha256": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+            "direct_sha256": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 7100685,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "sha256": "fa644185708d482cbf5c2912f31896e596694081cf6b46c499ad0f597d695c81",
+            "direct_sha256": "fa644185708d482cbf5c2912f31896e596694081cf6b46c499ad0f597d695c81",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 7105850,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "sha256": "4fdb38ce5d814d1bcd94fff10cbf79b52e7683cf31b08923ec94fba1f3bb9f1e",
+            "direct_sha256": "4fdb38ce5d814d1bcd94fff10cbf79b52e7683cf31b08923ec94fba1f3bb9f1e",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 7197597,
+            "rounds": 118
+          },
+          {
+            "id": "hybrid-code-log",
+            "sha256": "c36e8a44e74c3b30310f40728e56e68a9c4e9a41dbe8e52e826102c712374624",
+            "direct_sha256": "c36e8a44e74c3b30310f40728e56e68a9c4e9a41dbe8e52e826102c712374624",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 7115231,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-sort",
+            "sha256": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "direct_sha256": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 6004813,
+            "rounds": 101
+          }
+        ]
+      },
+      "copy-profile": {
+        "requests": 8,
+        "exact": 8,
+        "decode_tok_s": 36.194811118975004,
+        "rounds": 219,
+        "rows": [
+          {
+            "id": "tap-test-code-heap",
+            "sha256": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+            "direct_sha256": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 7100535,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-uri",
+            "sha256": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf",
+            "direct_sha256": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 7113365,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-join",
+            "sha256": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+            "direct_sha256": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 7102971,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-break",
+            "sha256": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+            "direct_sha256": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 7114151,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "sha256": "fa644185708d482cbf5c2912f31896e596694081cf6b46c499ad0f597d695c81",
+            "direct_sha256": "fa644185708d482cbf5c2912f31896e596694081cf6b46c499ad0f597d695c81",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 7124037,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "sha256": "4fdb38ce5d814d1bcd94fff10cbf79b52e7683cf31b08923ec94fba1f3bb9f1e",
+            "direct_sha256": "4fdb38ce5d814d1bcd94fff10cbf79b52e7683cf31b08923ec94fba1f3bb9f1e",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 7517281,
+            "rounds": 118
+          },
+          {
+            "id": "hybrid-code-log",
+            "sha256": "c36e8a44e74c3b30310f40728e56e68a9c4e9a41dbe8e52e826102c712374624",
+            "direct_sha256": "c36e8a44e74c3b30310f40728e56e68a9c4e9a41dbe8e52e826102c712374624",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 7130155,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-sort",
+            "sha256": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "direct_sha256": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 6159175,
+            "rounds": 101
+          }
+        ]
+      }
+    },
+    "M4 Pro": {
+      "refit": {
+        "requests": 8,
+        "exact": 7,
+        "decode_tok_s": 17.219130947422414,
+        "rounds": 217,
+        "rows": [
+          {
+            "id": "tap-test-code-heap",
+            "sha256": "65d60cd5876200ea4862474b514bdd2d970ccd421c73e13bec5b64ee69714026",
+            "direct_sha256": "65d60cd5876200ea4862474b514bdd2d970ccd421c73e13bec5b64ee69714026",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 16015502,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-uri",
+            "sha256": "d83846a6e76fe353e157442331970ec1fa54f7172e0c0e5945408f22b6e11474",
+            "direct_sha256": "d83846a6e76fe353e157442331970ec1fa54f7172e0c0e5945408f22b6e11474",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 15989472,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-join",
+            "sha256": "f2f2275b4e583ae7d94449cb4d037ab68b7dd1bc0fca278bdafc4e2ba9daaf09",
+            "direct_sha256": "f2f2275b4e583ae7d94449cb4d037ab68b7dd1bc0fca278bdafc4e2ba9daaf09",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 15988287,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-break",
+            "sha256": "8a412b33a23cdc3ade526c2d0fb31bb71365e4f0caf3199be9bf2c56bdc2a37d",
+            "direct_sha256": "8a412b33a23cdc3ade526c2d0fb31bb71365e4f0caf3199be9bf2c56bdc2a37d",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 16006984,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "sha256": "6143938c3c12999caaf718bf92a32475aa9442b0462301e26234ef8036223972",
+            "direct_sha256": "6143938c3c12999caaf718bf92a32475aa9442b0462301e26234ef8036223972",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 16065252,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "sha256": "6d34a2d4d95ac4b8bec4f7bc4722ee1f08a1b4f501f6947e265995df80ba8568",
+            "direct_sha256": "d51ddb317c485bc49f68a3728b8807fd9f5056ad04b02c76c1d2327eae4c19c8",
+            "difference": 219,
+            "tokens": 255,
+            "decode_us": 12066883,
+            "rounds": 115
+          },
+          {
+            "id": "hybrid-code-log",
+            "sha256": "c603fccc80bfa64534a75cd8f90dc41e0911df59631ad95b81fc8768362238ec",
+            "direct_sha256": "c603fccc80bfa64534a75cd8f90dc41e0911df59631ad95b81fc8768362238ec",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 16060652,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-sort",
+            "sha256": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "direct_sha256": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 10279846,
+            "rounds": 102
+          }
+        ]
+      },
+      "copy-profile": {
+        "requests": 8,
+        "exact": 8,
+        "decode_tok_s": 17.129438458969886,
+        "rounds": 218,
+        "rows": [
+          {
+            "id": "tap-test-code-heap",
+            "sha256": "65d60cd5876200ea4862474b514bdd2d970ccd421c73e13bec5b64ee69714026",
+            "direct_sha256": "65d60cd5876200ea4862474b514bdd2d970ccd421c73e13bec5b64ee69714026",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 15980713,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-uri",
+            "sha256": "d83846a6e76fe353e157442331970ec1fa54f7172e0c0e5945408f22b6e11474",
+            "direct_sha256": "d83846a6e76fe353e157442331970ec1fa54f7172e0c0e5945408f22b6e11474",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 16004863,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-join",
+            "sha256": "f2f2275b4e583ae7d94449cb4d037ab68b7dd1bc0fca278bdafc4e2ba9daaf09",
+            "direct_sha256": "f2f2275b4e583ae7d94449cb4d037ab68b7dd1bc0fca278bdafc4e2ba9daaf09",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 15986612,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-break",
+            "sha256": "8a412b33a23cdc3ade526c2d0fb31bb71365e4f0caf3199be9bf2c56bdc2a37d",
+            "direct_sha256": "8a412b33a23cdc3ade526c2d0fb31bb71365e4f0caf3199be9bf2c56bdc2a37d",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 16007442,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "sha256": "6143938c3c12999caaf718bf92a32475aa9442b0462301e26234ef8036223972",
+            "direct_sha256": "6143938c3c12999caaf718bf92a32475aa9442b0462301e26234ef8036223972",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 16057777,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "sha256": "d51ddb317c485bc49f68a3728b8807fd9f5056ad04b02c76c1d2327eae4c19c8",
+            "direct_sha256": "d51ddb317c485bc49f68a3728b8807fd9f5056ad04b02c76c1d2327eae4c19c8",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 12652155,
+            "rounds": 116
+          },
+          {
+            "id": "hybrid-code-log",
+            "sha256": "c603fccc80bfa64534a75cd8f90dc41e0911df59631ad95b81fc8768362238ec",
+            "direct_sha256": "c603fccc80bfa64534a75cd8f90dc41e0911df59631ad95b81fc8768362238ec",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 16054417,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-sort",
+            "sha256": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "direct_sha256": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "difference": null,
+            "tokens": 255,
+            "decode_us": 10349242,
+            "rounds": 102
+          }
+        ]
+      }
+    }
+  },
+  "matrix": {
+    "all": {
+      "requests": 1,
+      "exact": 0,
+      "decode_tok_s": 20.869023796988756,
+      "rounds": 111,
+      "rows": [
+        {
+          "id": "hybrid-code-matrix",
+          "sha256": "1c72a6a691e82762e8f575a3ace3517d1065c8182b1aeeaa29b0671f18d94ddb",
+          "direct_sha256": "d51ddb317c485bc49f68a3728b8807fd9f5056ad04b02c76c1d2327eae4c19c8",
+          "difference": 180,
+          "tokens": 255,
+          "decode_us": 12219067,
+          "rounds": 111
+        }
+      ]
+    },
+    "small": {
+      "requests": 1,
+      "exact": 0,
+      "decode_tok_s": 20.4305330229922,
+      "rounds": 118,
+      "rows": [
+        {
+          "id": "hybrid-code-matrix",
+          "sha256": "462df552675c61e62c0417d7bcd6b1eda30bd6fb0cd3bd491658b9d2234e7d08",
+          "direct_sha256": "d51ddb317c485bc49f68a3728b8807fd9f5056ad04b02c76c1d2327eae4c19c8",
+          "difference": 51,
+          "tokens": 255,
+          "decode_us": 12481319,
+          "rounds": 118
+        }
+      ]
+    },
+    "copy": {
+      "requests": 1,
+      "exact": 1,
+      "decode_tok_s": 20.80038070406597,
+      "rounds": 116,
+      "rows": [
+        {
+          "id": "hybrid-code-matrix",
+          "sha256": "d51ddb317c485bc49f68a3728b8807fd9f5056ad04b02c76c1d2327eae4c19c8",
+          "direct_sha256": "d51ddb317c485bc49f68a3728b8807fd9f5056ad04b02c76c1d2327eae4c19c8",
+          "difference": null,
+          "tokens": 255,
+          "decode_us": 12259391,
+          "rounds": 116
+        }
+      ]
+    }
+  }
+}
