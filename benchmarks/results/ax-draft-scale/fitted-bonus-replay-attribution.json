@@ -1,0 +1,323 @@
+{
+  "device": "Apple M2 Ultra",
+  "scope": "Same executable, eight fixed multilingual code prompts at a 256-token cap. Classify a full checkpoint replay as native bonus adjudication only when its immediately preceding native-bonus marker has identical offset and row. Cross-check measured event count, replayed inputs and wall time against each request summary.",
+  "assumption": "Idealized throughput ceiling subtracts only identified bonus replay time, keeping all other work fixed. Holding back a near-tied bonus can require another target round and may still require the full replay. No implementation speedup or guarantee of greedy equivalence is inferred.",
+  "review_model": "Claude Opus 5.5 xhigh",
+  "review_sha256": "ce69876cb65fb63c02b0032e6643d1fe5f4de3fe6225b6d47d1814fa72a6d668",
+  "runs": {
+    "old": {
+      "exact": 8,
+      "observed_tok_s": 40.17784684515964,
+      "decode_steps": 626,
+      "accepted_tokens": 1414,
+      "generation_time_us": 50774249,
+      "bonus_replay_us": 2793899,
+      "zero_cost_bonus_replay_ceiling_tok_s": 42.51740556290231,
+      "events": [
+        {
+          "offset": 160,
+          "row": 1,
+          "inputs": 97,
+          "us": 1987125,
+          "accepted": 1,
+          "native_bonus": false,
+          "request": "recovery-code-python-bursts"
+        },
+        {
+          "offset": 261,
+          "row": 1,
+          "inputs": 210,
+          "us": 4243357,
+          "accepted": 1,
+          "native_bonus": false,
+          "request": "recovery-code-sql-gap"
+        },
+        {
+          "offset": 71,
+          "row": 2,
+          "inputs": 27,
+          "us": 631736,
+          "accepted": 2,
+          "native_bonus": false,
+          "request": "recovery-code-go-merge"
+        },
+        {
+          "offset": 118,
+          "row": 1,
+          "inputs": 73,
+          "us": 1509960,
+          "accepted": 1,
+          "native_bonus": false,
+          "request": "recovery-code-cpp-chunks"
+        },
+        {
+          "offset": 180,
+          "row": 4,
+          "inputs": 133,
+          "us": 2793899,
+          "accepted": 4,
+          "native_bonus": true,
+          "request": "recovery-code-typescript-tree"
+        },
+        {
+          "offset": 199,
+          "row": 2,
+          "inputs": 14,
+          "us": 368553,
+          "accepted": 2,
+          "native_bonus": false,
+          "request": "recovery-code-typescript-tree"
+        },
+        {
+          "offset": 215,
+          "row": 1,
+          "inputs": 13,
+          "us": 319786,
+          "accepted": 1,
+          "native_bonus": false,
+          "request": "recovery-code-typescript-tree"
+        }
+      ]
+    },
+    "zero": {
+      "exact": 8,
+      "observed_tok_s": 39.91245086513172,
+      "decode_steps": 626,
+      "accepted_tokens": 1414,
+      "generation_time_us": 51111870,
+      "bonus_replay_us": 2796192,
+      "zero_cost_bonus_replay_ceiling_tok_s": 42.22231963711655,
+      "events": [
+        {
+          "offset": 160,
+          "row": 1,
+          "inputs": 97,
+          "us": 1996244,
+          "accepted": 1,
+          "native_bonus": false,
+          "request": "recovery-code-python-bursts"
+        },
+        {
+          "offset": 261,
+          "row": 1,
+          "inputs": 210,
+          "us": 4242002,
+          "accepted": 1,
+          "native_bonus": false,
+          "request": "recovery-code-sql-gap"
+        },
+        {
+          "offset": 71,
+          "row": 2,
+          "inputs": 27,
+          "us": 623046,
+          "accepted": 2,
+          "native_bonus": false,
+          "request": "recovery-code-go-merge"
+        },
+        {
+          "offset": 118,
+          "row": 1,
+          "inputs": 73,
+          "us": 1508501,
+          "accepted": 1,
+          "native_bonus": false,
+          "request": "recovery-code-cpp-chunks"
+        },
+        {
+          "offset": 180,
+          "row": 4,
+          "inputs": 133,
+          "us": 2796192,
+          "accepted": 4,
+          "native_bonus": true,
+          "request": "recovery-code-typescript-tree"
+        },
+        {
+          "offset": 199,
+          "row": 2,
+          "inputs": 14,
+          "us": 368580,
+          "accepted": 2,
+          "native_bonus": false,
+          "request": "recovery-code-typescript-tree"
+        },
+        {
+          "offset": 215,
+          "row": 1,
+          "inputs": 13,
+          "us": 319492,
+          "accepted": 1,
+          "native_bonus": false,
+          "request": "recovery-code-typescript-tree"
+        }
+      ]
+    },
+    "trained": {
+      "exact": 8,
+      "observed_tok_s": 36.309084714541,
+      "decode_steps": 626,
+      "accepted_tokens": 1414,
+      "generation_time_us": 56184286,
+      "bonus_replay_us": 7870321,
+      "zero_cost_bonus_replay_ceiling_tok_s": 42.22381665425307,
+      "events": [
+        {
+          "offset": 160,
+          "row": 1,
+          "inputs": 97,
+          "us": 1995855,
+          "accepted": 1,
+          "native_bonus": false,
+          "request": "recovery-code-python-bursts"
+        },
+        {
+          "offset": 296,
+          "row": 4,
+          "inputs": 248,
+          "us": 5075240,
+          "accepted": 4,
+          "native_bonus": true,
+          "request": "recovery-code-javascript-barrier"
+        },
+        {
+          "offset": 261,
+          "row": 1,
+          "inputs": 210,
+          "us": 4239904,
+          "accepted": 1,
+          "native_bonus": false,
+          "request": "recovery-code-sql-gap"
+        },
+        {
+          "offset": 71,
+          "row": 2,
+          "inputs": 27,
+          "us": 631225,
+          "accepted": 2,
+          "native_bonus": false,
+          "request": "recovery-code-go-merge"
+        },
+        {
+          "offset": 118,
+          "row": 1,
+          "inputs": 73,
+          "us": 1518030,
+          "accepted": 1,
+          "native_bonus": false,
+          "request": "recovery-code-cpp-chunks"
+        },
+        {
+          "offset": 180,
+          "row": 4,
+          "inputs": 133,
+          "us": 2795081,
+          "accepted": 4,
+          "native_bonus": true,
+          "request": "recovery-code-typescript-tree"
+        },
+        {
+          "offset": 199,
+          "row": 2,
+          "inputs": 14,
+          "us": 368807,
+          "accepted": 2,
+          "native_bonus": false,
+          "request": "recovery-code-typescript-tree"
+        },
+        {
+          "offset": 215,
+          "row": 1,
+          "inputs": 13,
+          "us": 319638,
+          "accepted": 1,
+          "native_bonus": false,
+          "request": "recovery-code-typescript-tree"
+        }
+      ]
+    },
+    "reverse-trained": {
+      "exact": 8,
+      "observed_tok_s": 36.30476052579117,
+      "decode_steps": 626,
+      "accepted_tokens": 1414,
+      "generation_time_us": 56190978,
+      "bonus_replay_us": 7850358,
+      "zero_cost_bonus_replay_ceiling_tok_s": 42.20053445735698,
+      "events": [
+        {
+          "offset": 180,
+          "row": 4,
+          "inputs": 133,
+          "us": 2781990,
+          "accepted": 4,
+          "native_bonus": true,
+          "request": "recovery-code-typescript-tree"
+        },
+        {
+          "offset": 199,
+          "row": 2,
+          "inputs": 14,
+          "us": 368734,
+          "accepted": 2,
+          "native_bonus": false,
+          "request": "recovery-code-typescript-tree"
+        },
+        {
+          "offset": 215,
+          "row": 1,
+          "inputs": 13,
+          "us": 319690,
+          "accepted": 1,
+          "native_bonus": false,
+          "request": "recovery-code-typescript-tree"
+        },
+        {
+          "offset": 118,
+          "row": 1,
+          "inputs": 73,
+          "us": 1515272,
+          "accepted": 1,
+          "native_bonus": false,
+          "request": "recovery-code-cpp-chunks"
+        },
+        {
+          "offset": 71,
+          "row": 2,
+          "inputs": 27,
+          "us": 632728,
+          "accepted": 2,
+          "native_bonus": false,
+          "request": "recovery-code-go-merge"
+        },
+        {
+          "offset": 261,
+          "row": 1,
+          "inputs": 210,
+          "us": 4240584,
+          "accepted": 1,
+          "native_bonus": false,
+          "request": "recovery-code-sql-gap"
+        },
+        {
+          "offset": 296,
+          "row": 4,
+          "inputs": 248,
+          "us": 5068368,
+          "accepted": 4,
+          "native_bonus": true,
+          "request": "recovery-code-javascript-barrier"
+        },
+        {
+          "offset": 160,
+          "row": 1,
+          "inputs": 97,
+          "us": 1994464,
+          "accepted": 1,
+          "native_bonus": false,
+          "request": "recovery-code-python-bursts"
+        }
+      ]
+    }
+  }
+}
