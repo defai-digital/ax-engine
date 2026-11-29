@@ -1,0 +1,235 @@
+{
+  "chip": "Apple M2 Ultra",
+  "fixture_sha256": "db870e8d71ce2dc7d0d07d2b05068ca0e8f669747657f607065cfdf4934a0afd",
+  "server_sha256": "8559faff65659e06425dde3dfbdafef9dcd558f34daf2577664fabe9a4c497ea",
+  "source_comparison": "fitted-routing-secondary-results.json",
+  "replay": "checkpoint-routed-consensus",
+  "profiled": {
+    "requests": 8,
+    "exact": 7,
+    "mismatches": [
+      {
+        "id": "routing-code-rust-reader",
+        "first_difference": 93
+      }
+    ],
+    "decode_tok_s": 34.983221515353456,
+    "history_copy_proposed_tokens": 9,
+    "history_copy_accepted_tokens": 1,
+    "service_tok_s": 33.79830816693374
+  },
+  "requests": [
+    {
+      "id": "routing-code-python-postings",
+      "matches_locked_ax": true,
+      "timed_decode_us": 5175811,
+      "profiled_decode_us": 5186691,
+      "mtp": {
+        "available": true,
+        "requested": false,
+        "active": true,
+        "direct_fallback_steps": 0,
+        "draft_tokens": 142,
+        "accepted_tokens": 112,
+        "decode_steps": 143
+      },
+      "checkpoint_selected_recent": false,
+      "checkpoint_high_acceptance": false,
+      "checkpoint_rejected_adjudications": 0,
+      "checkpoint_local_tie_agreements": 0,
+      "checkpoint_local_margin_recoveries": 0,
+      "checkpoint_recovery_count": 0,
+      "checkpoint_replayed_inputs": 0,
+      "checkpoint_recovery_us": 0
+    },
+    {
+      "id": "routing-code-rust-reader",
+      "matches_locked_ax": true,
+      "timed_decode_us": 10010324,
+      "profiled_decode_us": 9994086,
+      "mtp": {
+        "available": true,
+        "requested": false,
+        "active": true,
+        "direct_fallback_steps": 0,
+        "draft_tokens": 145,
+        "accepted_tokens": 113,
+        "decode_steps": 142
+      },
+      "checkpoint_selected_recent": false,
+      "checkpoint_high_acceptance": true,
+      "checkpoint_rejected_adjudications": 0,
+      "checkpoint_local_tie_agreements": 0,
+      "checkpoint_local_margin_recoveries": 1,
+      "checkpoint_recovery_count": 1,
+      "checkpoint_replayed_inputs": 222,
+      "checkpoint_recovery_us": 4685395
+    },
+    {
+      "id": "routing-code-javascript-events",
+      "matches_locked_ax": true,
+      "timed_decode_us": 8316641,
+      "profiled_decode_us": 8359082,
+      "mtp": {
+        "available": true,
+        "requested": false,
+        "active": true,
+        "direct_fallback_steps": 0,
+        "draft_tokens": 148,
+        "accepted_tokens": 107,
+        "decode_steps": 148
+      },
+      "checkpoint_selected_recent": false,
+      "checkpoint_high_acceptance": true,
+      "checkpoint_rejected_adjudications": 0,
+      "checkpoint_local_tie_agreements": 0,
+      "checkpoint_local_margin_recoveries": 3,
+      "checkpoint_recovery_count": 1,
+      "checkpoint_replayed_inputs": 134,
+      "checkpoint_recovery_us": 2859644
+    },
+    {
+      "id": "routing-code-sql-visits",
+      "matches_locked_ax": true,
+      "timed_decode_us": 9724107,
+      "profiled_decode_us": 9751823,
+      "mtp": {
+        "available": true,
+        "requested": false,
+        "active": true,
+        "direct_fallback_steps": 0,
+        "draft_tokens": 142,
+        "accepted_tokens": 114,
+        "decode_steps": 141
+      },
+      "checkpoint_selected_recent": false,
+      "checkpoint_high_acceptance": true,
+      "checkpoint_rejected_adjudications": 1,
+      "checkpoint_local_tie_agreements": 1,
+      "checkpoint_local_margin_recoveries": 1,
+      "checkpoint_recovery_count": 1,
+      "checkpoint_replayed_inputs": 214,
+      "checkpoint_recovery_us": 4500166
+    },
+    {
+      "id": "routing-code-go-queue",
+      "matches_locked_ax": true,
+      "timed_decode_us": 5175274,
+      "profiled_decode_us": 5192852,
+      "mtp": {
+        "available": true,
+        "requested": false,
+        "active": true,
+        "direct_fallback_steps": 0,
+        "draft_tokens": 139,
+        "accepted_tokens": 116,
+        "decode_steps": 139
+      },
+      "checkpoint_selected_recent": false,
+      "checkpoint_high_acceptance": true,
+      "checkpoint_rejected_adjudications": 0,
+      "checkpoint_local_tie_agreements": 1,
+      "checkpoint_local_margin_recoveries": 3,
+      "checkpoint_recovery_count": 0,
+      "checkpoint_replayed_inputs": 0,
+      "checkpoint_recovery_us": 0
+    },
+    {
+      "id": "routing-code-cpp-spans",
+      "matches_locked_ax": true,
+      "timed_decode_us": 9670034,
+      "profiled_decode_us": 9698128,
+      "mtp": {
+        "available": true,
+        "requested": false,
+        "active": true,
+        "direct_fallback_steps": 0,
+        "draft_tokens": 132,
+        "accepted_tokens": 122,
+        "decode_steps": 133
+      },
+      "checkpoint_selected_recent": false,
+      "checkpoint_high_acceptance": true,
+      "checkpoint_rejected_adjudications": 0,
+      "checkpoint_local_tie_agreements": 0,
+      "checkpoint_local_margin_recoveries": 0,
+      "checkpoint_recovery_count": 1,
+      "checkpoint_replayed_inputs": 231,
+      "checkpoint_recovery_us": 4890652
+    },
+    {
+      "id": "routing-code-swift-index",
+      "matches_locked_ax": true,
+      "timed_decode_us": 5085551,
+      "profiled_decode_us": 5065433,
+      "mtp": {
+        "available": true,
+        "requested": false,
+        "active": true,
+        "direct_fallback_steps": 0,
+        "draft_tokens": 140,
+        "accepted_tokens": 115,
+        "decode_steps": 140
+      },
+      "checkpoint_selected_recent": false,
+      "checkpoint_high_acceptance": true,
+      "checkpoint_rejected_adjudications": 0,
+      "checkpoint_local_tie_agreements": 0,
+      "checkpoint_local_margin_recoveries": 0,
+      "checkpoint_recovery_count": 0,
+      "checkpoint_replayed_inputs": 0,
+      "checkpoint_recovery_us": 0
+    },
+    {
+      "id": "routing-code-typescript-tree",
+      "matches_locked_ax": true,
+      "timed_decode_us": 5075132,
+      "profiled_decode_us": 5065574,
+      "mtp": {
+        "available": true,
+        "requested": false,
+        "active": true,
+        "direct_fallback_steps": 0,
+        "draft_tokens": 139,
+        "accepted_tokens": 117,
+        "decode_steps": 138
+      },
+      "checkpoint_selected_recent": false,
+      "checkpoint_high_acceptance": true,
+      "checkpoint_rejected_adjudications": 0,
+      "checkpoint_local_tie_agreements": 0,
+      "checkpoint_local_margin_recoveries": 1,
+      "checkpoint_recovery_count": 0,
+      "checkpoint_replayed_inputs": 0,
+      "checkpoint_recovery_us": 0
+    }
+  ],
+  "qa": {
+    "prompt_sha256": "e7e884d1400526998ebf548eaa0ac88588eb47ca205d7ea9be1059af357ea7ac",
+    "reviews": {
+      "grok": {
+        "reply": "- The slowdown in Rust, JavaScript, SQL, and C++ comes from the positive narrow-margin path: live prefix replay and canonical-checkpoint adjudication run on tokens that are still accepted, which is why C++ can accept 122 of 132 proposals and sit near ~25\u201331 while Python accepts 112 of 142 and sits near ~49\u201350. The same band is what flips Rust at 0-based token 93 for both engines. This is false if the profiled pass shows those four languages do not have a higher rate of narrow-positive accepts per accepted token, or if the top-2 FP16 gap at Rust token 93 is wide.\n- Score each language only by exact token-id equality to one frozen direct FP16 greedy trace replayed from the retained canonical checkpoints, and ignore the locked timed-run tok/s.\n- If that profile confirms the narrow-margin pile-up, replay only when the top-2 gap is at most the gap at Rust token 93, and reuse the block\u2019s canonical checkpoint instead of replaying the whole prefix per uncertain token, then confirm Rust token 93 matches direct while JavaScript, SQL, and C++ stay matched.",
+        "receipt_sha256": "bee23395d0f2e68e8768350758a278dbd1d017c48e2ad51489fb53222d4209ef"
+      },
+      "claude": {
+        "reply": "- **Hypothesis:** The slowdown in Rust, JS, SQL and C++ comes from adjudication, not acceptance. In those languages, syntax tokens (braces, `;`, `::`, `->`, identifiers) produce narrow-but-positive margins far more often, so live prefix replay and checkpoint restores dominate wall time. That is why C++ at 92% acceptance runs at ~30 tok/s while Python at 79% runs at ~50. This is falsified if the profiled pass shows replay count \u00d7 per-replay latency per accepted token roughly equal across fast and slow languages, or explaining less than about half of the gap.\n\n- **Control:** Show that the token streams are a function of decisions, not timing.\n  - The profiled pass and the locked timed pass must give byte-identical outputs and the same first-divergence index (Rust t=93).\n  - Log the target's own top-2 margin at Rust t=93 under batched versus sequential direct FP16. If that margin sits within the measured batched/sequential |\u0394logit|, the shared divergence is a numerics tie in the target, not something speed caused.\n  - Score the 7/8 vs 6/8 difference only against direct's own pass/fail on the same tests. Run arms A-B-A with about 150 s of rest between them.\n\n- **Improvement (if the hypothesis holds):** Calibrate the replay trigger and batch the replays.\n  - Measure the per-position batched-vs-sequential FP16 |\u0394logit| bound on M2 Ultra.\n  - Replay only when the margin is below k\u00d7 that bound. A margin above it cannot flip, so exactness is kept.\n  - When several tokens in one verify window are flagged, resolve them in one sequential replay from the retained checkpoint instead of one replay per token.\n  - Success means Rust, JS, SQL and C++ rise toward the ~49 tok/s band with token streams unchanged against direct. If outputs change, the bound is wrong.",
+        "receipt_sha256": "6ab30971c8ae5b3b469c5809b3d83e4ba44daf52a9df27642ca31198ad83f07d"
+      },
+      "agy": {
+        "reply": "- **Falsifiable causal hypothesis:** The ~25\u201331 tok/s slowdown on Rust, JS, SQL, and C++ (versus ~49\u201350 on Python/Go/Swift/TypeScript and 36.05 Direct) is caused by a higher incidence of positive narrow-margin tokens triggering expensive live prefix replays and canonical checkpoint adjudications\u2014even when proposals are ultimately accepted (e.g., C++ 122/132 vs. Python 112/142); this is falsifiable in the queued profiled pass if replay count and adjudication latency per token do not correlate with the ~18\u201325 tok/s drop across those four languages.\n- **Control against attributing output differences to speed:** Run the queued batched, live, and sequential Rust traces (plus JS) with wall-clock timing excluded and compare per-token top-2 logit margins and exact argmax sequences against Direct\u2014specifically at Rust 0-based token 93\u2014to isolate FP16 kernel/batch-shape numerical divergence from throughput differences.\n- **Conditional improvement:** If the profiled pass confirms live prefix replay overhead dominates those four languages, replace full live prefix replay on narrow positive margins with incremental suffix verification anchored to the retained canonical KV checkpoint (and tighten the replay margin threshold only where FP16 drift stays within the verified bound) so throughput recovers without breaking AX's match with Direct on JS, SQL, and C++.",
+        "receipt_sha256": "37cd8481a526e1d0ed5c4e8837aa8d9afb61c103d8d47be4603b8beb8abc467a"
+      },
+      "qwen": {
+        "reply": "- **\u53ef\u8b49\u507d\u5047\u8a2d**:Rust/JS/SQL/C++ \u7684\u6162\u901f(~25\u201331)\u8207\u63a5\u53d7\u7387\u812b\u9264(C++ 122/132\u224892% \u537b\u6162;Python 112/142\u224879% \u537b ~50),\u56e0\u679c\u61c9\u662f\u9019\u4e9b\u8a9e\u8a00\u983b\u7e41\u51fa\u73fe\u7a84\u6b63 margin,\u89f8\u767c live prefix replay\uff0bcheckpoint \u9084\u539f,\u5176\u6bcf\u4e8b\u4ef6\u6210\u672c\u4e3b\u5c0e\u6bcf token \u5ef6\u9072\u3002\u8b49\u507d\u689d\u4ef6:queued profiled pass \u82e5\u986f\u793a C++ \u7684 replay \u89f8\u767c\u6b21\u6578\u8207\u6bcf token replay/checkpoint \u8017\u6642\u4e0d\u9ad8\u65bc Python,\u6b64\u5047\u8a2d\u5373\u88ab\u63a8\u7ffb\u3002\n- **\u5c0d\u7167\u63a7\u5236**:\u53e6\u8dd1\u4e00\u6b21\u4e0d\u8a08\u6642\u3001batch=1\u3001\u540c seed\u3001\u540c FP16 kernel\u3001\u78ba\u5b9a\u6027 tie-break \u7684 sequential \u6b63\u78ba\u6027 pass,\u53ea\u6bd4\u5c0d token \u4e32\u8207\u9996\u5206\u6b67\u9ede,\u4e26 dump Rust token 93 \u7684 top-2 logit margin;\u82e5\u7121\u6642\u5e8f\u58d3\u529b\u4e0b\u5169\u5f15\u64ce\u4ecd\u5728\u540c\u4e00 index \u5206\u6b67\u4e14 margin \u4f4e\u65bc FP16 \u89e3\u6790\u5ea6,\u5247\u8f38\u51fa\u5dee\u5f02\u5c6c\u6578\u503c\u8fd1 tie(\u975e\u901f\u5ea6\u9020\u6210),\u901f\u5ea6\u7d50\u8ad6\u50c5\u53d6\u81ea locked timed run\u3002\n- **\u689d\u4ef6\u5f0f\u6539\u9032**(\u50c5\u7576\u5047\u8a2d\u6210\u7acb):\u628a replay \u89f8\u767c\u9580\u6abb\u6536\u7dca\u5230 FP16 \u5b89\u5168 epsilon\u3001\u53ea\u5c0d\u771f\u8fd1 tie \u91cd\u64ad,\u4e26\u4ee5 KV prefix \u91cd\u7528\uff0f\u6279\u6b21\u5316 checkpoint \u9084\u539f\u53d6\u4ee3\u6574\u6bb5 replay;\u5148\u5728 profiled pass \u5efa\u7acb\u5404\u8a9e\u8a00 replay \u89f8\u767c\u7387\u8207\u6bcf\u4e8b\u4ef6\u5ef6\u9072\u57fa\u7dda,\u6539\u5f8c\u5728\u540c\u4e00 workload \u91cd\u6e2c tok/s \u4e26\u9a57\u8b49 token \u4e32\u8207 direct \u7b49\u50f9\u3002\u6240\u6709\u6578\u5b57\u50c5\u9650 M2 Ultra FP16,\u6539\u9032\u5e45\u5ea6\u76ee\u524d\u672a\u91cf\u6e2c\u3002",
+        "receipt_sha256": "256f8b423eb70a792e976a33216836aeb13029b5c8ca44aec9a3d943d349fdfc"
+      }
+    }
+  },
+  "rust_trace": {
+    "first_difference_zero_based": 93,
+    "id": "routing-code-rust-reader",
+    "observed_events": [
+      "offset=137 row=1 chosen=1510 local=1510 sequential=421 proposed=1 accepted=1 fallback=true tail_recheck=true"
+    ]
+  }
+}
