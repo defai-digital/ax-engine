@@ -1,0 +1,537 @@
+{
+  "device": "Apple M4 Pro capture, CPU offline analysis",
+  "training_corpus_sequences": 129,
+  "fit": "Four scalar features: causal per-request and disjoint teacher-bigram and longest available two-to-four-token successor counts, normalized by total successor count plus two. Five family-disjoint folds, ridge 8, applied adjustments capped at two logit units. Candidates outside the captured eight have unknown baseline scores. No serving-speed inference.",
+  "modes": {
+    "local": {
+      "samples": 3370,
+      "baseline": 2640,
+      "correct": 2640,
+      "rescued": 0,
+      "regressed": 0,
+      "folds": [
+        {
+          "samples": 825,
+          "baseline": 631,
+          "correct": 631,
+          "rescued": 0,
+          "regressed": 0
+        },
+        {
+          "samples": 694,
+          "baseline": 539,
+          "correct": 539,
+          "rescued": 0,
+          "regressed": 0
+        },
+        {
+          "samples": 704,
+          "baseline": 555,
+          "correct": 555,
+          "rescued": 0,
+          "regressed": 0
+        },
+        {
+          "samples": 642,
+          "baseline": 536,
+          "correct": 536,
+          "rescued": 0,
+          "regressed": 0
+        },
+        {
+          "samples": 505,
+          "baseline": 379,
+          "correct": 379,
+          "rescued": 0,
+          "regressed": 0
+        }
+      ],
+      "domains": {
+        "chat": {
+          "samples": 1137,
+          "baseline": 672,
+          "correct": 672,
+          "rescued": 0,
+          "regressed": 0
+        },
+        "coding": {
+          "samples": 1248,
+          "baseline": 1120,
+          "correct": 1120,
+          "rescued": 0,
+          "regressed": 0
+        },
+        "math": {
+          "samples": 985,
+          "baseline": 848,
+          "correct": 848,
+          "rescued": 0,
+          "regressed": 0
+        }
+      },
+      "depth": [
+        {
+          "samples": 1167,
+          "baseline": 959,
+          "correct": 959,
+          "rescued": 0,
+          "regressed": 0
+        },
+        {
+          "samples": 943,
+          "baseline": 734,
+          "correct": 734,
+          "rescued": 0,
+          "regressed": 0
+        },
+        {
+          "samples": 719,
+          "baseline": 548,
+          "correct": 548,
+          "rescued": 0,
+          "regressed": 0
+        },
+        {
+          "samples": 541,
+          "baseline": 399,
+          "correct": 399,
+          "rescued": 0,
+          "regressed": 0
+        }
+      ],
+      "weights": [
+        [
+          -0.017931769263398328,
+          0.3225278514823711
+        ],
+        [
+          -0.01202476145294238,
+          0.04139915807431037
+        ],
+        [
+          -0.01344362025476957,
+          0.277973929741122
+        ],
+        [
+          0.21963610211109366,
+          0.3572249108759028
+        ],
+        [
+          0.13514733801231163,
+          0.30124261834795535
+        ]
+      ],
+      "family_bootstrap_95pct_net": [
+        0.0,
+        0.0
+      ],
+      "families_net_positive": 0,
+      "certified_rescues": 0,
+      "certified_regressions": 0
+    },
+    "teacher": {
+      "samples": 3370,
+      "baseline": 2640,
+      "correct": 2643,
+      "rescued": 4,
+      "regressed": 1,
+      "folds": [
+        {
+          "samples": 825,
+          "baseline": 631,
+          "correct": 631,
+          "rescued": 0,
+          "regressed": 0
+        },
+        {
+          "samples": 694,
+          "baseline": 539,
+          "correct": 539,
+          "rescued": 1,
+          "regressed": 1
+        },
+        {
+          "samples": 704,
+          "baseline": 555,
+          "correct": 555,
+          "rescued": 0,
+          "regressed": 0
+        },
+        {
+          "samples": 642,
+          "baseline": 536,
+          "correct": 538,
+          "rescued": 2,
+          "regressed": 0
+        },
+        {
+          "samples": 505,
+          "baseline": 379,
+          "correct": 380,
+          "rescued": 1,
+          "regressed": 0
+        }
+      ],
+      "domains": {
+        "chat": {
+          "samples": 1137,
+          "baseline": 672,
+          "correct": 672,
+          "rescued": 1,
+          "regressed": 1
+        },
+        "coding": {
+          "samples": 1248,
+          "baseline": 1120,
+          "correct": 1123,
+          "rescued": 3,
+          "regressed": 0
+        },
+        "math": {
+          "samples": 985,
+          "baseline": 848,
+          "correct": 848,
+          "rescued": 0,
+          "regressed": 0
+        }
+      },
+      "depth": [
+        {
+          "samples": 1167,
+          "baseline": 959,
+          "correct": 960,
+          "rescued": 1,
+          "regressed": 0
+        },
+        {
+          "samples": 943,
+          "baseline": 734,
+          "correct": 735,
+          "rescued": 2,
+          "regressed": 1
+        },
+        {
+          "samples": 719,
+          "baseline": 548,
+          "correct": 548,
+          "rescued": 0,
+          "regressed": 0
+        },
+        {
+          "samples": 541,
+          "baseline": 399,
+          "correct": 400,
+          "rescued": 1,
+          "regressed": 0
+        }
+      ],
+      "weights": [
+        [
+          -0.027120818868479266,
+          0.37536990006487747
+        ],
+        [
+          -0.07370059092368163,
+          0.5249031943853993
+        ],
+        [
+          -0.041141248272643774,
+          0.21573880796386563
+        ],
+        [
+          0.2577770605009678,
+          0.5951266276037958
+        ],
+        [
+          0.11163608994719224,
+          0.5553520521748712
+        ]
+      ],
+      "family_bootstrap_95pct_net": [
+        -1.0,
+        7.0
+      ],
+      "families_net_positive": 4,
+      "certified_rescues": 4,
+      "certified_regressions": 1
+    },
+    "both": {
+      "samples": 3370,
+      "baseline": 2640,
+      "correct": 2642,
+      "rescued": 3,
+      "regressed": 1,
+      "folds": [
+        {
+          "samples": 825,
+          "baseline": 631,
+          "correct": 631,
+          "rescued": 0,
+          "regressed": 0
+        },
+        {
+          "samples": 694,
+          "baseline": 539,
+          "correct": 538,
+          "rescued": 0,
+          "regressed": 1
+        },
+        {
+          "samples": 704,
+          "baseline": 555,
+          "correct": 555,
+          "rescued": 0,
+          "regressed": 0
+        },
+        {
+          "samples": 642,
+          "baseline": 536,
+          "correct": 538,
+          "rescued": 2,
+          "regressed": 0
+        },
+        {
+          "samples": 505,
+          "baseline": 379,
+          "correct": 380,
+          "rescued": 1,
+          "regressed": 0
+        }
+      ],
+      "domains": {
+        "chat": {
+          "samples": 1137,
+          "baseline": 672,
+          "correct": 672,
+          "rescued": 1,
+          "regressed": 1
+        },
+        "coding": {
+          "samples": 1248,
+          "baseline": 1120,
+          "correct": 1122,
+          "rescued": 2,
+          "regressed": 0
+        },
+        "math": {
+          "samples": 985,
+          "baseline": 848,
+          "correct": 848,
+          "rescued": 0,
+          "regressed": 0
+        }
+      },
+      "depth": [
+        {
+          "samples": 1167,
+          "baseline": 959,
+          "correct": 960,
+          "rescued": 1,
+          "regressed": 0
+        },
+        {
+          "samples": 943,
+          "baseline": 734,
+          "correct": 734,
+          "rescued": 1,
+          "regressed": 1
+        },
+        {
+          "samples": 719,
+          "baseline": 548,
+          "correct": 548,
+          "rescued": 0,
+          "regressed": 0
+        },
+        {
+          "samples": 541,
+          "baseline": 399,
+          "correct": 400,
+          "rescued": 1,
+          "regressed": 0
+        }
+      ],
+      "weights": [
+        [
+          -0.015376917554253843,
+          0.32398902615992303,
+          -0.027369438309726147,
+          0.37654445232357175
+        ],
+        [
+          -0.014312429151483761,
+          0.03789445679248953,
+          -0.07372446057805987,
+          0.5247175043746093
+        ],
+        [
+          -0.014061063028229516,
+          0.2770077428534985,
+          -0.041714155304198926,
+          0.21443765742317947
+        ],
+        [
+          0.2126757540374827,
+          0.35691361383392123,
+          0.25143953201129826,
+          0.5950993498573217
+        ],
+        [
+          0.1310765381223824,
+          0.2994453025011632,
+          0.10771026372434445,
+          0.5541916729093739
+        ]
+      ],
+      "family_bootstrap_95pct_net": [
+        -2.0,
+        6.0
+      ],
+      "families_net_positive": 3,
+      "certified_rescues": 3,
+      "certified_regressions": 1
+    },
+    "permuted": {
+      "samples": 3370,
+      "baseline": 2640,
+      "correct": 2640,
+      "rescued": 0,
+      "regressed": 0,
+      "folds": [
+        {
+          "samples": 825,
+          "baseline": 631,
+          "correct": 631,
+          "rescued": 0,
+          "regressed": 0
+        },
+        {
+          "samples": 694,
+          "baseline": 539,
+          "correct": 539,
+          "rescued": 0,
+          "regressed": 0
+        },
+        {
+          "samples": 704,
+          "baseline": 555,
+          "correct": 555,
+          "rescued": 0,
+          "regressed": 0
+        },
+        {
+          "samples": 642,
+          "baseline": 536,
+          "correct": 536,
+          "rescued": 0,
+          "regressed": 0
+        },
+        {
+          "samples": 505,
+          "baseline": 379,
+          "correct": 379,
+          "rescued": 0,
+          "regressed": 0
+        }
+      ],
+      "domains": {
+        "chat": {
+          "samples": 1137,
+          "baseline": 672,
+          "correct": 672,
+          "rescued": 0,
+          "regressed": 0
+        },
+        "coding": {
+          "samples": 1248,
+          "baseline": 1120,
+          "correct": 1120,
+          "rescued": 0,
+          "regressed": 0
+        },
+        "math": {
+          "samples": 985,
+          "baseline": 848,
+          "correct": 848,
+          "rescued": 0,
+          "regressed": 0
+        }
+      },
+      "depth": [
+        {
+          "samples": 1167,
+          "baseline": 959,
+          "correct": 959,
+          "rescued": 0,
+          "regressed": 0
+        },
+        {
+          "samples": 943,
+          "baseline": 734,
+          "correct": 734,
+          "rescued": 0,
+          "regressed": 0
+        },
+        {
+          "samples": 719,
+          "baseline": 548,
+          "correct": 548,
+          "rescued": 0,
+          "regressed": 0
+        },
+        {
+          "samples": 541,
+          "baseline": 399,
+          "correct": 399,
+          "rescued": 0,
+          "regressed": 0
+        }
+      ],
+      "weights": [
+        [
+          -0.19066945758713363,
+          -0.20867368750164111,
+          -0.005600327401272333,
+          -0.10989904045465276
+        ],
+        [
+          -0.1423722421381135,
+          -0.12990304429777064,
+          0.08678674382956858,
+          0.04164155076646137
+        ],
+        [
+          -0.21863916807926773,
+          -0.1616767615715396,
+          -0.22626721233593047,
+          -0.09476727365544703
+        ],
+        [
+          -0.10645654881438879,
+          -0.1792386985489846,
+          0.03267098059650079,
+          -0.017648194534559243
+        ],
+        [
+          -0.11745768186656579,
+          -0.14794437532476826,
+          0.02569177149263447,
+          0.05228849253874767
+        ]
+      ],
+      "family_bootstrap_95pct_net": [
+        0.0,
+        0.0
+      ],
+      "families_net_positive": 0
+    }
+  },
+  "trace_sha256": "73cff81b34039e69ba516419bcaa3c27f755dc0c7d3df620d52d862697bf96db",
+  "qa": {
+    "claude": "84007a6f9db77dde3c481433e6ee6a6481f86c507f8390e91b4bbe17ef691bc8",
+    "qwen": "4475e0d8ab4d40b6d4ff88fc1477aa0f3c55ce5778aa7565d5be9445f82ffc09",
+    "agy": "a29bb91f0490ef82407b884f75e27c4763d737eb9c704a34f73e382891be4076",
+    "grok": "8f33133069cf7d873e9279e344a4b401fcf9f1ba9487540863b3c4ec5379bb0b"
+  },
+  "scope": "Nonterminal labels only. Signed paired net rescues resampled over development prompt families. Cached-context candidates scored in the same captured top eight; unseen competitors have conservative logit upper bounds."
+}

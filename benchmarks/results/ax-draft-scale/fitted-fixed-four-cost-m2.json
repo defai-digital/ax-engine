@@ -1,0 +1,23 @@
+{
+  "ax": {
+    "total_seconds": 50.764237,
+    "rounds": 626,
+    "seconds_per_round": 0.08109303035143771,
+    "replay_seconds": 11.851079,
+    "trace_sha256": "2ca102f1cd71ec5beacf30ba874863d4cffe1e683f815bd90bccb608e7a5c100",
+    "generation_tokens": 2040
+  },
+  "df": {
+    "total_seconds": 40.791322,
+    "rounds": 565,
+    "seconds_per_round": 0.07219703008849558,
+    "replay_seconds": 0.0,
+    "trace_sha256": "0db5dbf6034e6aae2e2c2bbb20a308bf857f00707b7c27192391c0ecc33b93a6",
+    "generation_tokens": 2040
+  },
+  "decomposition_seconds": {
+    "additional_rounds_at_mean_cost": 4.675346843417965,
+    "additional_cost_at_mean_round_count": 5.297568156582037
+  },
+  "scope": "M2 Ultra development. Fastest all-exact frozen-depth AX candidate vs earlier DFlash2 measurements on the same host, prompts, caps and model pack. AX and DFlash2 binaries differ. Arithmetic decomposition of observed generation time. AX 8/8, DFlash2 7/8."
+}
