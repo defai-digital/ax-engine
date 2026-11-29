@@ -20,6 +20,23 @@
           "history_us": 19800501,
           "matching_finish_reasons": 8,
           "replayed_inputs": 567
+        },
+        "lead": {
+          "requests": 8,
+          "exact": 7,
+          "mismatches": [
+            {
+              "id": "recovery-code-javascript-barrier",
+              "first_difference": 151
+            }
+          ],
+          "decode_tok_s": 21.273037148072405,
+          "history_copy_proposed_tokens": 1,
+          "history_copy_accepted_tokens": 0,
+          "service_tok_s": 20.60086009596802,
+          "history_us": 22321976,
+          "matching_finish_reasons": 8,
+          "replayed_inputs": 567
         }
       }
     }
