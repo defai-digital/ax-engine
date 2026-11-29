@@ -372,5 +372,24 @@
   },
   "implementation": "986c48fc2",
   "server_sha256": "29f4a383e904f85705050679bf80eb3c1f4b07338fbe2edfbdd0cbb7338a2bbf",
-  "scope": "Predeclared selection on M2 Ultra development suites; no input from the independent coding run."
+  "scope": "Predeclared selection on M2 Ultra development suites; no input from the independent coding run.",
+  "trained_single_proposal_coding_trace": {
+    "id": "prospective-code-quoted-record",
+    "cap": 148,
+    "zero_based_output_index": 144,
+    "target_cache_offset": 184,
+    "row": 0,
+    "raw": 3542,
+    "live_boundary_singleton": 1122,
+    "prefill_singleton": 1122,
+    "direct": 1122,
+    "top_scores": [
+      32.125,
+      32.09375
+    ],
+    "checkpoint_corrected_token": 1122,
+    "replayed_inputs": 143,
+    "checkpoint_us": 3021200,
+    "server_sha256": "29f4a383e904f85705050679bf80eb3c1f4b07338fbe2edfbdd0cbb7338a2bbf"
+  }
 }
