@@ -1,0 +1,357 @@
+{
+  "device": "Apple M4",
+  "qualifying_hardware": false,
+  "source": "b17777d19",
+  "scope": "Single real 27B target gate, up and down FFN projections with randomized hidden inputs, residual addition and shuffled route order. Median across seven repetitions after two warmups per shape. Serving implementation enables four rows; larger shapes test standalone z tiling only.",
+  "weights_sha256": "488110075b4e40a7414eabdda786ec1f63521bf874b7e213a728a22a3d54db32",
+  "kernel_sha256": "953184f5a654045da95aca7075c2db3f56d79ecbf96ce83847be3e5cb30770c4",
+  "probe": [
+    {
+      "dtype": "mlx.core.bfloat16",
+      "rows": 4,
+      "elements": 184320,
+      "mismatches": {
+        "stream-2": 0,
+        "original-2": 0,
+        "original-4": 0,
+        "stream-4": 0,
+        "single-1": 0
+      },
+      "median_ms": {
+        "stream-4": 2.087209,
+        "original-2": 3.127875,
+        "stream-2": 3.075,
+        "original-4": 2.771958,
+        "single-1": 5.87475
+      }
+    },
+    {
+      "dtype": "mlx.core.bfloat16",
+      "rows": 8,
+      "elements": 368640,
+      "mismatches": {
+        "single-1": 0,
+        "stream-4": 0,
+        "original-2": 0,
+        "original-8": 0,
+        "stream-8": 0,
+        "original-4": 0,
+        "stream-2": 0
+      },
+      "median_ms": {
+        "stream-8": 5.807917,
+        "single-1": 11.389084,
+        "stream-2": 5.8605,
+        "original-8": 20.051208,
+        "original-4": 4.963667,
+        "original-2": 5.865,
+        "stream-4": 3.819
+      }
+    },
+    {
+      "dtype": "mlx.core.bfloat16",
+      "rows": 16,
+      "elements": 737280,
+      "mismatches": {
+        "stream-4": 0,
+        "single-1": 0,
+        "original-2": 0,
+        "stream-8": 0,
+        "stream-2": 0,
+        "original-8": 0,
+        "original-4": 0
+      },
+      "median_ms": {
+        "original-2": 11.361208,
+        "original-4": 9.564375,
+        "stream-2": 11.222708,
+        "stream-4": 7.276208,
+        "stream-8": 11.43025,
+        "single-1": 22.339083,
+        "original-8": 39.29225
+      }
+    },
+    {
+      "dtype": "mlx.core.float16",
+      "rows": 4,
+      "elements": 184320,
+      "mismatches": {
+        "stream-4": 0,
+        "stream-2": 0,
+        "original-4": 0,
+        "original-2": 0,
+        "single-1": 0
+      },
+      "median_ms": {
+        "stream-2": 3.098125,
+        "original-4": 2.665292,
+        "stream-4": 2.105,
+        "single-1": 5.856125,
+        "original-2": 3.128875
+      }
+    },
+    {
+      "dtype": "mlx.core.float16",
+      "rows": 8,
+      "elements": 368640,
+      "mismatches": {
+        "stream-4": 0,
+        "stream-2": 0,
+        "original-8": 0,
+        "single-1": 0,
+        "stream-8": 0,
+        "original-2": 0,
+        "original-4": 0
+      },
+      "median_ms": {
+        "original-8": 19.891167,
+        "single-1": 11.414291,
+        "original-2": 5.873833,
+        "stream-4": 3.804792,
+        "original-4": 4.966291,
+        "stream-8": 5.815584,
+        "stream-2": 5.786292
+      }
+    },
+    {
+      "dtype": "mlx.core.float16",
+      "rows": 16,
+      "elements": 737280,
+      "mismatches": {
+        "original-2": 0,
+        "original-8": 0,
+        "original-4": 0,
+        "stream-2": 0,
+        "stream-4": 0,
+        "single-1": 0,
+        "stream-8": 0
+      },
+      "median_ms": {
+        "stream-2": 11.222459,
+        "original-8": 39.614666,
+        "original-2": 11.399583,
+        "stream-8": 11.403667,
+        "stream-4": 7.259792,
+        "single-1": 22.349875,
+        "original-4": 9.546291
+      }
+    }
+  ],
+  "edge_checks": [
+    {
+      "dtype": "mlx.core.float16",
+      "K": 512,
+      "kind": "wide-finite",
+      "outputs": 160,
+      "vs_original": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      },
+      "vs_stock": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      }
+    },
+    {
+      "dtype": "mlx.core.float16",
+      "K": 512,
+      "kind": "nonfinite-scale",
+      "outputs": 160,
+      "vs_original": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      },
+      "vs_stock": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      }
+    },
+    {
+      "dtype": "mlx.core.float16",
+      "K": 5120,
+      "kind": "wide-finite",
+      "outputs": 160,
+      "vs_original": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      },
+      "vs_stock": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      }
+    },
+    {
+      "dtype": "mlx.core.float16",
+      "K": 5120,
+      "kind": "nonfinite-scale",
+      "outputs": 160,
+      "vs_original": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      },
+      "vs_stock": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      }
+    },
+    {
+      "dtype": "mlx.core.float16",
+      "K": 17408,
+      "kind": "wide-finite",
+      "outputs": 160,
+      "vs_original": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      },
+      "vs_stock": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      }
+    },
+    {
+      "dtype": "mlx.core.float16",
+      "K": 17408,
+      "kind": "nonfinite-scale",
+      "outputs": 160,
+      "vs_original": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      },
+      "vs_stock": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      }
+    },
+    {
+      "dtype": "mlx.core.bfloat16",
+      "K": 512,
+      "kind": "wide-finite",
+      "outputs": 160,
+      "vs_original": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      },
+      "vs_stock": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      }
+    },
+    {
+      "dtype": "mlx.core.bfloat16",
+      "K": 512,
+      "kind": "nonfinite-scale",
+      "outputs": 160,
+      "vs_original": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      },
+      "vs_stock": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      }
+    },
+    {
+      "dtype": "mlx.core.bfloat16",
+      "K": 5120,
+      "kind": "wide-finite",
+      "outputs": 160,
+      "vs_original": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      },
+      "vs_stock": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      }
+    },
+    {
+      "dtype": "mlx.core.bfloat16",
+      "K": 5120,
+      "kind": "nonfinite-scale",
+      "outputs": 160,
+      "vs_original": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      },
+      "vs_stock": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      }
+    },
+    {
+      "dtype": "mlx.core.bfloat16",
+      "K": 17408,
+      "kind": "wide-finite",
+      "outputs": 160,
+      "vs_original": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      },
+      "vs_stock": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      }
+    },
+    {
+      "dtype": "mlx.core.bfloat16",
+      "K": 17408,
+      "kind": "nonfinite-scale",
+      "outputs": 160,
+      "vs_original": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      },
+      "vs_stock": {
+        "finite_or_inf_bits": 0,
+        "nan_membership": 0,
+        "nan_payload": 0
+      }
+    }
+  ],
+  "edge_scope": "Noncontiguous transposed inputs, sixteen FP4 nibbles, signed zero, scale byte extrema including 0 and 255. Finite/infinite bits, NaN membership and payload compared against the original invariant kernel and stock singleton. This separate probe executes the committed kernel source.",
+  "native_tests": [
+    "test result: ok. 34 passed; 0 failed; 2 ignored; 0 measured; 2451 filtered out; finished in 0.32s",
+    "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2486 filtered out; finished in 6.78s"
+  ],
+  "qa": {
+    "claude": {
+      "exit": 0,
+      "out_sha256": "3651a2983c0a61c211958e3c92e6213c4ab79fbfecdc153599947d66dfde9e09"
+    },
+    "grok": {
+      "exit": 0,
+      "out_sha256": "26b080a944441e91b9235487ade92ba7f59e30af07ec67bde68a578b930e5a34"
+    },
+    "qwen": {
+      "exit": 0,
+      "out_sha256": "32cb539800417a03b60669856e434196fd762f40f83955c831adf2484b819a1b"
+    },
+    "agy": {
+      "exit": 0,
+      "out_sha256": "7db1583fe818a367e1e027d9f260482ba03adaa3337cea94cc907ddbeb8c62ef"
+    }
+  }
+}
