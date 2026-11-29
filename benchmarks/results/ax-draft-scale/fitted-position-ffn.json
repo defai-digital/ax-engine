@@ -176,6 +176,31 @@
         "decode_tok_s": 32.73312285400483,
         "service_tok_s": 30.862123628453244,
         "matching_stops": 8
+      },
+      "reverse-one-wide": {
+        "requests": 8,
+        "exact": 6,
+        "mismatches": [
+          {
+            "id": "recovery-code-go-merge",
+            "first_difference": 150
+          },
+          {
+            "id": "recovery-code-python-bursts",
+            "first_difference": 145
+          }
+        ],
+        "decode_tok_s": 15.519565143001914,
+        "history_copy_proposed_tokens": 2,
+        "history_copy_accepted_tokens": 0,
+        "service_tok_s": 15.109461556631029,
+        "matching_stops": 8,
+        "accepted_tokens": 1365,
+        "draft_tokens": 2684,
+        "decode_steps": 675,
+        "checkpoint_recovery_count": 30,
+        "checkpoint_replayed_inputs": 1418,
+        "checkpoint_recovery_us": 61861469
       }
     }
   }
