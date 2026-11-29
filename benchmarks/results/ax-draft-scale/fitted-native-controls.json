@@ -433,6 +433,775 @@
           }
         ]
       }
+    },
+    "later": {
+      "token_cap": 128,
+      "respect_eos": true,
+      "prompts_sha256": "2d1617adcd5ace3dcb2159eb50c6b0d956a9307eca94a298520004512a2377a3",
+      "arms": {
+        "direct": {
+          "requests": 12,
+          "exact": 12,
+          "mismatches": [],
+          "decode_tok_s": 35.34459583042658,
+          "service_tok_s": 28.738093266603148
+        },
+        "ax1": {
+          "requests": 12,
+          "exact": 12,
+          "mismatches": [],
+          "decode_tok_s": 65.59206367705941,
+          "service_tok_s": 46.02931334889551
+        },
+        "dflash1": {
+          "requests": 12,
+          "exact": 12,
+          "mismatches": [],
+          "decode_tok_s": 61.189230267504946,
+          "service_tok_s": 44.03044293137338
+        },
+        "dflash2": {
+          "requests": 12,
+          "exact": 12,
+          "mismatches": [],
+          "decode_tok_s": 61.25655817506257,
+          "service_tok_s": 44.060094481841844
+        },
+        "ax2": {
+          "requests": 12,
+          "exact": 12,
+          "mismatches": [],
+          "decode_tok_s": 65.76670867302988,
+          "service_tok_s": 46.112701190418576
+        }
+      },
+      "paired_decode": {
+        "pooled_ratio": 1.0727896936373769,
+        "prompt_bootstrap_95pct": [
+          1.051962459814683,
+          1.0915755064068209
+        ]
+      },
+      "per_request": {
+        "direct": [
+          {
+            "id": "long-code-data-018",
+            "tokens": 128,
+            "token_digest": "b3510cc2ccb3dcfd6112630174be83e937b155d11ed6c0f9d8f45313c4655a04",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 3554711,
+            "total_time_us": 4071283,
+            "rounds": 0,
+            "drafted": 0,
+            "accepted": 0
+          },
+          {
+            "id": "long-code-data-037",
+            "tokens": 113,
+            "token_digest": "c63aa5f44dd131e6bdd9e512f6730a3aa45ec9c35f4e02141c9e884c3c5c6128",
+            "finish_reason": "stop",
+            "generation_time_us": 3182145,
+            "total_time_us": 3916889,
+            "rounds": 0,
+            "drafted": 0,
+            "accepted": 0
+          },
+          {
+            "id": "long-code-data-054",
+            "tokens": 91,
+            "token_digest": "01d62668bc16945656324c0deefe15d32deac224084dd6a8f362dc6d8a409f70",
+            "finish_reason": "stop",
+            "generation_time_us": 2565191,
+            "total_time_us": 3312419,
+            "rounds": 0,
+            "drafted": 0,
+            "accepted": 0
+          },
+          {
+            "id": "long-code-data-116",
+            "tokens": 128,
+            "token_digest": "73b9e8e0d44835ded7a4d8fc2e2d96d865620133e4f93cb1b6c99689fd71445d",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 3560933,
+            "total_time_us": 4406624,
+            "rounds": 0,
+            "drafted": 0,
+            "accepted": 0
+          },
+          {
+            "id": "long-code-data-009",
+            "tokens": 101,
+            "token_digest": "6ba6d2a2050f58a7d029927517159b7e83f03879cf2f1b796a0b508922c076ec",
+            "finish_reason": "stop",
+            "generation_time_us": 2842002,
+            "total_time_us": 3474224,
+            "rounds": 0,
+            "drafted": 0,
+            "accepted": 0
+          },
+          {
+            "id": "long-code-data-024",
+            "tokens": 72,
+            "token_digest": "135039e627732de71071156a969f34628afc6786fb9ece6147c4ab1a9aa0619f",
+            "finish_reason": "stop",
+            "generation_time_us": 2020216,
+            "total_time_us": 2441416,
+            "rounds": 0,
+            "drafted": 0,
+            "accepted": 0
+          },
+          {
+            "id": "long-code-data-028",
+            "tokens": 66,
+            "token_digest": "7b1ba9c70364e927e8a4250321f7f50d354e2908dc7422d6ff12d5812381ce8f",
+            "finish_reason": "stop",
+            "generation_time_us": 1857212,
+            "total_time_us": 2378619,
+            "rounds": 0,
+            "drafted": 0,
+            "accepted": 0
+          },
+          {
+            "id": "long-code-data-129",
+            "tokens": 128,
+            "token_digest": "02f2c40898780d0ef4ff13cb8eda9f69768c247a8022a8f0d40db83e1c21c8cd",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 3604423,
+            "total_time_us": 5210501,
+            "rounds": 0,
+            "drafted": 0,
+            "accepted": 0
+          },
+          {
+            "id": "long-code-data-053",
+            "tokens": 23,
+            "token_digest": "edf0d5e4820e17066dc48fd6d292b194cbb3a66440da792d5e03e267113ffcde",
+            "finish_reason": "stop",
+            "generation_time_us": 653472,
+            "total_time_us": 1077509,
+            "rounds": 0,
+            "drafted": 0,
+            "accepted": 0
+          },
+          {
+            "id": "long-code-data-119",
+            "tokens": 128,
+            "token_digest": "0b5bebf3ea1e3b2b4d125595427acf96300c5361d6e37c6a1b9e2e1ee821a71d",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 3570919,
+            "total_time_us": 4412592,
+            "rounds": 0,
+            "drafted": 0,
+            "accepted": 0
+          },
+          {
+            "id": "long-code-data-083",
+            "tokens": 128,
+            "token_digest": "417befdf9e92103bc905a4dc2142f4b4f9e306a647622b2e7bb6a043b2c8c3f5",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 3552293,
+            "total_time_us": 3971377,
+            "rounds": 0,
+            "drafted": 0,
+            "accepted": 0
+          },
+          {
+            "id": "long-code-data-029",
+            "tokens": 107,
+            "token_digest": "4933b6fa767b95ef153eaf5b3a14fb5e4ee72a5e52d1f1d5a9239485d8fa3bd8",
+            "finish_reason": "stop",
+            "generation_time_us": 3016218,
+            "total_time_us": 3535332,
+            "rounds": 0,
+            "drafted": 0,
+            "accepted": 0
+          }
+        ],
+        "ax1": [
+          {
+            "id": "long-code-data-018",
+            "tokens": 128,
+            "token_digest": "b3510cc2ccb3dcfd6112630174be83e937b155d11ed6c0f9d8f45313c4655a04",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 1766801,
+            "total_time_us": 2263165,
+            "rounds": 28,
+            "drafted": 111,
+            "accepted": 99
+          },
+          {
+            "id": "long-code-data-037",
+            "tokens": 113,
+            "token_digest": "c63aa5f44dd131e6bdd9e512f6730a3aa45ec9c35f4e02141c9e884c3c5c6128",
+            "finish_reason": "stop",
+            "generation_time_us": 1799040,
+            "total_time_us": 2518186,
+            "rounds": 28,
+            "drafted": 112,
+            "accepted": 85
+          },
+          {
+            "id": "long-code-data-054",
+            "tokens": 91,
+            "token_digest": "01d62668bc16945656324c0deefe15d32deac224084dd6a8f362dc6d8a409f70",
+            "finish_reason": "stop",
+            "generation_time_us": 1347487,
+            "total_time_us": 2079081,
+            "rounds": 21,
+            "drafted": 84,
+            "accepted": 70
+          },
+          {
+            "id": "long-code-data-116",
+            "tokens": 128,
+            "token_digest": "73b9e8e0d44835ded7a4d8fc2e2d96d865620133e4f93cb1b6c99689fd71445d",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 2135014,
+            "total_time_us": 2969341,
+            "rounds": 33,
+            "drafted": 131,
+            "accepted": 94
+          },
+          {
+            "id": "long-code-data-009",
+            "tokens": 101,
+            "token_digest": "6ba6d2a2050f58a7d029927517159b7e83f03879cf2f1b796a0b508922c076ec",
+            "finish_reason": "stop",
+            "generation_time_us": 1367774,
+            "total_time_us": 1979163,
+            "rounds": 22,
+            "drafted": 88,
+            "accepted": 80
+          },
+          {
+            "id": "long-code-data-024",
+            "tokens": 72,
+            "token_digest": "135039e627732de71071156a969f34628afc6786fb9ece6147c4ab1a9aa0619f",
+            "finish_reason": "stop",
+            "generation_time_us": 1166131,
+            "total_time_us": 1569544,
+            "rounds": 18,
+            "drafted": 72,
+            "accepted": 54
+          },
+          {
+            "id": "long-code-data-028",
+            "tokens": 66,
+            "token_digest": "7b1ba9c70364e927e8a4250321f7f50d354e2908dc7422d6ff12d5812381ce8f",
+            "finish_reason": "stop",
+            "generation_time_us": 873423,
+            "total_time_us": 1374171,
+            "rounds": 14,
+            "drafted": 56,
+            "accepted": 53
+          },
+          {
+            "id": "long-code-data-129",
+            "tokens": 128,
+            "token_digest": "02f2c40898780d0ef4ff13cb8eda9f69768c247a8022a8f0d40db83e1c21c8cd",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 2083373,
+            "total_time_us": 3691243,
+            "rounds": 33,
+            "drafted": 128,
+            "accepted": 94
+          },
+          {
+            "id": "long-code-data-053",
+            "tokens": 23,
+            "token_digest": "edf0d5e4820e17066dc48fd6d292b194cbb3a66440da792d5e03e267113ffcde",
+            "finish_reason": "stop",
+            "generation_time_us": 317490,
+            "total_time_us": 721598,
+            "rounds": 5,
+            "drafted": 20,
+            "accepted": 18
+          },
+          {
+            "id": "long-code-data-119",
+            "tokens": 128,
+            "token_digest": "0b5bebf3ea1e3b2b4d125595427acf96300c5361d6e37c6a1b9e2e1ee821a71d",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 1918319,
+            "total_time_us": 2755125,
+            "rounds": 30,
+            "drafted": 120,
+            "accepted": 97
+          },
+          {
+            "id": "long-code-data-083",
+            "tokens": 128,
+            "token_digest": "417befdf9e92103bc905a4dc2142f4b4f9e306a647622b2e7bb6a043b2c8c3f5",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 2088677,
+            "total_time_us": 2489229,
+            "rounds": 33,
+            "drafted": 131,
+            "accepted": 94
+          },
+          {
+            "id": "long-code-data-029",
+            "tokens": 107,
+            "token_digest": "4933b6fa767b95ef153eaf5b3a14fb5e4ee72a5e52d1f1d5a9239485d8fa3bd8",
+            "finish_reason": "stop",
+            "generation_time_us": 1446613,
+            "total_time_us": 1942926,
+            "rounds": 23,
+            "drafted": 92,
+            "accepted": 85
+          }
+        ],
+        "dflash1": [
+          {
+            "id": "long-code-data-018",
+            "tokens": 128,
+            "token_digest": "b3510cc2ccb3dcfd6112630174be83e937b155d11ed6c0f9d8f45313c4655a04",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 1854961,
+            "total_time_us": 2346013,
+            "rounds": 18,
+            "drafted": 124,
+            "accepted": 110,
+            "dflash2_proposed_tokens": 124,
+            "dflash2_accepted_tokens": 110
+          },
+          {
+            "id": "long-code-data-037",
+            "tokens": 113,
+            "token_digest": "c63aa5f44dd131e6bdd9e512f6730a3aa45ec9c35f4e02141c9e884c3c5c6128",
+            "finish_reason": "stop",
+            "generation_time_us": 2025065,
+            "total_time_us": 2735951,
+            "rounds": 27,
+            "drafted": 110,
+            "accepted": 86,
+            "dflash2_proposed_tokens": 110,
+            "dflash2_accepted_tokens": 86
+          },
+          {
+            "id": "long-code-data-054",
+            "tokens": 91,
+            "token_digest": "01d62668bc16945656324c0deefe15d32deac224084dd6a8f362dc6d8a409f70",
+            "finish_reason": "stop",
+            "generation_time_us": 1434474,
+            "total_time_us": 2151460,
+            "rounds": 14,
+            "drafted": 95,
+            "accepted": 78,
+            "dflash2_proposed_tokens": 95,
+            "dflash2_accepted_tokens": 78
+          },
+          {
+            "id": "long-code-data-116",
+            "tokens": 128,
+            "token_digest": "73b9e8e0d44835ded7a4d8fc2e2d96d865620133e4f93cb1b6c99689fd71445d",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 2333126,
+            "total_time_us": 3150605,
+            "rounds": 26,
+            "drafted": 143,
+            "accepted": 102,
+            "dflash2_proposed_tokens": 143,
+            "dflash2_accepted_tokens": 102
+          },
+          {
+            "id": "long-code-data-009",
+            "tokens": 101,
+            "token_digest": "6ba6d2a2050f58a7d029927517159b7e83f03879cf2f1b796a0b508922c076ec",
+            "finish_reason": "stop",
+            "generation_time_us": 1436229,
+            "total_time_us": 2043654,
+            "rounds": 14,
+            "drafted": 96,
+            "accepted": 88,
+            "dflash2_proposed_tokens": 96,
+            "dflash2_accepted_tokens": 88
+          },
+          {
+            "id": "long-code-data-024",
+            "tokens": 72,
+            "token_digest": "135039e627732de71071156a969f34628afc6786fb9ece6147c4ab1a9aa0619f",
+            "finish_reason": "stop",
+            "generation_time_us": 1162898,
+            "total_time_us": 1560804,
+            "rounds": 13,
+            "drafted": 71,
+            "accepted": 59,
+            "dflash2_proposed_tokens": 71,
+            "dflash2_accepted_tokens": 59
+          },
+          {
+            "id": "long-code-data-028",
+            "tokens": 66,
+            "token_digest": "7b1ba9c70364e927e8a4250321f7f50d354e2908dc7422d6ff12d5812381ce8f",
+            "finish_reason": "stop",
+            "generation_time_us": 918395,
+            "total_time_us": 1416721,
+            "rounds": 9,
+            "drafted": 61,
+            "accepted": 58,
+            "dflash2_proposed_tokens": 61,
+            "dflash2_accepted_tokens": 58
+          },
+          {
+            "id": "long-code-data-129",
+            "tokens": 128,
+            "token_digest": "02f2c40898780d0ef4ff13cb8eda9f69768c247a8022a8f0d40db83e1c21c8cd",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 2235035,
+            "total_time_us": 3810799,
+            "rounds": 29,
+            "drafted": 117,
+            "accepted": 97,
+            "dflash2_proposed_tokens": 117,
+            "dflash2_accepted_tokens": 97
+          },
+          {
+            "id": "long-code-data-053",
+            "tokens": 23,
+            "token_digest": "edf0d5e4820e17066dc48fd6d292b194cbb3a66440da792d5e03e267113ffcde",
+            "finish_reason": "stop",
+            "generation_time_us": 386747,
+            "total_time_us": 788860,
+            "rounds": 4,
+            "drafted": 24,
+            "accepted": 20,
+            "dflash2_proposed_tokens": 24,
+            "dflash2_accepted_tokens": 20
+          },
+          {
+            "id": "long-code-data-119",
+            "tokens": 128,
+            "token_digest": "0b5bebf3ea1e3b2b4d125595427acf96300c5361d6e37c6a1b9e2e1ee821a71d",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 1984270,
+            "total_time_us": 2801276,
+            "rounds": 22,
+            "drafted": 123,
+            "accepted": 106,
+            "dflash2_proposed_tokens": 123,
+            "dflash2_accepted_tokens": 106
+          },
+          {
+            "id": "long-code-data-083",
+            "tokens": 128,
+            "token_digest": "417befdf9e92103bc905a4dc2142f4b4f9e306a647622b2e7bb6a043b2c8c3f5",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 2281666,
+            "total_time_us": 2677057,
+            "rounds": 31,
+            "drafted": 125,
+            "accepted": 97,
+            "dflash2_proposed_tokens": 125,
+            "dflash2_accepted_tokens": 97
+          },
+          {
+            "id": "long-code-data-029",
+            "tokens": 107,
+            "token_digest": "4933b6fa767b95ef153eaf5b3a14fb5e4ee72a5e52d1f1d5a9239485d8fa3bd8",
+            "finish_reason": "stop",
+            "generation_time_us": 1574771,
+            "total_time_us": 2065921,
+            "rounds": 16,
+            "drafted": 103,
+            "accepted": 92,
+            "dflash2_proposed_tokens": 103,
+            "dflash2_accepted_tokens": 92
+          }
+        ],
+        "dflash2": [
+          {
+            "id": "long-code-data-018",
+            "tokens": 128,
+            "token_digest": "b3510cc2ccb3dcfd6112630174be83e937b155d11ed6c0f9d8f45313c4655a04",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 1852077,
+            "total_time_us": 2345021,
+            "rounds": 18,
+            "drafted": 124,
+            "accepted": 110,
+            "dflash2_proposed_tokens": 124,
+            "dflash2_accepted_tokens": 110
+          },
+          {
+            "id": "long-code-data-037",
+            "tokens": 113,
+            "token_digest": "c63aa5f44dd131e6bdd9e512f6730a3aa45ec9c35f4e02141c9e884c3c5c6128",
+            "finish_reason": "stop",
+            "generation_time_us": 2015986,
+            "total_time_us": 2725575,
+            "rounds": 27,
+            "drafted": 110,
+            "accepted": 86,
+            "dflash2_proposed_tokens": 110,
+            "dflash2_accepted_tokens": 86
+          },
+          {
+            "id": "long-code-data-054",
+            "tokens": 91,
+            "token_digest": "01d62668bc16945656324c0deefe15d32deac224084dd6a8f362dc6d8a409f70",
+            "finish_reason": "stop",
+            "generation_time_us": 1435485,
+            "total_time_us": 2151041,
+            "rounds": 14,
+            "drafted": 95,
+            "accepted": 78,
+            "dflash2_proposed_tokens": 95,
+            "dflash2_accepted_tokens": 78
+          },
+          {
+            "id": "long-code-data-116",
+            "tokens": 128,
+            "token_digest": "73b9e8e0d44835ded7a4d8fc2e2d96d865620133e4f93cb1b6c99689fd71445d",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 2335322,
+            "total_time_us": 3152156,
+            "rounds": 26,
+            "drafted": 143,
+            "accepted": 102,
+            "dflash2_proposed_tokens": 143,
+            "dflash2_accepted_tokens": 102
+          },
+          {
+            "id": "long-code-data-009",
+            "tokens": 101,
+            "token_digest": "6ba6d2a2050f58a7d029927517159b7e83f03879cf2f1b796a0b508922c076ec",
+            "finish_reason": "stop",
+            "generation_time_us": 1437520,
+            "total_time_us": 2043924,
+            "rounds": 14,
+            "drafted": 96,
+            "accepted": 88,
+            "dflash2_proposed_tokens": 96,
+            "dflash2_accepted_tokens": 88
+          },
+          {
+            "id": "long-code-data-024",
+            "tokens": 72,
+            "token_digest": "135039e627732de71071156a969f34628afc6786fb9ece6147c4ab1a9aa0619f",
+            "finish_reason": "stop",
+            "generation_time_us": 1163031,
+            "total_time_us": 1562403,
+            "rounds": 13,
+            "drafted": 71,
+            "accepted": 59,
+            "dflash2_proposed_tokens": 71,
+            "dflash2_accepted_tokens": 59
+          },
+          {
+            "id": "long-code-data-028",
+            "tokens": 66,
+            "token_digest": "7b1ba9c70364e927e8a4250321f7f50d354e2908dc7422d6ff12d5812381ce8f",
+            "finish_reason": "stop",
+            "generation_time_us": 917199,
+            "total_time_us": 1416743,
+            "rounds": 9,
+            "drafted": 61,
+            "accepted": 58,
+            "dflash2_proposed_tokens": 61,
+            "dflash2_accepted_tokens": 58
+          },
+          {
+            "id": "long-code-data-129",
+            "tokens": 128,
+            "token_digest": "02f2c40898780d0ef4ff13cb8eda9f69768c247a8022a8f0d40db83e1c21c8cd",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 2221345,
+            "total_time_us": 3798429,
+            "rounds": 29,
+            "drafted": 117,
+            "accepted": 97,
+            "dflash2_proposed_tokens": 117,
+            "dflash2_accepted_tokens": 97
+          },
+          {
+            "id": "long-code-data-053",
+            "tokens": 23,
+            "token_digest": "edf0d5e4820e17066dc48fd6d292b194cbb3a66440da792d5e03e267113ffcde",
+            "finish_reason": "stop",
+            "generation_time_us": 386368,
+            "total_time_us": 789702,
+            "rounds": 4,
+            "drafted": 24,
+            "accepted": 20,
+            "dflash2_proposed_tokens": 24,
+            "dflash2_accepted_tokens": 20
+          },
+          {
+            "id": "long-code-data-119",
+            "tokens": 128,
+            "token_digest": "0b5bebf3ea1e3b2b4d125595427acf96300c5361d6e37c6a1b9e2e1ee821a71d",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 1986386,
+            "total_time_us": 2803111,
+            "rounds": 22,
+            "drafted": 123,
+            "accepted": 106,
+            "dflash2_proposed_tokens": 123,
+            "dflash2_accepted_tokens": 106
+          },
+          {
+            "id": "long-code-data-083",
+            "tokens": 128,
+            "token_digest": "417befdf9e92103bc905a4dc2142f4b4f9e306a647622b2e7bb6a043b2c8c3f5",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 2280267,
+            "total_time_us": 2675112,
+            "rounds": 31,
+            "drafted": 125,
+            "accepted": 97,
+            "dflash2_proposed_tokens": 125,
+            "dflash2_accepted_tokens": 97
+          },
+          {
+            "id": "long-code-data-029",
+            "tokens": 107,
+            "token_digest": "4933b6fa767b95ef153eaf5b3a14fb5e4ee72a5e52d1f1d5a9239485d8fa3bd8",
+            "finish_reason": "stop",
+            "generation_time_us": 1575078,
+            "total_time_us": 2067364,
+            "rounds": 16,
+            "drafted": 103,
+            "accepted": 92,
+            "dflash2_proposed_tokens": 103,
+            "dflash2_accepted_tokens": 92
+          }
+        ],
+        "ax2": [
+          {
+            "id": "long-code-data-018",
+            "tokens": 128,
+            "token_digest": "b3510cc2ccb3dcfd6112630174be83e937b155d11ed6c0f9d8f45313c4655a04",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 1760691,
+            "total_time_us": 2257419,
+            "rounds": 28,
+            "drafted": 111,
+            "accepted": 99
+          },
+          {
+            "id": "long-code-data-037",
+            "tokens": 113,
+            "token_digest": "c63aa5f44dd131e6bdd9e512f6730a3aa45ec9c35f4e02141c9e884c3c5c6128",
+            "finish_reason": "stop",
+            "generation_time_us": 1798749,
+            "total_time_us": 2516640,
+            "rounds": 28,
+            "drafted": 112,
+            "accepted": 85
+          },
+          {
+            "id": "long-code-data-054",
+            "tokens": 91,
+            "token_digest": "01d62668bc16945656324c0deefe15d32deac224084dd6a8f362dc6d8a409f70",
+            "finish_reason": "stop",
+            "generation_time_us": 1342568,
+            "total_time_us": 2073305,
+            "rounds": 21,
+            "drafted": 84,
+            "accepted": 70
+          },
+          {
+            "id": "long-code-data-116",
+            "tokens": 128,
+            "token_digest": "73b9e8e0d44835ded7a4d8fc2e2d96d865620133e4f93cb1b6c99689fd71445d",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 2091114,
+            "total_time_us": 2925510,
+            "rounds": 33,
+            "drafted": 131,
+            "accepted": 94
+          },
+          {
+            "id": "long-code-data-009",
+            "tokens": 101,
+            "token_digest": "6ba6d2a2050f58a7d029927517159b7e83f03879cf2f1b796a0b508922c076ec",
+            "finish_reason": "stop",
+            "generation_time_us": 1366291,
+            "total_time_us": 1978480,
+            "rounds": 22,
+            "drafted": 88,
+            "accepted": 80
+          },
+          {
+            "id": "long-code-data-024",
+            "tokens": 72,
+            "token_digest": "135039e627732de71071156a969f34628afc6786fb9ece6147c4ab1a9aa0619f",
+            "finish_reason": "stop",
+            "generation_time_us": 1160358,
+            "total_time_us": 1563713,
+            "rounds": 18,
+            "drafted": 72,
+            "accepted": 54
+          },
+          {
+            "id": "long-code-data-028",
+            "tokens": 66,
+            "token_digest": "7b1ba9c70364e927e8a4250321f7f50d354e2908dc7422d6ff12d5812381ce8f",
+            "finish_reason": "stop",
+            "generation_time_us": 873249,
+            "total_time_us": 1375380,
+            "rounds": 14,
+            "drafted": 56,
+            "accepted": 53
+          },
+          {
+            "id": "long-code-data-129",
+            "tokens": 128,
+            "token_digest": "02f2c40898780d0ef4ff13cb8eda9f69768c247a8022a8f0d40db83e1c21c8cd",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 2099913,
+            "total_time_us": 3707992,
+            "rounds": 33,
+            "drafted": 128,
+            "accepted": 94
+          },
+          {
+            "id": "long-code-data-053",
+            "tokens": 23,
+            "token_digest": "edf0d5e4820e17066dc48fd6d292b194cbb3a66440da792d5e03e267113ffcde",
+            "finish_reason": "stop",
+            "generation_time_us": 320833,
+            "total_time_us": 725561,
+            "rounds": 5,
+            "drafted": 20,
+            "accepted": 18
+          },
+          {
+            "id": "long-code-data-119",
+            "tokens": 128,
+            "token_digest": "0b5bebf3ea1e3b2b4d125595427acf96300c5361d6e37c6a1b9e2e1ee821a71d",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 1921839,
+            "total_time_us": 2758086,
+            "rounds": 30,
+            "drafted": 120,
+            "accepted": 97
+          },
+          {
+            "id": "long-code-data-083",
+            "tokens": 128,
+            "token_digest": "417befdf9e92103bc905a4dc2142f4b4f9e306a647622b2e7bb6a043b2c8c3f5",
+            "finish_reason": "max_output_tokens",
+            "generation_time_us": 2079711,
+            "total_time_us": 2480634,
+            "rounds": 33,
+            "drafted": 131,
+            "accepted": 94
+          },
+          {
+            "id": "long-code-data-029",
+            "tokens": 107,
+            "token_digest": "4933b6fa767b95ef153eaf5b3a14fb5e4ee72a5e52d1f1d5a9239485d8fa3bd8",
+            "finish_reason": "stop",
+            "generation_time_us": 1446203,
+            "total_time_us": 1942397,
+            "rounds": 23,
+            "drafted": 92,
+            "accepted": 85
+          }
+        ]
+      }
     }
   },
   "functional_cases": {
