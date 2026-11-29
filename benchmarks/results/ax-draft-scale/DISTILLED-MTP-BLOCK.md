@@ -20,3 +20,12 @@ A second fit reduced the FFN to 2,048 channels using a rank-64 correction. It ma
 Commit `06965bc62` on `experiment/mlx-fitted-ax-verifier` feeds proposals from the 4-bit fitted block to AX’s causal verifier. At proposal depth four, all six independent functions and all twelve later HumanEval requests matched direct greedy decoding on both M2 Ultra and M4 Pro. Each check compares the token sequence and finish reason against a direct run on the same machine. On the eight long-code requests with a fixed cap of 256 tokens, five matched on M2 Ultra and four on M4 Pro. The long-code cohort still needs work.
 
 The experiment branch includes `qualify_fitted_draft.py`. A fixed `--depth` permits development checks on either machine. On M5 or later, `--tune-prompts` selects the depth on separate prompts before comparing AX with DFlash2 twice per frozen suite. The report records decode and service throughput and counts exact streams.
+
+Commit `81ca06e8b` keeps the target on direct greedy prefill. The fitted head takes its prompt history from the same forward, replaying only the target’s final layer on a private cache when direct prefill omits hidden rows. Eight-token boundary checks with prompt lengths 1, 73 and 1,121 matched direct on M2 Ultra. The earlier two-pass control used separate whole-target prefills and reproduced the original first-divergence positions on both chips.
+
+| Long code, 256 output tokens per request | AX singleton control | Four proposals, throughput verifier | Four proposals, row-exact verifier |
+| --- | ---: | ---: | ---: |
+| M2 Ultra | 8/8 | 5/8 | 7/8 |
+| M4 Pro | 8/8 | 4/8 | 3/8 |
+
+Each cell counts identical token streams and finish reasons against direct greedy decoding from the same binary on the same machine. The singleton control proposed zero tokens. On M2 the remaining row-exact mismatch was the cursor task at index 94. Both four-proposal arms actually proposed tokens on every request. These development results isolate the divergence to multi-token execution or the state that it retains. M5 speed and the preferred arithmetic on M5 remain open. [Per-request hashes, first differences, proposal counts and model identity](fitted-verifier-development.json)

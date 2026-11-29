@@ -1,0 +1,478 @@
+{
+  "model": "AX fitted FFN-8192 MTP block; four-bit inference projections",
+  "student_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+  "target_manifest_sha256": "ee704531cca3bbe083f8acb3e65d34c972d24b95b076aa51b77f21b01cd62bb1",
+  "server_sha256": "f828a47df292526025c0d41afae50d9aa87b5485e57f765839235bcb8b2b9942",
+  "prompt_file_sha256": "deab7d7d2f999097d6c2469b1aa53400e44ab6df1c14218cc5b81f7b4746c8d6",
+  "output_tokens": 256,
+  "respect_eos": false,
+  "qualifying_hardware": false,
+  "hosts": {
+    "M2 Ultra": {
+      "singleton": {
+        "exact": 8,
+        "cases": [
+          {
+            "id": "tap-test-code-heap",
+            "candidate_hash": "398be6a956f0fc1ab55ebc26d59ccc2f50e922dba6bfbd83da5abfdecfc9a18b",
+            "direct_hash": "398be6a956f0fc1ab55ebc26d59ccc2f50e922dba6bfbd83da5abfdecfc9a18b",
+            "first_different_token_index": null,
+            "decode_steps": 255,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "tap-test-code-uri",
+            "candidate_hash": "6fd57fb1f7dd3077812b48833d6f9303bf768cf50034cc1d1d5e626311111cd2",
+            "direct_hash": "6fd57fb1f7dd3077812b48833d6f9303bf768cf50034cc1d1d5e626311111cd2",
+            "first_different_token_index": null,
+            "decode_steps": 255,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "tap-test-code-join",
+            "candidate_hash": "4ab31b7bf95226bdb2e1e8c96c2ab948ea2a97a3cf83a8d4a332e3c19eeccd95",
+            "direct_hash": "4ab31b7bf95226bdb2e1e8c96c2ab948ea2a97a3cf83a8d4a332e3c19eeccd95",
+            "first_different_token_index": null,
+            "decode_steps": 255,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "tap-test-code-break",
+            "candidate_hash": "89afff1940818045622aef8dcf28d7e1a005d5ed6cb41f550726276edfaa4f37",
+            "direct_hash": "89afff1940818045622aef8dcf28d7e1a005d5ed6cb41f550726276edfaa4f37",
+            "first_different_token_index": null,
+            "decode_steps": 255,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "candidate_hash": "6a9ead8defab13b26e5a29cf76ca676ef7f1603397512940e3940c8fc1ff8dfc",
+            "direct_hash": "6a9ead8defab13b26e5a29cf76ca676ef7f1603397512940e3940c8fc1ff8dfc",
+            "first_different_token_index": null,
+            "decode_steps": 255,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "candidate_hash": "629d8e8a940d5d953fbd7bd599b557caa39cd2dc43948f3a4689ed9d26573e67",
+            "direct_hash": "629d8e8a940d5d953fbd7bd599b557caa39cd2dc43948f3a4689ed9d26573e67",
+            "first_different_token_index": null,
+            "decode_steps": 255,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "hybrid-code-log",
+            "candidate_hash": "bd068a90c8abf072ba023d69ed8282ec9cd9979c066de501e6319402acfb7cb3",
+            "direct_hash": "bd068a90c8abf072ba023d69ed8282ec9cd9979c066de501e6319402acfb7cb3",
+            "first_different_token_index": null,
+            "decode_steps": 255,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "hybrid-code-sort",
+            "candidate_hash": "d96487d3bec91ccaa35ab5de6e786ebadfe5fff8e92b09829cdb2b1586161a23",
+            "direct_hash": "d96487d3bec91ccaa35ab5de6e786ebadfe5fff8e92b09829cdb2b1586161a23",
+            "first_different_token_index": null,
+            "decode_steps": 255,
+            "proposed": 0,
+            "accepted": 0
+          }
+        ]
+      },
+      "throughput": {
+        "exact": 5,
+        "cases": [
+          {
+            "id": "tap-test-code-heap",
+            "candidate_hash": "398be6a956f0fc1ab55ebc26d59ccc2f50e922dba6bfbd83da5abfdecfc9a18b",
+            "direct_hash": "398be6a956f0fc1ab55ebc26d59ccc2f50e922dba6bfbd83da5abfdecfc9a18b",
+            "first_different_token_index": null,
+            "decode_steps": 85,
+            "proposed": 331,
+            "accepted": 170
+          },
+          {
+            "id": "tap-test-code-uri",
+            "candidate_hash": "24f34a82840c02e388fbc33978edf547735330d28a3fa34cfe787f4e2d0bd710",
+            "direct_hash": "6fd57fb1f7dd3077812b48833d6f9303bf768cf50034cc1d1d5e626311111cd2",
+            "first_different_token_index": 91,
+            "decode_steps": 93,
+            "proposed": 366,
+            "accepted": 162
+          },
+          {
+            "id": "tap-test-code-join",
+            "candidate_hash": "4ab31b7bf95226bdb2e1e8c96c2ab948ea2a97a3cf83a8d4a332e3c19eeccd95",
+            "direct_hash": "4ab31b7bf95226bdb2e1e8c96c2ab948ea2a97a3cf83a8d4a332e3c19eeccd95",
+            "first_different_token_index": null,
+            "decode_steps": 78,
+            "proposed": 310,
+            "accepted": 177
+          },
+          {
+            "id": "tap-test-code-break",
+            "candidate_hash": "89afff1940818045622aef8dcf28d7e1a005d5ed6cb41f550726276edfaa4f37",
+            "direct_hash": "89afff1940818045622aef8dcf28d7e1a005d5ed6cb41f550726276edfaa4f37",
+            "first_different_token_index": null,
+            "decode_steps": 85,
+            "proposed": 338,
+            "accepted": 170
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "candidate_hash": "69dae8eb33bccac0b6365548cea36ed816c7123ee14e9383ba1564251d306db5",
+            "direct_hash": "6a9ead8defab13b26e5a29cf76ca676ef7f1603397512940e3940c8fc1ff8dfc",
+            "first_different_token_index": 94,
+            "decode_steps": 88,
+            "proposed": 348,
+            "accepted": 167
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "candidate_hash": "629d8e8a940d5d953fbd7bd599b557caa39cd2dc43948f3a4689ed9d26573e67",
+            "direct_hash": "629d8e8a940d5d953fbd7bd599b557caa39cd2dc43948f3a4689ed9d26573e67",
+            "first_different_token_index": null,
+            "decode_steps": 87,
+            "proposed": 347,
+            "accepted": 168
+          },
+          {
+            "id": "hybrid-code-log",
+            "candidate_hash": "a7dac83401e64481e55a1a4618bdc857046550bab53dd8a6803fa69d8ba34393",
+            "direct_hash": "bd068a90c8abf072ba023d69ed8282ec9cd9979c066de501e6319402acfb7cb3",
+            "first_different_token_index": 169,
+            "decode_steps": 81,
+            "proposed": 322,
+            "accepted": 174
+          },
+          {
+            "id": "hybrid-code-sort",
+            "candidate_hash": "d96487d3bec91ccaa35ab5de6e786ebadfe5fff8e92b09829cdb2b1586161a23",
+            "direct_hash": "d96487d3bec91ccaa35ab5de6e786ebadfe5fff8e92b09829cdb2b1586161a23",
+            "first_different_token_index": null,
+            "decode_steps": 67,
+            "proposed": 265,
+            "accepted": 188
+          }
+        ]
+      },
+      "exact": {
+        "exact": 7,
+        "cases": [
+          {
+            "id": "tap-test-code-heap",
+            "candidate_hash": "398be6a956f0fc1ab55ebc26d59ccc2f50e922dba6bfbd83da5abfdecfc9a18b",
+            "direct_hash": "398be6a956f0fc1ab55ebc26d59ccc2f50e922dba6bfbd83da5abfdecfc9a18b",
+            "first_different_token_index": null,
+            "decode_steps": 85,
+            "proposed": 331,
+            "accepted": 170
+          },
+          {
+            "id": "tap-test-code-uri",
+            "candidate_hash": "6fd57fb1f7dd3077812b48833d6f9303bf768cf50034cc1d1d5e626311111cd2",
+            "direct_hash": "6fd57fb1f7dd3077812b48833d6f9303bf768cf50034cc1d1d5e626311111cd2",
+            "first_different_token_index": null,
+            "decode_steps": 120,
+            "proposed": 476,
+            "accepted": 135
+          },
+          {
+            "id": "tap-test-code-join",
+            "candidate_hash": "4ab31b7bf95226bdb2e1e8c96c2ab948ea2a97a3cf83a8d4a332e3c19eeccd95",
+            "direct_hash": "4ab31b7bf95226bdb2e1e8c96c2ab948ea2a97a3cf83a8d4a332e3c19eeccd95",
+            "first_different_token_index": null,
+            "decode_steps": 78,
+            "proposed": 310,
+            "accepted": 177
+          },
+          {
+            "id": "tap-test-code-break",
+            "candidate_hash": "89afff1940818045622aef8dcf28d7e1a005d5ed6cb41f550726276edfaa4f37",
+            "direct_hash": "89afff1940818045622aef8dcf28d7e1a005d5ed6cb41f550726276edfaa4f37",
+            "first_different_token_index": null,
+            "decode_steps": 83,
+            "proposed": 330,
+            "accepted": 172
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "candidate_hash": "69dae8eb33bccac0b6365548cea36ed816c7123ee14e9383ba1564251d306db5",
+            "direct_hash": "6a9ead8defab13b26e5a29cf76ca676ef7f1603397512940e3940c8fc1ff8dfc",
+            "first_different_token_index": 94,
+            "decode_steps": 88,
+            "proposed": 348,
+            "accepted": 167
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "candidate_hash": "629d8e8a940d5d953fbd7bd599b557caa39cd2dc43948f3a4689ed9d26573e67",
+            "direct_hash": "629d8e8a940d5d953fbd7bd599b557caa39cd2dc43948f3a4689ed9d26573e67",
+            "first_different_token_index": null,
+            "decode_steps": 87,
+            "proposed": 347,
+            "accepted": 168
+          },
+          {
+            "id": "hybrid-code-log",
+            "candidate_hash": "bd068a90c8abf072ba023d69ed8282ec9cd9979c066de501e6319402acfb7cb3",
+            "direct_hash": "bd068a90c8abf072ba023d69ed8282ec9cd9979c066de501e6319402acfb7cb3",
+            "first_different_token_index": null,
+            "decode_steps": 88,
+            "proposed": 348,
+            "accepted": 167
+          },
+          {
+            "id": "hybrid-code-sort",
+            "candidate_hash": "d96487d3bec91ccaa35ab5de6e786ebadfe5fff8e92b09829cdb2b1586161a23",
+            "direct_hash": "d96487d3bec91ccaa35ab5de6e786ebadfe5fff8e92b09829cdb2b1586161a23",
+            "first_different_token_index": null,
+            "decode_steps": 67,
+            "proposed": 265,
+            "accepted": 188
+          }
+        ]
+      }
+    },
+    "M4 Pro": {
+      "singleton": {
+        "exact": 8,
+        "cases": [
+          {
+            "id": "tap-test-code-heap",
+            "candidate_hash": "96ada542358c2041a7a7cc217d29cee1753e3eb32ad57dfa15d63ade17cf93a8",
+            "direct_hash": "96ada542358c2041a7a7cc217d29cee1753e3eb32ad57dfa15d63ade17cf93a8",
+            "first_different_token_index": null,
+            "decode_steps": 255,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "tap-test-code-uri",
+            "candidate_hash": "67a426993360ccd13eb24b587458ab1ca48f509bcaf4c7920510b15b0dd176f3",
+            "direct_hash": "67a426993360ccd13eb24b587458ab1ca48f509bcaf4c7920510b15b0dd176f3",
+            "first_different_token_index": null,
+            "decode_steps": 255,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "tap-test-code-join",
+            "candidate_hash": "9a07c4ecf03459a1cb1332893e7570816d1e17ecdc4ed4a5fcd5d4e05c766bac",
+            "direct_hash": "9a07c4ecf03459a1cb1332893e7570816d1e17ecdc4ed4a5fcd5d4e05c766bac",
+            "first_different_token_index": null,
+            "decode_steps": 255,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "tap-test-code-break",
+            "candidate_hash": "97d59f99f560354a1f47f083a25df9b45a6d039b7c8010f915c7c9d9fc1886af",
+            "direct_hash": "97d59f99f560354a1f47f083a25df9b45a6d039b7c8010f915c7c9d9fc1886af",
+            "first_different_token_index": null,
+            "decode_steps": 255,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "candidate_hash": "69dae8eb33bccac0b6365548cea36ed816c7123ee14e9383ba1564251d306db5",
+            "direct_hash": "69dae8eb33bccac0b6365548cea36ed816c7123ee14e9383ba1564251d306db5",
+            "first_different_token_index": null,
+            "decode_steps": 255,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "candidate_hash": "1cd6753b0ca6a616cac2a67c9c7029443a42240ab0ea3319d7c5e4b03e63b87c",
+            "direct_hash": "1cd6753b0ca6a616cac2a67c9c7029443a42240ab0ea3319d7c5e4b03e63b87c",
+            "first_different_token_index": null,
+            "decode_steps": 255,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "hybrid-code-log",
+            "candidate_hash": "e6cc303ae0b695d57bd9d323ef2a9bd554be629a8816d4fb7e30bfafb573e649",
+            "direct_hash": "e6cc303ae0b695d57bd9d323ef2a9bd554be629a8816d4fb7e30bfafb573e649",
+            "first_different_token_index": null,
+            "decode_steps": 255,
+            "proposed": 0,
+            "accepted": 0
+          },
+          {
+            "id": "hybrid-code-sort",
+            "candidate_hash": "d96487d3bec91ccaa35ab5de6e786ebadfe5fff8e92b09829cdb2b1586161a23",
+            "direct_hash": "d96487d3bec91ccaa35ab5de6e786ebadfe5fff8e92b09829cdb2b1586161a23",
+            "first_different_token_index": null,
+            "decode_steps": 255,
+            "proposed": 0,
+            "accepted": 0
+          }
+        ]
+      },
+      "throughput": {
+        "exact": 4,
+        "cases": [
+          {
+            "id": "tap-test-code-heap",
+            "candidate_hash": "10bf689094ddaf83a9b356120eda5cad8e369536595325f0753a5e629554f658",
+            "direct_hash": "96ada542358c2041a7a7cc217d29cee1753e3eb32ad57dfa15d63ade17cf93a8",
+            "first_different_token_index": 17,
+            "decode_steps": 90,
+            "proposed": 358,
+            "accepted": 165
+          },
+          {
+            "id": "tap-test-code-uri",
+            "candidate_hash": "61296f512cc49c0524c5ecd4236f9f200bdf8e195233e0cb6e2b36aae6ab84c5",
+            "direct_hash": "67a426993360ccd13eb24b587458ab1ca48f509bcaf4c7920510b15b0dd176f3",
+            "first_different_token_index": 84,
+            "decode_steps": 109,
+            "proposed": 435,
+            "accepted": 146
+          },
+          {
+            "id": "tap-test-code-join",
+            "candidate_hash": "9a07c4ecf03459a1cb1332893e7570816d1e17ecdc4ed4a5fcd5d4e05c766bac",
+            "direct_hash": "9a07c4ecf03459a1cb1332893e7570816d1e17ecdc4ed4a5fcd5d4e05c766bac",
+            "first_different_token_index": null,
+            "decode_steps": 79,
+            "proposed": 314,
+            "accepted": 176
+          },
+          {
+            "id": "tap-test-code-break",
+            "candidate_hash": "97d59f99f560354a1f47f083a25df9b45a6d039b7c8010f915c7c9d9fc1886af",
+            "direct_hash": "97d59f99f560354a1f47f083a25df9b45a6d039b7c8010f915c7c9d9fc1886af",
+            "first_different_token_index": null,
+            "decode_steps": 86,
+            "proposed": 344,
+            "accepted": 169
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "candidate_hash": "35cdb112884388c1d6752462fcdf6f2f5e0a666df27a97b9714826fc153fea17",
+            "direct_hash": "69dae8eb33bccac0b6365548cea36ed816c7123ee14e9383ba1564251d306db5",
+            "first_different_token_index": 94,
+            "decode_steps": 95,
+            "proposed": 375,
+            "accepted": 160
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "candidate_hash": "1cd6753b0ca6a616cac2a67c9c7029443a42240ab0ea3319d7c5e4b03e63b87c",
+            "direct_hash": "1cd6753b0ca6a616cac2a67c9c7029443a42240ab0ea3319d7c5e4b03e63b87c",
+            "first_different_token_index": null,
+            "decode_steps": 90,
+            "proposed": 357,
+            "accepted": 165
+          },
+          {
+            "id": "hybrid-code-log",
+            "candidate_hash": "27b0b012b1fc6dbf2d444850ac35e398df034fefd224da524207da76fb775657",
+            "direct_hash": "e6cc303ae0b695d57bd9d323ef2a9bd554be629a8816d4fb7e30bfafb573e649",
+            "first_different_token_index": 100,
+            "decode_steps": 78,
+            "proposed": 309,
+            "accepted": 177
+          },
+          {
+            "id": "hybrid-code-sort",
+            "candidate_hash": "d96487d3bec91ccaa35ab5de6e786ebadfe5fff8e92b09829cdb2b1586161a23",
+            "direct_hash": "d96487d3bec91ccaa35ab5de6e786ebadfe5fff8e92b09829cdb2b1586161a23",
+            "first_different_token_index": null,
+            "decode_steps": 67,
+            "proposed": 265,
+            "accepted": 188
+          }
+        ]
+      },
+      "exact": {
+        "exact": 3,
+        "cases": [
+          {
+            "id": "tap-test-code-heap",
+            "candidate_hash": "1492d252a8b96af115f6938ed5074712846cb280671e141d96566a02be880d23",
+            "direct_hash": "96ada542358c2041a7a7cc217d29cee1753e3eb32ad57dfa15d63ade17cf93a8",
+            "first_different_token_index": 132,
+            "decode_steps": 88,
+            "proposed": 346,
+            "accepted": 167
+          },
+          {
+            "id": "tap-test-code-uri",
+            "candidate_hash": "c0be5ce81d02b8ab91ca427ee70a440a39f58e1b85a035a4258e9bf50fd5155c",
+            "direct_hash": "67a426993360ccd13eb24b587458ab1ca48f509bcaf4c7920510b15b0dd176f3",
+            "first_different_token_index": 37,
+            "decode_steps": 110,
+            "proposed": 433,
+            "accepted": 145
+          },
+          {
+            "id": "tap-test-code-join",
+            "candidate_hash": "4ab31b7bf95226bdb2e1e8c96c2ab948ea2a97a3cf83a8d4a332e3c19eeccd95",
+            "direct_hash": "9a07c4ecf03459a1cb1332893e7570816d1e17ecdc4ed4a5fcd5d4e05c766bac",
+            "first_different_token_index": 45,
+            "decode_steps": 78,
+            "proposed": 310,
+            "accepted": 177
+          },
+          {
+            "id": "tap-test-code-break",
+            "candidate_hash": "97d59f99f560354a1f47f083a25df9b45a6d039b7c8010f915c7c9d9fc1886af",
+            "direct_hash": "97d59f99f560354a1f47f083a25df9b45a6d039b7c8010f915c7c9d9fc1886af",
+            "first_different_token_index": null,
+            "decode_steps": 86,
+            "proposed": 344,
+            "accepted": 169
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "candidate_hash": "69dae8eb33bccac0b6365548cea36ed816c7123ee14e9383ba1564251d306db5",
+            "direct_hash": "69dae8eb33bccac0b6365548cea36ed816c7123ee14e9383ba1564251d306db5",
+            "first_different_token_index": null,
+            "decode_steps": 86,
+            "proposed": 340,
+            "accepted": 169
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "candidate_hash": "f21f236fbe3ff12e921cee6288465a95ecae04973cf8b14eeaa0f32bc9d3b949",
+            "direct_hash": "1cd6753b0ca6a616cac2a67c9c7029443a42240ab0ea3319d7c5e4b03e63b87c",
+            "first_different_token_index": 180,
+            "decode_steps": 82,
+            "proposed": 325,
+            "accepted": 173
+          },
+          {
+            "id": "hybrid-code-log",
+            "candidate_hash": "27b0b012b1fc6dbf2d444850ac35e398df034fefd224da524207da76fb775657",
+            "direct_hash": "e6cc303ae0b695d57bd9d323ef2a9bd554be629a8816d4fb7e30bfafb573e649",
+            "first_different_token_index": 100,
+            "decode_steps": 77,
+            "proposed": 305,
+            "accepted": 178
+          },
+          {
+            "id": "hybrid-code-sort",
+            "candidate_hash": "d96487d3bec91ccaa35ab5de6e786ebadfe5fff8e92b09829cdb2b1586161a23",
+            "direct_hash": "d96487d3bec91ccaa35ab5de6e786ebadfe5fff8e92b09829cdb2b1586161a23",
+            "first_different_token_index": null,
+            "decode_steps": 68,
+            "proposed": 269,
+            "accepted": 187
+          }
+        ]
+      }
+    }
+  }
+}
