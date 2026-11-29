@@ -643,6 +643,81 @@
           "service_tok_s": 23.436031086829963
         }
       }
+    },
+    "dflash": {
+      "requests": 12,
+      "exact": 7,
+      "mismatches": [
+        {
+          "id": "checkpoint-code-station-circuit",
+          "first_difference": 42
+        },
+        {
+          "id": "checkpoint-code-edit-intervals",
+          "first_difference": 67
+        },
+        {
+          "id": "prospective-long-chat-\u71c8\u7bb1",
+          "first_difference": 90
+        },
+        {
+          "id": "prospective-long-chat-album",
+          "first_difference": 83
+        },
+        {
+          "id": "prospective-long-chat-\u4fbf\u7b8b",
+          "first_difference": 27
+        }
+      ],
+      "decode_tok_s": 24.261033356125903,
+      "service_tok_s": 21.114805673869597,
+      "matching_stops": 12,
+      "generated": 1288,
+      "domains": {
+        "code": {
+          "requests": 4,
+          "exact": 2,
+          "mismatches": [
+            {
+              "id": "checkpoint-code-station-circuit",
+              "first_difference": 42
+            },
+            {
+              "id": "checkpoint-code-edit-intervals",
+              "first_difference": 67
+            }
+          ],
+          "decode_tok_s": 31.702408740279203,
+          "service_tok_s": 28.379428749813552
+        },
+        "chat": {
+          "requests": 4,
+          "exact": 1,
+          "mismatches": [
+            {
+              "id": "prospective-long-chat-\u71c8\u7bb1",
+              "first_difference": 90
+            },
+            {
+              "id": "prospective-long-chat-album",
+              "first_difference": 83
+            },
+            {
+              "id": "prospective-long-chat-\u4fbf\u7b8b",
+              "first_difference": 27
+            }
+          ],
+          "decode_tok_s": 17.04181642414451,
+          "service_tok_s": 15.04822869122322
+        },
+        "math": {
+          "requests": 4,
+          "exact": 4,
+          "mismatches": [],
+          "decode_tok_s": 38.45255671789089,
+          "service_tok_s": 29.547797816059585
+        }
+      }
     }
   },
   "primary_sha256": "3054f56b8371f2425fd0b17097a7ded65891647138dba0823f094226a273d612",
