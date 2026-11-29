@@ -17,6 +17,30 @@
         "AX fitted verifier divergence": 0
       },
       "token_at_zero_based_index_13": 8545
+    },
+    "short-boundary": {
+      "requests": 1,
+      "exact": 0,
+      "mismatches": [
+        {
+          "id": "prospective-long-chat-radio",
+          "first_difference": 13
+        }
+      ],
+      "decode_tok_s": 6.027770292311402,
+      "history_copy_proposed_tokens": 0,
+      "history_copy_accepted_tokens": 0,
+      "service_tok_s": 4.563043002117252,
+      "matching_stops": 1,
+      "debug_counts_including_warmup": {
+        "AX fitted anchor singleton agrees": 0,
+        "AX fitted anchor needs canonical replay": 0,
+        "AX fitted verifier divergence": 2
+      },
+      "token_at_zero_based_index_13": 27786,
+      "checkpoint_recovery_us": 0,
+      "checkpoint_recovery_count": 0,
+      "checkpoint_replayed_inputs": 0
     }
   },
   "server_sha256": "47959c39def6f6461c01e8d863415b199fa1ee5d1d1b848e3d9734c16f5f7702"
