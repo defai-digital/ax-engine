@@ -93,5 +93,21 @@
       "accepted_tokens": 1438
     }
   },
-  "transfer": {}
+  "transfer": {
+    "boundary-depth-confirm-forward": {
+      "requests": 8,
+      "exact": 8,
+      "mismatches": [],
+      "decode_tok_s": 40.18577093949033,
+      "history_copy_proposed_tokens": 1,
+      "history_copy_accepted_tokens": 0,
+      "service_tok_s": 38.604195929262936,
+      "finish_reasons_equal": 8,
+      "recovery_us": 11851079,
+      "steps": 626,
+      "draft_tokens": 2469,
+      "accepted_tokens": 1414
+    }
+  },
+  "selected_depth": 4
 }
