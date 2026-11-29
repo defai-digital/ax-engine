@@ -1,0 +1,56 @@
+# Refreshing the AX resident draft on real Python prefixes
+
+The 27B target verifies proposals from a separate 0.8B backbone and its MTP head. This experiment retrains the AX rank-64 adapter for the two backbone proposals. The goal is to improve the number of accepted tokens per verifier call at the same serving cost.
+
+## Data and alignment
+
+The capture program selected one function from each of 128 distinct Python standard-library files. It ranked function names by deterministic hash and retained up to 224 tokens per function. Starting with token 16, 21,240 positions had enough context and a following token. At 15,992 positions the target itself chose the source anchor given the preceding source tokens. These positions supply extra depth-zero training examples.
+
+For anchor at position i, the target feature is its post-normalized hidden row at i−1, the small model feature is its row at i, and the label is the target's greedy prediction at i. Both models consume the same causal prefix. The source file's next token may differ from this label. Each retained window had zero exact 24-token spans in common with the prompts and continuations of the original development partition and both held-out cohorts. Shorter common idioms and semantic overlap remain possible.
+
+## Training and canonical replay
+
+Both arms start from the deployed rank-64 adapter. For each training position the existing 6-bit adapter readout supplies seven hard negatives, and the target label gets an eighth slot. Updates fit a correction to these frozen starting logits and penalize departures from the starting hidden-state adjustment. Both arms run 600 AdamW updates with identical sampling seeds. Each minibatch has 64 noncoding and 192 coding examples. The mixed-data arm replaces the last 64 on-policy depth-zero coding examples with teacher-forced depth-zero source examples. The first 192 examples use the same depth mixture in both arms. The third proposal continues to use the frozen 0.8B MTP head.
+
+| Training and checkpoint rule | Coding development rounds | Earlier held-out rounds | Later held-out rounds |
+| --- | ---: | ---: | ---: |
+| Deployed readout | 643 | 387 | 387 |
+| Best generated-only refresh, 350 steps | 634 | — | — |
+| Selected mixed-data refresh, 350 steps | 631 | 385 | 381 |
+
+Selection compares development rounds and then complete three-token prefixes across both arms and the baseline. The selected model matched the first token on 1,079 of 1,208 later positions, compared with 1,063 for the deployed readout. Complete three-token prefixes rose from 722 to 737. The two held-out cohorts each have 12 HumanEval requests. Canonical replay omits rolling-cache drift, live prompt copies and verifier latency. Native generation is required to establish a throughput gain.
+
+## Native throughput
+
+The selected checkpoint replaced the deployed adapter with the same target, resident pack, candidate vocabulary, prompt router and release executable. In the 12 later HumanEval prompts it reduced the native M2 Ultra verifier count from 374 to 368. Decode throughput was 54.31 and 53.72 tok/s, compared with 53.41 in the previous adapter's final run. The M4 Pro count dropped from 363 to 358 and the first run reached 33.35 tok/s, compared with 32.54 previously. Every one of these runs matched its host's direct stream on 12/12 requests. The historical DFlash2 rates on the same prompts are 61.49 on M2 and 42.43 on M4.
+
+On M2 the refreshed model retained 8/8 on the long coding prompts at 36.52 tok/s. On the two six-task Python cohorts it retained 6/6 at 49.46 and 43.05 tok/s, passing all 18 and 16 functional checks respectively. These two rates were close to those of the previous adapter. A second training process selected the same checkpoint and reproduced both held-out score dictionaries. Its largest selected-weight difference was 1.2e−7. The unselected 600-step mixed checkpoint differed by one second-token hit and had the same round count. Repeating the first three source captures reproduced every token, label and activation.
+
+The selected adapter SHA-256 is `b5e50037b4837f9a4536811453863aaa4b583b760088285e0a51ee8adbb24279`. Pass its safetensors file through the existing `--ax-draft-resident-adapter` benchmark option.
+
+## Choosing the next width from the last accepted prefix
+
+A separate opt-in prototype shortened a round to two guesses after a total miss or extended it to four after a full three- or four-token acceptance. An intermediate result reset the width to three, and history-copy rounds reset the controller. Each bound was tested independently and then together, using the original adapter. On the six coding development requests, the fixed width of three yielded 58.77 tok/s on M2, compared with 58.68, 56.39 and 55.98 for the short, long and combined rules. All four arms matched 6/6. On M4 the four rates were 36.46, 36.22, 36.16 and 36.30. Each matched 5/6. The four-token upper bound saved some verifier calls but made the complete decode slower. This policy stayed out of the server.
+
+## Rechecking uncertain target rows
+
+A separate native test forced the resident on all eight original long coding prompts and varied the verifier's minimum top-two margin. At 0.125, 0.25 and 0.5, respectively, M2 Ultra matched 6/8, 7/8 and 6/8 direct streams. M4 Pro matched 4/8, 2/8 and 3/8. M2 decode rates were 38.31, 35.66 and 34.64 tok/s, and M4 rates were 22.00, 21.37 and 19.90. The same-hardware direct output supplies each reference. The launch harness explicitly forwards the higher thresholds into the native process. Greedy output parity did not improve monotonically.
+
+On the original frozen prompt router the compact head kept 8/8 on M2 and reached 7/8 at 17.23 tok/s on M4. The M4 matrix task first diverged at output token 219. An arithmetic threshold alone could not restore full parity across these fixtures. The extra source training changes proposal quality and does not guarantee parity.
+
+## Reproduction
+
+Use the baseline, matched 27B teacher captures, 0.8B captures and tokenized prompts from the resident readout experiments. The capture program reads the active Python interpreter's standard library. Compare the recorded module, function, source and tokenizer digests when reproducing on a different installation. Generated activations and source snippets stay local.
+
+```sh
+bench=benchmarks/results/ax-draft-scale
+python "$bench/capture_resident_source.py" "$target" "$small" "$source_data"
+python "$bench/refresh_resident_adapter.py" "$small" "$baseline" "$source_data" "$output" \
+  --train "$train_small" "$train_prompts" "$train_teacher" \
+  --fresh "$earlier_small" "$earlier_prompts" "$earlier_teacher" \
+  --later "$later_small" "$later_prompts" "$later_teacher"
+```
+
+Claude Code Opus 5.5 xhigh, Antigravity and AX Code Qwen 4 Max reviewed alignment, source overlap and the generated-only control. Grok Build returned HTTP 402 for exhausted credit.
+
+[Training, source hashes and native verifier-margin receipts](resident-source-refresh-runs.json) · [Deployed resident setup](RESIDENT-VOCABULARY.md)
