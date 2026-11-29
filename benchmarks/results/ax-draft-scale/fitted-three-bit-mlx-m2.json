@@ -12,6 +12,21 @@
       "mismatches": [],
       "decode_tok_s": 35.89133202515293,
       "service_tok_s": 34.53533965219878
+    },
+    "q4": {
+      "requests": 8,
+      "exact": 8,
+      "mismatches": [],
+      "decode_tok_s": 40.05654019920235,
+      "history_copy_proposed_tokens": 1,
+      "history_copy_accepted_tokens": 0,
+      "service_tok_s": 38.482406465720736,
+      "decode_steps": 626,
+      "accepted_tokens": 1414,
+      "draft_tokens": 2469,
+      "checkpoint_recovery_us": 11885326,
+      "checkpoint_replayed_inputs": 567,
+      "checkpoint_recovery_count": 7
     }
   }
 }
