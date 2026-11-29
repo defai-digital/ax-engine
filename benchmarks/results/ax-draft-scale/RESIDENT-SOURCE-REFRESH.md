@@ -92,6 +92,23 @@ The resident proposes up to three model tokens. The history-copy branch proposes
 
 On the M4 matrix prompt by itself, applying the profile to all multi-token windows first differed from direct at index 180. Applying it only to model-sized windows first differed at index 51. Applying it only to copy-sized windows matched all 256 tokens at 20.80 tok/s. The control first differed at 219 and decoded this prompt at 21.13 tok/s. These are results on known regression cases. The profile name describes kernel selection and does not guarantee token parity across workloads. [Matched output hashes, rates and window controls](resident-copy-arithmetic-runs.json)
 
+### Opt-in native copy profile
+
+Add `--ax-draft-exact-copy-verify` alongside `--ax-draft-resident-copy` in the comparison harness. The server setting is `AX_DRAFT_EXPERIMENT_EXACT_COPY_VERIFY=1` with resident history copying enabled. The runner selects arithmetic by proposal source. Only a multi-row history copy uses the Qwen exact profile. Model-generated blocks use the throughput profile. A singleton fallback drops the window guard and inherits the decode call's exact scope. The two window profiles write to the same target cache. This switch does not establish equivalence to sequential target arithmetic.
+
+| Release binary, decode tok/s | M2 Ultra | M4 Pro | Same-host token parity |
+| --- | ---: | ---: | ---: |
+| Original eight coding requests | 36.33 | 17.13 | 8/8 on each |
+| Later HumanEval | 51.93 | 32.15 | 12/12 on each |
+| First six function tasks | 46.46 | 24.96 | 6/6 on each |
+| Second six function tasks | 41.98 | 20.56 | 6/6 on each |
+
+Both hosts passed all 34 executable checks on the two function suites. Historical DFlash2 throughput on the same later HumanEval prompts was 61.49 and 42.43 tok/s respectively. The existing throughput profile remains the default.
+
+A third six-function suite was frozen before running the native release. On M2, direct, AX and DFlash2 all produced the same six streams and passed all 21 checks. Decode throughput was 35.37, 43.39 and 61.68 tok/s respectively. The frozen router bypassed the resident on three requests. On the three admitted requests, AX processed 294 decode tokens in 96 speculative rounds at 52.68 tok/s. DFlash2 processed those tokens in 50 rounds at 60.65 tok/s. The remaining three ran at 35.26 tok/s on the AX route and 63.08 tok/s with DFlash2. Supply the frozen JSONL to `--prompts` with `--output-tokens 192 --respect-eos`. Only its input token IDs are sent to inference. [Frozen prompts and function cases](resident-transfer-functions.jsonl) · [Release binary, per-request hashes, decode timings and functional checks](resident-copy-profile-release.json)
+
+Claude Code Opus 5.5 xhigh, Antigravity and AX Code Qwen 4 Max reviewed arithmetic scope and cache ownership. Grok Build returned HTTP 402. The focused Rust suite passed 21 tests and skipped three model-dependent probes. The native benchmarks used the actual model packs on both hosts.
+
 ## Reproduction
 
 Use the baseline, matched 27B teacher captures, 0.8B captures and tokenized prompts from the resident readout experiments. The capture program reads the active Python interpreter's standard library. Compare the recorded module, function, source and tokenizer digests when reproducing on a different installation. Generated activations and source snippets stay local.

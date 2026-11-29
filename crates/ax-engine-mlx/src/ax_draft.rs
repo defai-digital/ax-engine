@@ -215,7 +215,7 @@ pub struct AxDraft {
     recheck_pair_tail: bool,
     pub(crate) suffix_table: Option<suffix::SuffixTable>,
     pub(crate) resident: Option<resident::ResidentDraft>,
-    pub(crate) resident_copy: bool,
+    pub(crate) resident_copy: Option<WindowArithmetic>,
     pub(crate) resident_prefix_recheck: bool,
     pub(crate) resident_gate: Option<resident_gate::ResidentGate>,
     selective_pair_config: Option<(u64, ModelConfig, AxDraftMxfp4Projection)>,
@@ -234,11 +234,17 @@ pub struct AxDraft {
     cpu_proposal: Option<cpu_proposal::CpuProposal>,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum WindowArithmetic {
+    Throughput,
+    Exact,
+}
+
 struct CausalVerifyOptions<'a> {
     minimum_margin: Option<f32>,
     started: Option<Instant>,
     timing: Option<&'a mut AxDraftTiming>,
-    relaxed_suffix: bool,
+    window: Option<WindowArithmetic>,
 }
 
 struct DepthAdapter {
@@ -566,7 +572,7 @@ impl AxDraft {
             recheck_pair_tail: false,
             suffix_table: None,
             resident: None,
-            resident_copy: false,
+            resident_copy: None,
             resident_prefix_recheck: false,
             resident_gate: None,
             selective_pair_config: None,
@@ -875,7 +881,7 @@ impl AxDraft {
                         minimum_margin: self.verify_margin,
                         started,
                         timing,
-                        relaxed_suffix: false,
+                        window: None,
                     },
                 );
             }
@@ -910,7 +916,7 @@ impl AxDraft {
                 minimum_margin: self.verify_margin,
                 started,
                 timing,
-                relaxed_suffix: false,
+                window: None,
             },
         )
     }
@@ -999,7 +1005,7 @@ impl AxDraft {
                 minimum_margin,
                 started,
                 timing,
-                relaxed_suffix: false,
+                window: None,
             },
         )
     }
@@ -1014,15 +1020,22 @@ impl AxDraft {
         if !(2..=suffix::MAX_SUFFIX_DEPTH).contains(&proposals.len()) {
             return Err("AX Draft received an unsupported suffix width".into());
         }
-        self.verify_relaxed_resident(target, cache, anchor, proposals)
+        self.verify_resident_window(
+            target,
+            cache,
+            anchor,
+            proposals,
+            WindowArithmetic::Throughput,
+        )
     }
 
-    pub(crate) fn verify_relaxed_resident(
+    pub(crate) fn verify_resident_window(
         &self,
         target: (&ModelConfig, &ModelWeights),
         cache: &mut MlxKVCache,
         anchor: u32,
         proposals: &[u32],
+        arithmetic: WindowArithmetic,
     ) -> Result<AxDraftRound, String> {
         if !(2..=resident::MAX_RESIDENT_DEPTH).contains(&proposals.len()) {
             return Err("AX Draft received an unsupported resident width".into());
@@ -1036,7 +1049,7 @@ impl AxDraft {
                 minimum_margin: self.verify_margin,
                 started: None,
                 timing: None,
-                relaxed_suffix: true,
+                window: Some(arithmetic),
             },
         )
     }
@@ -1051,7 +1064,7 @@ impl AxDraft {
             minimum_margin,
             started,
             timing,
-            relaxed_suffix,
+            window,
         }: CausalVerifyOptions<'_>,
     ) -> Result<AxDraftRound, String> {
         let (cfg, weights) = target;
@@ -1067,8 +1080,9 @@ impl AxDraft {
         let offset = cache.seq_len();
         let mut verified = cache.clone();
         verified.begin_linear_prefix_capture(1);
-        let suffix_scope =
-            relaxed_suffix.then(|| crate::fastpath::scoped_qwen_linear_mtp_exact(false));
+        let window_scope = window.map(|mode| {
+            crate::fastpath::scoped_qwen_linear_mtp_exact(mode == WindowArithmetic::Exact)
+        });
         let relaxed = !crate::fastpath::qwen_linear_mtp_exact_enabled();
         let verify_guard = crate::fastpath::scoped_qwen_linear_mtp_target_verify(relaxed);
         let qmm_guard = crate::model::shared::verify_qmm::QwenMtpVerifyQmmGuard::arm(relaxed);
@@ -1084,7 +1098,7 @@ impl AxDraft {
                     true,
                 )
             };
-            if relaxed_suffix {
+            if window.is_some() {
                 Ok(forward(cfg))
             } else if let Some((identity, variant, profile)) = &self.selective_pair_config {
                 if *identity != cfg.compile_cache_identity || relaxed {
@@ -1139,13 +1153,13 @@ impl AxDraft {
             recheck_prefix = uncertain.filter(|&row| {
                 row > 0
                     && ((self.recheck_pair_tail && early_commit)
-                        || (self.resident_prefix_recheck && relaxed_suffix))
+                        || (self.resident_prefix_recheck && window.is_some()))
             });
             if uncertain.is_some() && recheck_prefix.is_none() {
                 drop(verified);
                 drop(qmm_guard);
                 drop(verify_guard);
-                drop(suffix_scope);
+                drop(window_scope);
                 let direct_start = timing.as_ref().map(|_| Instant::now());
                 let mut round = self.singleton(target, cache, anchor, true)?;
                 round.rows = rows + 1;
@@ -1206,7 +1220,7 @@ impl AxDraft {
             // both the new hidden row and the token at the first uncertain row.
             drop(qmm_guard);
             drop(verify_guard);
-            drop(suffix_scope);
+            drop(window_scope);
             let direct_start = timing.as_ref().map(|_| Instant::now());
             let mut round = self.singleton(target, &mut verified, tokens[prefix - 1], true)?;
             round.tokens.splice(0..0, tokens[..prefix].iter().copied());
