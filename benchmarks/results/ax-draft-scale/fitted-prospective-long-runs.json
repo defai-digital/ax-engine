@@ -561,5 +561,185 @@
       }
     }
   ],
-  "frozen_inputs_commit": "bb429e4cd"
+  "frozen_inputs_commit": "bb429e4cd",
+  "keep_exact_ties": {
+    "experiment_commit": "c06aeeb82",
+    "server_sha256": "d1439f38836cabfc678ba70f6d70755939a0629283f1f4396de4e9e76877a7a3",
+    "reference_server_sha256": "fee4351069f7740083ce1ec1ee4213668550c0687060f8d7f8eb7d90f52a9512",
+    "calibration_note": "The quoted-record parser was inspected before this variant was defined. The threshold and coding readout stayed fixed.",
+    "comparisons": {
+      "new8": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 49.727871535941844,
+        "service_tok_s": 47.4588002345781,
+        "outputs": [
+          {
+            "id": "prospective-code-quoted-record",
+            "token_sha256": "f073e2ebfdfa37eab962472b001da70096d811765b7511629f880fd3f711ca54",
+            "tokens": 256,
+            "decode_us": 4988554,
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-sparse-calendar",
+            "token_sha256": "c55b78cef164f050d4381ed0bb51576604d8eeeeb4337bda399c0c8e8be2828c",
+            "tokens": 256,
+            "decode_us": 5038555,
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-folded-config",
+            "token_sha256": "b7e321f778c4da9e38973b981d1c3bf0275111f3129d04cd4a113aaab7c847a4",
+            "tokens": 256,
+            "decode_us": 5312111,
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-first-fit",
+            "token_sha256": "7982eb06f8675e59ed91d51ae79d20cd724df2593a2ae4b3400da75705601a8f",
+            "tokens": 256,
+            "decode_us": 5219910,
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-staggered-tiles",
+            "token_sha256": "74f58890b3f00dc35609b23ae7855b06265ae2fbceafb6a4cf2d3a8d289065c6",
+            "tokens": 256,
+            "decode_us": 5226727,
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-version-catalog",
+            "token_sha256": "b5a1f6d413135bb8588b4167d2c6ea43bbd28acdc68bd36a71f7afe043e77ab3",
+            "tokens": 256,
+            "decode_us": 4846135,
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-sensor-plateau",
+            "token_sha256": "d485412c461470a109965d5d3f3f894eba6fd83366e682fe74f8c329e8496ffb",
+            "tokens": 256,
+            "decode_us": 5159169,
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "prospective-code-prefix-ledger",
+            "token_sha256": "a6e62956d993bb232bb6845e056d84936f079f8145f23f8368d7fdb270f2b6d1",
+            "tokens": 256,
+            "decode_us": 5232111,
+            "finish_reason": "max_output_tokens"
+          }
+        ]
+      },
+      "full14": {
+        "requests": 14,
+        "exact": 14,
+        "mismatches": [],
+        "decode_tok_s": 49.077522662336555,
+        "service_tok_s": 47.034026913752086,
+        "outputs": [
+          {
+            "id": "tap-test-code-heap",
+            "token_sha256": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+            "tokens": 256,
+            "decode_us": 5304704,
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "tap-test-code-uri",
+            "token_sha256": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf",
+            "tokens": 256,
+            "decode_us": 5892189,
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "tap-test-code-join",
+            "token_sha256": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+            "tokens": 256,
+            "decode_us": 5077641,
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "tap-test-code-break",
+            "token_sha256": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+            "tokens": 256,
+            "decode_us": 5093915,
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "token_sha256": "fa644185708d482cbf5c2912f31896e596694081cf6b46c499ad0f597d695c81",
+            "tokens": 256,
+            "decode_us": 5249912,
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "token_sha256": "4fdb38ce5d814d1bcd94fff10cbf79b52e7683cf31b08923ec94fba1f3bb9f1e",
+            "tokens": 256,
+            "decode_us": 5082986,
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "hybrid-code-log",
+            "token_sha256": "c36e8a44e74c3b30310f40728e56e68a9c4e9a41dbe8e52e826102c712374624",
+            "tokens": 256,
+            "decode_us": 5085073,
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "hybrid-code-sort",
+            "token_sha256": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "tokens": 256,
+            "decode_us": 4797541,
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "projection-code-1",
+            "token_sha256": "bfaad427b4b3cfdc028abc820381433dbde8f2f1343c2d723098b3eacc8f04e9",
+            "tokens": 256,
+            "decode_us": 5309804,
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "projection-code-2",
+            "token_sha256": "b9f5a9034339bbd2a36838ecf7857c42733d57cb2a43a0af34af396ef2c27ed3",
+            "tokens": 256,
+            "decode_us": 5505196,
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "projection-code-3",
+            "token_sha256": "4d67119a6fcf1f3b0929a3fe609af361502fafcdfb57aceff9226ac846440541",
+            "tokens": 256,
+            "decode_us": 5175785,
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "projection-code-4",
+            "token_sha256": "8577ba6688227f8adb28d97aac0a8d6b055d8c14814d0c1a368105612db34ead",
+            "tokens": 256,
+            "decode_us": 5026585,
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "projection-code-5",
+            "token_sha256": "4af3b5d1a12d129d732d759a6c280993d4766dd8784253ee2f02080c41201fb9",
+            "tokens": 256,
+            "decode_us": 5023984,
+            "finish_reason": "max_output_tokens"
+          },
+          {
+            "id": "projection-code-6",
+            "token_sha256": "496f35a04c13a3442d9a5a587593415a59cff21d8e56528d2f43d3368dd4bb2a",
+            "tokens": 256,
+            "decode_us": 5116743,
+            "finish_reason": "max_output_tokens"
+          }
+        ]
+      }
+    }
+  }
 }

@@ -117,3 +117,7 @@ For a separate readout experiment, AX recorded the top eight first-position draf
 ### Exact finite ties on chat
 
 With exact finite ties retaining the original target argmax, the 32,768-row teacher-supported head at depth one matched 5/6 direct chat streams at 44.69 decode tok/s on M2 Ultra. The wider bilingual head at depth four matched 6/6 at 34.64 tok/s. These are single-pass screens against the earlier same-host direct reference. The budget prompt and the quoted-record parser motivated this setting. [Per-request output digests and throughput](fitted-chat-head-controls.json)
+
+### Long coding after keeping exact ties
+
+At one proposal and margin 0.03125, keeping finite ties matched 8/8 of the newer raw coding streams at 49.73 decode tok/s and 14/14 of the earlier streams at 49.08 tok/s. These are single passes against the earlier M2 Ultra direct references. The quoted-record prompt informed this change. It is development data for this variant. [Full output digests and timings](fitted-prospective-long-runs.json)
