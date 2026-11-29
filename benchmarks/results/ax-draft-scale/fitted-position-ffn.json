@@ -56,6 +56,15 @@
     "fixture_sha256": "fb75f1bf266e5cbf4ae61e4d93a17ebf9c5e04ab7346af37ce9ec82cacfbb8f7",
     "output_cap": 256,
     "description": "Eight fixed multilingual code requests with direct target greedy as reference. Each process performs warmup. Report exact generated token arrays and termination, target rounds and checkpoint replay.",
-    "runs": {}
+    "runs": {
+      "direct": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 15.895691351303942,
+        "service_tok_s": 15.421766642887427,
+        "matching_stops": 8
+      }
+    }
   }
 }
