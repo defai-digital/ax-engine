@@ -246,5 +246,373 @@
         ]
       }
     }
+  },
+  "m2_ultra": {
+    "qualifying_hardware": false,
+    "depth": 4,
+    "runs": {
+      "short-adjudicate": {
+        "requests": 1,
+        "exact": 0,
+        "mismatches": [
+          {
+            "id": "routing-code-rust-reader",
+            "first_difference": 93
+          }
+        ],
+        "decode_tok_s": 53.70209510142776,
+        "history_copy_proposed_tokens": 0,
+        "history_copy_accepted_tokens": 0,
+        "service_tok_s": 46.842997091432274,
+        "requests_detail": [
+          {
+            "id": "routing-code-rust-reader",
+            "replayed_history": 0,
+            "recovery_us": 0,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 1806261
+          }
+        ],
+        "offset_137_trace": [
+          "pre-recheck scores offset=137 accepted=1 logit_dtype=Float16 proposals=[1968, 1040, 1510, 4274] predicted=[1968, 1510] scores=[26.59375, 24.703125, 27.59375, 27.578125]",
+          "post-recheck decision offset=137 emitted=[1968, 1510] fallback=false tail=false"
+        ],
+        "target_token_93": 421,
+        "published_token_93": 1510
+      },
+      "short-boundary": {
+        "requests": 1,
+        "exact": 1,
+        "mismatches": [],
+        "decode_tok_s": 26.934493645403226,
+        "history_copy_proposed_tokens": 0,
+        "history_copy_accepted_tokens": 0,
+        "service_tok_s": 25.210455856491794,
+        "requests_detail": [
+          {
+            "id": "routing-code-rust-reader",
+            "replayed_history": 91,
+            "recovery_us": 1879506,
+            "positive_adjacent_corrections": 1,
+            "bonuses": 0,
+            "decode_us": 3601330
+          }
+        ],
+        "offset_137_trace": [
+          "pre-recheck scores offset=137 accepted=1 logit_dtype=Float16 proposals=[1968, 1040, 1510, 4274] predicted=[1968, 1510] scores=[26.59375, 24.703125, 27.59375, 27.578125]",
+          "native correction adjudication offset=137 row=1",
+          "checkpoint replay offset=137 row=1 replayed_inputs=91 replay_us=1879506 accepted=1",
+          "post-recheck decision offset=137 emitted=[1968, 421] fallback=true tail=true"
+        ],
+        "target_token_93": 421,
+        "published_token_93": 421
+      },
+      "full-adjudicate": {
+        "requests": 8,
+        "exact": 7,
+        "mismatches": [
+          {
+            "id": "routing-code-rust-reader",
+            "first_difference": 93
+          }
+        ],
+        "decode_tok_s": 33.98715568741313,
+        "history_copy_proposed_tokens": 0,
+        "history_copy_accepted_tokens": 0,
+        "service_tok_s": 32.871799676299446,
+        "requests_detail": [
+          {
+            "id": "routing-code-python-postings",
+            "replayed_history": 0,
+            "recovery_us": 0,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 5454885
+          },
+          {
+            "id": "routing-code-rust-reader",
+            "replayed_history": 222,
+            "recovery_us": 4487840,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 10001663
+          },
+          {
+            "id": "routing-code-javascript-events",
+            "replayed_history": 0,
+            "recovery_us": 0,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 5934345
+          },
+          {
+            "id": "routing-code-sql-visits",
+            "replayed_history": 214,
+            "recovery_us": 4299684,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 9630809
+          },
+          {
+            "id": "routing-code-go-queue",
+            "replayed_history": 206,
+            "recovery_us": 4170579,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 9059692
+          },
+          {
+            "id": "routing-code-cpp-spans",
+            "replayed_history": 232,
+            "recovery_us": 4648387,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 9414109
+          },
+          {
+            "id": "routing-code-swift-index",
+            "replayed_history": 0,
+            "recovery_us": 0,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 5395762
+          },
+          {
+            "id": "routing-code-typescript-tree",
+            "replayed_history": 0,
+            "recovery_us": 0,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 5131410
+          }
+        ]
+      },
+      "full-boundary": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 33.58578096571962,
+        "history_copy_proposed_tokens": 0,
+        "history_copy_accepted_tokens": 0,
+        "service_tok_s": 32.49591302011906,
+        "requests_detail": [
+          {
+            "id": "routing-code-python-postings",
+            "replayed_history": 119,
+            "recovery_us": 2567948,
+            "positive_adjacent_corrections": 2,
+            "bonuses": 0,
+            "decode_us": 8012771
+          },
+          {
+            "id": "routing-code-rust-reader",
+            "replayed_history": 210,
+            "recovery_us": 4307799,
+            "positive_adjacent_corrections": 2,
+            "bonuses": 0,
+            "decode_us": 9572249
+          },
+          {
+            "id": "routing-code-javascript-events",
+            "replayed_history": 0,
+            "recovery_us": 0,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 5949840
+          },
+          {
+            "id": "routing-code-sql-visits",
+            "replayed_history": 135,
+            "recovery_us": 2779540,
+            "positive_adjacent_corrections": 1,
+            "bonuses": 0,
+            "decode_us": 8107032
+          },
+          {
+            "id": "routing-code-go-queue",
+            "replayed_history": 202,
+            "recovery_us": 4210949,
+            "positive_adjacent_corrections": 1,
+            "bonuses": 0,
+            "decode_us": 9091452
+          },
+          {
+            "id": "routing-code-cpp-spans",
+            "replayed_history": 232,
+            "recovery_us": 4636028,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 9410442
+          },
+          {
+            "id": "routing-code-swift-index",
+            "replayed_history": 0,
+            "recovery_us": 0,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 5444581
+          },
+          {
+            "id": "routing-code-typescript-tree",
+            "replayed_history": 0,
+            "recovery_us": 0,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 5151623
+          }
+        ]
+      },
+      "fresh-reverse-boundary": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 33.451239661127794,
+        "history_copy_proposed_tokens": 0,
+        "history_copy_accepted_tokens": 0,
+        "service_tok_s": 32.36934177623128,
+        "requests_detail": [
+          {
+            "id": "routing-code-python-postings",
+            "replayed_history": 119,
+            "recovery_us": 2572524,
+            "positive_adjacent_corrections": 2,
+            "bonuses": 0,
+            "decode_us": 8032712
+          },
+          {
+            "id": "routing-code-rust-reader",
+            "replayed_history": 210,
+            "recovery_us": 4316564,
+            "positive_adjacent_corrections": 2,
+            "bonuses": 0,
+            "decode_us": 9617123
+          },
+          {
+            "id": "routing-code-javascript-events",
+            "replayed_history": 0,
+            "recovery_us": 0,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 5974701
+          },
+          {
+            "id": "routing-code-sql-visits",
+            "replayed_history": 135,
+            "recovery_us": 2769968,
+            "positive_adjacent_corrections": 1,
+            "bonuses": 0,
+            "decode_us": 8157069
+          },
+          {
+            "id": "routing-code-go-queue",
+            "replayed_history": 202,
+            "recovery_us": 4204285,
+            "positive_adjacent_corrections": 1,
+            "bonuses": 0,
+            "decode_us": 9134654
+          },
+          {
+            "id": "routing-code-cpp-spans",
+            "replayed_history": 232,
+            "recovery_us": 4651709,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 9439031
+          },
+          {
+            "id": "routing-code-swift-index",
+            "replayed_history": 0,
+            "recovery_us": 0,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 5461323
+          },
+          {
+            "id": "routing-code-typescript-tree",
+            "replayed_history": 0,
+            "recovery_us": 0,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 5167674
+          }
+        ]
+      },
+      "python-boundary": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 38.00432437048538,
+        "history_copy_proposed_tokens": 1,
+        "history_copy_accepted_tokens": 0,
+        "service_tok_s": 36.59639907872854,
+        "requests_detail": [
+          {
+            "id": "checkpoint-code-byte-runs",
+            "replayed_history": 138,
+            "recovery_us": 2870586,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 7690474
+          },
+          {
+            "id": "checkpoint-code-versioned-values",
+            "replayed_history": 142,
+            "recovery_us": 2939821,
+            "positive_adjacent_corrections": 1,
+            "bonuses": 0,
+            "decode_us": 8438798
+          },
+          {
+            "id": "checkpoint-code-station-circuit",
+            "replayed_history": 0,
+            "recovery_us": 0,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 5157546
+          },
+          {
+            "id": "checkpoint-code-indent-tree",
+            "replayed_history": 0,
+            "recovery_us": 0,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 4883852
+          },
+          {
+            "id": "checkpoint-code-color-groups",
+            "replayed_history": 158,
+            "recovery_us": 3187411,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 8342936
+          },
+          {
+            "id": "checkpoint-code-photo-index",
+            "replayed_history": 204,
+            "recovery_us": 4145614,
+            "positive_adjacent_corrections": 1,
+            "bonuses": 0,
+            "decode_us": 9470567
+          },
+          {
+            "id": "checkpoint-code-edit-intervals",
+            "replayed_history": 0,
+            "recovery_us": 0,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 4995859
+          },
+          {
+            "id": "checkpoint-code-booklet-order",
+            "replayed_history": 0,
+            "recovery_us": 0,
+            "positive_adjacent_corrections": 0,
+            "bonuses": 0,
+            "decode_us": 4698070
+          }
+        ]
+      }
+    }
   }
 }
