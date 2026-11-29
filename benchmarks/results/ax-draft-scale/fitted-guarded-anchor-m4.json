@@ -41,6 +41,25 @@
       "checkpoint_recovery_us": 0,
       "checkpoint_recovery_count": 0,
       "checkpoint_replayed_inputs": 0
+    },
+    "short-guarded-anchor": {
+      "requests": 1,
+      "exact": 1,
+      "mismatches": [],
+      "decode_tok_s": 4.9544150103620135,
+      "history_copy_proposed_tokens": 0,
+      "history_copy_accepted_tokens": 0,
+      "service_tok_s": 4.007018515542112,
+      "matching_stops": 1,
+      "debug_counts_including_warmup": {
+        "AX fitted anchor singleton agrees": 0,
+        "AX fitted anchor needs canonical replay": 2,
+        "AX fitted verifier divergence": 0
+      },
+      "token_at_zero_based_index_13": 8545,
+      "checkpoint_recovery_us": 555083,
+      "checkpoint_recovery_count": 1,
+      "checkpoint_replayed_inputs": 12
     }
   },
   "server_sha256": "47959c39def6f6461c01e8d863415b199fa1ee5d1d1b848e3d9734c16f5f7702"
