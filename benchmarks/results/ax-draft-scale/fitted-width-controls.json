@@ -1510,6 +1510,489 @@
           "dflash2_accepted_tokens": 175
         }
       ]
+    },
+    "original_eight": {
+      "row-qmv-margin-legacy": {
+        "requests": 8,
+        "exact": 5,
+        "mismatches": [
+          {
+            "id": "tap-test-code-uri",
+            "first_difference": 43
+          },
+          {
+            "id": "tap-test-code-join",
+            "first_difference": 45
+          },
+          {
+            "id": "hybrid-code-log",
+            "first_difference": 164
+          }
+        ],
+        "decode_tok_s": 18.429337322405555,
+        "service_tok_s": 17.998638729908482,
+        "per_request": [
+          {
+            "id": "tap-test-code-heap",
+            "output_tokens_sha256": "65d60cd5876200ea4862474b514bdd2d970ccd421c73e13bec5b64ee69714026",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 14605928,
+            "total_us": 14875327,
+            "proposed": 360,
+            "accepted": 164,
+            "steps": 91
+          },
+          {
+            "id": "tap-test-code-uri",
+            "output_tokens_sha256": "32fb30cff7bff43fb364f60ef633f99e3b48dc1afef8d682de33174997ef1775",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 18584383,
+            "total_us": 18850195,
+            "proposed": 458,
+            "accepted": 140,
+            "steps": 115
+          },
+          {
+            "id": "tap-test-code-join",
+            "output_tokens_sha256": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 12093849,
+            "total_us": 12363551,
+            "proposed": 310,
+            "accepted": 177,
+            "steps": 78
+          },
+          {
+            "id": "tap-test-code-break",
+            "output_tokens_sha256": "8a412b33a23cdc3ade526c2d0fb31bb71365e4f0caf3199be9bf2c56bdc2a37d",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 13764065,
+            "total_us": 14032572,
+            "proposed": 340,
+            "accepted": 170,
+            "steps": 85
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "output_tokens_sha256": "6143938c3c12999caaf718bf92a32475aa9442b0462301e26234ef8036223972",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 13666699,
+            "total_us": 14171520,
+            "proposed": 344,
+            "accepted": 168,
+            "steps": 87
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "output_tokens_sha256": "d51ddb317c485bc49f68a3728b8807fd9f5056ad04b02c76c1d2327eae4c19c8",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 14279052,
+            "total_us": 14785485,
+            "proposed": 353,
+            "accepted": 166,
+            "steps": 89
+          },
+          {
+            "id": "hybrid-code-log",
+            "output_tokens_sha256": "a34fce1aed57d3c6907a933299f4712ed74088975b0e84639bd46c8a4ba037da",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 12998026,
+            "total_us": 13502577,
+            "proposed": 312,
+            "accepted": 177,
+            "steps": 78
+          },
+          {
+            "id": "hybrid-code-sort",
+            "output_tokens_sha256": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 10701072,
+            "total_us": 11205156,
+            "proposed": 265,
+            "accepted": 188,
+            "steps": 67
+          }
+        ]
+      },
+      "row-qmv-raw-legacy": {
+        "requests": 8,
+        "exact": 3,
+        "mismatches": [
+          {
+            "id": "tap-test-code-heap",
+            "first_difference": 17
+          },
+          {
+            "id": "tap-test-code-uri",
+            "first_difference": 43
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "first_difference": 160
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "first_difference": 180
+          },
+          {
+            "id": "hybrid-code-log",
+            "first_difference": 164
+          }
+        ],
+        "decode_tok_s": 20.822523568595937,
+        "service_tok_s": 20.265909112206828,
+        "per_request": [
+          {
+            "id": "tap-test-code-heap",
+            "output_tokens_sha256": "35ada00055a73aa93585d5ba641ebc826b788d2085f64272928b4ead5f7587bb",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 12956180,
+            "total_us": 13225474,
+            "proposed": 342,
+            "accepted": 169,
+            "steps": 86
+          },
+          {
+            "id": "tap-test-code-uri",
+            "output_tokens_sha256": "d30d75a7e4f2e28b71698204fc013b8ae6820dccf755800b1e4ae50652b13d32",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 13475814,
+            "total_us": 13740881,
+            "proposed": 355,
+            "accepted": 165,
+            "steps": 90
+          },
+          {
+            "id": "tap-test-code-join",
+            "output_tokens_sha256": "f2f2275b4e583ae7d94449cb4d037ab68b7dd1bc0fca278bdafc4e2ba9daaf09",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 11798315,
+            "total_us": 12067098,
+            "proposed": 310,
+            "accepted": 177,
+            "steps": 78
+          },
+          {
+            "id": "tap-test-code-break",
+            "output_tokens_sha256": "8a412b33a23cdc3ade526c2d0fb31bb71365e4f0caf3199be9bf2c56bdc2a37d",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 12563985,
+            "total_us": 12831386,
+            "proposed": 328,
+            "accepted": 173,
+            "steps": 82
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "output_tokens_sha256": "e3a79a32cf1e9bc06a2184ecf6c050655620b30367b48594514c7777f008165e",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 13281677,
+            "total_us": 13786003,
+            "proposed": 344,
+            "accepted": 168,
+            "steps": 87
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "output_tokens_sha256": "1c72a6a691e82762e8f575a3ace3517d1065c8182b1aeeaa29b0671f18d94ddb",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 11945033,
+            "total_us": 12448328,
+            "proposed": 309,
+            "accepted": 177,
+            "steps": 78
+          },
+          {
+            "id": "hybrid-code-log",
+            "output_tokens_sha256": "eda678e91bb3754b3470bd24de0cd9779e04ae51af9a89c5e189a2e783ccf26e",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 11689596,
+            "total_us": 12193797,
+            "proposed": 300,
+            "accepted": 178,
+            "steps": 77
+          },
+          {
+            "id": "hybrid-code-sort",
+            "output_tokens_sha256": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 10260234,
+            "total_us": 10763442,
+            "proposed": 266,
+            "accepted": 188,
+            "steps": 67
+          }
+        ]
+      },
+      "serial-core-core-legacy": {
+        "requests": 8,
+        "exact": 3,
+        "mismatches": [
+          {
+            "id": "tap-test-code-uri",
+            "first_difference": 48
+          },
+          {
+            "id": "tap-test-code-join",
+            "first_difference": 45
+          },
+          {
+            "id": "tap-test-code-break",
+            "first_difference": 31
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "first_difference": 180
+          },
+          {
+            "id": "hybrid-code-log",
+            "first_difference": 45
+          }
+        ],
+        "decode_tok_s": 27.514277988322696,
+        "service_tok_s": 26.50420383461734,
+        "per_request": [
+          {
+            "id": "tap-test-code-heap",
+            "output_tokens_sha256": "65d60cd5876200ea4862474b514bdd2d970ccd421c73e13bec5b64ee69714026",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 10426883,
+            "total_us": 10695968,
+            "proposed": 368,
+            "accepted": 162,
+            "steps": 93
+          },
+          {
+            "id": "tap-test-code-uri",
+            "output_tokens_sha256": "cae1074f4b39e527f86abe9ad8f634ee6cfa40a29136de14b21c81dcaa731e14",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 9966235,
+            "total_us": 10231388,
+            "proposed": 354,
+            "accepted": 166,
+            "steps": 89
+          },
+          {
+            "id": "tap-test-code-join",
+            "output_tokens_sha256": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 8263603,
+            "total_us": 8532513,
+            "proposed": 314,
+            "accepted": 176,
+            "steps": 79
+          },
+          {
+            "id": "tap-test-code-break",
+            "output_tokens_sha256": "77e7c6d823646068dd4ddef013b4ead8ede53c52477d2319aad913dddc97a09f",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 9860005,
+            "total_us": 10127389,
+            "proposed": 354,
+            "accepted": 166,
+            "steps": 89
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "output_tokens_sha256": "6143938c3c12999caaf718bf92a32475aa9442b0462301e26234ef8036223972",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 9353185,
+            "total_us": 9866262,
+            "proposed": 340,
+            "accepted": 169,
+            "steps": 86
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "output_tokens_sha256": "1c72a6a691e82762e8f575a3ace3517d1065c8182b1aeeaa29b0671f18d94ddb",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 9082254,
+            "total_us": 9598010,
+            "proposed": 325,
+            "accepted": 173,
+            "steps": 82
+          },
+          {
+            "id": "hybrid-code-log",
+            "output_tokens_sha256": "821b581e075ac31d9bbd35f2f77c2489371f949b36d8ed1efc5ed7d86999798c",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 9651108,
+            "total_us": 10166519,
+            "proposed": 336,
+            "accepted": 170,
+            "steps": 85
+          },
+          {
+            "id": "hybrid-code-sort",
+            "output_tokens_sha256": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 7540050,
+            "total_us": 8052712,
+            "proposed": 261,
+            "accepted": 189,
+            "steps": 66
+          }
+        ]
+      },
+      "serial-core-qmv-legacy": {
+        "requests": 8,
+        "exact": 5,
+        "mismatches": [
+          {
+            "id": "tap-test-code-uri",
+            "first_difference": 37
+          },
+          {
+            "id": "tap-test-code-break",
+            "first_difference": 25
+          },
+          {
+            "id": "hybrid-code-log",
+            "first_difference": 17
+          }
+        ],
+        "decode_tok_s": 17.87130865382116,
+        "service_tok_s": 17.469604700463282,
+        "per_request": [
+          {
+            "id": "tap-test-code-heap",
+            "output_tokens_sha256": "65d60cd5876200ea4862474b514bdd2d970ccd421c73e13bec5b64ee69714026",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 14627632,
+            "total_us": 14896673,
+            "proposed": 360,
+            "accepted": 164,
+            "steps": 91
+          },
+          {
+            "id": "tap-test-code-uri",
+            "output_tokens_sha256": "4765c80d3f7e4f6e4f91d201e358549fc8642b40d81e568bf76bcca3d69e8a45",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 17354573,
+            "total_us": 17619582,
+            "proposed": 435,
+            "accepted": 146,
+            "steps": 109
+          },
+          {
+            "id": "tap-test-code-join",
+            "output_tokens_sha256": "f2f2275b4e583ae7d94449cb4d037ab68b7dd1bc0fca278bdafc4e2ba9daaf09",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 12294509,
+            "total_us": 12563298,
+            "proposed": 314,
+            "accepted": 176,
+            "steps": 79
+          },
+          {
+            "id": "tap-test-code-break",
+            "output_tokens_sha256": "80e6dade5e8acd9bf4187c91b144342ba201051df56c9e3d08fd2654ab998a53",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 15965175,
+            "total_us": 16232480,
+            "proposed": 385,
+            "accepted": 158,
+            "steps": 97
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "output_tokens_sha256": "6143938c3c12999caaf718bf92a32475aa9442b0462301e26234ef8036223972",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 13651687,
+            "total_us": 14154415,
+            "proposed": 340,
+            "accepted": 169,
+            "steps": 86
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "output_tokens_sha256": "d51ddb317c485bc49f68a3728b8807fd9f5056ad04b02c76c1d2327eae4c19c8",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 14582413,
+            "total_us": 15085915,
+            "proposed": 357,
+            "accepted": 165,
+            "steps": 90
+          },
+          {
+            "id": "hybrid-code-log",
+            "output_tokens_sha256": "87e63ebc2524174d6473c1314a495a5926aafe7bef8170f25a4980edb181c585",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 14620443,
+            "total_us": 15124149,
+            "proposed": 356,
+            "accepted": 165,
+            "steps": 90
+          },
+          {
+            "id": "hybrid-code-sort",
+            "output_tokens_sha256": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 11053015,
+            "total_us": 11555677,
+            "proposed": 269,
+            "accepted": 187,
+            "steps": 68
+          }
+        ]
+      }
+    },
+    "cursor_offset_37": {
+      "audited_executable_sha256": "96ae14104485dc066951df8d699fe1f7bc8ff53f11bfc1d9f53ba70529f06ba8",
+      "rows": 5,
+      "with_row_qmv": {
+        "eligible_projection_graph_nodes": 272,
+        "first_different_layer": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "with_row_qmv_and_serial_recurrence": {
+        "eligible_projection_graph_nodes": 272,
+        "first_different_layer": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "interpretation": "Graph node counts identify the routed projections. The residual already differs at layer zero even after running the GDN recurrence sequentially."
     }
   },
   "m2_projection_126": {
@@ -1654,6 +2137,997 @@
         ]
       }
     }
+  },
+  "m2_single_proposal_raw_abba": {
+    "server_sha256": "164902ff0bd5c09e5550762f74eedde85ae6b3e1271da3c317e0abf82bd26307",
+    "order": [
+      "direct",
+      "ax1",
+      "df1",
+      "df2",
+      "ax2"
+    ],
+    "arms": {
+      "direct": {
+        "requests": 14,
+        "exact": 14,
+        "mismatches": [],
+        "decode_tok_s": 35.78197399769053,
+        "service_tok_s": 34.60546291454489,
+        "per_request": [
+          {
+            "id": "tap-test-code-heap",
+            "output_tokens_sha256": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 7111817,
+            "total_us": 7295231,
+            "proposed": 0,
+            "accepted": 0,
+            "steps": 0
+          },
+          {
+            "id": "tap-test-code-uri",
+            "output_tokens_sha256": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 7121249,
+            "total_us": 7303516,
+            "proposed": 0,
+            "accepted": 0,
+            "steps": 0
+          },
+          {
+            "id": "tap-test-code-join",
+            "output_tokens_sha256": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 7119529,
+            "total_us": 7303921,
+            "proposed": 0,
+            "accepted": 0,
+            "steps": 0
+          },
+          {
+            "id": "tap-test-code-break",
+            "output_tokens_sha256": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 7123803,
+            "total_us": 7306549,
+            "proposed": 0,
+            "accepted": 0,
+            "steps": 0
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "output_tokens_sha256": "fa644185708d482cbf5c2912f31896e596694081cf6b46c499ad0f597d695c81",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 7121317,
+            "total_us": 7425832,
+            "proposed": 0,
+            "accepted": 0,
+            "steps": 0
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "output_tokens_sha256": "4fdb38ce5d814d1bcd94fff10cbf79b52e7683cf31b08923ec94fba1f3bb9f1e",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 7131170,
+            "total_us": 7435087,
+            "proposed": 0,
+            "accepted": 0,
+            "steps": 0
+          },
+          {
+            "id": "hybrid-code-log",
+            "output_tokens_sha256": "c36e8a44e74c3b30310f40728e56e68a9c4e9a41dbe8e52e826102c712374624",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 7121582,
+            "total_us": 7427821,
+            "proposed": 0,
+            "accepted": 0,
+            "steps": 0
+          },
+          {
+            "id": "hybrid-code-sort",
+            "output_tokens_sha256": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 7141371,
+            "total_us": 7445723,
+            "proposed": 0,
+            "accepted": 0,
+            "steps": 0
+          },
+          {
+            "id": "projection-code-1",
+            "output_tokens_sha256": "bfaad427b4b3cfdc028abc820381433dbde8f2f1343c2d723098b3eacc8f04e9",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 7125925,
+            "total_us": 7435496,
+            "proposed": 0,
+            "accepted": 0,
+            "steps": 0
+          },
+          {
+            "id": "projection-code-2",
+            "output_tokens_sha256": "b9f5a9034339bbd2a36838ecf7857c42733d57cb2a43a0af34af396ef2c27ed3",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 7125416,
+            "total_us": 7431471,
+            "proposed": 0,
+            "accepted": 0,
+            "steps": 0
+          },
+          {
+            "id": "projection-code-3",
+            "output_tokens_sha256": "4d67119a6fcf1f3b0929a3fe609af361502fafcdfb57aceff9226ac846440541",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 7114655,
+            "total_us": 7422137,
+            "proposed": 0,
+            "accepted": 0,
+            "steps": 0
+          },
+          {
+            "id": "projection-code-4",
+            "output_tokens_sha256": "8577ba6688227f8adb28d97aac0a8d6b055d8c14814d0c1a368105612db34ead",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 7154943,
+            "total_us": 7463385,
+            "proposed": 0,
+            "accepted": 0,
+            "steps": 0
+          },
+          {
+            "id": "projection-code-5",
+            "output_tokens_sha256": "4af3b5d1a12d129d732d759a6c280993d4766dd8784253ee2f02080c41201fb9",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 7124562,
+            "total_us": 7430374,
+            "proposed": 0,
+            "accepted": 0,
+            "steps": 0
+          },
+          {
+            "id": "projection-code-6",
+            "output_tokens_sha256": "496f35a04c13a3442d9a5a587593415a59cff21d8e56528d2f43d3368dd4bb2a",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 7133568,
+            "total_us": 7440920,
+            "proposed": 0,
+            "accepted": 0,
+            "steps": 0
+          }
+        ]
+      },
+      "ax1": {
+        "requests": 14,
+        "exact": 13,
+        "mismatches": [
+          {
+            "id": "tap-test-code-uri",
+            "first_difference": 91
+          }
+        ],
+        "decode_tok_s": 49.75664956505998,
+        "service_tok_s": 47.64740157075828,
+        "per_request": [
+          {
+            "id": "tap-test-code-heap",
+            "output_tokens_sha256": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5205823,
+            "total_us": 5367810,
+            "proposed": 141,
+            "accepted": 113,
+            "steps": 142
+          },
+          {
+            "id": "tap-test-code-uri",
+            "output_tokens_sha256": "2c851d797fb98a2cb51d8ac3c642f9c27def0d387683c606cb683ea99ea983df",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5358766,
+            "total_us": 5517923,
+            "proposed": 144,
+            "accepted": 110,
+            "steps": 145
+          },
+          {
+            "id": "tap-test-code-join",
+            "output_tokens_sha256": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5113103,
+            "total_us": 5275060,
+            "proposed": 138,
+            "accepted": 116,
+            "steps": 139
+          },
+          {
+            "id": "tap-test-code-break",
+            "output_tokens_sha256": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5049273,
+            "total_us": 5207871,
+            "proposed": 137,
+            "accepted": 117,
+            "steps": 138
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "output_tokens_sha256": "fa644185708d482cbf5c2912f31896e596694081cf6b46c499ad0f597d695c81",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5221094,
+            "total_us": 5503977,
+            "proposed": 141,
+            "accepted": 113,
+            "steps": 142
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "output_tokens_sha256": "4fdb38ce5d814d1bcd94fff10cbf79b52e7683cf31b08923ec94fba1f3bb9f1e",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5066277,
+            "total_us": 5348584,
+            "proposed": 138,
+            "accepted": 117,
+            "steps": 138
+          },
+          {
+            "id": "hybrid-code-log",
+            "output_tokens_sha256": "c36e8a44e74c3b30310f40728e56e68a9c4e9a41dbe8e52e826102c712374624",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5039918,
+            "total_us": 5320724,
+            "proposed": 137,
+            "accepted": 118,
+            "steps": 137
+          },
+          {
+            "id": "hybrid-code-sort",
+            "output_tokens_sha256": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 4807789,
+            "total_us": 5090056,
+            "proposed": 131,
+            "accepted": 123,
+            "steps": 132
+          },
+          {
+            "id": "projection-code-1",
+            "output_tokens_sha256": "bfaad427b4b3cfdc028abc820381433dbde8f2f1343c2d723098b3eacc8f04e9",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5233440,
+            "total_us": 5514983,
+            "proposed": 141,
+            "accepted": 113,
+            "steps": 142
+          },
+          {
+            "id": "projection-code-2",
+            "output_tokens_sha256": "b9f5a9034339bbd2a36838ecf7857c42733d57cb2a43a0af34af396ef2c27ed3",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5444423,
+            "total_us": 5726925,
+            "proposed": 146,
+            "accepted": 108,
+            "steps": 147
+          },
+          {
+            "id": "projection-code-3",
+            "output_tokens_sha256": "4d67119a6fcf1f3b0929a3fe609af361502fafcdfb57aceff9226ac846440541",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5103405,
+            "total_us": 5387285,
+            "proposed": 138,
+            "accepted": 116,
+            "steps": 139
+          },
+          {
+            "id": "projection-code-4",
+            "output_tokens_sha256": "8577ba6688227f8adb28d97aac0a8d6b055d8c14814d0c1a368105612db34ead",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5029097,
+            "total_us": 5313443,
+            "proposed": 137,
+            "accepted": 118,
+            "steps": 137
+          },
+          {
+            "id": "projection-code-5",
+            "output_tokens_sha256": "4af3b5d1a12d129d732d759a6c280993d4766dd8784253ee2f02080c41201fb9",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5016198,
+            "total_us": 5300270,
+            "proposed": 137,
+            "accepted": 118,
+            "steps": 137
+          },
+          {
+            "id": "projection-code-6",
+            "output_tokens_sha256": "496f35a04c13a3442d9a5a587593415a59cff21d8e56528d2f43d3368dd4bb2a",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5060598,
+            "total_us": 5344301,
+            "proposed": 137,
+            "accepted": 117,
+            "steps": 138
+          }
+        ]
+      },
+      "df1": {
+        "requests": 14,
+        "exact": 14,
+        "mismatches": [],
+        "decode_tok_s": 45.91549162449987,
+        "service_tok_s": 44.13075109171585,
+        "per_request": [
+          {
+            "id": "tap-test-code-heap",
+            "output_tokens_sha256": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5602970,
+            "total_us": 5764044,
+            "proposed": 269,
+            "accepted": 170,
+            "steps": 84,
+            "dflash2_proposed_tokens": 269,
+            "dflash2_accepted_tokens": 170
+          },
+          {
+            "id": "tap-test-code-uri",
+            "output_tokens_sha256": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 7041577,
+            "total_us": 7200501,
+            "proposed": 327,
+            "accepted": 146,
+            "steps": 108,
+            "dflash2_proposed_tokens": 327,
+            "dflash2_accepted_tokens": 146
+          },
+          {
+            "id": "tap-test-code-join",
+            "output_tokens_sha256": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 4600687,
+            "total_us": 4762224,
+            "proposed": 247,
+            "accepted": 192,
+            "steps": 64,
+            "dflash2_proposed_tokens": 247,
+            "dflash2_accepted_tokens": 192
+          },
+          {
+            "id": "tap-test-code-break",
+            "output_tokens_sha256": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5449136,
+            "total_us": 5609297,
+            "proposed": 267,
+            "accepted": 174,
+            "steps": 81,
+            "dflash2_proposed_tokens": 267,
+            "dflash2_accepted_tokens": 174
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "output_tokens_sha256": "fa644185708d482cbf5c2912f31896e596694081cf6b46c499ad0f597d695c81",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5459381,
+            "total_us": 5739489,
+            "proposed": 257,
+            "accepted": 171,
+            "steps": 83,
+            "dflash2_proposed_tokens": 257,
+            "dflash2_accepted_tokens": 171
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "output_tokens_sha256": "4fdb38ce5d814d1bcd94fff10cbf79b52e7683cf31b08923ec94fba1f3bb9f1e",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5425761,
+            "total_us": 5708199,
+            "proposed": 301,
+            "accepted": 185,
+            "steps": 71,
+            "dflash2_proposed_tokens": 301,
+            "dflash2_accepted_tokens": 185
+          },
+          {
+            "id": "hybrid-code-log",
+            "output_tokens_sha256": "c36e8a44e74c3b30310f40728e56e68a9c4e9a41dbe8e52e826102c712374624",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5715734,
+            "total_us": 5997466,
+            "proposed": 297,
+            "accepted": 174,
+            "steps": 80,
+            "dflash2_proposed_tokens": 297,
+            "dflash2_accepted_tokens": 174
+          },
+          {
+            "id": "hybrid-code-sort",
+            "output_tokens_sha256": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 4990925,
+            "total_us": 5270114,
+            "proposed": 264,
+            "accepted": 186,
+            "steps": 70,
+            "dflash2_proposed_tokens": 264,
+            "dflash2_accepted_tokens": 186
+          },
+          {
+            "id": "projection-code-1",
+            "output_tokens_sha256": "bfaad427b4b3cfdc028abc820381433dbde8f2f1343c2d723098b3eacc8f04e9",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5468640,
+            "total_us": 5752060,
+            "proposed": 269,
+            "accepted": 174,
+            "steps": 80,
+            "dflash2_proposed_tokens": 269,
+            "dflash2_accepted_tokens": 174
+          },
+          {
+            "id": "projection-code-2",
+            "output_tokens_sha256": "b9f5a9034339bbd2a36838ecf7857c42733d57cb2a43a0af34af396ef2c27ed3",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5970432,
+            "total_us": 6252330,
+            "proposed": 282,
+            "accepted": 164,
+            "steps": 91,
+            "dflash2_proposed_tokens": 282,
+            "dflash2_accepted_tokens": 164
+          },
+          {
+            "id": "projection-code-3",
+            "output_tokens_sha256": "4d67119a6fcf1f3b0929a3fe609af361502fafcdfb57aceff9226ac846440541",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5600874,
+            "total_us": 5884161,
+            "proposed": 308,
+            "accepted": 181,
+            "steps": 73,
+            "dflash2_proposed_tokens": 308,
+            "dflash2_accepted_tokens": 181
+          },
+          {
+            "id": "projection-code-4",
+            "output_tokens_sha256": "8577ba6688227f8adb28d97aac0a8d6b055d8c14814d0c1a368105612db34ead",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5644120,
+            "total_us": 5928868,
+            "proposed": 283,
+            "accepted": 173,
+            "steps": 81,
+            "dflash2_proposed_tokens": 283,
+            "dflash2_accepted_tokens": 173
+          },
+          {
+            "id": "projection-code-5",
+            "output_tokens_sha256": "4af3b5d1a12d129d732d759a6c280993d4766dd8784253ee2f02080c41201fb9",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5027747,
+            "total_us": 5309120,
+            "proposed": 261,
+            "accepted": 184,
+            "steps": 70,
+            "dflash2_proposed_tokens": 261,
+            "dflash2_accepted_tokens": 184
+          },
+          {
+            "id": "projection-code-6",
+            "output_tokens_sha256": "496f35a04c13a3442d9a5a587593415a59cff21d8e56528d2f43d3368dd4bb2a",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5753552,
+            "total_us": 6035338,
+            "proposed": 304,
+            "accepted": 176,
+            "steps": 80,
+            "dflash2_proposed_tokens": 304,
+            "dflash2_accepted_tokens": 176
+          }
+        ]
+      },
+      "df2": {
+        "requests": 14,
+        "exact": 14,
+        "mismatches": [],
+        "decode_tok_s": 45.94462969439254,
+        "service_tok_s": 44.16353283026338,
+        "per_request": [
+          {
+            "id": "tap-test-code-heap",
+            "output_tokens_sha256": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5611368,
+            "total_us": 5771463,
+            "proposed": 269,
+            "accepted": 170,
+            "steps": 84,
+            "dflash2_proposed_tokens": 269,
+            "dflash2_accepted_tokens": 170
+          },
+          {
+            "id": "tap-test-code-uri",
+            "output_tokens_sha256": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 7036141,
+            "total_us": 7194617,
+            "proposed": 327,
+            "accepted": 146,
+            "steps": 108,
+            "dflash2_proposed_tokens": 327,
+            "dflash2_accepted_tokens": 146
+          },
+          {
+            "id": "tap-test-code-join",
+            "output_tokens_sha256": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 4600930,
+            "total_us": 4761800,
+            "proposed": 247,
+            "accepted": 192,
+            "steps": 64,
+            "dflash2_proposed_tokens": 247,
+            "dflash2_accepted_tokens": 192
+          },
+          {
+            "id": "tap-test-code-break",
+            "output_tokens_sha256": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5452592,
+            "total_us": 5612917,
+            "proposed": 267,
+            "accepted": 174,
+            "steps": 81,
+            "dflash2_proposed_tokens": 267,
+            "dflash2_accepted_tokens": 174
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "output_tokens_sha256": "fa644185708d482cbf5c2912f31896e596694081cf6b46c499ad0f597d695c81",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5459477,
+            "total_us": 5739137,
+            "proposed": 257,
+            "accepted": 171,
+            "steps": 83,
+            "dflash2_proposed_tokens": 257,
+            "dflash2_accepted_tokens": 171
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "output_tokens_sha256": "4fdb38ce5d814d1bcd94fff10cbf79b52e7683cf31b08923ec94fba1f3bb9f1e",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5421916,
+            "total_us": 5703696,
+            "proposed": 301,
+            "accepted": 185,
+            "steps": 71,
+            "dflash2_proposed_tokens": 301,
+            "dflash2_accepted_tokens": 185
+          },
+          {
+            "id": "hybrid-code-log",
+            "output_tokens_sha256": "c36e8a44e74c3b30310f40728e56e68a9c4e9a41dbe8e52e826102c712374624",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5719306,
+            "total_us": 5998305,
+            "proposed": 297,
+            "accepted": 174,
+            "steps": 80,
+            "dflash2_proposed_tokens": 297,
+            "dflash2_accepted_tokens": 174
+          },
+          {
+            "id": "hybrid-code-sort",
+            "output_tokens_sha256": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 4991274,
+            "total_us": 5267893,
+            "proposed": 264,
+            "accepted": 186,
+            "steps": 70,
+            "dflash2_proposed_tokens": 264,
+            "dflash2_accepted_tokens": 186
+          },
+          {
+            "id": "projection-code-1",
+            "output_tokens_sha256": "bfaad427b4b3cfdc028abc820381433dbde8f2f1343c2d723098b3eacc8f04e9",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5463015,
+            "total_us": 5745594,
+            "proposed": 269,
+            "accepted": 174,
+            "steps": 80,
+            "dflash2_proposed_tokens": 269,
+            "dflash2_accepted_tokens": 174
+          },
+          {
+            "id": "projection-code-2",
+            "output_tokens_sha256": "b9f5a9034339bbd2a36838ecf7857c42733d57cb2a43a0af34af396ef2c27ed3",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5965140,
+            "total_us": 6246833,
+            "proposed": 282,
+            "accepted": 164,
+            "steps": 91,
+            "dflash2_proposed_tokens": 282,
+            "dflash2_accepted_tokens": 164
+          },
+          {
+            "id": "projection-code-3",
+            "output_tokens_sha256": "4d67119a6fcf1f3b0929a3fe609af361502fafcdfb57aceff9226ac846440541",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5582719,
+            "total_us": 5866545,
+            "proposed": 308,
+            "accepted": 181,
+            "steps": 73,
+            "dflash2_proposed_tokens": 308,
+            "dflash2_accepted_tokens": 181
+          },
+          {
+            "id": "projection-code-4",
+            "output_tokens_sha256": "8577ba6688227f8adb28d97aac0a8d6b055d8c14814d0c1a368105612db34ead",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5627118,
+            "total_us": 5910277,
+            "proposed": 283,
+            "accepted": 173,
+            "steps": 81,
+            "dflash2_proposed_tokens": 283,
+            "dflash2_accepted_tokens": 173
+          },
+          {
+            "id": "projection-code-5",
+            "output_tokens_sha256": "4af3b5d1a12d129d732d759a6c280993d4766dd8784253ee2f02080c41201fb9",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5023504,
+            "total_us": 5304216,
+            "proposed": 261,
+            "accepted": 184,
+            "steps": 70,
+            "dflash2_proposed_tokens": 261,
+            "dflash2_accepted_tokens": 184
+          },
+          {
+            "id": "projection-code-6",
+            "output_tokens_sha256": "496f35a04c13a3442d9a5a587593415a59cff21d8e56528d2f43d3368dd4bb2a",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5747726,
+            "total_us": 6029635,
+            "proposed": 304,
+            "accepted": 176,
+            "steps": 80,
+            "dflash2_proposed_tokens": 304,
+            "dflash2_accepted_tokens": 176
+          }
+        ]
+      },
+      "ax2": {
+        "requests": 14,
+        "exact": 13,
+        "mismatches": [
+          {
+            "id": "tap-test-code-uri",
+            "first_difference": 91
+          }
+        ],
+        "decode_tok_s": 49.63407314332836,
+        "service_tok_s": 47.53175197953037,
+        "per_request": [
+          {
+            "id": "tap-test-code-heap",
+            "output_tokens_sha256": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5250023,
+            "total_us": 5410434,
+            "proposed": 141,
+            "accepted": 113,
+            "steps": 142
+          },
+          {
+            "id": "tap-test-code-uri",
+            "output_tokens_sha256": "2c851d797fb98a2cb51d8ac3c642f9c27def0d387683c606cb683ea99ea983df",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5344295,
+            "total_us": 5504562,
+            "proposed": 144,
+            "accepted": 110,
+            "steps": 145
+          },
+          {
+            "id": "tap-test-code-join",
+            "output_tokens_sha256": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5113807,
+            "total_us": 5274908,
+            "proposed": 138,
+            "accepted": 116,
+            "steps": 139
+          },
+          {
+            "id": "tap-test-code-break",
+            "output_tokens_sha256": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5057181,
+            "total_us": 5217710,
+            "proposed": 137,
+            "accepted": 117,
+            "steps": 138
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "output_tokens_sha256": "fa644185708d482cbf5c2912f31896e596694081cf6b46c499ad0f597d695c81",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5217488,
+            "total_us": 5500034,
+            "proposed": 141,
+            "accepted": 113,
+            "steps": 142
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "output_tokens_sha256": "4fdb38ce5d814d1bcd94fff10cbf79b52e7683cf31b08923ec94fba1f3bb9f1e",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5063012,
+            "total_us": 5345682,
+            "proposed": 138,
+            "accepted": 117,
+            "steps": 138
+          },
+          {
+            "id": "hybrid-code-log",
+            "output_tokens_sha256": "c36e8a44e74c3b30310f40728e56e68a9c4e9a41dbe8e52e826102c712374624",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5035480,
+            "total_us": 5318051,
+            "proposed": 137,
+            "accepted": 118,
+            "steps": 137
+          },
+          {
+            "id": "hybrid-code-sort",
+            "output_tokens_sha256": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 4843046,
+            "total_us": 5124833,
+            "proposed": 131,
+            "accepted": 123,
+            "steps": 132
+          },
+          {
+            "id": "projection-code-1",
+            "output_tokens_sha256": "bfaad427b4b3cfdc028abc820381433dbde8f2f1343c2d723098b3eacc8f04e9",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5270504,
+            "total_us": 5554404,
+            "proposed": 141,
+            "accepted": 113,
+            "steps": 142
+          },
+          {
+            "id": "projection-code-2",
+            "output_tokens_sha256": "b9f5a9034339bbd2a36838ecf7857c42733d57cb2a43a0af34af396ef2c27ed3",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5464908,
+            "total_us": 5747698,
+            "proposed": 146,
+            "accepted": 108,
+            "steps": 147
+          },
+          {
+            "id": "projection-code-3",
+            "output_tokens_sha256": "4d67119a6fcf1f3b0929a3fe609af361502fafcdfb57aceff9226ac846440541",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5105368,
+            "total_us": 5389216,
+            "proposed": 138,
+            "accepted": 116,
+            "steps": 139
+          },
+          {
+            "id": "projection-code-4",
+            "output_tokens_sha256": "8577ba6688227f8adb28d97aac0a8d6b055d8c14814d0c1a368105612db34ead",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5060442,
+            "total_us": 5347745,
+            "proposed": 137,
+            "accepted": 118,
+            "steps": 137
+          },
+          {
+            "id": "projection-code-5",
+            "output_tokens_sha256": "4af3b5d1a12d129d732d759a6c280993d4766dd8784253ee2f02080c41201fb9",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5035701,
+            "total_us": 5318448,
+            "proposed": 137,
+            "accepted": 118,
+            "steps": 137
+          },
+          {
+            "id": "projection-code-6",
+            "output_tokens_sha256": "496f35a04c13a3442d9a5a587593415a59cff21d8e56528d2f43d3368dd4bb2a",
+            "output_tokens": 256,
+            "finish": "max_output_tokens",
+            "decode_us": 5065141,
+            "total_us": 5348503,
+            "proposed": 137,
+            "accepted": 117,
+            "steps": 138
+          }
+        ]
+      }
+    },
+    "timing_comparable": false
+  },
+  "m2_four_proposal_raw_original_eight": {
+    "requests": 8,
+    "exact": 8,
+    "mismatches": [],
+    "decode_tok_s": 47.92131545514338,
+    "service_tok_s": 46.18385698753751,
+    "per_request": [
+      {
+        "id": "tap-test-code-heap",
+        "output_tokens_sha256": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+        "output_tokens": 256,
+        "finish": "max_output_tokens",
+        "decode_us": 5270531,
+        "total_us": 5431979,
+        "proposed": 331,
+        "accepted": 170,
+        "steps": 85
+      },
+      {
+        "id": "tap-test-code-uri",
+        "output_tokens_sha256": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf",
+        "output_tokens": 256,
+        "finish": "max_output_tokens",
+        "decode_us": 7370620,
+        "total_us": 7530208,
+        "proposed": 468,
+        "accepted": 137,
+        "steps": 118
+      },
+      {
+        "id": "tap-test-code-join",
+        "output_tokens_sha256": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+        "output_tokens": 256,
+        "finish": "max_output_tokens",
+        "decode_us": 4873760,
+        "total_us": 5034929,
+        "proposed": 310,
+        "accepted": 177,
+        "steps": 78
+      },
+      {
+        "id": "tap-test-code-break",
+        "output_tokens_sha256": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+        "output_tokens": 256,
+        "finish": "max_output_tokens",
+        "decode_us": 5065475,
+        "total_us": 5225711,
+        "proposed": 322,
+        "accepted": 174,
+        "steps": 81
+      },
+      {
+        "id": "hybrid-code-cursor",
+        "output_tokens_sha256": "fa644185708d482cbf5c2912f31896e596694081cf6b46c499ad0f597d695c81",
+        "output_tokens": 256,
+        "finish": "max_output_tokens",
+        "decode_us": 5447014,
+        "total_us": 5730160,
+        "proposed": 345,
+        "accepted": 168,
+        "steps": 87
+      },
+      {
+        "id": "hybrid-code-matrix",
+        "output_tokens_sha256": "4fdb38ce5d814d1bcd94fff10cbf79b52e7683cf31b08923ec94fba1f3bb9f1e",
+        "output_tokens": 256,
+        "finish": "max_output_tokens",
+        "decode_us": 5142513,
+        "total_us": 5424956,
+        "proposed": 327,
+        "accepted": 173,
+        "steps": 82
+      },
+      {
+        "id": "hybrid-code-log",
+        "output_tokens_sha256": "c36e8a44e74c3b30310f40728e56e68a9c4e9a41dbe8e52e826102c712374624",
+        "output_tokens": 256,
+        "finish": "max_output_tokens",
+        "decode_us": 5309013,
+        "total_us": 5594245,
+        "proposed": 336,
+        "accepted": 170,
+        "steps": 85
+      },
+      {
+        "id": "hybrid-code-sort",
+        "output_tokens_sha256": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+        "output_tokens": 256,
+        "finish": "max_output_tokens",
+        "decode_us": 4090857,
+        "total_us": 4372311,
+        "proposed": 262,
+        "accepted": 189,
+        "steps": 66
+      }
+    ]
   },
   "qa": {
     "claude_opus_5_5_xhigh": "Track missing-checkpoint recovery when co-fencing target cache leaves.",
