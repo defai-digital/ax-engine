@@ -175,6 +175,48 @@
       "draft_tokens": 2123,
       "accepted_tokens": 879,
       "decode_steps": 2116
+    },
+    "reverse-8192": {
+      "requests": 8,
+      "exact": 1,
+      "mismatches": [
+        {
+          "id": "prospective-long-chat-\u98a8\u666f",
+          "first_difference": 229
+        },
+        {
+          "id": "prospective-long-chat-\u4fbf\u7b8b",
+          "first_difference": 104
+        },
+        {
+          "id": "prospective-long-chat-taller",
+          "first_difference": 28
+        },
+        {
+          "id": "prospective-long-chat-album",
+          "first_difference": 97
+        },
+        {
+          "id": "prospective-long-chat-\u71c8\u7bb1",
+          "first_difference": 366
+        },
+        {
+          "id": "prospective-long-chat-map",
+          "first_difference": 308
+        },
+        {
+          "id": "prospective-long-chat-radio",
+          "first_difference": 13
+        }
+      ],
+      "decode_tok_s": 11.323246156528509,
+      "history_copy_proposed_tokens": 10,
+      "history_copy_accepted_tokens": 6,
+      "service_tok_s": 11.0314126862363,
+      "matching_stops": 8,
+      "draft_tokens": 2020,
+      "accepted_tokens": 981,
+      "decode_steps": 2015
     }
   }
 }
