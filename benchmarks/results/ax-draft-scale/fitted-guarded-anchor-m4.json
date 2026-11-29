@@ -60,6 +60,12 @@
       "checkpoint_recovery_us": 555083,
       "checkpoint_recovery_count": 1,
       "checkpoint_replayed_inputs": 12
+    },
+    "suffix-engagement": {
+      "executed_suffix_proposals": 15,
+      "reached_expected": 15,
+      "requests": 1,
+      "timing": "untimed instrumented engagement probe"
     }
   },
   "server_sha256": "47959c39def6f6461c01e8d863415b199fa1ee5d1d1b848e3d9734c16f5f7702"
