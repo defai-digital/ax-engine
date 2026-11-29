@@ -8418,6 +8418,541 @@
         ],
         "diagnostic_depth": 2
       }
+    },
+    "grouped-checkpoint": {
+      "implementation": "15990f509",
+      "platform": "M2 Ultra development, single warm pass",
+      "server_sha256": "154a7461b5da6f9f313b46bf7babed29c780b09829fc9dfbcfa0d89a0c1e9d40",
+      "direct_references": {
+        "newlong": "long-conversation-proof/1-direct",
+        "newcode": "prospective-long-proof/1-direct",
+        "oldlong": "two-proposal-proof/2-direct",
+        "short": "prospective-short-chat-proof/1-direct",
+        "math": "domain-fitted-math-direct"
+      },
+      "suites": {
+        "newlong": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 30.70572447004067,
+          "history_copy_proposed_tokens": 12,
+          "history_copy_accepted_tokens": 9,
+          "service_tok_s": 29.60228981912913,
+          "outputs": [
+            {
+              "id": "prospective-long-chat-radio",
+              "tokens": 384,
+              "sha256": "5c76baec3618d3096c1fbcb2e2e95962839d81aec2852fac0dee49df43177ec5",
+              "finish": "max_output_tokens",
+              "decode_us": 9499292,
+              "generated": 383,
+              "total_us": 10001992,
+              "accepted": 142,
+              "proposed": 240,
+              "rounds": 241
+            },
+            {
+              "id": "prospective-long-chat-map",
+              "tokens": 384,
+              "sha256": "94dff160f6d1146abfa93c27f3e341d8e9bc777e1a39bca9181785a8166f1d67",
+              "finish": "max_output_tokens",
+              "decode_us": 15766146,
+              "generated": 383,
+              "total_us": 16270097,
+              "accepted": 155,
+              "proposed": 229,
+              "rounds": 228
+            },
+            {
+              "id": "prospective-long-chat-\u71c8\u7bb1",
+              "tokens": 384,
+              "sha256": "6ab5995df4191f7fd65258a2024a5e2ce36bac7571ac1d90f09ebc1aa22b6092",
+              "finish": "max_output_tokens",
+              "decode_us": 9876483,
+              "generated": 383,
+              "total_us": 10378923,
+              "accepted": 121,
+              "proposed": 262,
+              "rounds": 262
+            },
+            {
+              "id": "prospective-long-chat-\u9418\u9336",
+              "tokens": 384,
+              "sha256": "37ae9dc8bdd775392a007b0f4b87357c1989c670aff99e4166257b8be594dda5",
+              "finish": "max_output_tokens",
+              "decode_us": 13838962,
+              "generated": 383,
+              "total_us": 14245141,
+              "accepted": 126,
+              "proposed": 259,
+              "rounds": 257
+            },
+            {
+              "id": "prospective-long-chat-album",
+              "tokens": 384,
+              "sha256": "e4c9da334883ea2881816f95fa1e0a775706864e8bc0f37e42b213ebed8535d0",
+              "finish": "max_output_tokens",
+              "decode_us": 9842788,
+              "generated": 383,
+              "total_us": 10354994,
+              "accepted": 122,
+              "proposed": 261,
+              "rounds": 261
+            },
+            {
+              "id": "prospective-long-chat-taller",
+              "tokens": 384,
+              "sha256": "29342c82cf5587f2c82b6c7e3293af90e5278a6b9191c12ed1b69b03d7c0c2aa",
+              "finish": "max_output_tokens",
+              "decode_us": 10926652,
+              "generated": 383,
+              "total_us": 11436860,
+              "accepted": 123,
+              "proposed": 259,
+              "rounds": 260
+            },
+            {
+              "id": "prospective-long-chat-\u4fbf\u7b8b",
+              "tokens": 352,
+              "sha256": "440ea54bdee103a5b978dbd0e2354a80cf6aff678ecba14493b4f5e306a103af",
+              "finish": "stop",
+              "decode_us": 14077805,
+              "generated": 351,
+              "total_us": 14579814,
+              "accepted": 114,
+              "proposed": 244,
+              "rounds": 238
+            },
+            {
+              "id": "prospective-long-chat-\u98a8\u666f",
+              "tokens": 376,
+              "sha256": "e5a3597719f0b72bd34d9f1d73ca9e2780ebce702e0bd858576b7e1208a04826",
+              "finish": "stop",
+              "decode_us": 14655137,
+              "generated": 375,
+              "total_us": 15156688,
+              "accepted": 110,
+              "proposed": 267,
+              "rounds": 266
+            }
+          ]
+        },
+        "newcode": {
+          "requests": 8,
+          "exact": 7,
+          "mismatches": [
+            {
+              "id": "prospective-code-quoted-record",
+              "first_difference": 144
+            }
+          ],
+          "decode_tok_s": 46.7184470421784,
+          "history_copy_proposed_tokens": 32,
+          "history_copy_accepted_tokens": 20,
+          "service_tok_s": 44.70612077873697,
+          "outputs": [
+            {
+              "id": "prospective-code-quoted-record",
+              "tokens": 256,
+              "sha256": "37b9d2107dc7b89140a8374fda1a5fc52537eae7fabd1cc7ddde3b2b16cd81e5",
+              "finish": "max_output_tokens",
+              "decode_us": 4965561,
+              "generated": 255,
+              "total_us": 5249366,
+              "accepted": 121,
+              "proposed": 138,
+              "rounds": 134
+            },
+            {
+              "id": "prospective-code-sparse-calendar",
+              "tokens": 256,
+              "sha256": "c55b78cef164f050d4381ed0bb51576604d8eeeeb4337bda399c0c8e8be2828c",
+              "finish": "max_output_tokens",
+              "decode_us": 5068054,
+              "generated": 255,
+              "total_us": 5347484,
+              "accepted": 119,
+              "proposed": 142,
+              "rounds": 136
+            },
+            {
+              "id": "prospective-code-folded-config",
+              "tokens": 256,
+              "sha256": "b7e321f778c4da9e38973b981d1c3bf0275111f3129d04cd4a113aaab7c847a4",
+              "finish": "max_output_tokens",
+              "decode_us": 8284551,
+              "generated": 255,
+              "total_us": 8567081,
+              "accepted": 112,
+              "proposed": 147,
+              "rounds": 143
+            },
+            {
+              "id": "prospective-code-first-fit",
+              "tokens": 256,
+              "sha256": "7982eb06f8675e59ed91d51ae79d20cd724df2593a2ae4b3400da75705601a8f",
+              "finish": "max_output_tokens",
+              "decode_us": 5173521,
+              "generated": 255,
+              "total_us": 5456802,
+              "accepted": 115,
+              "proposed": 140,
+              "rounds": 140
+            },
+            {
+              "id": "prospective-code-staggered-tiles",
+              "tokens": 256,
+              "sha256": "74f58890b3f00dc35609b23ae7855b06265ae2fbceafb6a4cf2d3a8d289065c6",
+              "finish": "max_output_tokens",
+              "decode_us": 4967856,
+              "generated": 255,
+              "total_us": 5133436,
+              "accepted": 121,
+              "proposed": 136,
+              "rounds": 134
+            },
+            {
+              "id": "prospective-code-version-catalog",
+              "tokens": 256,
+              "sha256": "b5a1f6d413135bb8588b4167d2c6ea43bbd28acdc68bd36a71f7afe043e77ab3",
+              "finish": "max_output_tokens",
+              "decode_us": 4833114,
+              "generated": 255,
+              "total_us": 5116819,
+              "accepted": 127,
+              "proposed": 138,
+              "rounds": 128
+            },
+            {
+              "id": "prospective-code-sensor-plateau",
+              "tokens": 256,
+              "sha256": "d485412c461470a109965d5d3f3f894eba6fd83366e682fe74f8c329e8496ffb",
+              "finish": "max_output_tokens",
+              "decode_us": 5157891,
+              "generated": 255,
+              "total_us": 5441384,
+              "accepted": 116,
+              "proposed": 141,
+              "rounds": 139
+            },
+            {
+              "id": "prospective-code-prefix-ledger",
+              "tokens": 256,
+              "sha256": "a6e62956d993bb232bb6845e056d84936f079f8145f23f8368d7fdb270f2b6d1",
+              "finish": "max_output_tokens",
+              "decode_us": 5215287,
+              "generated": 255,
+              "total_us": 5497910,
+              "accepted": 115,
+              "proposed": 142,
+              "rounds": 140
+            }
+          ]
+        },
+        "oldlong": {
+          "requests": 8,
+          "exact": 7,
+          "mismatches": [
+            {
+              "id": "chat-holdout-rehearsal",
+              "first_difference": 45
+            }
+          ],
+          "decode_tok_s": 38.84974802906081,
+          "history_copy_proposed_tokens": 6,
+          "history_copy_accepted_tokens": 6,
+          "service_tok_s": 36.58334049107945,
+          "outputs": [
+            {
+              "id": "chat-holdout-rehearsal",
+              "tokens": 256,
+              "sha256": "6b389d09dd7e1bc87e278ce29b8a2ce00df18ba1d03c56e82aaea315179a96df",
+              "finish": "max_output_tokens",
+              "decode_us": 8107211,
+              "generated": 255,
+              "total_us": 8509042,
+              "accepted": 112,
+              "proposed": 144,
+              "rounds": 143
+            },
+            {
+              "id": "chat-holdout-move",
+              "tokens": 256,
+              "sha256": "d6f1760ad50782569627f8a273c83cd86241b9a539a8b22279a547ec22f71b46",
+              "finish": "max_output_tokens",
+              "decode_us": 5475351,
+              "generated": 255,
+              "total_us": 5876760,
+              "accepted": 107,
+              "proposed": 147,
+              "rounds": 148
+            },
+            {
+              "id": "chat-holdout-museum",
+              "tokens": 157,
+              "sha256": "459c92c5e762a373b22c58df0cd786557efab3c0232cf0cda9e8c2bb3001c185",
+              "finish": "stop",
+              "decode_us": 3458660,
+              "generated": 156,
+              "total_us": 3861538,
+              "accepted": 64,
+              "proposed": 94,
+              "rounds": 93
+            },
+            {
+              "id": "chat-holdout-drawing",
+              "tokens": 256,
+              "sha256": "6e5fce42b87a25fbb4ea5a6de2ac1fd127fc8ebe6baf2f0200204cd8147c75c7",
+              "finish": "max_output_tokens",
+              "decode_us": 5426867,
+              "generated": 255,
+              "total_us": 5825396,
+              "accepted": 108,
+              "proposed": 146,
+              "rounds": 147
+            },
+            {
+              "id": "chat-holdout-theatre-zh",
+              "tokens": 256,
+              "sha256": "4db24d9df5b874b811bdccfba585ffd5712d6264f95fb20e7c2efde5026b2179",
+              "finish": "max_output_tokens",
+              "decode_us": 6880513,
+              "generated": 255,
+              "total_us": 7382952,
+              "accepted": 101,
+              "proposed": 155,
+              "rounds": 154
+            },
+            {
+              "id": "chat-holdout-seed-zh",
+              "tokens": 256,
+              "sha256": "260dace5c3a1d594f8936974e6125e1c657f97df760e2e4b6ae44527b368fd46",
+              "finish": "max_output_tokens",
+              "decode_us": 6314713,
+              "generated": 255,
+              "total_us": 6714870,
+              "accepted": 86,
+              "proposed": 168,
+              "rounds": 169
+            },
+            {
+              "id": "chat-holdout-market-es",
+              "tokens": 256,
+              "sha256": "3a5b2827bc3b1b06ae4b39bebb79dc9e64d4c1f1d426dd8f780af3d3c91d7b30",
+              "finish": "max_output_tokens",
+              "decode_us": 6305912,
+              "generated": 255,
+              "total_us": 6708285,
+              "accepted": 87,
+              "proposed": 170,
+              "rounds": 168
+            },
+            {
+              "id": "chat-holdout-garden-ja",
+              "tokens": 256,
+              "sha256": "e948e60596771e8aada9de28d6133c1cd9b1ae2d20a867fade9592a563602b99",
+              "finish": "max_output_tokens",
+              "decode_us": 7992487,
+              "generated": 255,
+              "total_us": 8396773,
+              "accepted": 88,
+              "proposed": 167,
+              "rounds": 167
+            }
+          ]
+        },
+        "short": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 40.762367647599305,
+          "history_copy_proposed_tokens": 1,
+          "history_copy_accepted_tokens": 1,
+          "service_tok_s": 24.511747800551888,
+          "outputs": [
+            {
+              "id": "prospective-short-chat-locker",
+              "tokens": 17,
+              "sha256": "040728c82251d163517cce38ae3069bd914d26fe9702fc0ec3073770fa375c31",
+              "finish": "stop",
+              "decode_us": 386158,
+              "generated": 16,
+              "total_us": 779301,
+              "accepted": 7,
+              "proposed": 10,
+              "rounds": 10
+            },
+            {
+              "id": "prospective-short-chat-prints",
+              "tokens": 35,
+              "sha256": "2d096f58e6926c20fedcb51d854f8a20c1002594c633adb8c4e61f3a3873246e",
+              "finish": "stop",
+              "decode_us": 697999,
+              "generated": 34,
+              "total_us": 1099573,
+              "accepted": 16,
+              "proposed": 19,
+              "rounds": 19
+            },
+            {
+              "id": "prospective-short-chat-umbrella-zh",
+              "tokens": 14,
+              "sha256": "0eee249234ea2c6c893272706c88a6956971b27a5d65278e8bb0096c5c1739d2",
+              "finish": "stop",
+              "decode_us": 310352,
+              "generated": 13,
+              "total_us": 709136,
+              "accepted": 6,
+              "proposed": 8,
+              "rounds": 8
+            },
+            {
+              "id": "prospective-short-chat-storybook-zh",
+              "tokens": 50,
+              "sha256": "feeaf6dce82a8fc9d79ce1cf1b5f07b875da3a72b804bac94cd85422d0b3d7aa",
+              "finish": "stop",
+              "decode_us": 1242204,
+              "generated": 49,
+              "total_us": 1640030,
+              "accepted": 17,
+              "proposed": 33,
+              "rounds": 33
+            },
+            {
+              "id": "prospective-short-chat-postcard-es",
+              "tokens": 11,
+              "sha256": "51c23330d38fd51512fdfd2c5cb13aa23abfff7e160ef659897b4ced2f6d2f38",
+              "finish": "stop",
+              "decode_us": 341094,
+              "generated": 10,
+              "total_us": 747727,
+              "accepted": 2,
+              "proposed": 9,
+              "rounds": 9
+            },
+            {
+              "id": "prospective-short-chat-tray-es",
+              "tokens": 29,
+              "sha256": "54ecaa93a2c21d7106438271ed02203f175252fe381b930df414fe669a8c1901",
+              "finish": "stop",
+              "decode_us": 606764,
+              "generated": 28,
+              "total_us": 1108221,
+              "accepted": 13,
+              "proposed": 17,
+              "rounds": 16
+            },
+            {
+              "id": "prospective-short-chat-ticket-ja",
+              "tokens": 14,
+              "sha256": "cac61580734152e46064190d5233df32b6ecfd12203625ddb9ecd7b2277ce63b",
+              "finish": "stop",
+              "decode_us": 378242,
+              "generated": 13,
+              "total_us": 778347,
+              "accepted": 4,
+              "proposed": 10,
+              "rounds": 10
+            },
+            {
+              "id": "prospective-short-chat-window-ja",
+              "tokens": 21,
+              "sha256": "d93760d38599ea84570022c3b23fae8efa689964a62c07ceca34de0578aec131",
+              "finish": "stop",
+              "decode_us": 526622,
+              "generated": 20,
+              "total_us": 929847,
+              "accepted": 7,
+              "proposed": 14,
+              "rounds": 14
+            }
+          ]
+        },
+        "math": {
+          "requests": 6,
+          "exact": 6,
+          "mismatches": [],
+          "decode_tok_s": 52.125514912749374,
+          "history_copy_proposed_tokens": 4,
+          "history_copy_accepted_tokens": 2,
+          "service_tok_s": 42.76913344921305,
+          "outputs": [
+            {
+              "id": "readout-math-train",
+              "tokens": 17,
+              "sha256": "7dddeb4372a2e39bc1135044381aaf868636dd20ab4a31f528bc1018f4e8bde2",
+              "finish": "stop",
+              "decode_us": 343120,
+              "generated": 16,
+              "total_us": 631165,
+              "accepted": 8,
+              "proposed": 9,
+              "rounds": 9
+            },
+            {
+              "id": "readout-math-ratio",
+              "tokens": 88,
+              "sha256": "009000f8f6d09d8f8cf4bc7f0687f0ec433f77e2a750fd8fc0f601d9d7bfb3d3",
+              "finish": "stop",
+              "decode_us": 1720765,
+              "generated": 87,
+              "total_us": 2008163,
+              "accepted": 41,
+              "proposed": 47,
+              "rounds": 47
+            },
+            {
+              "id": "readout-math-gcd",
+              "tokens": 121,
+              "sha256": "34dee77c475097271c8987b7c65419e4228672f7cc1c6200e5f1ac42beafed10",
+              "finish": "stop",
+              "decode_us": 2247735,
+              "generated": 120,
+              "total_us": 2531436,
+              "accepted": 61,
+              "proposed": 63,
+              "rounds": 60
+            },
+            {
+              "id": "readout-math-boxes",
+              "tokens": 38,
+              "sha256": "0a0a8a9a57ea49cdae8da6f2eb19e927be3604368aaca901f5f2ff3b8d4c833a",
+              "finish": "stop",
+              "decode_us": 695751,
+              "generated": 37,
+              "total_us": 985229,
+              "accepted": 19,
+              "proposed": 19,
+              "rounds": 19
+            },
+            {
+              "id": "readout-math-algebra",
+              "tokens": 30,
+              "sha256": "39535e1e072687187f68db3fbb267125dece73f5efc6567494c53f73b0431825",
+              "finish": "stop",
+              "decode_us": 563479,
+              "generated": 29,
+              "total_us": 847636,
+              "accepted": 15,
+              "proposed": 16,
+              "rounds": 15
+            },
+            {
+              "id": "readout-math-area",
+              "tokens": 88,
+              "sha256": "a96098e23f20eb80fe75ee6bd24a1daf7f6c03f10058e73bb1127373ad1b7a66",
+              "finish": "stop",
+              "decode_us": 1642508,
+              "generated": 87,
+              "total_us": 1928046,
+              "accepted": 43,
+              "proposed": 45,
+              "rounds": 45
+            }
+          ]
+        }
+      }
     }
   },
   "long_chat_readout_fit": {
