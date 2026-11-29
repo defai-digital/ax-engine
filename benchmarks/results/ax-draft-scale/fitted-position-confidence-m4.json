@@ -1,0 +1,245 @@
+{
+  "implementation": "73fdcd7d1",
+  "device": "Apple M4 Pro",
+  "qualifying_hardware": false,
+  "server_sha256": "647349e2e07b028fd1d8054e88bb1b16c0c2a67235892163b5eef0d699e75dde",
+  "fixture_sha256": "a15407ff9e40b91854f25b3e9baca78d51b3b9a39603bf9cf9c02a87c5e76036",
+  "student_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+  "readout_sha256": "3054f56b8371f2425fd0b17097a7ded65891647138dba0823f094226a273d612",
+  "traces_sha256": "5b4639e5be0343536ca4df3defc71543a03086a10ec1b36e1137023872c17cf9",
+  "cap": 96,
+  "qa": {
+    "claude": "2f77a01138d74a7d9b676edf3e25d6578def486a8767d011f064db7f6deae8fe",
+    "grok": "5a1d3d570ecfd51c990298f5ea5fa78fc7be3c21de7a0d84fb812b6c916a04bf",
+    "agy": "ccd3003c3bacc0343889cc87b26cef5ddfac960d06fe93ba678e7f7719536ec5",
+    "qwen": "e6b7f01491b5cd5dd9adfc442ac9638d3521149832d4a4f073d57fce6a74d02a"
+  },
+  "native_tests": [
+    "test result: ok. 32 passed; 0 failed; 2 ignored; 0 measured; 2451 filtered out; finished in 2.40s"
+  ],
+  "combined": {
+    "requests": 12,
+    "positions": [
+      {
+        "position": 1,
+        "proposed": 324,
+        "labeled": 323,
+        "hits": 228,
+        "auc": 0.8843721144967682,
+        "within_prompt_auc": 0.8606021723116585,
+        "prompts_with_both_classes": 11
+      },
+      {
+        "position": 2,
+        "proposed": 321,
+        "labeled": 223,
+        "hits": 167,
+        "auc": 0.9006629597946963,
+        "within_prompt_auc": 0.8614657710710342,
+        "prompts_with_both_classes": 11
+      },
+      {
+        "position": 3,
+        "proposed": 317,
+        "labeled": 161,
+        "hits": 127,
+        "auc": 0.9358499305233905,
+        "within_prompt_auc": 0.9328016591251885,
+        "prompts_with_both_classes": 10
+      },
+      {
+        "position": 4,
+        "proposed": 315,
+        "labeled": 126,
+        "hits": 103,
+        "auc": 0.9252849303503587,
+        "within_prompt_auc": 0.941025641025641,
+        "prompts_with_both_classes": 10
+      }
+    ],
+    "matching_uncredited_corrections": 4,
+    "first_margin_forecasting_at_least_two_additional_accepts": {
+      "labeled": 307,
+      "hits": 125,
+      "auc": 0.8034505494505495,
+      "within_prompt_auc": 0.730644863805956,
+      "prompts_with_both_classes": 12
+    },
+    "realized_additional_accepts_by_first_margin_quartile": [
+      {
+        "rounds": 76,
+        "min_margin": 0.014348999999999279,
+        "max_margin": 1.055961,
+        "mean_additional_accepted": 0.3815789473684211
+      },
+      {
+        "rounds": 77,
+        "min_margin": 1.125,
+        "max_margin": 3.3625000000000007,
+        "mean_additional_accepted": 0.922077922077922
+      },
+      {
+        "rounds": 77,
+        "min_margin": 3.370757000000001,
+        "max_margin": 8.332737,
+        "mean_additional_accepted": 1.4285714285714286
+      },
+      {
+        "rounds": 77,
+        "min_margin": 8.340854,
+        "max_margin": 21.893552000000003,
+        "mean_additional_accepted": 2.2987012987012987
+      }
+    ]
+  },
+  "coding": {
+    "requests": 6,
+    "positions": [
+      {
+        "position": 1,
+        "proposed": 135,
+        "labeled": 135,
+        "hits": 125,
+        "auc": 0.9312,
+        "within_prompt_auc": 0.9292941840767928,
+        "prompts_with_both_classes": 5
+      },
+      {
+        "position": 2,
+        "proposed": 134,
+        "labeled": 123,
+        "hits": 110,
+        "auc": 0.913986013986014,
+        "within_prompt_auc": 0.8902631578947369,
+        "prompts_with_both_classes": 5
+      },
+      {
+        "position": 3,
+        "proposed": 131,
+        "labeled": 107,
+        "hits": 98,
+        "auc": 0.9081632653061225,
+        "within_prompt_auc": 0.9172699849170437,
+        "prompts_with_both_classes": 5
+      },
+      {
+        "position": 4,
+        "proposed": 130,
+        "labeled": 97,
+        "hits": 83,
+        "auc": 0.9259896729776248,
+        "within_prompt_auc": 0.9220512820512821,
+        "prompts_with_both_classes": 5
+      }
+    ],
+    "matching_uncredited_corrections": 1,
+    "first_margin_forecasting_at_least_two_additional_accepts": {
+      "labeled": 129,
+      "hits": 96,
+      "auc": 0.7225378787878788,
+      "within_prompt_auc": 0.7123604302832244,
+      "prompts_with_both_classes": 6
+    },
+    "realized_additional_accepts_by_first_margin_quartile": [
+      {
+        "rounds": 32,
+        "min_margin": 0.023676999999999282,
+        "max_margin": 3.440913000000002,
+        "mean_additional_accepted": 1.5625
+      },
+      {
+        "rounds": 32,
+        "min_margin": 3.4532750000000014,
+        "max_margin": 7.367984,
+        "mean_additional_accepted": 2.1875
+      },
+      {
+        "rounds": 32,
+        "min_margin": 8.497561999999999,
+        "max_margin": 12.250000999999997,
+        "mean_additional_accepted": 2.4375
+      },
+      {
+        "rounds": 33,
+        "min_margin": 12.277231,
+        "max_margin": 21.893552000000003,
+        "mean_additional_accepted": 2.5757575757575757
+      }
+    ]
+  },
+  "chat": {
+    "requests": 6,
+    "positions": [
+      {
+        "position": 1,
+        "proposed": 189,
+        "labeled": 188,
+        "hits": 103,
+        "auc": 0.8198172472872645,
+        "within_prompt_auc": 0.8033588291740466,
+        "prompts_with_both_classes": 6
+      },
+      {
+        "position": 2,
+        "proposed": 187,
+        "labeled": 100,
+        "hits": 57,
+        "auc": 0.835985312117503,
+        "within_prompt_auc": 0.8374679487179487,
+        "prompts_with_both_classes": 6
+      },
+      {
+        "position": 3,
+        "proposed": 186,
+        "labeled": 54,
+        "hits": 29,
+        "auc": 0.9055172413793103,
+        "within_prompt_auc": 0.9483333333333334,
+        "prompts_with_both_classes": 5
+      },
+      {
+        "position": 4,
+        "proposed": 185,
+        "labeled": 29,
+        "hits": 20,
+        "auc": 0.9388888888888889,
+        "within_prompt_auc": 0.96,
+        "prompts_with_both_classes": 5
+      }
+    ],
+    "matching_uncredited_corrections": 3,
+    "first_margin_forecasting_at_least_two_additional_accepts": {
+      "labeled": 178,
+      "hits": 29,
+      "auc": 0.7189308030548485,
+      "within_prompt_auc": 0.7489292973286876,
+      "prompts_with_both_classes": 6
+    },
+    "realized_additional_accepts_by_first_margin_quartile": [
+      {
+        "rounds": 44,
+        "min_margin": 0.014348999999999279,
+        "max_margin": 0.625,
+        "mean_additional_accepted": 0.11363636363636363
+      },
+      {
+        "rounds": 45,
+        "min_margin": 0.6760810000000017,
+        "max_margin": 1.8462320000000005,
+        "mean_additional_accepted": 0.4444444444444444
+      },
+      {
+        "rounds": 44,
+        "min_margin": 1.8659549999999996,
+        "max_margin": 3.875,
+        "mean_additional_accepted": 0.6590909090909091
+      },
+      {
+        "rounds": 45,
+        "min_margin": 3.959453,
+        "max_margin": 12.9467475,
+        "mean_additional_accepted": 1.1111111111111112
+      }
+    ]
+  }
+}
