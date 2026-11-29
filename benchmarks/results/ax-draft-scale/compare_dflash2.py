@@ -305,12 +305,16 @@ def run(prompt, budget):
         expected_length = len(seen) == budget
     else:
         expected_length = (
-            args.respect_eos and result["finish_reason"] == "stop" and 2 <= len(seen) <= budget
+            args.respect_eos and result["finish_reason"] == "stop" and 1 <= len(seen) <= budget
         )
     if result["output_tokens"] != seen or not expected_length:
         raise RuntimeError(f"unexpected output for {prompt['id']}: {len(seen)} tokens")
     performance = result["performance"]
-    if first is None or first >= last or performance["generation_token_count"] != len(seen) - 1:
+    if (
+        first is None
+        or (len(seen) > 1 and first >= last)
+        or performance["generation_token_count"] != len(seen) - 1
+    ):
         raise RuntimeError(f"incomplete decode timing for {prompt['id']}")
     route = {}
     expected_active = lane != "direct"
@@ -366,8 +370,9 @@ with (folder / f"{lane}.jsonl").open("x") as results, (folder / f"{lane}.log").o
             row = run(prompt, budget)
             results.write(json.dumps(row, separators=(",", ":")) + "\n")
             results.flush()
-            speed = (len(row["tokens"]) - 1) / row["decode_seconds"]
-            print(lane, row["id"], round(speed, 2), flush=True)
+            elapsed = row["decode_seconds"]
+            speed = round((len(row["tokens"]) - 1) / elapsed, 2) if elapsed else "one streamed token"
+            print(lane, row["id"], speed, flush=True)
     finally:
         process.terminate()
         try:
