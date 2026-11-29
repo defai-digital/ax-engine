@@ -3038,6 +3038,22 @@
           "token_sha256": "1694322ca90bacf1a933f463ded5e74e8a0a348730ec5a37501ff3030650f90b"
         }
       ]
+    },
+    "color_group_trace": {
+      "output_index": 159,
+      "offset": 199,
+      "dtype": "Float16",
+      "proposal": 13211,
+      "batched_target": 8173,
+      "scores": [
+        26.875,
+        26.859375
+      ],
+      "replayed_inputs": 14,
+      "replay_us": 324564,
+      "recent_history_choice": 13211,
+      "live_singleton": 8173,
+      "sequential_singleton": 8173
     }
   },
   "m4_adjacent_logit_screen": {
