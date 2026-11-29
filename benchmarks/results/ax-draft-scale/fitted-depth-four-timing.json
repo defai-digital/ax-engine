@@ -109,6 +109,46 @@
             }
           ]
         }
+      },
+      "width_comparison": {
+        "shallow": {
+          "exact": 8,
+          "matching_stop_reasons": 8,
+          "generation_tokens": 2040,
+          "decode_steps": 1110,
+          "generated_tokens_per_step": 1.837837837837838,
+          "ms_per_step_excluding_timed_history": 36.73827657657658,
+          "decode_tok_s": 42.0498138172349,
+          "by_id_decode_tok_s": {
+            "checkpoint-code-byte-runs": 29.25557637099375,
+            "checkpoint-code-versioned-values": 49.11078661613584,
+            "checkpoint-code-station-circuit": 49.45741338503799,
+            "checkpoint-code-indent-tree": 51.378919531545144,
+            "checkpoint-code-color-groups": 49.815282977180104,
+            "checkpoint-code-photo-index": 27.04006988426532,
+            "checkpoint-code-edit-intervals": 51.1289369532086,
+            "checkpoint-code-booklet-order": 51.52105301758807
+          }
+        },
+        "depth_four": {
+          "exact": 8,
+          "matching_stop_reasons": 8,
+          "generation_tokens": 2040,
+          "decode_steps": 645,
+          "generated_tokens_per_step": 3.1627906976744184,
+          "ms_per_step_excluding_timed_history": 62.844449612403096,
+          "decode_tok_s": 38.00432437048538,
+          "by_id_decode_tok_s": {
+            "checkpoint-code-byte-runs": 33.15790418119872,
+            "checkpoint-code-versioned-values": 30.217573640226963,
+            "checkpoint-code-station-circuit": 49.442118402821805,
+            "checkpoint-code-indent-tree": 52.212884419921,
+            "checkpoint-code-color-groups": 30.56477959317919,
+            "checkpoint-code-photo-index": 26.925526211894176,
+            "checkpoint-code-edit-intervals": 51.04227321067308,
+            "checkpoint-code-booklet-order": 54.27760761333909
+          }
+        }
       }
     },
     "multilingual": {
@@ -281,7 +321,47 @@
         }
       },
       "required_saved_us_at_measured_dflash_rate": 10392180,
-      "required_fraction_of_history_cost_if_other_costs_are_fixed": 0.8726810469001675
+      "required_fraction_of_history_cost_if_other_costs_are_fixed": 0.8726810469001675,
+      "width_comparison": {
+        "shallow": {
+          "exact": 6,
+          "matching_stop_reasons": 8,
+          "generation_tokens": 2040,
+          "decode_steps": 1113,
+          "generated_tokens_per_step": 1.8328840970350404,
+          "ms_per_step_excluding_timed_history": 37.51384097035041,
+          "decode_tok_s": 36.197911227923115,
+          "by_id_decode_tok_s": {
+            "recovery-code-python-bursts": 34.559649752180206,
+            "recovery-code-rust-grid": 51.02657464007255,
+            "recovery-code-javascript-barrier": 46.37733032444489,
+            "recovery-code-sql-gap": 26.8098121389152,
+            "recovery-code-go-merge": 25.148410137235366,
+            "recovery-code-cpp-chunks": 51.77803750273104,
+            "recovery-code-swift-ledger": 50.326133078084446,
+            "recovery-code-typescript-tree": 28.847925839788576
+          }
+        },
+        "depth_four": {
+          "exact": 8,
+          "matching_stop_reasons": 8,
+          "generation_tokens": 2040,
+          "decode_steps": 626,
+          "generated_tokens_per_step": 3.258785942492013,
+          "ms_per_step_excluding_timed_history": 62.81023801916933,
+          "decode_tok_s": 39.82232527788858,
+          "by_id_decode_tok_s": {
+            "recovery-code-python-bursts": 36.127863735332085,
+            "recovery-code-rust-grid": 57.0898547298273,
+            "recovery-code-javascript-barrier": 50.65839021144812,
+            "recovery-code-sql-gap": 26.917766855615316,
+            "recovery-code-go-merge": 43.53508287457884,
+            "recovery-code-cpp-chunks": 43.17943561599021,
+            "recovery-code-swift-ledger": 53.79805854410217,
+            "recovery-code-typescript-tree": 29.334814108734147
+          }
+        }
+      }
     },
     "long": {
       "fixture_sha256": "3fa604d7970d8e5f310568860abfd92a40d13a7b340a35514f86b9d5f2099f56",
@@ -346,7 +426,47 @@
         }
       },
       "required_saved_us_at_measured_dflash_rate": 37367738,
-      "required_fraction_of_history_cost_if_other_costs_are_fixed": 1.1836639419947386
+      "required_fraction_of_history_cost_if_other_costs_are_fixed": 1.1836639419947386,
+      "width_comparison": {
+        "shallow": {
+          "exact": 8,
+          "matching_stop_reasons": 8,
+          "generation_tokens": 3024,
+          "decode_steps": 2014,
+          "generated_tokens_per_step": 1.5014895729890765,
+          "ms_per_step_excluding_timed_history": 37.126649453823234,
+          "decode_tok_s": 28.565024921142253,
+          "by_id_decode_tok_s": {
+            "prospective-long-chat-radio": 29.049429842365505,
+            "prospective-long-chat-map": 28.074471677659325,
+            "prospective-long-chat-\u71c8\u7bb1": 39.467085120816165,
+            "prospective-long-chat-\u9418\u9336": 28.35930813950647,
+            "prospective-long-chat-album": 26.34556716915849,
+            "prospective-long-chat-taller": 35.68192443146024,
+            "prospective-long-chat-\u4fbf\u7b8b": 25.651031960747343,
+            "prospective-long-chat-\u98a8\u666f": 22.225481959576292
+          }
+        },
+        "depth_four": {
+          "exact": 8,
+          "matching_stop_reasons": 8,
+          "generation_tokens": 3024,
+          "decode_steps": 1706,
+          "generated_tokens_per_step": 1.772567409144197,
+          "ms_per_step_excluding_timed_history": 63.056638335287225,
+          "decode_tok_s": 21.732853710908127,
+          "by_id_decode_tok_s": {
+            "prospective-long-chat-radio": 23.01136587236599,
+            "prospective-long-chat-map": 21.97842934798608,
+            "prospective-long-chat-\u71c8\u7bb1": 25.345898722553468,
+            "prospective-long-chat-\u9418\u9336": 21.65428320591041,
+            "prospective-long-chat-album": 20.436801140106706,
+            "prospective-long-chat-taller": 25.45290892856146,
+            "prospective-long-chat-\u4fbf\u7b8b": 21.745674608752875,
+            "prospective-long-chat-\u98a8\u666f": 16.780887079755125
+          }
+        }
+      }
     }
   }
 }
