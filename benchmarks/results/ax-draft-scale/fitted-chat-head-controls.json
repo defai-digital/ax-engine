@@ -9263,5 +9263,131 @@
         ]
       }
     }
+  },
+  "grouped_checkpoint_development": {
+    "implementation": "15990f509",
+    "platform": "M2 Ultra development",
+    "selection": {
+      "arms": {
+        "checkpoint-replay": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 28.67035619893158,
+          "history_copy_proposed_tokens": 12,
+          "history_copy_accepted_tokens": 9,
+          "service_tok_s": 27.710892043957955
+        },
+        "trained-checkpoint": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 29.191842378260944,
+          "history_copy_proposed_tokens": 12,
+          "history_copy_accepted_tokens": 9,
+          "service_tok_s": 28.19638031199648
+        },
+        "grouped-checkpoint": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 30.70572447004067,
+          "history_copy_proposed_tokens": 12,
+          "history_copy_accepted_tokens": 9,
+          "service_tok_s": 29.60228981912913
+        }
+      },
+      "chosen": "grouped-checkpoint",
+      "selection_commit": "31f6c9773"
+    },
+    "head_sha256": "3054f56b8371f2425fd0b17097a7ded65891647138dba0823f094226a273d612",
+    "executable_sha256": "154a7461b5da6f9f313b46bf7babed29c780b09829fc9dfbcfa0d89a0c1e9d40",
+    "prompt_sha256": "3fa604d7970d8e5f310568860abfd92a40d13a7b340a35514f86b9d5f2099f56",
+    "output_cap": 384,
+    "respect_eos": true,
+    "reproduced_ungrouped_streams": 8,
+    "qualification_suite_sha256": "157a405e0a3765fb429f5eb4a4bc41f0e782bd4d7ba4458d91f8ade1abcd9f39",
+    "requests": [
+      {
+        "id": "prospective-long-chat-radio",
+        "token_sha256": "5c76baec3618d3096c1fbcb2e2e95962839d81aec2852fac0dee49df43177ec5",
+        "finish_reason": "max_output_tokens",
+        "generated": 383,
+        "generation_us": 9499292,
+        "service_us": 10001992,
+        "accepted": 142,
+        "drafted": 240
+      },
+      {
+        "id": "prospective-long-chat-map",
+        "token_sha256": "94dff160f6d1146abfa93c27f3e341d8e9bc777e1a39bca9181785a8166f1d67",
+        "finish_reason": "max_output_tokens",
+        "generated": 383,
+        "generation_us": 15766146,
+        "service_us": 16270097,
+        "accepted": 155,
+        "drafted": 229
+      },
+      {
+        "id": "prospective-long-chat-\u71c8\u7bb1",
+        "token_sha256": "6ab5995df4191f7fd65258a2024a5e2ce36bac7571ac1d90f09ebc1aa22b6092",
+        "finish_reason": "max_output_tokens",
+        "generated": 383,
+        "generation_us": 9876483,
+        "service_us": 10378923,
+        "accepted": 121,
+        "drafted": 262
+      },
+      {
+        "id": "prospective-long-chat-\u9418\u9336",
+        "token_sha256": "37ae9dc8bdd775392a007b0f4b87357c1989c670aff99e4166257b8be594dda5",
+        "finish_reason": "max_output_tokens",
+        "generated": 383,
+        "generation_us": 13838962,
+        "service_us": 14245141,
+        "accepted": 126,
+        "drafted": 259
+      },
+      {
+        "id": "prospective-long-chat-album",
+        "token_sha256": "e4c9da334883ea2881816f95fa1e0a775706864e8bc0f37e42b213ebed8535d0",
+        "finish_reason": "max_output_tokens",
+        "generated": 383,
+        "generation_us": 9842788,
+        "service_us": 10354994,
+        "accepted": 122,
+        "drafted": 261
+      },
+      {
+        "id": "prospective-long-chat-taller",
+        "token_sha256": "29342c82cf5587f2c82b6c7e3293af90e5278a6b9191c12ed1b69b03d7c0c2aa",
+        "finish_reason": "max_output_tokens",
+        "generated": 383,
+        "generation_us": 10926652,
+        "service_us": 11436860,
+        "accepted": 123,
+        "drafted": 259
+      },
+      {
+        "id": "prospective-long-chat-\u4fbf\u7b8b",
+        "token_sha256": "440ea54bdee103a5b978dbd0e2354a80cf6aff678ecba14493b4f5e306a103af",
+        "finish_reason": "stop",
+        "generated": 351,
+        "generation_us": 14077805,
+        "service_us": 14579814,
+        "accepted": 114,
+        "drafted": 244
+      },
+      {
+        "id": "prospective-long-chat-\u98a8\u666f",
+        "token_sha256": "e5a3597719f0b72bd34d9f1d73ca9e2780ebce702e0bd858576b7e1208a04826",
+        "finish_reason": "stop",
+        "generated": 375,
+        "generation_us": 14655137,
+        "service_us": 15156688,
+        "accepted": 110,
+        "drafted": 267
+      }
+    ]
   }
 }
