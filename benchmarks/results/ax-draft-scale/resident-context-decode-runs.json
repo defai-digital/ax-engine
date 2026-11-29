@@ -640,6 +640,70 @@
       }
     },
     "M4 Pro": {
+      "new": {
+        "edit-display": {
+          "passed": 2,
+          "cases": 2,
+          "all": true
+        },
+        "edit-reading": {
+          "passed": 2,
+          "cases": 2,
+          "all": true
+        },
+        "fresh-runs": {
+          "passed": 3,
+          "cases": 3,
+          "all": true
+        },
+        "fresh-cents": {
+          "passed": 4,
+          "cases": 4,
+          "all": true
+        },
+        "fresh-neighbors": {
+          "passed": 3,
+          "cases": 3,
+          "all": true
+        },
+        "fresh-leftover": {
+          "passed": 4,
+          "cases": 4,
+          "all": true
+        }
+      },
+      "unseen": {
+        "independent-stamp": {
+          "passed": 2,
+          "cases": 2,
+          "all": true
+        },
+        "independent-midpoints": {
+          "passed": 3,
+          "cases": 3,
+          "all": true
+        },
+        "independent-pack_clock": {
+          "passed": 3,
+          "cases": 3,
+          "all": true
+        },
+        "independent-streak_end": {
+          "passed": 3,
+          "cases": 3,
+          "all": true
+        },
+        "independent-add_all": {
+          "passed": 2,
+          "cases": 2,
+          "all": true
+        },
+        "independent-retained": {
+          "passed": 3,
+          "cases": 3,
+          "all": true
+        }
+      },
       "novel": {
         "transfer-event-pairs": {
           "passed": 3,
@@ -669,6 +733,28 @@
         "transfer-stride-totals": {
           "passed": 4,
           "cases": 4,
+          "all": true
+        }
+      },
+      "transfer": {
+        "format-transfer-bands": {
+          "passed": 3,
+          "cases": 3,
+          "all": true
+        },
+        "format-transfer-room-map": {
+          "passed": 3,
+          "cases": 3,
+          "all": true
+        },
+        "format-transfer-merge-marks": {
+          "passed": 3,
+          "cases": 3,
+          "all": true
+        },
+        "format-transfer-budget-list": {
+          "passed": 3,
+          "cases": 3,
           "all": true
         }
       }
@@ -1373,6 +1459,192 @@
             "first_difference": null
           }
         ]
+      },
+      "chat": {
+        "decode_tok_s": 35.888,
+        "service_tok_s": 32.067,
+        "exact": 6,
+        "total": 6,
+        "context_admitted": 0,
+        "samples": [
+          {
+            "id": "chat-shift",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 127,
+            "decode_us": 3548441,
+            "service_us": 3986469,
+            "rounds": 0,
+            "reference_sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+            "output_sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+            "first_difference": null
+          },
+          {
+            "id": "chat-coffee",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 127,
+            "decode_us": 3536413,
+            "service_us": 3972878,
+            "rounds": 0,
+            "reference_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+            "output_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+            "first_difference": null
+          },
+          {
+            "id": "chat-draft",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 127,
+            "decode_us": 3535789,
+            "service_us": 3971565,
+            "rounds": 0,
+            "reference_sha256": "0f81c6318cd95c329184b0e07252f459e1317a056e57a359cf49feb6667240de",
+            "output_sha256": "0f81c6318cd95c329184b0e07252f459e1317a056e57a359cf49feb6667240de",
+            "first_difference": null
+          },
+          {
+            "id": "chat-budget",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 127,
+            "decode_us": 3539987,
+            "service_us": 4079833,
+            "rounds": 0,
+            "reference_sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d",
+            "output_sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d",
+            "first_difference": null
+          },
+          {
+            "id": "chat-bus-zh",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 127,
+            "decode_us": 3531910,
+            "service_us": 3968086,
+            "rounds": 0,
+            "reference_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+            "output_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+            "first_difference": null
+          },
+          {
+            "id": "chat-reading-zh",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 127,
+            "decode_us": 3539991,
+            "service_us": 3970875,
+            "rounds": 0,
+            "reference_sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c",
+            "output_sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c",
+            "first_difference": null
+          }
+        ]
+      },
+      "math": {
+        "decode_tok_s": 35.152,
+        "service_tok_s": 30.282,
+        "exact": 6,
+        "total": 6,
+        "context_admitted": 0,
+        "samples": [
+          {
+            "id": "readout-math-train",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 16,
+            "decode_us": 477575,
+            "service_us": 797517,
+            "rounds": 0,
+            "reference_sha256": "7dddeb4372a2e39bc1135044381aaf868636dd20ab4a31f528bc1018f4e8bde2",
+            "output_sha256": "7dddeb4372a2e39bc1135044381aaf868636dd20ab4a31f528bc1018f4e8bde2",
+            "first_difference": null
+          },
+          {
+            "id": "readout-math-ratio",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 87,
+            "decode_us": 2459838,
+            "service_us": 2777919,
+            "rounds": 0,
+            "reference_sha256": "009000f8f6d09d8f8cf4bc7f0687f0ec433f77e2a750fd8fc0f601d9d7bfb3d3",
+            "output_sha256": "009000f8f6d09d8f8cf4bc7f0687f0ec433f77e2a750fd8fc0f601d9d7bfb3d3",
+            "first_difference": null
+          },
+          {
+            "id": "readout-math-gcd",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 120,
+            "decode_us": 3388780,
+            "service_us": 3706238,
+            "rounds": 0,
+            "reference_sha256": "34dee77c475097271c8987b7c65419e4228672f7cc1c6200e5f1ac42beafed10",
+            "output_sha256": "34dee77c475097271c8987b7c65419e4228672f7cc1c6200e5f1ac42beafed10",
+            "first_difference": null
+          },
+          {
+            "id": "readout-math-boxes",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 37,
+            "decode_us": 1068837,
+            "service_us": 1390283,
+            "rounds": 0,
+            "reference_sha256": "0a0a8a9a57ea49cdae8da6f2eb19e927be3604368aaca901f5f2ff3b8d4c833a",
+            "output_sha256": "0a0a8a9a57ea49cdae8da6f2eb19e927be3604368aaca901f5f2ff3b8d4c833a",
+            "first_difference": null
+          },
+          {
+            "id": "readout-math-algebra",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 29,
+            "decode_us": 847304,
+            "service_us": 1169366,
+            "rounds": 0,
+            "reference_sha256": "39535e1e072687187f68db3fbb267125dece73f5efc6567494c53f73b0431825",
+            "output_sha256": "39535e1e072687187f68db3fbb267125dece73f5efc6567494c53f73b0431825",
+            "first_difference": null
+          },
+          {
+            "id": "readout-math-area",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 87,
+            "decode_us": 2454099,
+            "service_us": 2773408,
+            "rounds": 0,
+            "reference_sha256": "a96098e23f20eb80fe75ee6bd24a1daf7f6c03f10058e73bb1127373ad1b7a66",
+            "output_sha256": "a96098e23f20eb80fe75ee6bd24a1daf7f6c03f10058e73bb1127373ad1b7a66",
+            "first_difference": null
+          }
+        ]
       }
     },
     "M4 Pro": {
@@ -1586,6 +1858,490 @@
             "rounds": 102,
             "reference_sha256": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
             "output_sha256": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+            "first_difference": null
+          }
+        ]
+      },
+      "transfer": {
+        "decode_tok_s": 20.436,
+        "service_tok_s": 17.996,
+        "exact": 8,
+        "total": 8,
+        "context_admitted": 5,
+        "samples": [
+          {
+            "id": "format-transfer-bands",
+            "resident": true,
+            "lexical_control": false,
+            "context_admitted": true,
+            "context_direct_decode": true,
+            "tokens": 39,
+            "decode_us": 1199587,
+            "service_us": 1969905,
+            "rounds": 13,
+            "reference_sha256": "3f10b0c84d9cbc390fd452a258754300a26bde9bba5eaa2319e47b01b349d14c",
+            "output_sha256": "3f10b0c84d9cbc390fd452a258754300a26bde9bba5eaa2319e47b01b349d14c",
+            "first_difference": null
+          },
+          {
+            "id": "format-transfer-room-map",
+            "resident": true,
+            "lexical_control": false,
+            "context_admitted": true,
+            "context_direct_decode": true,
+            "tokens": 51,
+            "decode_us": 1481037,
+            "service_us": 2013093,
+            "rounds": 16,
+            "reference_sha256": "13f58574dfd4376c57baccd141bd4630f8266dbb4ba51e70b0bc0e8b28ff7363",
+            "output_sha256": "13f58574dfd4376c57baccd141bd4630f8266dbb4ba51e70b0bc0e8b28ff7363",
+            "first_difference": null
+          },
+          {
+            "id": "format-transfer-merge-marks",
+            "resident": true,
+            "lexical_control": false,
+            "context_admitted": true,
+            "context_direct_decode": true,
+            "tokens": 84,
+            "decode_us": 2609873,
+            "service_us": 3147240,
+            "rounds": 28,
+            "reference_sha256": "69a54ad445754c964f0853362661d3de42b379e0b95b38cc10b8466b9ec5494c",
+            "output_sha256": "69a54ad445754c964f0853362661d3de42b379e0b95b38cc10b8466b9ec5494c",
+            "first_difference": null
+          },
+          {
+            "id": "format-transfer-budget-list",
+            "resident": true,
+            "lexical_control": false,
+            "context_admitted": true,
+            "context_direct_decode": true,
+            "tokens": 101,
+            "decode_us": 3669697,
+            "service_us": 4211061,
+            "rounds": 34,
+            "reference_sha256": "e327d520f9aeb74565c53541b10a793a61d1e75dc156eb297973077605510c37",
+            "output_sha256": "e327d520f9aeb74565c53541b10a793a61d1e75dc156eb297973077605510c37",
+            "first_difference": null
+          },
+          {
+            "id": "format-transfer-note",
+            "resident": true,
+            "lexical_control": false,
+            "context_admitted": true,
+            "context_direct_decode": true,
+            "tokens": 74,
+            "decode_us": 4597890,
+            "service_us": 5121552,
+            "rounds": 46,
+            "reference_sha256": "b74eb9be3285d42759746b102604717144fabaf9be3fa8bb9a2a97fd9caccf3a",
+            "output_sha256": "b74eb9be3285d42759746b102604717144fabaf9be3fa8bb9a2a97fd9caccf3a",
+            "first_difference": null
+          },
+          {
+            "id": "format-transfer-math",
+            "resident": false,
+            "lexical_control": false,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 0,
+            "decode_us": 63692,
+            "service_us": 630780,
+            "rounds": 0,
+            "reference_sha256": "49e165525ebdb26f765e7bbab7689c4772a55771dd3ce3b1786d75188895cf03",
+            "output_sha256": "49e165525ebdb26f765e7bbab7689c4772a55771dd3ce3b1786d75188895cf03",
+            "first_difference": null
+          },
+          {
+            "id": "format-transfer-explain",
+            "resident": false,
+            "lexical_control": false,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 54,
+            "decode_us": 3463670,
+            "service_us": 4039806,
+            "rounds": 0,
+            "reference_sha256": "6c0a01d9780851e975e48ee6ce74de24ca79d53892945cbfb19be9df18292b40",
+            "output_sha256": "6c0a01d9780851e975e48ee6ce74de24ca79d53892945cbfb19be9df18292b40",
+            "first_difference": null
+          },
+          {
+            "id": "format-transfer-code-and-chat",
+            "resident": false,
+            "lexical_control": false,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 191,
+            "decode_us": 11981143,
+            "service_us": 12319168,
+            "rounds": 0,
+            "reference_sha256": "c07a2af6bf85ffc017a59ce1ebc1a2dc698181d1882f455834b60a2389338011",
+            "output_sha256": "c07a2af6bf85ffc017a59ce1ebc1a2dc698181d1882f455834b60a2389338011",
+            "first_difference": null
+          }
+        ]
+      },
+      "new": {
+        "decode_tok_s": 33.626,
+        "service_tok_s": 24.112,
+        "exact": 6,
+        "total": 6,
+        "context_admitted": 2,
+        "samples": [
+          {
+            "id": "edit-display",
+            "resident": true,
+            "lexical_control": true,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 78,
+            "decode_us": 2051207,
+            "service_us": 3088167,
+            "rounds": 14,
+            "reference_sha256": "4347597c82b4573247bd02d2c181094b99b3a28e469e5c88e4d9941820864514",
+            "output_sha256": "4347597c82b4573247bd02d2c181094b99b3a28e469e5c88e4d9941820864514",
+            "first_difference": null
+          },
+          {
+            "id": "edit-reading",
+            "resident": true,
+            "lexical_control": true,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 62,
+            "decode_us": 1666166,
+            "service_us": 2685780,
+            "rounds": 12,
+            "reference_sha256": "d7e041095c25c07d6b86e0e65016cb927bf3972fca281a220e60b7968f54a93d",
+            "output_sha256": "d7e041095c25c07d6b86e0e65016cb927bf3972fca281a220e60b7968f54a93d",
+            "first_difference": null
+          },
+          {
+            "id": "fresh-runs",
+            "resident": true,
+            "lexical_control": true,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 82,
+            "decode_us": 2593981,
+            "service_us": 3127504,
+            "rounds": 26,
+            "reference_sha256": "e0677cd82832f1dbe4d3b8194796690f92c2709fb31a9a4c10b7fe4ac96c058b",
+            "output_sha256": "e0677cd82832f1dbe4d3b8194796690f92c2709fb31a9a4c10b7fe4ac96c058b",
+            "first_difference": null
+          },
+          {
+            "id": "fresh-cents",
+            "resident": true,
+            "lexical_control": false,
+            "context_admitted": true,
+            "context_direct_decode": true,
+            "tokens": 51,
+            "decode_us": 1504011,
+            "service_us": 2272276,
+            "rounds": 16,
+            "reference_sha256": "e8486cc3ad6ac42e392f65343f92a8f2084dced8e7f9e1153b926834a210e772",
+            "output_sha256": "e8486cc3ad6ac42e392f65343f92a8f2084dced8e7f9e1153b926834a210e772",
+            "first_difference": null
+          },
+          {
+            "id": "fresh-neighbors",
+            "resident": true,
+            "lexical_control": true,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 27,
+            "decode_us": 1080446,
+            "service_us": 1613995,
+            "rounds": 11,
+            "reference_sha256": "888644fa771e834558520f9a5c509793d74ff2e280105b0c1855ef12b94ad022",
+            "output_sha256": "888644fa771e834558520f9a5c509793d74ff2e280105b0c1855ef12b94ad022",
+            "first_difference": null
+          },
+          {
+            "id": "fresh-leftover",
+            "resident": true,
+            "lexical_control": false,
+            "context_admitted": true,
+            "context_direct_decode": true,
+            "tokens": 56,
+            "decode_us": 1691340,
+            "service_us": 2225364,
+            "rounds": 18,
+            "reference_sha256": "ca7b93e8e83462c4290943d3398386433112962ccdb2047d5f544f3330c0a629",
+            "output_sha256": "ca7b93e8e83462c4290943d3398386433112962ccdb2047d5f544f3330c0a629",
+            "first_difference": null
+          }
+        ]
+      },
+      "unseen": {
+        "decode_tok_s": 23.312,
+        "service_tok_s": 18.753,
+        "exact": 6,
+        "total": 6,
+        "context_admitted": 2,
+        "samples": [
+          {
+            "id": "independent-stamp",
+            "resident": true,
+            "lexical_control": true,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 65,
+            "decode_us": 1746791,
+            "service_us": 2772981,
+            "rounds": 14,
+            "reference_sha256": "4ebf25153e0a9f3cc00ffa8aba5978afaeb244eb121dac2cd86c20beda96eef4",
+            "output_sha256": "4ebf25153e0a9f3cc00ffa8aba5978afaeb244eb121dac2cd86c20beda96eef4",
+            "first_difference": null
+          },
+          {
+            "id": "independent-midpoints",
+            "resident": true,
+            "lexical_control": false,
+            "context_admitted": true,
+            "context_direct_decode": true,
+            "tokens": 37,
+            "decode_us": 1292093,
+            "service_us": 1824899,
+            "rounds": 14,
+            "reference_sha256": "82b6cb5102e1b7abbc692988819b556b2f96301ba76f1fce77263861da84ab2e",
+            "output_sha256": "82b6cb5102e1b7abbc692988819b556b2f96301ba76f1fce77263861da84ab2e",
+            "first_difference": null
+          },
+          {
+            "id": "independent-pack_clock",
+            "resident": true,
+            "lexical_control": true,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 49,
+            "decode_us": 1481487,
+            "service_us": 2021153,
+            "rounds": 16,
+            "reference_sha256": "6fded92a81b76af5830329ea52258e5bdb08981b45b1ebf85c0b1eea0547a92a",
+            "output_sha256": "6fded92a81b76af5830329ea52258e5bdb08981b45b1ebf85c0b1eea0547a92a",
+            "first_difference": null
+          },
+          {
+            "id": "independent-streak_end",
+            "resident": false,
+            "lexical_control": false,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 137,
+            "decode_us": 8680933,
+            "service_us": 9254627,
+            "rounds": 0,
+            "reference_sha256": "e97afc63a9a0379a7644d37ec1a28ad64054d96300e4b3b394ff4661aaaf8c4b",
+            "output_sha256": "e97afc63a9a0379a7644d37ec1a28ad64054d96300e4b3b394ff4661aaaf8c4b",
+            "first_difference": null
+          },
+          {
+            "id": "independent-add_all",
+            "resident": true,
+            "lexical_control": true,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 35,
+            "decode_us": 936064,
+            "service_us": 1717656,
+            "rounds": 8,
+            "reference_sha256": "5e1a6f0c4dab8ebf2c37edae405f5c352340320552bb58615b199a6389e382b3",
+            "output_sha256": "5e1a6f0c4dab8ebf2c37edae405f5c352340320552bb58615b199a6389e382b3",
+            "first_difference": null
+          },
+          {
+            "id": "independent-retained",
+            "resident": true,
+            "lexical_control": false,
+            "context_admitted": true,
+            "context_direct_decode": true,
+            "tokens": 28,
+            "decode_us": 919080,
+            "service_us": 1445916,
+            "rounds": 10,
+            "reference_sha256": "67ce73ffbfaebc2da248e5e7fedb0068e5d43cb5987f21306380bc5e772ec000",
+            "output_sha256": "67ce73ffbfaebc2da248e5e7fedb0068e5d43cb5987f21306380bc5e772ec000",
+            "first_difference": null
+          }
+        ]
+      },
+      "later": {
+        "decode_tok_s": 32.237,
+        "service_tok_s": 22.187,
+        "exact": 12,
+        "total": 12,
+        "context_admitted": 0,
+        "samples": [
+          {
+            "id": "long-code-data-018",
+            "resident": true,
+            "lexical_control": true,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 127,
+            "decode_us": 3290398,
+            "service_us": 4314629,
+            "rounds": 26,
+            "reference_sha256": "b3510cc2ccb3dcfd6112630174be83e937b155d11ed6c0f9d8f45313c4655a04",
+            "output_sha256": "b3510cc2ccb3dcfd6112630174be83e937b155d11ed6c0f9d8f45313c4655a04",
+            "first_difference": null
+          },
+          {
+            "id": "long-code-data-037",
+            "resident": true,
+            "lexical_control": true,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 112,
+            "decode_us": 3965970,
+            "service_us": 5479903,
+            "rounds": 41,
+            "reference_sha256": "c63aa5f44dd131e6bdd9e512f6730a3aa45ec9c35f4e02141c9e884c3c5c6128",
+            "output_sha256": "c63aa5f44dd131e6bdd9e512f6730a3aa45ec9c35f4e02141c9e884c3c5c6128",
+            "first_difference": null
+          },
+          {
+            "id": "long-code-data-054",
+            "resident": true,
+            "lexical_control": true,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 51,
+            "decode_us": 1737457,
+            "service_us": 3277828,
+            "rounds": 18,
+            "reference_sha256": "ec4a9be2a42f1d99cb53db200e912a2bd76484a16591a66a783bdf2da7975105",
+            "output_sha256": "ec4a9be2a42f1d99cb53db200e912a2bd76484a16591a66a783bdf2da7975105",
+            "first_difference": null
+          },
+          {
+            "id": "long-code-data-116",
+            "resident": true,
+            "lexical_control": true,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 127,
+            "decode_us": 4370455,
+            "service_us": 6145717,
+            "rounds": 45,
+            "reference_sha256": "73b9e8e0d44835ded7a4d8fc2e2d96d865620133e4f93cb1b6c99689fd71445d",
+            "output_sha256": "73b9e8e0d44835ded7a4d8fc2e2d96d865620133e4f93cb1b6c99689fd71445d",
+            "first_difference": null
+          },
+          {
+            "id": "long-code-data-009",
+            "resident": true,
+            "lexical_control": true,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 100,
+            "decode_us": 2628808,
+            "service_us": 3895167,
+            "rounds": 28,
+            "reference_sha256": "6ba6d2a2050f58a7d029927517159b7e83f03879cf2f1b796a0b508922c076ec",
+            "output_sha256": "6ba6d2a2050f58a7d029927517159b7e83f03879cf2f1b796a0b508922c076ec",
+            "first_difference": null
+          },
+          {
+            "id": "long-code-data-024",
+            "resident": true,
+            "lexical_control": true,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 71,
+            "decode_us": 2101130,
+            "service_us": 2886561,
+            "rounds": 22,
+            "reference_sha256": "135039e627732de71071156a969f34628afc6786fb9ece6147c4ab1a9aa0619f",
+            "output_sha256": "135039e627732de71071156a969f34628afc6786fb9ece6147c4ab1a9aa0619f",
+            "first_difference": null
+          },
+          {
+            "id": "long-code-data-028",
+            "resident": true,
+            "lexical_control": true,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 65,
+            "decode_us": 1594978,
+            "service_us": 2611635,
+            "rounds": 12,
+            "reference_sha256": "7b1ba9c70364e927e8a4250321f7f50d354e2908dc7422d6ff12d5812381ce8f",
+            "output_sha256": "7b1ba9c70364e927e8a4250321f7f50d354e2908dc7422d6ff12d5812381ce8f",
+            "first_difference": null
+          },
+          {
+            "id": "long-code-data-129",
+            "resident": true,
+            "lexical_control": true,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 127,
+            "decode_us": 4173903,
+            "service_us": 7730427,
+            "rounds": 43,
+            "reference_sha256": "02f2c40898780d0ef4ff13cb8eda9f69768c247a8022a8f0d40db83e1c21c8cd",
+            "output_sha256": "02f2c40898780d0ef4ff13cb8eda9f69768c247a8022a8f0d40db83e1c21c8cd",
+            "first_difference": null
+          },
+          {
+            "id": "long-code-data-053",
+            "resident": true,
+            "lexical_control": true,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 22,
+            "decode_us": 640205,
+            "service_us": 1441375,
+            "rounds": 7,
+            "reference_sha256": "edf0d5e4820e17066dc48fd6d292b194cbb3a66440da792d5e03e267113ffcde",
+            "output_sha256": "edf0d5e4820e17066dc48fd6d292b194cbb3a66440da792d5e03e267113ffcde",
+            "first_difference": null
+          },
+          {
+            "id": "long-code-data-119",
+            "resident": true,
+            "lexical_control": true,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 127,
+            "decode_us": 3891961,
+            "service_us": 5668861,
+            "rounds": 41,
+            "reference_sha256": "0b5bebf3ea1e3b2b4d125595427acf96300c5361d6e37c6a1b9e2e1ee821a71d",
+            "output_sha256": "0b5bebf3ea1e3b2b4d125595427acf96300c5361d6e37c6a1b9e2e1ee821a71d",
+            "first_difference": null
+          },
+          {
+            "id": "long-code-data-083",
+            "resident": true,
+            "lexical_control": true,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 127,
+            "decode_us": 4772425,
+            "service_us": 5552116,
+            "rounds": 45,
+            "reference_sha256": "417befdf9e92103bc905a4dc2142f4b4f9e306a647622b2e7bb6a043b2c8c3f5",
+            "output_sha256": "417befdf9e92103bc905a4dc2142f4b4f9e306a647622b2e7bb6a043b2c8c3f5",
+            "first_difference": null
+          },
+          {
+            "id": "long-code-data-029",
+            "resident": true,
+            "lexical_control": true,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 106,
+            "decode_us": 2877443,
+            "service_us": 3909666,
+            "rounds": 30,
+            "reference_sha256": "4933b6fa767b95ef153eaf5b3a14fb5e4ee72a5e52d1f1d5a9239485d8fa3bd8",
+            "output_sha256": "4933b6fa767b95ef153eaf5b3a14fb5e4ee72a5e52d1f1d5a9239485d8fa3bd8",
             "first_difference": null
           }
         ]
