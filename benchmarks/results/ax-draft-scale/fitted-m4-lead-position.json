@@ -54,6 +54,63 @@
         "checkpoint-code-edit-intervals",
         "checkpoint-code-booklet-order"
       ]
+    },
+    "reverse_lead": {
+      "requests": 8,
+      "exact": 6,
+      "mismatches": [
+        {
+          "id": "checkpoint-code-versioned-values",
+          "first_difference": 78
+        },
+        {
+          "id": "checkpoint-code-edit-intervals",
+          "first_difference": 145
+        }
+      ],
+      "decode_tok_s": 15.597985116509648,
+      "history_copy_proposed_tokens": 1,
+      "history_copy_accepted_tokens": 0,
+      "service_tok_s": 15.162044386396321,
+      "high_route_ids": [
+        "checkpoint-code-byte-runs",
+        "checkpoint-code-station-circuit",
+        "checkpoint-code-indent-tree",
+        "checkpoint-code-color-groups",
+        "checkpoint-code-photo-index",
+        "checkpoint-code-edit-intervals",
+        "checkpoint-code-booklet-order"
+      ]
+    },
+    "reverse_ordinary": {
+      "requests": 8,
+      "exact": 6,
+      "mismatches": [
+        {
+          "id": "checkpoint-code-versioned-values",
+          "first_difference": 78
+        },
+        {
+          "id": "checkpoint-code-edit-intervals",
+          "first_difference": 145
+        }
+      ],
+      "decode_tok_s": 15.359005343586182,
+      "history_copy_proposed_tokens": 1,
+      "history_copy_accepted_tokens": 0,
+      "service_tok_s": 14.960428789264771,
+      "high_route_ids": [
+        "checkpoint-code-photo-index"
+      ]
     }
+  },
+  "native_fixture_tests": {
+    "fitted-lead-history-fixture.log": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2481 filtered out; finished in 33.76s"
+    ],
+    "fitted-lead-qmv-fixtures.log": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2481 filtered out; finished in 0.11s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2481 filtered out; finished in 0.22s"
+    ]
   }
 }
