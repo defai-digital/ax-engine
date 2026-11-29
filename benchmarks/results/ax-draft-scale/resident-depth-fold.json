@@ -1,0 +1,1307 @@
+{
+  "chip": "Apple M2 Ultra, development",
+  "native_loader": "7613fceb3",
+  "server_sha256": "126feb32325268d12c91f0d3910df4e47e85948d037fd883a34561944665f917",
+  "selected_group": 8,
+  "removed_original_layers": [
+    8,
+    9,
+    10,
+    11
+  ],
+  "folded_into_original_layer": 7,
+  "fit": {
+    "start": 8,
+    "count": 4,
+    "teacher_sha256": "265e61fe9f79062217cabb4a837648cc4b990bf20aa28589958b4d7fc786e5bb",
+    "weights_sha256": "347e32d45a824455d124e00df802e6648ac394233b5e23c4431dc8f9793013fb",
+    "rank": 128,
+    "ridge": 0.1,
+    "control": {
+      "rounds": 1204,
+      "first": 2915,
+      "both": 2579,
+      "positions": 3217,
+      "pairs": 3181
+    },
+    "held_control": {
+      "rounds": 1579,
+      "first": 3670,
+      "both": 3158,
+      "positions": 4139,
+      "pairs": 4091
+    },
+    "drop_only": {
+      "rounds": 1271,
+      "first": 2757,
+      "both": 2265,
+      "positions": 3217,
+      "pairs": 3181
+    },
+    "trials": [
+      {
+        "ridge": 0.01,
+        "rank": 32,
+        "selection": {
+          "rounds": 1245,
+          "first": 2816,
+          "both": 2376,
+          "positions": 3217,
+          "pairs": 3181
+        }
+      },
+      {
+        "ridge": 0.01,
+        "rank": 64,
+        "selection": {
+          "rounds": 1247,
+          "first": 2816,
+          "both": 2372,
+          "positions": 3217,
+          "pairs": 3181
+        }
+      },
+      {
+        "ridge": 0.01,
+        "rank": 128,
+        "selection": {
+          "rounds": 1243,
+          "first": 2803,
+          "both": 2370,
+          "positions": 3217,
+          "pairs": 3181
+        }
+      },
+      {
+        "ridge": 0.1,
+        "rank": 32,
+        "selection": {
+          "rounds": 1240,
+          "first": 2817,
+          "both": 2390,
+          "positions": 3217,
+          "pairs": 3181
+        }
+      },
+      {
+        "ridge": 0.1,
+        "rank": 64,
+        "selection": {
+          "rounds": 1240,
+          "first": 2834,
+          "both": 2415,
+          "positions": 3217,
+          "pairs": 3181
+        }
+      },
+      {
+        "ridge": 0.1,
+        "rank": 128,
+        "selection": {
+          "rounds": 1229,
+          "first": 2839,
+          "both": 2429,
+          "positions": 3217,
+          "pairs": 3181
+        }
+      }
+    ],
+    "held": {
+      "rounds": 1607,
+      "first": 3608,
+      "both": 3029,
+      "positions": 4139,
+      "pairs": 4091
+    }
+  },
+  "task_counts": {
+    "fit": 155,
+    "selection": 36,
+    "validation": 48
+  },
+  "group_selection": [
+    {
+      "start": 0,
+      "selection": {
+        "rounds": 1990,
+        "first": 1501,
+        "both": 685,
+        "positions": 3217,
+        "pairs": 3181
+      }
+    },
+    {
+      "start": 4,
+      "selection": {
+        "rounds": 1278,
+        "first": 2719,
+        "both": 2216,
+        "positions": 3217,
+        "pairs": 3181
+      }
+    },
+    {
+      "start": 8,
+      "selection": {
+        "rounds": 1231,
+        "first": 2833,
+        "both": 2409,
+        "positions": 3217,
+        "pairs": 3181
+      }
+    },
+    {
+      "start": 12,
+      "selection": {
+        "rounds": 1445,
+        "first": 2420,
+        "both": 1748,
+        "positions": 3217,
+        "pairs": 3181
+      }
+    },
+    {
+      "start": 16,
+      "selection": {
+        "rounds": 1470,
+        "first": 2335,
+        "both": 1633,
+        "positions": 3217,
+        "pairs": 3181
+      }
+    },
+    {
+      "start": 20,
+      "selection": {
+        "rounds": 1411,
+        "first": 2424,
+        "both": 1746,
+        "positions": 3217,
+        "pairs": 3181
+      }
+    }
+  ],
+  "first_pass": {
+    "novel": {
+      "n": 6,
+      "exact": 6,
+      "active": 6,
+      "rounds": 181,
+      "decode_tok_s": 49.989255681172956,
+      "generated_tok_s_including_prefill": 40.659119581996045,
+      "requests": [
+        {
+          "id": "transfer-event-pairs",
+          "generated": 78,
+          "elapsed_us": 1993606,
+          "decode_us": 1579072,
+          "rounds": 28,
+          "proposed": 82,
+          "accepted": 51,
+          "exact": true
+        },
+        {
+          "id": "transfer-cap-changes",
+          "generated": 94,
+          "elapsed_us": 2186040,
+          "decode_us": 1768027,
+          "rounds": 30,
+          "proposed": 90,
+          "accepted": 65,
+          "exact": true
+        },
+        {
+          "id": "transfer-compact-seats",
+          "generated": 157,
+          "elapsed_us": 3895351,
+          "decode_us": 3479047,
+          "rounds": 61,
+          "proposed": 181,
+          "accepted": 97,
+          "exact": true
+        },
+        {
+          "id": "transfer-split-fares",
+          "generated": 75,
+          "elapsed_us": 1919413,
+          "decode_us": 1507275,
+          "rounds": 26,
+          "proposed": 76,
+          "accepted": 50,
+          "exact": true
+        },
+        {
+          "id": "transfer-stable-badges",
+          "generated": 72,
+          "elapsed_us": 1660474,
+          "decode_us": 1248474,
+          "rounds": 22,
+          "proposed": 64,
+          "accepted": 51,
+          "exact": true
+        },
+        {
+          "id": "transfer-stride-totals",
+          "generated": 43,
+          "elapsed_us": 1109780,
+          "decode_us": 800336,
+          "rounds": 14,
+          "proposed": 42,
+          "accepted": 30,
+          "exact": true
+        }
+      ],
+      "reference_sha256": "016f0cce1f6ee07d4aad570002287ce52cdaa40340a5607b856b04242a91fe17"
+    },
+    "later": {
+      "n": 12,
+      "exact": 12,
+      "active": 12,
+      "rounds": 384,
+      "decode_tok_s": 51.48768323302524,
+      "generated_tok_s_including_prefill": 37.95826266201201,
+      "requests": [
+        {
+          "id": "long-code-data-018",
+          "generated": 127,
+          "elapsed_us": 2698752,
+          "decode_us": 2182062,
+          "rounds": 28,
+          "proposed": 117,
+          "accepted": 99,
+          "exact": true
+        },
+        {
+          "id": "long-code-data-037",
+          "generated": 112,
+          "elapsed_us": 3233707,
+          "decode_us": 2488443,
+          "rounds": 43,
+          "proposed": 129,
+          "accepted": 70,
+          "exact": true
+        },
+        {
+          "id": "long-code-data-054",
+          "generated": 90,
+          "elapsed_us": 2534502,
+          "decode_us": 1783130,
+          "rounds": 31,
+          "proposed": 91,
+          "accepted": 60,
+          "exact": true
+        },
+        {
+          "id": "long-code-data-116",
+          "generated": 127,
+          "elapsed_us": 3512734,
+          "decode_us": 2655364,
+          "rounds": 46,
+          "proposed": 138,
+          "accepted": 81,
+          "exact": true
+        },
+        {
+          "id": "long-code-data-009",
+          "generated": 100,
+          "elapsed_us": 2241269,
+          "decode_us": 1601772,
+          "rounds": 28,
+          "proposed": 84,
+          "accepted": 73,
+          "exact": true
+        },
+        {
+          "id": "long-code-data-024",
+          "generated": 71,
+          "elapsed_us": 1760044,
+          "decode_us": 1334913,
+          "rounds": 23,
+          "proposed": 67,
+          "accepted": 49,
+          "exact": true
+        },
+        {
+          "id": "long-code-data-028",
+          "generated": 65,
+          "elapsed_us": 1549877,
+          "decode_us": 1026168,
+          "rounds": 12,
+          "proposed": 55,
+          "accepted": 54,
+          "exact": true
+        },
+        {
+          "id": "long-code-data-129",
+          "generated": 127,
+          "elapsed_us": 4368175,
+          "decode_us": 2728463,
+          "rounds": 46,
+          "proposed": 139,
+          "accepted": 81,
+          "exact": true
+        },
+        {
+          "id": "long-code-data-053",
+          "generated": 22,
+          "elapsed_us": 804391,
+          "decode_us": 382861,
+          "rounds": 7,
+          "proposed": 18,
+          "accepted": 16,
+          "exact": true
+        },
+        {
+          "id": "long-code-data-119",
+          "generated": 127,
+          "elapsed_us": 3279906,
+          "decode_us": 2422907,
+          "rounds": 43,
+          "proposed": 125,
+          "accepted": 84,
+          "exact": true
+        },
+        {
+          "id": "long-code-data-083",
+          "generated": 127,
+          "elapsed_us": 3343872,
+          "decode_us": 2925407,
+          "rounds": 45,
+          "proposed": 155,
+          "accepted": 82,
+          "exact": true
+        },
+        {
+          "id": "long-code-data-029",
+          "generated": 106,
+          "elapsed_us": 2312786,
+          "decode_us": 1794477,
+          "rounds": 32,
+          "proposed": 93,
+          "accepted": 75,
+          "exact": true
+        }
+      ],
+      "reference_sha256": "bcf09bb378760fa2e88377e411395ad3fdcb70925747823e9863c9158c55a59c"
+    },
+    "legacy": {
+      "n": 8,
+      "exact": 8,
+      "active": 2,
+      "rounds": 227,
+      "decode_tok_s": 36.206360708601785,
+      "generated_tok_s_including_prefill": 34.97870234261114,
+      "requests": [
+        {
+          "id": "tap-test-code-heap",
+          "generated": 255,
+          "elapsed_us": 7310613,
+          "decode_us": 7119389,
+          "rounds": 0,
+          "proposed": 0,
+          "accepted": 0,
+          "exact": true
+        },
+        {
+          "id": "tap-test-code-uri",
+          "generated": 255,
+          "elapsed_us": 7293396,
+          "decode_us": 7105708,
+          "rounds": 0,
+          "proposed": 0,
+          "accepted": 0,
+          "exact": true
+        },
+        {
+          "id": "tap-test-code-join",
+          "generated": 255,
+          "elapsed_us": 7303194,
+          "decode_us": 7113475,
+          "rounds": 0,
+          "proposed": 0,
+          "accepted": 0,
+          "exact": true
+        },
+        {
+          "id": "tap-test-code-break",
+          "generated": 255,
+          "elapsed_us": 7289750,
+          "decode_us": 7100924,
+          "rounds": 0,
+          "proposed": 0,
+          "accepted": 0,
+          "exact": true
+        },
+        {
+          "id": "hybrid-code-cursor",
+          "generated": 255,
+          "elapsed_us": 7429521,
+          "decode_us": 7116562,
+          "rounds": 0,
+          "proposed": 0,
+          "accepted": 0,
+          "exact": true
+        },
+        {
+          "id": "hybrid-code-matrix",
+          "generated": 255,
+          "elapsed_us": 7470185,
+          "decode_us": 7174671,
+          "rounds": 117,
+          "proposed": 375,
+          "accepted": 138,
+          "exact": true
+        },
+        {
+          "id": "hybrid-code-log",
+          "generated": 255,
+          "elapsed_us": 7434240,
+          "decode_us": 7120810,
+          "rounds": 0,
+          "proposed": 0,
+          "accepted": 0,
+          "exact": true
+        },
+        {
+          "id": "hybrid-code-sort",
+          "generated": 255,
+          "elapsed_us": 6790304,
+          "decode_us": 6492152,
+          "rounds": 110,
+          "proposed": 332,
+          "accepted": 145,
+          "exact": true
+        }
+      ],
+      "reference_sha256": "9cb0596f21b0ba5666486846b3516f48209631e54e048c98a1d27d89601fe928"
+    }
+  },
+  "paired_passes": [
+    {
+      "arm": "depth-base1",
+      "novel": {
+        "n": 6,
+        "exact": 6,
+        "active": 6,
+        "rounds": 166,
+        "decode_tok_s": 54.114393448550764,
+        "generated_tok_s_including_prefill": 43.329354101256946,
+        "requests": [
+          {
+            "id": "transfer-event-pairs",
+            "generated": 78,
+            "elapsed_us": 1830691,
+            "decode_us": 1415403,
+            "rounds": 25,
+            "proposed": 72,
+            "accepted": 54,
+            "exact": true
+          },
+          {
+            "id": "transfer-cap-changes",
+            "generated": 94,
+            "elapsed_us": 2119755,
+            "decode_us": 1698882,
+            "rounds": 29,
+            "proposed": 87,
+            "accepted": 66,
+            "exact": true
+          },
+          {
+            "id": "transfer-compact-seats",
+            "generated": 157,
+            "elapsed_us": 3530090,
+            "decode_us": 3113880,
+            "rounds": 54,
+            "proposed": 162,
+            "accepted": 104,
+            "exact": true
+          },
+          {
+            "id": "transfer-split-fares",
+            "generated": 75,
+            "elapsed_us": 1871959,
+            "decode_us": 1458127,
+            "rounds": 25,
+            "proposed": 73,
+            "accepted": 51,
+            "exact": true
+          },
+          {
+            "id": "transfer-stable-badges",
+            "generated": 72,
+            "elapsed_us": 1566507,
+            "decode_us": 1153760,
+            "rounds": 20,
+            "proposed": 60,
+            "accepted": 53,
+            "exact": true
+          },
+          {
+            "id": "transfer-stride-totals",
+            "generated": 43,
+            "elapsed_us": 1059021,
+            "decode_us": 750742,
+            "rounds": 13,
+            "proposed": 39,
+            "accepted": 31,
+            "exact": true
+          }
+        ],
+        "reference_sha256": "016f0cce1f6ee07d4aad570002287ce52cdaa40340a5607b856b04242a91fe17"
+      },
+      "later": {
+        "n": 12,
+        "exact": 12,
+        "active": 12,
+        "rounds": 368,
+        "decode_tok_s": 52.60648257288714,
+        "generated_tok_s_including_prefill": 38.52743090525508,
+        "requests": [
+          {
+            "id": "long-code-data-018",
+            "generated": 127,
+            "elapsed_us": 2620375,
+            "decode_us": 2100961,
+            "rounds": 26,
+            "proposed": 113,
+            "accepted": 101,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-037",
+            "generated": 112,
+            "elapsed_us": 3134944,
+            "decode_us": 2385976,
+            "rounds": 41,
+            "proposed": 120,
+            "accepted": 72,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-054",
+            "generated": 90,
+            "elapsed_us": 2398888,
+            "decode_us": 1643867,
+            "rounds": 28,
+            "proposed": 84,
+            "accepted": 63,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-116",
+            "generated": 127,
+            "elapsed_us": 3563571,
+            "decode_us": 2701187,
+            "rounds": 45,
+            "proposed": 138,
+            "accepted": 82,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-009",
+            "generated": 100,
+            "elapsed_us": 2263560,
+            "decode_us": 1624518,
+            "rounds": 28,
+            "proposed": 84,
+            "accepted": 73,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-024",
+            "generated": 71,
+            "elapsed_us": 1697024,
+            "decode_us": 1271858,
+            "rounds": 22,
+            "proposed": 63,
+            "accepted": 50,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-028",
+            "generated": 65,
+            "elapsed_us": 1555890,
+            "decode_us": 1031210,
+            "rounds": 12,
+            "proposed": 55,
+            "accepted": 54,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-129",
+            "generated": 127,
+            "elapsed_us": 4242188,
+            "decode_us": 2597120,
+            "rounds": 43,
+            "proposed": 131,
+            "accepted": 84,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-053",
+            "generated": 22,
+            "elapsed_us": 831783,
+            "decode_us": 408392,
+            "rounds": 7,
+            "proposed": 21,
+            "accepted": 16,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-119",
+            "generated": 127,
+            "elapsed_us": 3211462,
+            "decode_us": 2349720,
+            "rounds": 41,
+            "proposed": 119,
+            "accepted": 86,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-083",
+            "generated": 127,
+            "elapsed_us": 3368292,
+            "decode_us": 2949490,
+            "rounds": 45,
+            "proposed": 155,
+            "accepted": 82,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-029",
+            "generated": 106,
+            "elapsed_us": 2284618,
+            "decode_us": 1765587,
+            "rounds": 30,
+            "proposed": 91,
+            "accepted": 77,
+            "exact": true
+          }
+        ],
+        "reference_sha256": "bcf09bb378760fa2e88377e411395ad3fdcb70925747823e9863c9158c55a59c"
+      }
+    },
+    {
+      "arm": "depth-folded1",
+      "novel": {
+        "n": 6,
+        "exact": 6,
+        "active": 6,
+        "rounds": 181,
+        "decode_tok_s": 50.44392108471342,
+        "generated_tok_s_including_prefill": 40.98363244804476,
+        "requests": [
+          {
+            "id": "transfer-event-pairs",
+            "generated": 78,
+            "elapsed_us": 1991612,
+            "decode_us": 1577182,
+            "rounds": 28,
+            "proposed": 82,
+            "accepted": 51,
+            "exact": true
+          },
+          {
+            "id": "transfer-cap-changes",
+            "generated": 94,
+            "elapsed_us": 2145361,
+            "decode_us": 1727677,
+            "rounds": 30,
+            "proposed": 90,
+            "accepted": 65,
+            "exact": true
+          },
+          {
+            "id": "transfer-compact-seats",
+            "generated": 157,
+            "elapsed_us": 3868117,
+            "decode_us": 3453273,
+            "rounds": 61,
+            "proposed": 181,
+            "accepted": 97,
+            "exact": true
+          },
+          {
+            "id": "transfer-split-fares",
+            "generated": 75,
+            "elapsed_us": 1907247,
+            "decode_us": 1495781,
+            "rounds": 26,
+            "proposed": 76,
+            "accepted": 50,
+            "exact": true
+          },
+          {
+            "id": "transfer-stable-badges",
+            "generated": 72,
+            "elapsed_us": 1647136,
+            "decode_us": 1236562,
+            "rounds": 22,
+            "proposed": 64,
+            "accepted": 51,
+            "exact": true
+          },
+          {
+            "id": "transfer-stride-totals",
+            "generated": 43,
+            "elapsed_us": 1104119,
+            "decode_us": 798178,
+            "rounds": 14,
+            "proposed": 42,
+            "accepted": 30,
+            "exact": true
+          }
+        ],
+        "reference_sha256": "016f0cce1f6ee07d4aad570002287ce52cdaa40340a5607b856b04242a91fe17"
+      },
+      "later": {
+        "n": 12,
+        "exact": 12,
+        "active": 12,
+        "rounds": 384,
+        "decode_tok_s": 51.23813912805827,
+        "generated_tok_s_including_prefill": 37.84124905991593,
+        "requests": [
+          {
+            "id": "long-code-data-018",
+            "generated": 127,
+            "elapsed_us": 2691795,
+            "decode_us": 2174807,
+            "rounds": 28,
+            "proposed": 117,
+            "accepted": 99,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-037",
+            "generated": 112,
+            "elapsed_us": 3256798,
+            "decode_us": 2512957,
+            "rounds": 43,
+            "proposed": 129,
+            "accepted": 70,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-054",
+            "generated": 90,
+            "elapsed_us": 2552926,
+            "decode_us": 1802042,
+            "rounds": 31,
+            "proposed": 91,
+            "accepted": 60,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-116",
+            "generated": 127,
+            "elapsed_us": 3539517,
+            "decode_us": 2682538,
+            "rounds": 46,
+            "proposed": 138,
+            "accepted": 81,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-009",
+            "generated": 100,
+            "elapsed_us": 2236997,
+            "decode_us": 1600299,
+            "rounds": 28,
+            "proposed": 84,
+            "accepted": 73,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-024",
+            "generated": 71,
+            "elapsed_us": 1757297,
+            "decode_us": 1337196,
+            "rounds": 23,
+            "proposed": 67,
+            "accepted": 49,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-028",
+            "generated": 65,
+            "elapsed_us": 1551985,
+            "decode_us": 1029384,
+            "rounds": 12,
+            "proposed": 55,
+            "accepted": 54,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-129",
+            "generated": 127,
+            "elapsed_us": 4376697,
+            "decode_us": 2741298,
+            "rounds": 46,
+            "proposed": 139,
+            "accepted": 81,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-053",
+            "generated": 22,
+            "elapsed_us": 808018,
+            "decode_us": 383588,
+            "rounds": 7,
+            "proposed": 18,
+            "accepted": 16,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-119",
+            "generated": 127,
+            "elapsed_us": 3292398,
+            "decode_us": 2436377,
+            "rounds": 43,
+            "proposed": 125,
+            "accepted": 84,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-083",
+            "generated": 127,
+            "elapsed_us": 3358117,
+            "decode_us": 2941071,
+            "rounds": 45,
+            "proposed": 155,
+            "accepted": 82,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-029",
+            "generated": 106,
+            "elapsed_us": 2315308,
+            "decode_us": 1798014,
+            "rounds": 32,
+            "proposed": 93,
+            "accepted": 75,
+            "exact": true
+          }
+        ],
+        "reference_sha256": "bcf09bb378760fa2e88377e411395ad3fdcb70925747823e9863c9158c55a59c"
+      }
+    },
+    {
+      "arm": "depth-folded2",
+      "novel": {
+        "n": 6,
+        "exact": 6,
+        "active": 6,
+        "rounds": 181,
+        "decode_tok_s": 50.25413194992132,
+        "generated_tok_s_including_prefill": 40.8464389539345,
+        "requests": [
+          {
+            "id": "transfer-event-pairs",
+            "generated": 78,
+            "elapsed_us": 1999843,
+            "decode_us": 1585020,
+            "rounds": 28,
+            "proposed": 82,
+            "accepted": 51,
+            "exact": true
+          },
+          {
+            "id": "transfer-cap-changes",
+            "generated": 94,
+            "elapsed_us": 2163674,
+            "decode_us": 1745741,
+            "rounds": 30,
+            "proposed": 90,
+            "accepted": 65,
+            "exact": true
+          },
+          {
+            "id": "transfer-compact-seats",
+            "generated": 157,
+            "elapsed_us": 3873715,
+            "decode_us": 3459933,
+            "rounds": 61,
+            "proposed": 181,
+            "accepted": 97,
+            "exact": true
+          },
+          {
+            "id": "transfer-split-fares",
+            "generated": 75,
+            "elapsed_us": 1904998,
+            "decode_us": 1494573,
+            "rounds": 26,
+            "proposed": 76,
+            "accepted": 50,
+            "exact": true
+          },
+          {
+            "id": "transfer-stable-badges",
+            "generated": 72,
+            "elapsed_us": 1653785,
+            "decode_us": 1242329,
+            "rounds": 22,
+            "proposed": 64,
+            "accepted": 51,
+            "exact": true
+          },
+          {
+            "id": "transfer-stride-totals",
+            "generated": 43,
+            "elapsed_us": 1110111,
+            "decode_us": 799913,
+            "rounds": 14,
+            "proposed": 42,
+            "accepted": 30,
+            "exact": true
+          }
+        ],
+        "reference_sha256": "016f0cce1f6ee07d4aad570002287ce52cdaa40340a5607b856b04242a91fe17"
+      },
+      "later": {
+        "n": 12,
+        "exact": 12,
+        "active": 12,
+        "rounds": 384,
+        "decode_tok_s": 50.813668140545104,
+        "generated_tok_s_including_prefill": 37.58746087312761,
+        "requests": [
+          {
+            "id": "long-code-data-018",
+            "generated": 127,
+            "elapsed_us": 2718712,
+            "decode_us": 2200132,
+            "rounds": 28,
+            "proposed": 117,
+            "accepted": 99,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-037",
+            "generated": 112,
+            "elapsed_us": 3276304,
+            "decode_us": 2530456,
+            "rounds": 43,
+            "proposed": 129,
+            "accepted": 70,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-054",
+            "generated": 90,
+            "elapsed_us": 2570102,
+            "decode_us": 1816968,
+            "rounds": 31,
+            "proposed": 91,
+            "accepted": 60,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-116",
+            "generated": 127,
+            "elapsed_us": 3618161,
+            "decode_us": 2758098,
+            "rounds": 46,
+            "proposed": 138,
+            "accepted": 81,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-009",
+            "generated": 100,
+            "elapsed_us": 2243475,
+            "decode_us": 1604579,
+            "rounds": 28,
+            "proposed": 84,
+            "accepted": 73,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-024",
+            "generated": 71,
+            "elapsed_us": 1759560,
+            "decode_us": 1337570,
+            "rounds": 23,
+            "proposed": 67,
+            "accepted": 49,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-028",
+            "generated": 65,
+            "elapsed_us": 1547938,
+            "decode_us": 1024918,
+            "rounds": 12,
+            "proposed": 55,
+            "accepted": 54,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-129",
+            "generated": 127,
+            "elapsed_us": 4388829,
+            "decode_us": 2751264,
+            "rounds": 46,
+            "proposed": 139,
+            "accepted": 81,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-053",
+            "generated": 22,
+            "elapsed_us": 807217,
+            "decode_us": 385827,
+            "rounds": 7,
+            "proposed": 18,
+            "accepted": 16,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-119",
+            "generated": 127,
+            "elapsed_us": 3307431,
+            "decode_us": 2448942,
+            "rounds": 43,
+            "proposed": 125,
+            "accepted": 84,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-083",
+            "generated": 127,
+            "elapsed_us": 3377881,
+            "decode_us": 2958944,
+            "rounds": 45,
+            "proposed": 155,
+            "accepted": 82,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-029",
+            "generated": 106,
+            "elapsed_us": 2336535,
+            "decode_us": 1817675,
+            "rounds": 32,
+            "proposed": 93,
+            "accepted": 75,
+            "exact": true
+          }
+        ],
+        "reference_sha256": "bcf09bb378760fa2e88377e411395ad3fdcb70925747823e9863c9158c55a59c"
+      }
+    },
+    {
+      "arm": "depth-base2",
+      "novel": {
+        "n": 6,
+        "exact": 6,
+        "active": 6,
+        "rounds": 166,
+        "decode_tok_s": 53.97525125531459,
+        "generated_tok_s_including_prefill": 43.23961888816527,
+        "requests": [
+          {
+            "id": "transfer-event-pairs",
+            "generated": 78,
+            "elapsed_us": 1843833,
+            "decode_us": 1428739,
+            "rounds": 25,
+            "proposed": 72,
+            "accepted": 54,
+            "exact": true
+          },
+          {
+            "id": "transfer-cap-changes",
+            "generated": 94,
+            "elapsed_us": 2122306,
+            "decode_us": 1703346,
+            "rounds": 29,
+            "proposed": 87,
+            "accepted": 66,
+            "exact": true
+          },
+          {
+            "id": "transfer-compact-seats",
+            "generated": 157,
+            "elapsed_us": 3526954,
+            "decode_us": 3109644,
+            "rounds": 54,
+            "proposed": 162,
+            "accepted": 104,
+            "exact": true
+          },
+          {
+            "id": "transfer-split-fares",
+            "generated": 75,
+            "elapsed_us": 1874723,
+            "decode_us": 1462260,
+            "rounds": 25,
+            "proposed": 73,
+            "accepted": 51,
+            "exact": true
+          },
+          {
+            "id": "transfer-stable-badges",
+            "generated": 72,
+            "elapsed_us": 1570648,
+            "decode_us": 1157032,
+            "rounds": 20,
+            "proposed": 60,
+            "accepted": 53,
+            "exact": true
+          },
+          {
+            "id": "transfer-stride-totals",
+            "generated": 43,
+            "elapsed_us": 1064417,
+            "decode_us": 754497,
+            "rounds": 13,
+            "proposed": 39,
+            "accepted": 31,
+            "exact": true
+          }
+        ],
+        "reference_sha256": "016f0cce1f6ee07d4aad570002287ce52cdaa40340a5607b856b04242a91fe17"
+      },
+      "later": {
+        "n": 12,
+        "exact": 12,
+        "active": 12,
+        "rounds": 368,
+        "decode_tok_s": 52.56879081494976,
+        "generated_tok_s_including_prefill": 38.50158005547625,
+        "requests": [
+          {
+            "id": "long-code-data-018",
+            "generated": 127,
+            "elapsed_us": 2612747,
+            "decode_us": 2094364,
+            "rounds": 26,
+            "proposed": 113,
+            "accepted": 101,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-037",
+            "generated": 112,
+            "elapsed_us": 3129968,
+            "decode_us": 2383576,
+            "rounds": 41,
+            "proposed": 120,
+            "accepted": 72,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-054",
+            "generated": 90,
+            "elapsed_us": 2415904,
+            "decode_us": 1660909,
+            "rounds": 28,
+            "proposed": 84,
+            "accepted": 63,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-116",
+            "generated": 127,
+            "elapsed_us": 3570225,
+            "decode_us": 2705385,
+            "rounds": 45,
+            "proposed": 138,
+            "accepted": 82,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-009",
+            "generated": 100,
+            "elapsed_us": 2257491,
+            "decode_us": 1616876,
+            "rounds": 28,
+            "proposed": 84,
+            "accepted": 73,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-024",
+            "generated": 71,
+            "elapsed_us": 1701091,
+            "decode_us": 1274512,
+            "rounds": 22,
+            "proposed": 63,
+            "accepted": 50,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-028",
+            "generated": 65,
+            "elapsed_us": 1557293,
+            "decode_us": 1032896,
+            "rounds": 12,
+            "proposed": 55,
+            "accepted": 54,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-129",
+            "generated": 127,
+            "elapsed_us": 4247058,
+            "decode_us": 2601684,
+            "rounds": 43,
+            "proposed": 131,
+            "accepted": 84,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-053",
+            "generated": 22,
+            "elapsed_us": 832254,
+            "decode_us": 408761,
+            "rounds": 7,
+            "proposed": 21,
+            "accepted": 16,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-119",
+            "generated": 127,
+            "elapsed_us": 3204809,
+            "decode_us": 2343709,
+            "rounds": 41,
+            "proposed": 119,
+            "accepted": 86,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-083",
+            "generated": 127,
+            "elapsed_us": 3377006,
+            "decode_us": 2955481,
+            "rounds": 45,
+            "proposed": 155,
+            "accepted": 82,
+            "exact": true
+          },
+          {
+            "id": "long-code-data-029",
+            "generated": 106,
+            "elapsed_us": 2287679,
+            "decode_us": 1768102,
+            "rounds": 30,
+            "proposed": 91,
+            "accepted": 77,
+            "exact": true
+          }
+        ],
+        "reference_sha256": "bcf09bb378760fa2e88377e411395ad3fdcb70925747823e9863c9158c55a59c"
+      }
+    }
+  ],
+  "qa": {
+    "claude_opus_5_5_xhigh": "Proposed training against target tokens and validating hybrid rollback.",
+    "agy": "Requested paired native controls, gated usage counts, and post-fold target distillation.",
+    "ax_code_qwen4_max": "Recommended training and selecting on reached native round boundaries.",
+    "grok": "API 402, no review returned."
+  }
+}

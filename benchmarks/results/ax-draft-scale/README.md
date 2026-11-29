@@ -829,3 +829,18 @@ experiment="$adapter_dir/mixed-lora-blocks-19-23"
 The mixed coding trainer also accepts `--round-objective`. Its loss estimates the number of verifier calls left in each recorded continuation. Each two-proposal round advances by one, two or three tokens. The gradient follows the probabilities of reaching each subsequent boundary. An optional `--round-margin-temperature 0.5` bases the hit probability on the target token’s margin over its best competitor. Requantized development rounds select the checkpoint, with the initial resident eligible.
 
 On 48 separate coding tasks, the two-proposal greedy replay took 1,677 calls with the original resident, 1,664 with the probability objective and 1,663 with the margin objective. Native M2 Ultra decoding also uses a third proposal and history copies. On six functions the corresponding native counts were 166, 169 and 170. On twelve later requests they were 368, 370 and 370. All three matched direct output on both cohorts. The native results give no basis to select either checkpoint for M5 performance. The training command above reproduces these variants by adding the corresponding flags. [Checkpoint identities, selection scores and native per-request results](resident-round-objective.json)
+
+### Distilling the independent resident to 20 layers
+
+The fitter selects a group of four blocks on 36 coding tasks, fits the group's residual into the preceding FFN down projection using 155 training tasks, and quantizes the result back to MXFP4. The selected model removes original layers 8 through 11. The runtime uses 20 layers and the existing projection at layer 7. Its loader is on the experimental resident branch at commit `7613fceb3`.
+
+The 20-layer candidate matched the M2 Ultra direct token stream and finish reason on 6/6 functions, 12/12 later HumanEval prompts and 8/8 long coding prompts. It proposed tokens on two of the eight long prompts. Under the same gate and executable, alternating 24/20/20/24 layers gave 54.11/50.44/50.25/53.97 decode tok/s on six functions and 52.61/51.24/50.81/52.57 on the twelve later prompts. Verification increased from 166 to 181 rounds and from 368 to 384 respectively. These development measurements keep the 24-layer model as the control. [Per-request checks, checkpoint bindings and both paired passes](resident-depth-fold.json)
+
+Using the model paths above, reproduce the fold in a fresh directory.
+
+```sh
+.venv/bin/python benchmarks/results/ax-draft-scale/fit_resident_depth.py \
+  --resident "$models/AX-Qwen3.5-0.8B-decision-MLX-AXQ-MXFP4-MTP" \
+  --adapter "$adapter_dir/adapter.safetensors" --vocab "$experiment/readout.json" \
+  --rollouts "$experiment/rollouts" --partitions "$experiment/fit.json" --out resident-depth-20
+```
