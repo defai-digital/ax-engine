@@ -1,0 +1,1095 @@
+{
+  "fit_requests": 805,
+  "fit_positions": 33322,
+  "bank_rows": 5903,
+  "adapted_resident": {
+    "dev": {
+      "correct": 1932,
+      "count": 2113,
+      "agreement": 0.914339801230478,
+      "margin_thresholds": {
+        "1": {
+          "correct": 1852,
+          "count": 1939,
+          "agreement": 0.9551315110881898,
+          "resident_correct": 1852,
+          "coverage": 0.9176526265972551
+        },
+        "2": {
+          "correct": 1703,
+          "count": 1742,
+          "agreement": 0.9776119402985075,
+          "resident_correct": 1703,
+          "coverage": 0.824420255560814
+        },
+        "4": {
+          "correct": 1315,
+          "count": 1330,
+          "agreement": 0.9887218045112782,
+          "resident_correct": 1315,
+          "coverage": 0.6294368196876479
+        },
+        "8": {
+          "correct": 392,
+          "count": 393,
+          "agreement": 0.9974554707379135,
+          "resident_correct": 392,
+          "coverage": 0.18599148130619972
+        }
+      }
+    },
+    "earlier": {
+      "correct": 1202,
+      "count": 1298,
+      "agreement": 0.926040061633282,
+      "margin_thresholds": {
+        "1": {
+          "correct": 1149,
+          "count": 1191,
+          "agreement": 0.964735516372796,
+          "resident_correct": 1149,
+          "coverage": 0.9175654853620955
+        },
+        "2": {
+          "correct": 1059,
+          "count": 1080,
+          "agreement": 0.9805555555555555,
+          "resident_correct": 1059,
+          "coverage": 0.8320493066255779
+        },
+        "4": {
+          "correct": 820,
+          "count": 824,
+          "agreement": 0.9951456310679612,
+          "resident_correct": 820,
+          "coverage": 0.6348228043143297
+        },
+        "8": {
+          "correct": 283,
+          "count": 283,
+          "agreement": 1.0,
+          "resident_correct": 283,
+          "coverage": 0.21802773497688752
+        }
+      }
+    },
+    "later": {
+      "correct": 1063,
+      "count": 1208,
+      "agreement": 0.8799668874172185,
+      "margin_thresholds": {
+        "1": {
+          "correct": 1012,
+          "count": 1082,
+          "agreement": 0.9353049907578558,
+          "resident_correct": 1012,
+          "coverage": 0.8956953642384106
+        },
+        "2": {
+          "correct": 939,
+          "count": 973,
+          "agreement": 0.9650565262076053,
+          "resident_correct": 939,
+          "coverage": 0.8054635761589404
+        },
+        "4": {
+          "correct": 718,
+          "count": 726,
+          "agreement": 0.9889807162534435,
+          "resident_correct": 718,
+          "coverage": 0.6009933774834437
+        },
+        "8": {
+          "correct": 260,
+          "count": 260,
+          "agreement": 1.0,
+          "resident_correct": 260,
+          "coverage": 0.2152317880794702
+        }
+      }
+    }
+  },
+  "true_resident": {
+    "dev": {
+      "correct": 1783,
+      "count": 2113,
+      "agreement": 0.8438239469947941,
+      "margin_thresholds": {
+        "1": {
+          "correct": 1623,
+          "count": 1766,
+          "agreement": 0.919026047565119,
+          "resident_correct": 1670,
+          "coverage": 0.8357785139611926
+        },
+        "2": {
+          "correct": 1408,
+          "count": 1465,
+          "agreement": 0.9610921501706484,
+          "resident_correct": 1422,
+          "coverage": 0.6933270231897776
+        },
+        "4": {
+          "correct": 968,
+          "count": 981,
+          "agreement": 0.9867482161060143,
+          "resident_correct": 968,
+          "coverage": 0.4642688121154756
+        },
+        "8": {
+          "correct": 253,
+          "count": 255,
+          "agreement": 0.9921568627450981,
+          "resident_correct": 253,
+          "coverage": 0.12068149550402271
+        }
+      }
+    },
+    "earlier": {
+      "correct": 1107,
+      "count": 1298,
+      "agreement": 0.8528505392912172,
+      "margin_thresholds": {
+        "1": {
+          "correct": 1007,
+          "count": 1083,
+          "agreement": 0.9298245614035088,
+          "resident_correct": 1032,
+          "coverage": 0.8343605546995377
+        },
+        "2": {
+          "correct": 873,
+          "count": 905,
+          "agreement": 0.9646408839779006,
+          "resident_correct": 880,
+          "coverage": 0.697226502311248
+        },
+        "4": {
+          "correct": 624,
+          "count": 634,
+          "agreement": 0.9842271293375394,
+          "resident_correct": 624,
+          "coverage": 0.4884437596302003
+        },
+        "8": {
+          "correct": 182,
+          "count": 183,
+          "agreement": 0.994535519125683,
+          "resident_correct": 182,
+          "coverage": 0.14098613251155623
+        }
+      }
+    },
+    "later": {
+      "correct": 1000,
+      "count": 1208,
+      "agreement": 0.8278145695364238,
+      "margin_thresholds": {
+        "1": {
+          "correct": 899,
+          "count": 1001,
+          "agreement": 0.8981018981018981,
+          "resident_correct": 931,
+          "coverage": 0.8286423841059603
+        },
+        "2": {
+          "correct": 785,
+          "count": 831,
+          "agreement": 0.9446450060168472,
+          "resident_correct": 794,
+          "coverage": 0.6879139072847682
+        },
+        "4": {
+          "correct": 562,
+          "count": 574,
+          "agreement": 0.9790940766550522,
+          "resident_correct": 563,
+          "coverage": 0.47516556291390727
+        },
+        "8": {
+          "correct": 155,
+          "count": 157,
+          "agreement": 0.9872611464968153,
+          "resident_correct": 156,
+          "coverage": 0.12996688741721854
+        }
+      }
+    }
+  },
+  "arms": {
+    "anchor_only": {
+      "checkpoints": {
+        "300": {
+          "correct": 569,
+          "count": 2113,
+          "agreement": 0.2692853762423095,
+          "margin_thresholds": {
+            "1": {
+              "correct": 348,
+              "count": 665,
+              "agreement": 0.5233082706766917,
+              "resident_correct": 619,
+              "coverage": 0.31471840984382393
+            },
+            "2": {
+              "correct": 220,
+              "count": 312,
+              "agreement": 0.7051282051282052,
+              "resident_correct": 293,
+              "coverage": 0.1476573592049219
+            },
+            "4": {
+              "correct": 117,
+              "count": 129,
+              "agreement": 0.9069767441860465,
+              "resident_correct": 127,
+              "coverage": 0.06105063890203502
+            },
+            "8": {
+              "correct": 8,
+              "count": 8,
+              "agreement": 1.0,
+              "resident_correct": 8,
+              "coverage": 0.003786086133459536
+            }
+          }
+        },
+        "600": {
+          "correct": 647,
+          "count": 2113,
+          "agreement": 0.30619971604354,
+          "margin_thresholds": {
+            "1": {
+              "correct": 336,
+              "count": 753,
+              "agreement": 0.44621513944223107,
+              "resident_correct": 697,
+              "coverage": 0.35636535731187885
+            },
+            "2": {
+              "correct": 215,
+              "count": 356,
+              "agreement": 0.6039325842696629,
+              "resident_correct": 330,
+              "coverage": 0.16848083293894936
+            },
+            "4": {
+              "correct": 124,
+              "count": 146,
+              "agreement": 0.8493150684931506,
+              "resident_correct": 137,
+              "coverage": 0.06909607193563654
+            },
+            "8": {
+              "correct": 75,
+              "count": 77,
+              "agreement": 0.974025974025974,
+              "resident_correct": 75,
+              "coverage": 0.03644107903454804
+            }
+          }
+        },
+        "1200": {
+          "correct": 597,
+          "count": 2113,
+          "agreement": 0.28253667770941787,
+          "margin_thresholds": {
+            "1": {
+              "correct": 430,
+              "count": 987,
+              "agreement": 0.43566362715298884,
+              "resident_correct": 917,
+              "coverage": 0.46710837671557026
+            },
+            "2": {
+              "correct": 243,
+              "count": 370,
+              "agreement": 0.6567567567567567,
+              "resident_correct": 345,
+              "coverage": 0.17510648367250356
+            },
+            "4": {
+              "correct": 127,
+              "count": 146,
+              "agreement": 0.8698630136986302,
+              "resident_correct": 139,
+              "coverage": 0.06909607193563654
+            },
+            "8": {
+              "correct": 89,
+              "count": 97,
+              "agreement": 0.9175257731958762,
+              "resident_correct": 95,
+              "coverage": 0.045906294368196876
+            }
+          }
+        }
+      },
+      "selected_step": 600,
+      "scores": {
+        "dev": {
+          "correct": 647,
+          "count": 2113,
+          "agreement": 0.30619971604354,
+          "margin_thresholds": {
+            "1": {
+              "correct": 336,
+              "count": 753,
+              "agreement": 0.44621513944223107,
+              "resident_correct": 697,
+              "coverage": 0.35636535731187885
+            },
+            "2": {
+              "correct": 215,
+              "count": 356,
+              "agreement": 0.6039325842696629,
+              "resident_correct": 330,
+              "coverage": 0.16848083293894936
+            },
+            "4": {
+              "correct": 124,
+              "count": 146,
+              "agreement": 0.8493150684931506,
+              "resident_correct": 137,
+              "coverage": 0.06909607193563654
+            },
+            "8": {
+              "correct": 75,
+              "count": 77,
+              "agreement": 0.974025974025974,
+              "resident_correct": 75,
+              "coverage": 0.03644107903454804
+            }
+          }
+        },
+        "earlier": {
+          "correct": 364,
+          "count": 1298,
+          "agreement": 0.28043143297380585,
+          "margin_thresholds": {
+            "1": {
+              "correct": 202,
+              "count": 487,
+              "agreement": 0.41478439425051333,
+              "resident_correct": 451,
+              "coverage": 0.37519260400616333
+            },
+            "2": {
+              "correct": 118,
+              "count": 214,
+              "agreement": 0.5514018691588785,
+              "resident_correct": 202,
+              "coverage": 0.16486902927580893
+            },
+            "4": {
+              "correct": 65,
+              "count": 74,
+              "agreement": 0.8783783783783784,
+              "resident_correct": 72,
+              "coverage": 0.05701078582434515
+            },
+            "8": {
+              "correct": 44,
+              "count": 44,
+              "agreement": 1.0,
+              "resident_correct": 44,
+              "coverage": 0.03389830508474576
+            }
+          }
+        },
+        "later": {
+          "correct": 347,
+          "count": 1208,
+          "agreement": 0.28725165562913907,
+          "margin_thresholds": {
+            "1": {
+              "correct": 199,
+              "count": 479,
+              "agreement": 0.4154488517745303,
+              "resident_correct": 431,
+              "coverage": 0.396523178807947
+            },
+            "2": {
+              "correct": 129,
+              "count": 218,
+              "agreement": 0.591743119266055,
+              "resident_correct": 195,
+              "coverage": 0.1804635761589404
+            },
+            "4": {
+              "correct": 68,
+              "count": 80,
+              "agreement": 0.85,
+              "resident_correct": 76,
+              "coverage": 0.06622516556291391
+            },
+            "8": {
+              "correct": 41,
+              "count": 41,
+              "agreement": 1.0,
+              "resident_correct": 41,
+              "coverage": 0.03394039735099338
+            }
+          }
+        }
+      }
+    },
+    "hidden_mse": {
+      "checkpoints": {
+        "300": {
+          "correct": 852,
+          "count": 2113,
+          "agreement": 0.4032181732134406,
+          "margin_thresholds": {
+            "1": {
+              "correct": 684,
+              "count": 1244,
+              "agreement": 0.5498392282958199,
+              "resident_correct": 1158,
+              "coverage": 0.5887363937529578
+            },
+            "2": {
+              "correct": 578,
+              "count": 805,
+              "agreement": 0.7180124223602484,
+              "resident_correct": 762,
+              "coverage": 0.3809749171793658
+            },
+            "4": {
+              "correct": 403,
+              "count": 468,
+              "agreement": 0.8611111111111112,
+              "resident_correct": 449,
+              "coverage": 0.22148603880738288
+            },
+            "8": {
+              "correct": 110,
+              "count": 111,
+              "agreement": 0.990990990990991,
+              "resident_correct": 110,
+              "coverage": 0.05253194510175106
+            }
+          }
+        },
+        "600": {
+          "correct": 996,
+          "count": 2113,
+          "agreement": 0.4713677236157123,
+          "margin_thresholds": {
+            "1": {
+              "correct": 807,
+              "count": 1274,
+              "agreement": 0.6334379905808477,
+              "resident_correct": 1190,
+              "coverage": 0.6029342167534312
+            },
+            "2": {
+              "correct": 675,
+              "count": 891,
+              "agreement": 0.7575757575757576,
+              "resident_correct": 844,
+              "coverage": 0.42167534311405586
+            },
+            "4": {
+              "correct": 452,
+              "count": 505,
+              "agreement": 0.8950495049504951,
+              "resident_correct": 489,
+              "coverage": 0.2389966871746332
+            },
+            "8": {
+              "correct": 112,
+              "count": 114,
+              "agreement": 0.9824561403508771,
+              "resident_correct": 112,
+              "coverage": 0.05395172740179839
+            }
+          }
+        },
+        "1200": {
+          "correct": 1071,
+          "count": 2113,
+          "agreement": 0.5068622811168955,
+          "margin_thresholds": {
+            "1": {
+              "correct": 907,
+              "count": 1367,
+              "agreement": 0.6634967081199707,
+              "resident_correct": 1272,
+              "coverage": 0.6469474680548982
+            },
+            "2": {
+              "correct": 765,
+              "count": 961,
+              "agreement": 0.7960457856399584,
+              "resident_correct": 913,
+              "coverage": 0.4548035967818268
+            },
+            "4": {
+              "correct": 517,
+              "count": 560,
+              "agreement": 0.9232142857142858,
+              "resident_correct": 536,
+              "coverage": 0.2650260293421675
+            },
+            "8": {
+              "correct": 129,
+              "count": 130,
+              "agreement": 0.9923076923076923,
+              "resident_correct": 130,
+              "coverage": 0.06152389966871746
+            }
+          }
+        }
+      },
+      "selected_step": 1200,
+      "scores": {
+        "dev": {
+          "correct": 1071,
+          "count": 2113,
+          "agreement": 0.5068622811168955,
+          "margin_thresholds": {
+            "1": {
+              "correct": 907,
+              "count": 1367,
+              "agreement": 0.6634967081199707,
+              "resident_correct": 1272,
+              "coverage": 0.6469474680548982
+            },
+            "2": {
+              "correct": 765,
+              "count": 961,
+              "agreement": 0.7960457856399584,
+              "resident_correct": 913,
+              "coverage": 0.4548035967818268
+            },
+            "4": {
+              "correct": 517,
+              "count": 560,
+              "agreement": 0.9232142857142858,
+              "resident_correct": 536,
+              "coverage": 0.2650260293421675
+            },
+            "8": {
+              "correct": 129,
+              "count": 130,
+              "agreement": 0.9923076923076923,
+              "resident_correct": 130,
+              "coverage": 0.06152389966871746
+            }
+          }
+        },
+        "earlier": {
+          "correct": 628,
+          "count": 1298,
+          "agreement": 0.48382126348228044,
+          "margin_thresholds": {
+            "1": {
+              "correct": 541,
+              "count": 858,
+              "agreement": 0.6305361305361306,
+              "resident_correct": 796,
+              "coverage": 0.6610169491525424
+            },
+            "2": {
+              "correct": 456,
+              "count": 630,
+              "agreement": 0.7238095238095238,
+              "resident_correct": 596,
+              "coverage": 0.48536209553158705
+            },
+            "4": {
+              "correct": 303,
+              "count": 330,
+              "agreement": 0.9181818181818182,
+              "resident_correct": 318,
+              "coverage": 0.2542372881355932
+            },
+            "8": {
+              "correct": 84,
+              "count": 84,
+              "agreement": 1.0,
+              "resident_correct": 84,
+              "coverage": 0.06471494607087827
+            }
+          }
+        },
+        "later": {
+          "correct": 606,
+          "count": 1208,
+          "agreement": 0.5016556291390728,
+          "margin_thresholds": {
+            "1": {
+              "correct": 515,
+              "count": 799,
+              "agreement": 0.6445556946182729,
+              "resident_correct": 714,
+              "coverage": 0.6614238410596026
+            },
+            "2": {
+              "correct": 428,
+              "count": 566,
+              "agreement": 0.7561837455830389,
+              "resident_correct": 524,
+              "coverage": 0.4685430463576159
+            },
+            "4": {
+              "correct": 270,
+              "count": 298,
+              "agreement": 0.9060402684563759,
+              "resident_correct": 288,
+              "coverage": 0.24668874172185432
+            },
+            "8": {
+              "correct": 63,
+              "count": 64,
+              "agreement": 0.984375,
+              "resident_correct": 64,
+              "coverage": 0.052980132450331126
+            }
+          }
+        }
+      }
+    },
+    "joint": {
+      "checkpoints": {
+        "300": {
+          "correct": 1318,
+          "count": 2113,
+          "agreement": 0.6237576904874585,
+          "margin_thresholds": {
+            "1": {
+              "correct": 1136,
+              "count": 1437,
+              "agreement": 0.7905358385525401,
+              "resident_correct": 1349,
+              "coverage": 0.6800757217226692
+            },
+            "2": {
+              "correct": 966,
+              "count": 1084,
+              "agreement": 0.8911439114391144,
+              "resident_correct": 1034,
+              "coverage": 0.5130146710837672
+            },
+            "4": {
+              "correct": 657,
+              "count": 680,
+              "agreement": 0.9661764705882353,
+              "resident_correct": 661,
+              "coverage": 0.3218173213440606
+            },
+            "8": {
+              "correct": 112,
+              "count": 112,
+              "agreement": 1.0,
+              "resident_correct": 112,
+              "coverage": 0.053005205868433505
+            }
+          }
+        },
+        "600": {
+          "correct": 1431,
+          "count": 2113,
+          "agreement": 0.6772361571225746,
+          "margin_thresholds": {
+            "1": {
+              "correct": 1282,
+              "count": 1561,
+              "agreement": 0.8212684176809737,
+              "resident_correct": 1463,
+              "coverage": 0.738760056791292
+            },
+            "2": {
+              "correct": 1119,
+              "count": 1239,
+              "agreement": 0.9031476997578692,
+              "resident_correct": 1190,
+              "coverage": 0.5863700899195456
+            },
+            "4": {
+              "correct": 722,
+              "count": 742,
+              "agreement": 0.9730458221024259,
+              "resident_correct": 727,
+              "coverage": 0.351159488878372
+            },
+            "8": {
+              "correct": 126,
+              "count": 126,
+              "agreement": 1.0,
+              "resident_correct": 126,
+              "coverage": 0.05963085660198769
+            }
+          }
+        },
+        "1200": {
+          "correct": 1482,
+          "count": 2113,
+          "agreement": 0.7013724562233791,
+          "margin_thresholds": {
+            "1": {
+              "correct": 1361,
+              "count": 1646,
+              "agreement": 0.8268529769137303,
+              "resident_correct": 1538,
+              "coverage": 0.7789872219592996
+            },
+            "2": {
+              "correct": 1206,
+              "count": 1323,
+              "agreement": 0.9115646258503401,
+              "resident_correct": 1251,
+              "coverage": 0.6261239943208708
+            },
+            "4": {
+              "correct": 816,
+              "count": 844,
+              "agreement": 0.966824644549763,
+              "resident_correct": 819,
+              "coverage": 0.39943208707998107
+            },
+            "8": {
+              "correct": 114,
+              "count": 115,
+              "agreement": 0.991304347826087,
+              "resident_correct": 115,
+              "coverage": 0.054424988168480834
+            }
+          }
+        }
+      },
+      "selected_step": 1200,
+      "scores": {
+        "dev": {
+          "correct": 1482,
+          "count": 2113,
+          "agreement": 0.7013724562233791,
+          "margin_thresholds": {
+            "1": {
+              "correct": 1361,
+              "count": 1646,
+              "agreement": 0.8268529769137303,
+              "resident_correct": 1538,
+              "coverage": 0.7789872219592996
+            },
+            "2": {
+              "correct": 1206,
+              "count": 1323,
+              "agreement": 0.9115646258503401,
+              "resident_correct": 1251,
+              "coverage": 0.6261239943208708
+            },
+            "4": {
+              "correct": 816,
+              "count": 844,
+              "agreement": 0.966824644549763,
+              "resident_correct": 819,
+              "coverage": 0.39943208707998107
+            },
+            "8": {
+              "correct": 114,
+              "count": 115,
+              "agreement": 0.991304347826087,
+              "resident_correct": 115,
+              "coverage": 0.054424988168480834
+            }
+          }
+        },
+        "earlier": {
+          "correct": 876,
+          "count": 1298,
+          "agreement": 0.674884437596302,
+          "margin_thresholds": {
+            "1": {
+              "correct": 803,
+              "count": 973,
+              "agreement": 0.8252826310380267,
+              "resident_correct": 919,
+              "coverage": 0.7496147919876733
+            },
+            "2": {
+              "correct": 711,
+              "count": 776,
+              "agreement": 0.9162371134020618,
+              "resident_correct": 742,
+              "coverage": 0.5978428351309707
+            },
+            "4": {
+              "correct": 499,
+              "count": 514,
+              "agreement": 0.9708171206225681,
+              "resident_correct": 502,
+              "coverage": 0.39599383667180277
+            },
+            "8": {
+              "correct": 82,
+              "count": 82,
+              "agreement": 1.0,
+              "resident_correct": 82,
+              "coverage": 0.06317411402157165
+            }
+          }
+        },
+        "later": {
+          "correct": 814,
+          "count": 1208,
+          "agreement": 0.6738410596026491,
+          "margin_thresholds": {
+            "1": {
+              "correct": 744,
+              "count": 913,
+              "agreement": 0.8148959474260679,
+              "resident_correct": 842,
+              "coverage": 0.7557947019867549
+            },
+            "2": {
+              "correct": 655,
+              "count": 720,
+              "agreement": 0.9097222222222222,
+              "resident_correct": 684,
+              "coverage": 0.5960264900662252
+            },
+            "4": {
+              "correct": 440,
+              "count": 451,
+              "agreement": 0.975609756097561,
+              "resident_correct": 440,
+              "coverage": 0.37334437086092714
+            },
+            "8": {
+              "correct": 61,
+              "count": 61,
+              "agreement": 1.0,
+              "resident_correct": 60,
+              "coverage": 0.050496688741721855
+            }
+          }
+        }
+      }
+    },
+    "cached_joint": {
+      "checkpoints": {
+        "300": {
+          "correct": 1203,
+          "count": 2113,
+          "agreement": 0.5693327023189777,
+          "margin_thresholds": {
+            "1": {
+              "correct": 1030,
+              "count": 1350,
+              "agreement": 0.762962962962963,
+              "resident_correct": 1262,
+              "coverage": 0.6389020350212967
+            },
+            "2": {
+              "correct": 842,
+              "count": 952,
+              "agreement": 0.884453781512605,
+              "resident_correct": 899,
+              "coverage": 0.4505442498816848
+            },
+            "4": {
+              "correct": 549,
+              "count": 568,
+              "agreement": 0.9665492957746479,
+              "resident_correct": 552,
+              "coverage": 0.26881211547562706
+            },
+            "8": {
+              "correct": 126,
+              "count": 126,
+              "agreement": 1.0,
+              "resident_correct": 126,
+              "coverage": 0.05963085660198769
+            }
+          }
+        },
+        "600": {
+          "correct": 1334,
+          "count": 2113,
+          "agreement": 0.6313298627543776,
+          "margin_thresholds": {
+            "1": {
+              "correct": 1187,
+              "count": 1480,
+              "agreement": 0.802027027027027,
+              "resident_correct": 1395,
+              "coverage": 0.7004259346900142
+            },
+            "2": {
+              "correct": 1017,
+              "count": 1128,
+              "agreement": 0.901595744680851,
+              "resident_correct": 1088,
+              "coverage": 0.5338381448177946
+            },
+            "4": {
+              "correct": 687,
+              "count": 700,
+              "agreement": 0.9814285714285714,
+              "resident_correct": 684,
+              "coverage": 0.3312825366777094
+            },
+            "8": {
+              "correct": 134,
+              "count": 135,
+              "agreement": 0.9925925925925926,
+              "resident_correct": 134,
+              "coverage": 0.06389020350212968
+            }
+          }
+        },
+        "1200": {
+          "correct": 1429,
+          "count": 2113,
+          "agreement": 0.6762896355892096,
+          "margin_thresholds": {
+            "1": {
+              "correct": 1307,
+              "count": 1598,
+              "agreement": 0.8178973717146433,
+              "resident_correct": 1498,
+              "coverage": 0.7562707051585423
+            },
+            "2": {
+              "correct": 1150,
+              "count": 1275,
+              "agreement": 0.9019607843137255,
+              "resident_correct": 1211,
+              "coverage": 0.6034074775201136
+            },
+            "4": {
+              "correct": 756,
+              "count": 778,
+              "agreement": 0.9717223650385605,
+              "resident_correct": 760,
+              "coverage": 0.3681968764789399
+            },
+            "8": {
+              "correct": 138,
+              "count": 138,
+              "agreement": 1.0,
+              "resident_correct": 137,
+              "coverage": 0.065309985802177
+            }
+          }
+        }
+      },
+      "selected_step": 1200,
+      "scores": {
+        "dev": {
+          "correct": 1429,
+          "count": 2113,
+          "agreement": 0.6762896355892096,
+          "margin_thresholds": {
+            "1": {
+              "correct": 1307,
+              "count": 1598,
+              "agreement": 0.8178973717146433,
+              "resident_correct": 1498,
+              "coverage": 0.7562707051585423
+            },
+            "2": {
+              "correct": 1150,
+              "count": 1275,
+              "agreement": 0.9019607843137255,
+              "resident_correct": 1211,
+              "coverage": 0.6034074775201136
+            },
+            "4": {
+              "correct": 756,
+              "count": 778,
+              "agreement": 0.9717223650385605,
+              "resident_correct": 760,
+              "coverage": 0.3681968764789399
+            },
+            "8": {
+              "correct": 138,
+              "count": 138,
+              "agreement": 1.0,
+              "resident_correct": 137,
+              "coverage": 0.065309985802177
+            }
+          }
+        },
+        "earlier": {
+          "correct": 848,
+          "count": 1298,
+          "agreement": 0.6533127889060092,
+          "margin_thresholds": {
+            "1": {
+              "correct": 775,
+              "count": 950,
+              "agreement": 0.8157894736842105,
+              "resident_correct": 900,
+              "coverage": 0.7318952234206472
+            },
+            "2": {
+              "correct": 680,
+              "count": 750,
+              "agreement": 0.9066666666666666,
+              "resident_correct": 720,
+              "coverage": 0.5778120184899846
+            },
+            "4": {
+              "correct": 455,
+              "count": 465,
+              "agreement": 0.978494623655914,
+              "resident_correct": 458,
+              "coverage": 0.35824345146379044
+            },
+            "8": {
+              "correct": 80,
+              "count": 80,
+              "agreement": 1.0,
+              "resident_correct": 80,
+              "coverage": 0.061633281972265024
+            }
+          }
+        },
+        "later": {
+          "correct": 783,
+          "count": 1208,
+          "agreement": 0.6481788079470199,
+          "margin_thresholds": {
+            "1": {
+              "correct": 710,
+              "count": 903,
+              "agreement": 0.7862679955703211,
+              "resident_correct": 837,
+              "coverage": 0.7475165562913907
+            },
+            "2": {
+              "correct": 639,
+              "count": 731,
+              "agreement": 0.8741450068399452,
+              "resident_correct": 693,
+              "coverage": 0.6051324503311258
+            },
+            "4": {
+              "correct": 414,
+              "count": 425,
+              "agreement": 0.9741176470588235,
+              "resident_correct": 418,
+              "coverage": 0.3518211920529801
+            },
+            "8": {
+              "correct": 56,
+              "count": 56,
+              "agreement": 1.0,
+              "resident_correct": 56,
+              "coverage": 0.046357615894039736
+            }
+          }
+        }
+      }
+    }
+  },
+  "sha256": {
+    "joint": "7474e88cddb75ef4643b55437bc60e85c74aa8da1fa3be58196f170267a1e299",
+    "cached_joint": "360089739cfe51e57806de4a3aaa4621b476a6ae37f6599ea904d61b5b898952",
+    "resident_adapter": "5200eb7f86916792220ce417fb8fc52dd642709189d37771ea3fe4fa88326b83"
+  },
+  "reproduction": "A separate process retrained all four arms. The checkpoint selections, development and both held-out score dictionaries matched exactly."
+}
