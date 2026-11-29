@@ -1,0 +1,676 @@
+{
+  "platform": "M2 Ultra, native MLX development",
+  "server_sha256": "3cae9bb96fe6997682ea79a9bb4d4567f12482b59976c3894f1ea4848de17e3e",
+  "architecture": "AX FFN-8192 fitted MTP student, four-bit projections, fixed width four, immediate committed KV fold, margin recheck",
+  "student": {
+    "format_version": 1,
+    "target_sha256": "ee704531cca3bbe083f8acb3e65d34c972d24b95b076aa51b77f21b01cd62bb1",
+    "teacher_sha256": "914bef4ec6fcfde83925f9c138559253db030d9138b0a375623d6fdc06ebe898",
+    "student_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+    "inner_size": 8192
+  },
+  "readout_sha256": "1101bb2f3d9bb62116646ea9e54ec065b820bfeb0d910bfa09ccb93cb2967267",
+  "target_manifest_sha256": "ee704531cca3bbe083f8acb3e65d34c972d24b95b076aa51b77f21b01cd62bb1",
+  "order": [
+    "direct",
+    "ax1",
+    "dflash1",
+    "dflash2",
+    "ax2"
+  ],
+  "suites": {
+    "novel": {
+      "token_cap": 192,
+      "respect_eos": true,
+      "prompts_sha256": "cdc6d9c06652a8820e81655bac5bbb117d6b295716a904ccafaf21f19685186e",
+      "arms": {
+        "direct": {
+          "requests": 6,
+          "exact": 6,
+          "mismatches": [],
+          "decode_tok_s": 35.241484292551306,
+          "service_tok_s": 30.66472896731064
+        },
+        "ax1": {
+          "requests": 6,
+          "exact": 6,
+          "mismatches": [],
+          "decode_tok_s": 65.52949218557649,
+          "service_tok_s": 51.500736362433344
+        },
+        "dflash1": {
+          "requests": 6,
+          "exact": 6,
+          "mismatches": [],
+          "decode_tok_s": 61.55410231999665,
+          "service_tok_s": 49.154155295672076
+        },
+        "dflash2": {
+          "requests": 6,
+          "exact": 6,
+          "mismatches": [],
+          "decode_tok_s": 61.50447773928975,
+          "service_tok_s": 49.108397292733564
+        },
+        "ax2": {
+          "requests": 6,
+          "exact": 6,
+          "mismatches": [],
+          "decode_tok_s": 65.43396143632462,
+          "service_tok_s": 51.442037904257255
+        }
+      },
+      "paired_decode": {
+        "pooled_ratio": 1.0642362781316572,
+        "prompt_bootstrap_95pct": [
+          0.9698609961279671,
+          1.1300414052051007
+        ]
+      },
+      "per_request": {
+        "direct": [
+          {
+            "id": "transfer-event-pairs",
+            "tokens": 79,
+            "token_digest": "77a5d7d2b4d6abe3c9727afa30450cb71f83f5df98dcb01d97a4a2fc9040de5e",
+            "finish_reason": "stop",
+            "generation_time_us": 2213157,
+            "total_time_us": 2628591,
+            "rounds": 0,
+            "drafted": 0,
+            "accepted": 0
+          },
+          {
+            "id": "transfer-cap-changes",
+            "tokens": 95,
+            "token_digest": "9d82da03f71d911d164e0c15218011b2a541a7ca4de427301a850bf51bf5aa4d",
+            "finish_reason": "stop",
+            "generation_time_us": 2664173,
+            "total_time_us": 3084031,
+            "rounds": 0,
+            "drafted": 0,
+            "accepted": 0
+          },
+          {
+            "id": "transfer-compact-seats",
+            "tokens": 158,
+            "token_digest": "c352cd93a6ab4ab0cb7ca70d5f7c8de4a800ae5134091443e46034cf954f4a08",
+            "finish_reason": "stop",
+            "generation_time_us": 4432813,
+            "total_time_us": 4850602,
+            "rounds": 0,
+            "drafted": 0,
+            "accepted": 0
+          },
+          {
+            "id": "transfer-split-fares",
+            "tokens": 76,
+            "token_digest": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+            "finish_reason": "stop",
+            "generation_time_us": 2139776,
+            "total_time_us": 2555854,
+            "rounds": 0,
+            "drafted": 0,
+            "accepted": 0
+          },
+          {
+            "id": "transfer-stable-badges",
+            "tokens": 73,
+            "token_digest": "f036acb478353a241ad7898248d452ed720f9a3582e1ba94ef9237096221f188",
+            "finish_reason": "stop",
+            "generation_time_us": 2042944,
+            "total_time_us": 2457300,
+            "rounds": 0,
+            "drafted": 0,
+            "accepted": 0
+          },
+          {
+            "id": "transfer-stride-totals",
+            "tokens": 44,
+            "token_digest": "0905c00bf46440b94eca19340b25b3cdc0aee0d0ee0dcdfe564019366ee65835",
+            "finish_reason": "stop",
+            "generation_time_us": 1234099,
+            "total_time_us": 1544269,
+            "rounds": 0,
+            "drafted": 0,
+            "accepted": 0
+          }
+        ],
+        "ax1": [
+          {
+            "id": "transfer-event-pairs",
+            "tokens": 79,
+            "token_digest": "77a5d7d2b4d6abe3c9727afa30450cb71f83f5df98dcb01d97a4a2fc9040de5e",
+            "finish_reason": "stop",
+            "generation_time_us": 1149185,
+            "total_time_us": 1545936,
+            "rounds": 18,
+            "drafted": 72,
+            "accepted": 62
+          },
+          {
+            "id": "transfer-cap-changes",
+            "tokens": 95,
+            "token_digest": "9d82da03f71d911d164e0c15218011b2a541a7ca4de427301a850bf51bf5aa4d",
+            "finish_reason": "stop",
+            "generation_time_us": 1351952,
+            "total_time_us": 1753315,
+            "rounds": 21,
+            "drafted": 84,
+            "accepted": 75
+          },
+          {
+            "id": "transfer-compact-seats",
+            "tokens": 158,
+            "token_digest": "c352cd93a6ab4ab0cb7ca70d5f7c8de4a800ae5134091443e46034cf954f4a08",
+            "finish_reason": "stop",
+            "generation_time_us": 2367839,
+            "total_time_us": 2765074,
+            "rounds": 38,
+            "drafted": 152,
+            "accepted": 120
+          },
+          {
+            "id": "transfer-split-fares",
+            "tokens": 76,
+            "token_digest": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+            "finish_reason": "stop",
+            "generation_time_us": 1299269,
+            "total_time_us": 1694482,
+            "rounds": 20,
+            "drafted": 80,
+            "accepted": 57
+          },
+          {
+            "id": "transfer-stable-badges",
+            "tokens": 73,
+            "token_digest": "f036acb478353a241ad7898248d452ed720f9a3582e1ba94ef9237096221f188",
+            "finish_reason": "stop",
+            "generation_time_us": 930047,
+            "total_time_us": 1323943,
+            "rounds": 15,
+            "drafted": 60,
+            "accepted": 58
+          },
+          {
+            "id": "transfer-stride-totals",
+            "tokens": 44,
+            "token_digest": "0905c00bf46440b94eca19340b25b3cdc0aee0d0ee0dcdfe564019366ee65835",
+            "finish_reason": "stop",
+            "generation_time_us": 821806,
+            "total_time_us": 1111279,
+            "rounds": 13,
+            "drafted": 52,
+            "accepted": 32
+          }
+        ],
+        "dflash1": [
+          {
+            "id": "transfer-event-pairs",
+            "tokens": 79,
+            "token_digest": "77a5d7d2b4d6abe3c9727afa30450cb71f83f5df98dcb01d97a4a2fc9040de5e",
+            "finish_reason": "stop",
+            "generation_time_us": 1122518,
+            "total_time_us": 1515156,
+            "rounds": 11,
+            "drafted": 75,
+            "accepted": 69,
+            "dflash2_proposed_tokens": 75,
+            "dflash2_accepted_tokens": 69
+          },
+          {
+            "id": "transfer-cap-changes",
+            "tokens": 95,
+            "token_digest": "9d82da03f71d911d164e0c15218011b2a541a7ca4de427301a850bf51bf5aa4d",
+            "finish_reason": "stop",
+            "generation_time_us": 1529777,
+            "total_time_us": 1926030,
+            "rounds": 15,
+            "drafted": 102,
+            "accepted": 81,
+            "dflash2_proposed_tokens": 102,
+            "dflash2_accepted_tokens": 81
+          },
+          {
+            "id": "transfer-compact-seats",
+            "tokens": 158,
+            "token_digest": "c352cd93a6ab4ab0cb7ca70d5f7c8de4a800ae5134091443e46034cf954f4a08",
+            "finish_reason": "stop",
+            "generation_time_us": 2653705,
+            "total_time_us": 3045673,
+            "rounds": 28,
+            "drafted": 168,
+            "accepted": 131,
+            "dflash2_proposed_tokens": 168,
+            "dflash2_accepted_tokens": 131
+          },
+          {
+            "id": "transfer-split-fares",
+            "tokens": 76,
+            "token_digest": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+            "finish_reason": "stop",
+            "generation_time_us": 1323573,
+            "total_time_us": 1713798,
+            "rounds": 13,
+            "drafted": 88,
+            "accepted": 64,
+            "dflash2_proposed_tokens": 88,
+            "dflash2_accepted_tokens": 64
+          },
+          {
+            "id": "transfer-stable-badges",
+            "tokens": 73,
+            "token_digest": "f036acb478353a241ad7898248d452ed720f9a3582e1ba94ef9237096221f188",
+            "finish_reason": "stop",
+            "generation_time_us": 1128761,
+            "total_time_us": 1518534,
+            "rounds": 12,
+            "drafted": 72,
+            "accepted": 62,
+            "dflash2_proposed_tokens": 72,
+            "dflash2_accepted_tokens": 62
+          },
+          {
+            "id": "transfer-stride-totals",
+            "tokens": 44,
+            "token_digest": "0905c00bf46440b94eca19340b25b3cdc0aee0d0ee0dcdfe564019366ee65835",
+            "finish_reason": "stop",
+            "generation_time_us": 673273,
+            "total_time_us": 961493,
+            "rounds": 7,
+            "drafted": 43,
+            "accepted": 38,
+            "dflash2_proposed_tokens": 43,
+            "dflash2_accepted_tokens": 38
+          }
+        ],
+        "dflash2": [
+          {
+            "id": "transfer-event-pairs",
+            "tokens": 79,
+            "token_digest": "77a5d7d2b4d6abe3c9727afa30450cb71f83f5df98dcb01d97a4a2fc9040de5e",
+            "finish_reason": "stop",
+            "generation_time_us": 1122369,
+            "total_time_us": 1515084,
+            "rounds": 11,
+            "drafted": 75,
+            "accepted": 69,
+            "dflash2_proposed_tokens": 75,
+            "dflash2_accepted_tokens": 69
+          },
+          {
+            "id": "transfer-cap-changes",
+            "tokens": 95,
+            "token_digest": "9d82da03f71d911d164e0c15218011b2a541a7ca4de427301a850bf51bf5aa4d",
+            "finish_reason": "stop",
+            "generation_time_us": 1530581,
+            "total_time_us": 1925871,
+            "rounds": 15,
+            "drafted": 102,
+            "accepted": 81,
+            "dflash2_proposed_tokens": 102,
+            "dflash2_accepted_tokens": 81
+          },
+          {
+            "id": "transfer-compact-seats",
+            "tokens": 158,
+            "token_digest": "c352cd93a6ab4ab0cb7ca70d5f7c8de4a800ae5134091443e46034cf954f4a08",
+            "finish_reason": "stop",
+            "generation_time_us": 2654177,
+            "total_time_us": 3048316,
+            "rounds": 28,
+            "drafted": 168,
+            "accepted": 131,
+            "dflash2_proposed_tokens": 168,
+            "dflash2_accepted_tokens": 131
+          },
+          {
+            "id": "transfer-split-fares",
+            "tokens": 76,
+            "token_digest": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+            "finish_reason": "stop",
+            "generation_time_us": 1325254,
+            "total_time_us": 1717172,
+            "rounds": 13,
+            "drafted": 88,
+            "accepted": 64,
+            "dflash2_proposed_tokens": 88,
+            "dflash2_accepted_tokens": 64
+          },
+          {
+            "id": "transfer-stable-badges",
+            "tokens": 73,
+            "token_digest": "f036acb478353a241ad7898248d452ed720f9a3582e1ba94ef9237096221f188",
+            "finish_reason": "stop",
+            "generation_time_us": 1129906,
+            "total_time_us": 1519813,
+            "rounds": 12,
+            "drafted": 72,
+            "accepted": 62,
+            "dflash2_proposed_tokens": 72,
+            "dflash2_accepted_tokens": 62
+          },
+          {
+            "id": "transfer-stride-totals",
+            "tokens": 44,
+            "token_digest": "0905c00bf46440b94eca19340b25b3cdc0aee0d0ee0dcdfe564019366ee65835",
+            "finish_reason": "stop",
+            "generation_time_us": 676123,
+            "total_time_us": 964380,
+            "rounds": 7,
+            "drafted": 43,
+            "accepted": 38,
+            "dflash2_proposed_tokens": 43,
+            "dflash2_accepted_tokens": 38
+          }
+        ],
+        "ax2": [
+          {
+            "id": "transfer-event-pairs",
+            "tokens": 79,
+            "token_digest": "77a5d7d2b4d6abe3c9727afa30450cb71f83f5df98dcb01d97a4a2fc9040de5e",
+            "finish_reason": "stop",
+            "generation_time_us": 1160817,
+            "total_time_us": 1557228,
+            "rounds": 18,
+            "drafted": 72,
+            "accepted": 62
+          },
+          {
+            "id": "transfer-cap-changes",
+            "tokens": 95,
+            "token_digest": "9d82da03f71d911d164e0c15218011b2a541a7ca4de427301a850bf51bf5aa4d",
+            "finish_reason": "stop",
+            "generation_time_us": 1341404,
+            "total_time_us": 1742490,
+            "rounds": 21,
+            "drafted": 84,
+            "accepted": 75
+          },
+          {
+            "id": "transfer-compact-seats",
+            "tokens": 158,
+            "token_digest": "c352cd93a6ab4ab0cb7ca70d5f7c8de4a800ae5134091443e46034cf954f4a08",
+            "finish_reason": "stop",
+            "generation_time_us": 2392010,
+            "total_time_us": 2789938,
+            "rounds": 38,
+            "drafted": 152,
+            "accepted": 120
+          },
+          {
+            "id": "transfer-split-fares",
+            "tokens": 76,
+            "token_digest": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+            "finish_reason": "stop",
+            "generation_time_us": 1291292,
+            "total_time_us": 1685300,
+            "rounds": 20,
+            "drafted": 80,
+            "accepted": 57
+          },
+          {
+            "id": "transfer-stable-badges",
+            "tokens": 73,
+            "token_digest": "f036acb478353a241ad7898248d452ed720f9a3582e1ba94ef9237096221f188",
+            "finish_reason": "stop",
+            "generation_time_us": 928860,
+            "total_time_us": 1321812,
+            "rounds": 15,
+            "drafted": 60,
+            "accepted": 58
+          },
+          {
+            "id": "transfer-stride-totals",
+            "tokens": 44,
+            "token_digest": "0905c00bf46440b94eca19340b25b3cdc0aee0d0ee0dcdfe564019366ee65835",
+            "finish_reason": "stop",
+            "generation_time_us": 817278,
+            "total_time_us": 1108893,
+            "rounds": 13,
+            "drafted": 52,
+            "accepted": 32
+          }
+        ]
+      }
+    }
+  },
+  "functional_cases": {
+    "transfer-event-pairs": {
+      "passed": 3,
+      "cases": 3,
+      "all": true
+    },
+    "transfer-cap-changes": {
+      "passed": 4,
+      "cases": 4,
+      "all": true
+    },
+    "transfer-compact-seats": {
+      "passed": 3,
+      "cases": 3,
+      "all": true
+    },
+    "transfer-split-fares": {
+      "passed": 4,
+      "cases": 4,
+      "all": true
+    },
+    "transfer-stable-badges": {
+      "passed": 3,
+      "cases": 3,
+      "all": true
+    },
+    "transfer-stride-totals": {
+      "passed": 4,
+      "cases": 4,
+      "all": true
+    }
+  },
+  "m4_pro_drift_diagnostics": {
+    "serial-prefix-4-sort": [
+      {
+        "id": "hybrid-code-sort",
+        "tokens": 64,
+        "first_difference": 5
+      }
+    ],
+    "serial-prefix-16-sort": [
+      {
+        "id": "hybrid-code-sort",
+        "tokens": 64,
+        "first_difference": null
+      }
+    ],
+    "serial-prefix-64-sort": [
+      {
+        "id": "hybrid-code-sort",
+        "tokens": 64,
+        "first_difference": null
+      }
+    ],
+    "serial-prefix-64-cursor": [
+      {
+        "id": "hybrid-code-cursor",
+        "tokens": 104,
+        "first_difference": null
+      }
+    ],
+    "fitted-control-heap-oracle": [
+      {
+        "id": "tap-test-code-heap",
+        "tokens": 40,
+        "first_difference": 17
+      }
+    ],
+    "fitted-control-heap-oracle-raw": [
+      {
+        "id": "tap-test-code-heap",
+        "tokens": 40,
+        "first_difference": null
+      }
+    ],
+    "fold-immediate-legacy": [
+      {
+        "id": "tap-test-code-heap",
+        "tokens": 256,
+        "first_difference": 17
+      },
+      {
+        "id": "tap-test-code-uri",
+        "tokens": 256,
+        "first_difference": 84
+      },
+      {
+        "id": "tap-test-code-join",
+        "tokens": 256,
+        "first_difference": null
+      },
+      {
+        "id": "tap-test-code-break",
+        "tokens": 256,
+        "first_difference": null
+      },
+      {
+        "id": "hybrid-code-cursor",
+        "tokens": 256,
+        "first_difference": 94
+      },
+      {
+        "id": "hybrid-code-matrix",
+        "tokens": 256,
+        "first_difference": null
+      },
+      {
+        "id": "hybrid-code-log",
+        "tokens": 256,
+        "first_difference": 100
+      },
+      {
+        "id": "hybrid-code-sort",
+        "tokens": 256,
+        "first_difference": null
+      }
+    ],
+    "serial-gdn-3-legacy": [
+      {
+        "id": "tap-test-code-heap",
+        "tokens": 256,
+        "first_difference": null
+      },
+      {
+        "id": "tap-test-code-uri",
+        "tokens": 256,
+        "first_difference": 43
+      },
+      {
+        "id": "tap-test-code-join",
+        "tokens": 256,
+        "first_difference": 45
+      },
+      {
+        "id": "tap-test-code-break",
+        "tokens": 256,
+        "first_difference": null
+      },
+      {
+        "id": "hybrid-code-cursor",
+        "tokens": 256,
+        "first_difference": 160
+      },
+      {
+        "id": "hybrid-code-matrix",
+        "tokens": 256,
+        "first_difference": 180
+      },
+      {
+        "id": "hybrid-code-log",
+        "tokens": 256,
+        "first_difference": 100
+      },
+      {
+        "id": "hybrid-code-sort",
+        "tokens": 256,
+        "first_difference": 5
+      }
+    ],
+    "fitted-control-legacy-raw": [
+      {
+        "id": "tap-test-code-heap",
+        "tokens": 256,
+        "first_difference": 128
+      },
+      {
+        "id": "tap-test-code-uri",
+        "tokens": 256,
+        "first_difference": 37
+      },
+      {
+        "id": "tap-test-code-join",
+        "tokens": 256,
+        "first_difference": null
+      },
+      {
+        "id": "tap-test-code-break",
+        "tokens": 256,
+        "first_difference": null
+      },
+      {
+        "id": "hybrid-code-cursor",
+        "tokens": 256,
+        "first_difference": null
+      },
+      {
+        "id": "hybrid-code-matrix",
+        "tokens": 256,
+        "first_difference": 109
+      },
+      {
+        "id": "hybrid-code-log",
+        "tokens": 256,
+        "first_difference": null
+      },
+      {
+        "id": "hybrid-code-sort",
+        "tokens": 256,
+        "first_difference": null
+      }
+    ]
+  },
+  "audit": {
+    "cursor_offset_37": {
+      "after_serializing_three_layers_first_different_layer": [
+        4,
+        4,
+        5,
+        5,
+        3
+      ],
+      "after_serializing_64_layers_max_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "M4_heap_40_token_oracle": {
+      "with_recheck_first_difference": 17,
+      "without_recheck_first_difference": null,
+      "recheck_divergence": {
+        "offset": 33,
+        "row": 4,
+        "published": 421,
+        "same_boundary_singleton": 1332,
+        "prompt_singleton": 1332
+      }
+    },
+    "oracle_only": "The oracle uses extra target singleton evaluations. Its timings are excluded."
+  },
+  "qa": {
+    "claude_opus_5_5_xhigh": "Check the native oracle and pair the timing control. Do not extrapolate templated functions.",
+    "agy": "Compare clean and current-boundary singleton arithmetic against the wide decision.",
+    "ax_code_qwen4_max": "Compare identical proposals with and without margin rechecks.",
+    "grok": "HTTP 402, usage balance exhausted."
+  }
+}
