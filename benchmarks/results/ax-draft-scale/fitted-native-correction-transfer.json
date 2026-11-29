@@ -54,6 +54,23 @@
           "matching_stop_reasons": 8
         }
       }
+    },
+    "math": {
+      "fixture_sha256": "6962eb16b9b2e459f7fc59beb6e0c452e3cebf2482437c06c81cbbc789f3d5a6",
+      "runs": {
+        "boundary": {
+          "requests": 6,
+          "exact": 6,
+          "mismatches": [],
+          "decode_tok_s": 61.6463476916312,
+          "history_copy_proposed_tokens": 1,
+          "history_copy_accepted_tokens": 0,
+          "service_tok_s": 48.79403997407018,
+          "corrected_boundaries": 0,
+          "history_us": 0,
+          "matching_stop_reasons": 6
+        }
+      }
     }
   }
 }
