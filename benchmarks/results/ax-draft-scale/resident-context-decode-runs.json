@@ -2345,6 +2345,192 @@
             "first_difference": null
           }
         ]
+      },
+      "chat": {
+        "decode_tok_s": 15.986,
+        "service_tok_s": 14.542,
+        "exact": 6,
+        "total": 6,
+        "context_admitted": 0,
+        "samples": [
+          {
+            "id": "chat-shift",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 127,
+            "decode_us": 7940475,
+            "service_us": 8762985,
+            "rounds": 0,
+            "reference_sha256": "133b3776aa040044ae79d541aac25f697c3c06d5ffc5b7c52a470024bf74e2ea",
+            "output_sha256": "133b3776aa040044ae79d541aac25f697c3c06d5ffc5b7c52a470024bf74e2ea",
+            "first_difference": null
+          },
+          {
+            "id": "chat-coffee",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 127,
+            "decode_us": 7941884,
+            "service_us": 8767020,
+            "rounds": 0,
+            "reference_sha256": "bc8339b78cbb63928e604c2c2d88f8c42f8c363e39e4f0dff5c9cf9033a5970d",
+            "output_sha256": "bc8339b78cbb63928e604c2c2d88f8c42f8c363e39e4f0dff5c9cf9033a5970d",
+            "first_difference": null
+          },
+          {
+            "id": "chat-draft",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 127,
+            "decode_us": 7937839,
+            "service_us": 8750470,
+            "rounds": 0,
+            "reference_sha256": "4a1bc0cf80cf0ca28c33eb61d31fffb03c91c31275c7ac37f52f17888d567014",
+            "output_sha256": "4a1bc0cf80cf0ca28c33eb61d31fffb03c91c31275c7ac37f52f17888d567014",
+            "first_difference": null
+          },
+          {
+            "id": "chat-budget",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 127,
+            "decode_us": 7942833,
+            "service_us": 8995333,
+            "rounds": 0,
+            "reference_sha256": "9303ccdd17f55feddac5a2784f97b72c8b612a8f9852e3021b37ffcf82dc54f2",
+            "output_sha256": "9303ccdd17f55feddac5a2784f97b72c8b612a8f9852e3021b37ffcf82dc54f2",
+            "first_difference": null
+          },
+          {
+            "id": "chat-bus-zh",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 127,
+            "decode_us": 7941695,
+            "service_us": 8759416,
+            "rounds": 0,
+            "reference_sha256": "077a20d9f1675f59c4651d4e626950c17e09d7621b2e7ead439d9079fc7a32c1",
+            "output_sha256": "077a20d9f1675f59c4651d4e626950c17e09d7621b2e7ead439d9079fc7a32c1",
+            "first_difference": null
+          },
+          {
+            "id": "chat-reading-zh",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 127,
+            "decode_us": 7961863,
+            "service_us": 8777088,
+            "rounds": 0,
+            "reference_sha256": "86cebf9ad7930f474d212dc503123ec4f539a40bfb2ac7e32e36372bc17684ff",
+            "output_sha256": "86cebf9ad7930f474d212dc503123ec4f539a40bfb2ac7e32e36372bc17684ff",
+            "first_difference": null
+          }
+        ]
+      },
+      "math": {
+        "decode_tok_s": 15.622,
+        "service_tok_s": 13.841,
+        "exact": 6,
+        "total": 6,
+        "context_admitted": 0,
+        "samples": [
+          {
+            "id": "readout-math-train",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 16,
+            "decode_us": 1070130,
+            "service_us": 1660236,
+            "rounds": 0,
+            "reference_sha256": "7dddeb4372a2e39bc1135044381aaf868636dd20ab4a31f528bc1018f4e8bde2",
+            "output_sha256": "7dddeb4372a2e39bc1135044381aaf868636dd20ab4a31f528bc1018f4e8bde2",
+            "first_difference": null
+          },
+          {
+            "id": "readout-math-ratio",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 87,
+            "decode_us": 5543820,
+            "service_us": 6136876,
+            "rounds": 0,
+            "reference_sha256": "009000f8f6d09d8f8cf4bc7f0687f0ec433f77e2a750fd8fc0f601d9d7bfb3d3",
+            "output_sha256": "009000f8f6d09d8f8cf4bc7f0687f0ec433f77e2a750fd8fc0f601d9d7bfb3d3",
+            "first_difference": null
+          },
+          {
+            "id": "readout-math-gcd",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 120,
+            "decode_us": 7620788,
+            "service_us": 8200485,
+            "rounds": 0,
+            "reference_sha256": "34dee77c475097271c8987b7c65419e4228672f7cc1c6200e5f1ac42beafed10",
+            "output_sha256": "34dee77c475097271c8987b7c65419e4228672f7cc1c6200e5f1ac42beafed10",
+            "first_difference": null
+          },
+          {
+            "id": "readout-math-boxes",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 37,
+            "decode_us": 2393011,
+            "service_us": 2988306,
+            "rounds": 0,
+            "reference_sha256": "0a0a8a9a57ea49cdae8da6f2eb19e927be3604368aaca901f5f2ff3b8d4c833a",
+            "output_sha256": "0a0a8a9a57ea49cdae8da6f2eb19e927be3604368aaca901f5f2ff3b8d4c833a",
+            "first_difference": null
+          },
+          {
+            "id": "readout-math-algebra",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 29,
+            "decode_us": 1894032,
+            "service_us": 2477732,
+            "rounds": 0,
+            "reference_sha256": "39535e1e072687187f68db3fbb267125dece73f5efc6567494c53f73b0431825",
+            "output_sha256": "39535e1e072687187f68db3fbb267125dece73f5efc6567494c53f73b0431825",
+            "first_difference": null
+          },
+          {
+            "id": "readout-math-area",
+            "resident": false,
+            "lexical_control": null,
+            "context_admitted": false,
+            "context_direct_decode": false,
+            "tokens": 87,
+            "decode_us": 5547240,
+            "service_us": 6135768,
+            "rounds": 0,
+            "reference_sha256": "a96098e23f20eb80fe75ee6bd24a1daf7f6c03f10058e73bb1127373ad1b7a66",
+            "output_sha256": "a96098e23f20eb80fe75ee6bd24a1daf7f6c03f10058e73bb1127373ad1b7a66",
+            "first_difference": null
+          }
+        ]
       }
     }
   }

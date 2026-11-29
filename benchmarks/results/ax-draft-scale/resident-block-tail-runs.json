@@ -1396,6 +1396,30 @@
         "prefix_right_on_extension": 22,
         "accepted_extras": 57
       }
+    },
+    "M4 Pro": {
+      "novel": {
+        "model_rounds": 166,
+        "all_rounds": 166,
+        "width3": 165,
+        "prefix_right": 94,
+        "model_us": 9231,
+        "extensions": 4,
+        "offered": 12,
+        "prefix_right_on_extension": 4,
+        "accepted_extras": 2
+      },
+      "later": {
+        "model_rounds": 324,
+        "all_rounds": 346,
+        "width3": 313,
+        "prefix_right": 166,
+        "model_us": 19534,
+        "extensions": 32,
+        "offered": 96,
+        "prefix_right_on_extension": 20,
+        "accepted_extras": 54
+      }
     }
   },
   "mbpp_source": {
@@ -1421,5 +1445,53 @@
       "matches_anchor": 24,
       "matches_successor": 0
     }
+  },
+  "hardened_cli": {
+    "branch": "experiment/mlx-resident-block-continuation",
+    "commit": "bd4ed4219",
+    "server_sha256": "25ab625d8ff1c6025078e9c40b7e0b2a895aeee8daf6ecb594fa9a7372ff1d41",
+    "weights_sha256": "4f22cd12d4139dbbb56437d94f9769ce9f05b3894a404e911fb4ee8c7bf2a665",
+    "hardware": "M2 Ultra",
+    "exact": 6,
+    "requests": 6,
+    "samples": [
+      {
+        "id": "transfer-event-pairs",
+        "sha256": "77a5d7d2b4d6abe3c9727afa30450cb71f83f5df98dcb01d97a4a2fc9040de5e",
+        "n": 78,
+        "us": 1398822
+      },
+      {
+        "id": "transfer-cap-changes",
+        "sha256": "9d82da03f71d911d164e0c15218011b2a541a7ca4de427301a850bf51bf5aa4d",
+        "n": 94,
+        "us": 1704447
+      },
+      {
+        "id": "transfer-compact-seats",
+        "sha256": "c352cd93a6ab4ab0cb7ca70d5f7c8de4a800ae5134091443e46034cf954f4a08",
+        "n": 157,
+        "us": 3211771
+      },
+      {
+        "id": "transfer-split-fares",
+        "sha256": "b15bf540f8eb7202094c14ca90f792f8ea76febb970b92531a29a54582e0f3fb",
+        "n": 75,
+        "us": 1461853
+      },
+      {
+        "id": "transfer-stable-badges",
+        "sha256": "f036acb478353a241ad7898248d452ed720f9a3582e1ba94ef9237096221f188",
+        "n": 72,
+        "us": 1154612
+      },
+      {
+        "id": "transfer-stride-totals",
+        "sha256": "0905c00bf46440b94eca19340b25b3cdc0aee0d0ee0dcdfe564019366ee65835",
+        "n": 43,
+        "us": 751354
+      }
+    ],
+    "decode_tok_s": 53.6
   }
 }
