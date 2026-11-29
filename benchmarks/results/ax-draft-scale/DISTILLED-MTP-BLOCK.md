@@ -53,3 +53,13 @@ The layer audit also compared all five rows at cursor offset 37. Computing all 6
 On the separate twelve-request HumanEval-derived cohort, both AX passes and both DFlash2 passes reproduced all direct streams. AX reached 65.59 and 65.77 decode tok/s versus 61.19 and 61.26 for DFlash2 on M2 Ultra. The paired ratio was 1.073 with a prompt-bootstrap 95% interval of 1.052–1.092. Five direct streams reached the common 128-token cap. This evaluates decoding parity and speed on the captured continuations. Functional grading above applies to the separate six-function suite.
 
 The fixed-length long-code comparison used 14 prompts and 256 generated tokens per request. DFlash2 matched all 14 direct streams on both passes at 45.91 and 45.89 decode tok/s on M2 Ultra. AX matched 10/14 on each pass at 46.34 and 46.27 tok/s. Its first differences recurred at the same zero-based indices on both passes: URI 91, cursor 94, log 169 and projection-code-1 113. The four changed streams prevent an equal-output speed comparison. A short GPU state test overlapped the first AX pass. The [per-request measurements](fitted-native-controls.json) include both repeats.
+
+### Learned proposal depth on raw coding requests
+
+On M2 Ultra, the eight original 256-token coding requests reached 8/8 at 47.40 decode tok/s with one learned proposal per round. Three proposals reached 7/8 at 50.87 tok/s, four reached 5/8, and seven reached 8/8 at 33.40 tok/s. DFlash2 reproduced all eight at 46.02 tok/s in each saved pass. The width screen followed the same-binary DFlash2 comparison.
+
+On all fourteen raw requests, depth one matched 13/14 at 47.38 and 47.26 tok/s. Both passes first diverged on the weather-station parser at output index 113. The two depth-one runs matched 6/6 on the independent functions at 51.76 and 51.84 tok/s, and 12/12 on the later cohort at 51.91 and 51.83 tok/s. Four proposals were faster on both shorter cohorts.
+
+At the parser's first disagreement, a depth-one low-margin fallback selected token 57. A singleton from the live cache also selected 57, while a singleton advanced from target prefill selected 220. Running the whole request with exact pair arithmetic, or with the original throughput arithmetic and the extra margin recheck disabled, recovered the first 126 direct tokens. Replaying uncertain tails with throughput arithmetic still diverged at index 113.
+
+The M4 Pro same-binary control also completed. DFlash2 matched 4 of the 14 same-host direct streams at 30.24 decode tok/s. These development results use a separate reference on each chip. [Per-request results and diagnostic controls](fitted-width-controls.json)
