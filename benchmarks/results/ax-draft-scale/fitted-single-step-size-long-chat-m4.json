@@ -137,6 +137,44 @@
       "decode_tok_s": 18.894987179810304,
       "service_tok_s": 18.06897156089852,
       "matching_stops": 7
+    },
+    "reverse-2048": {
+      "requests": 8,
+      "exact": 2,
+      "mismatches": [
+        {
+          "id": "prospective-long-chat-\u4fbf\u7b8b",
+          "first_difference": 104
+        },
+        {
+          "id": "prospective-long-chat-taller",
+          "first_difference": 28
+        },
+        {
+          "id": "prospective-long-chat-album",
+          "first_difference": 97
+        },
+        {
+          "id": "prospective-long-chat-\u9418\u9336",
+          "first_difference": 368
+        },
+        {
+          "id": "prospective-long-chat-map",
+          "first_difference": 308
+        },
+        {
+          "id": "prospective-long-chat-radio",
+          "first_difference": 13
+        }
+      ],
+      "decode_tok_s": 11.140242118441543,
+      "history_copy_proposed_tokens": 12,
+      "history_copy_accepted_tokens": 9,
+      "service_tok_s": 10.858222863428646,
+      "matching_stops": 8,
+      "draft_tokens": 2123,
+      "accepted_tokens": 879,
+      "decode_steps": 2116
     }
   }
 }
