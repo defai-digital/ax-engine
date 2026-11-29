@@ -1187,6 +1187,240 @@
             }
           ]
         }
+      },
+      "legacy": {
+        "throughput": {
+          "equal": 8,
+          "requests": 8,
+          "decode": 36.546,
+          "service": 35.424,
+          "rounds": 221,
+          "ngram_proposed": 62,
+          "ngram_accepted": 3,
+          "samples": [
+            {
+              "id": "tap-test-code-heap",
+              "actual": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+              "direct": "9e87ef51c81210ed442c870cbe8a0db23910e13c06f7d88cee04d2fd23bd4107",
+              "n": 255,
+              "decode_us": 7056558,
+              "service_us": 7248742,
+              "rounds": 0,
+              "accepted": 0,
+              "proposed": 0,
+              "ngram_proposed": 0,
+              "ngram_accepted": 0
+            },
+            {
+              "id": "tap-test-code-uri",
+              "actual": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf",
+              "direct": "1c991c53773c96a370565aeb76f26b00eae27d8d27e35b0160e5759eb9d083cf",
+              "n": 255,
+              "decode_us": 7054975,
+              "service_us": 7244424,
+              "rounds": 0,
+              "accepted": 0,
+              "proposed": 0,
+              "ngram_proposed": 0,
+              "ngram_accepted": 0
+            },
+            {
+              "id": "tap-test-code-join",
+              "actual": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+              "direct": "152bc46b83a3f59154c96f5cf63c96b1c72b85b5db05c0cae8c019e145aca505",
+              "n": 255,
+              "decode_us": 7054240,
+              "service_us": 7245977,
+              "rounds": 0,
+              "accepted": 0,
+              "proposed": 0,
+              "ngram_proposed": 0,
+              "ngram_accepted": 0
+            },
+            {
+              "id": "tap-test-code-break",
+              "actual": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+              "direct": "77372e49ded0d8b15548bc9ae6722701bf98ee6216cfbf36e6f5ea1776a2b5cc",
+              "n": 255,
+              "decode_us": 7046885,
+              "service_us": 7237816,
+              "rounds": 0,
+              "accepted": 0,
+              "proposed": 0,
+              "ngram_proposed": 0,
+              "ngram_accepted": 0
+            },
+            {
+              "id": "hybrid-code-cursor",
+              "actual": "fa644185708d482cbf5c2912f31896e596694081cf6b46c499ad0f597d695c81",
+              "direct": "fa644185708d482cbf5c2912f31896e596694081cf6b46c499ad0f597d695c81",
+              "n": 255,
+              "decode_us": 7067655,
+              "service_us": 7381586,
+              "rounds": 0,
+              "accepted": 0,
+              "proposed": 0,
+              "ngram_proposed": 0,
+              "ngram_accepted": 0
+            },
+            {
+              "id": "hybrid-code-matrix",
+              "actual": "4fdb38ce5d814d1bcd94fff10cbf79b52e7683cf31b08923ec94fba1f3bb9f1e",
+              "direct": "4fdb38ce5d814d1bcd94fff10cbf79b52e7683cf31b08923ec94fba1f3bb9f1e",
+              "n": 255,
+              "decode_us": 7351431,
+              "service_us": 7651630,
+              "rounds": 118,
+              "accepted": 137,
+              "proposed": 382,
+              "ngram_proposed": 49,
+              "ngram_accepted": 3
+            },
+            {
+              "id": "hybrid-code-log",
+              "actual": "c36e8a44e74c3b30310f40728e56e68a9c4e9a41dbe8e52e826102c712374624",
+              "direct": "c36e8a44e74c3b30310f40728e56e68a9c4e9a41dbe8e52e826102c712374624",
+              "n": 255,
+              "decode_us": 7060208,
+              "service_us": 7374995,
+              "rounds": 0,
+              "accepted": 0,
+              "proposed": 0,
+              "ngram_proposed": 0,
+              "ngram_accepted": 0
+            },
+            {
+              "id": "hybrid-code-sort",
+              "actual": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+              "direct": "7348c9bab44096e73695aa0210208b89e2b682b8c0b776ce4f8be00e4ea18a35",
+              "n": 255,
+              "decode_us": 6128623,
+              "service_us": 6427983,
+              "rounds": 103,
+              "accepted": 152,
+              "proposed": 313,
+              "ngram_proposed": 13,
+              "ngram_accepted": 0
+            }
+          ]
+        }
+      },
+      "transfer": {
+        "throughput": {
+          "equal": 8,
+          "requests": 8,
+          "decode": 40.057,
+          "service": 34.872,
+          "rounds": 133,
+          "ngram_proposed": 73,
+          "ngram_accepted": 47,
+          "samples": [
+            {
+              "id": "format-transfer-bands",
+              "actual": "3f10b0c84d9cbc390fd452a258754300a26bde9bba5eaa2319e47b01b349d14c",
+              "direct": "3f10b0c84d9cbc390fd452a258754300a26bde9bba5eaa2319e47b01b349d14c",
+              "n": 39,
+              "decode_us": 716307,
+              "service_us": 1128679,
+              "rounds": 13,
+              "accepted": 27,
+              "proposed": 37,
+              "ngram_proposed": 6,
+              "ngram_accepted": 3
+            },
+            {
+              "id": "format-transfer-room-map",
+              "actual": "13f58574dfd4376c57baccd141bd4630f8266dbb4ba51e70b0bc0e8b28ff7363",
+              "direct": "13f58574dfd4376c57baccd141bd4630f8266dbb4ba51e70b0bc0e8b28ff7363",
+              "n": 51,
+              "decode_us": 875487,
+              "service_us": 1180327,
+              "rounds": 15,
+              "accepted": 37,
+              "proposed": 49,
+              "ngram_proposed": 16,
+              "ngram_accepted": 10
+            },
+            {
+              "id": "format-transfer-merge-marks",
+              "actual": "69a54ad445754c964f0853362661d3de42b379e0b95b38cc10b8466b9ec5494c",
+              "direct": "69a54ad445754c964f0853362661d3de42b379e0b95b38cc10b8466b9ec5494c",
+              "n": 84,
+              "decode_us": 1558642,
+              "service_us": 1865636,
+              "rounds": 27,
+              "accepted": 58,
+              "proposed": 85,
+              "ngram_proposed": 19,
+              "ngram_accepted": 13
+            },
+            {
+              "id": "format-transfer-budget-list",
+              "actual": "e327d520f9aeb74565c53541b10a793a61d1e75dc156eb297973077605510c37",
+              "direct": "e327d520f9aeb74565c53541b10a793a61d1e75dc156eb297973077605510c37",
+              "n": 101,
+              "decode_us": 2081962,
+              "service_us": 2390734,
+              "rounds": 32,
+              "accepted": 70,
+              "proposed": 110,
+              "ngram_proposed": 32,
+              "ngram_accepted": 21
+            },
+            {
+              "id": "format-transfer-note",
+              "actual": "b74eb9be3285d42759746b102604717144fabaf9be3fa8bb9a2a97fd9caccf3a",
+              "direct": "b74eb9be3285d42759746b102604717144fabaf9be3fa8bb9a2a97fd9caccf3a",
+              "n": 74,
+              "decode_us": 2747223,
+              "service_us": 3047692,
+              "rounds": 46,
+              "accepted": 29,
+              "proposed": 134,
+              "ngram_proposed": 0,
+              "ngram_accepted": 0
+            },
+            {
+              "id": "format-transfer-math",
+              "actual": "49e165525ebdb26f765e7bbab7689c4772a55771dd3ce3b1786d75188895cf03",
+              "direct": "49e165525ebdb26f765e7bbab7689c4772a55771dd3ce3b1786d75188895cf03",
+              "n": 0,
+              "decode_us": 29321,
+              "service_us": 345706,
+              "rounds": 0,
+              "accepted": 0,
+              "proposed": 0,
+              "ngram_proposed": 0,
+              "ngram_accepted": 0
+            },
+            {
+              "id": "format-transfer-explain",
+              "actual": "a9d2ffa0f8584fa558b8f8501581a11c041d4b4c37a5cf7bd59510375776011c",
+              "direct": "a9d2ffa0f8584fa558b8f8501581a11c041d4b4c37a5cf7bd59510375776011c",
+              "n": 59,
+              "decode_us": 1669200,
+              "service_us": 1986639,
+              "rounds": 0,
+              "accepted": 0,
+              "proposed": 0,
+              "ngram_proposed": 0,
+              "ngram_accepted": 0
+            },
+            {
+              "id": "format-transfer-code-and-chat",
+              "actual": "b14d67b762cba72f17c88ba4c7f390840425ade98d6a25e49940f5dd5da89aeb",
+              "direct": "b14d67b762cba72f17c88ba4c7f390840425ade98d6a25e49940f5dd5da89aeb",
+              "n": 191,
+              "decode_us": 5275555,
+              "service_us": 5461119,
+              "rounds": 0,
+              "accepted": 0,
+              "proposed": 0,
+              "ngram_proposed": 0,
+              "ngram_accepted": 0
+            }
+          ]
+        }
       }
     },
     "M4 Pro": {
