@@ -1,0 +1,61 @@
+{
+  "implementation": "e4de75c56",
+  "qualification": "M2/M4 for development; M5 or newer required for performance qualification.",
+  "review": {
+    "claude_model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "other_reviewers": [
+      "Grok CLI",
+      "agy CLI",
+      "ax-code Qwen4 Max"
+    ],
+    "question": "Can shrinking only the FFN at later positions increase end-to-end throughput while preserving greedy correctness?",
+    "recommendation": "Compare W4, two wide + two narrow, one wide + three narrow, and a wide-to-wide routing control. Measure both draft cost and recovery per emitted token. An on-policy four-step hidden-state and output distribution distillation experiment is the next candidate if end-to-end gains fall short.",
+    "raw_response_sha256": {
+      "claude": "3dd08c6a8a5c2feb897852ab0db2afc417289e3e4588249621c4c8ec080cc445",
+      "grok": "c1d5708c9c192f7651c06f99e9f80d2d58696c5ab3d3cf06c10490494bbcdc61",
+      "qwen": "6212134511322c83077b3814f22ae7390a4c00aced25d6aa9b92ceeeff06ca8f",
+      "agy": "242082e763a91df457291a2698147378718af7b1475aa5889209f8b75270f03f"
+    }
+  },
+  "isolated_ffn": {
+    "device": "Apple M4",
+    "weights": "real fitted Q4 affine group64 BF16, gate/up/down only",
+    "scope": "Warm single-row isolated FFN plus residual and RMS norm on synthetic inputs. MLX Python primitives. Each observation covers 16 dependent rounds. Does not measure serving or draft acceptance.",
+    "samples_ms": {
+      "8192": [
+        0.7308333125,
+        0.726546875,
+        0.7237109375,
+        0.7301640625,
+        0.7278046875,
+        0.7282838125
+      ],
+      "2048": [
+        0.2135104375,
+        0.206890625,
+        0.225885375,
+        0.2111484375,
+        0.2152291875,
+        0.2158541875
+      ]
+    },
+    "median_ms": {
+      "8192": 0.72804425,
+      "2048": 0.2143698125
+    }
+  },
+  "weights_sha256": {
+    "distilled-target-block": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+    "deep-compressed-block": "5ad01b79e6908f596ca14a8d0be3fbf3d6f85c1d441113a3ed8b854ff556f6a7"
+  },
+  "native_tests": "36 fitted tests passed; separately ran the real dense MTP depth-boundary KV test and real committed-cache recovery test on M4; both passed.",
+  "live": {
+    "device": "Apple M4 Pro",
+    "server_sha256": "2c7ca29cad93717a80718a2e80628272c771968e0f3d4933da8b1cb80f432c19",
+    "fixture_sha256": "fb75f1bf266e5cbf4ae61e4d93a17ebf9c5e04ab7346af37ce9ec82cacfbb8f7",
+    "output_cap": 256,
+    "description": "Eight fixed multilingual code requests with direct target greedy as reference. Each process performs warmup. Report exact generated token arrays and termination, target rounds and checkpoint replay.",
+    "runs": {}
+  }
+}
