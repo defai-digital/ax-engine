@@ -239,5 +239,107 @@
         ]
       }
     }
+  },
+  "m4_pro": {
+    "cap": 47,
+    "qualifying_hardware": false,
+    "runs": {
+      "a-0": {
+        "prompt": "checkpoint-code-station-circuit",
+        "exact": true,
+        "first_difference": null,
+        "decode_us": 3961805,
+        "generation_tokens": 46,
+        "checkpoint_recovery_count": 2,
+        "request_witness_attempts": 0,
+        "request_witness_us": 0,
+        "token_42": 2425,
+        "probes_including_warmup": []
+      },
+      "a-16": {
+        "prompt": "checkpoint-code-station-circuit",
+        "exact": true,
+        "first_difference": null,
+        "decode_us": 3963525,
+        "generation_tokens": 46,
+        "checkpoint_recovery_count": 2,
+        "request_witness_attempts": 0,
+        "request_witness_us": 0,
+        "token_42": 2425,
+        "probes_including_warmup": []
+      },
+      "a-48": {
+        "prompt": "checkpoint-code-station-circuit",
+        "exact": true,
+        "first_difference": null,
+        "decode_us": 3989201,
+        "generation_tokens": 46,
+        "checkpoint_recovery_count": 2,
+        "request_witness_attempts": 0,
+        "request_witness_us": 0,
+        "token_42": 2425,
+        "probes_including_warmup": []
+      },
+      "a-64": {
+        "prompt": "checkpoint-code-station-circuit",
+        "exact": true,
+        "first_difference": null,
+        "decode_us": 3973008,
+        "generation_tokens": 46,
+        "checkpoint_recovery_count": 2,
+        "request_witness_attempts": 0,
+        "request_witness_us": 0,
+        "token_42": 2425,
+        "probes_including_warmup": []
+      },
+      "b-0": {
+        "prompt": "checkpoint-code-station-circuit",
+        "exact": true,
+        "first_difference": null,
+        "decode_us": 3965130,
+        "generation_tokens": 46,
+        "checkpoint_recovery_count": 2,
+        "request_witness_attempts": 0,
+        "request_witness_us": 0,
+        "token_42": 2425,
+        "probes_including_warmup": []
+      },
+      "b-16": {
+        "prompt": "checkpoint-code-station-circuit",
+        "exact": true,
+        "first_difference": null,
+        "decode_us": 3963220,
+        "generation_tokens": 46,
+        "checkpoint_recovery_count": 2,
+        "request_witness_attempts": 0,
+        "request_witness_us": 0,
+        "token_42": 2425,
+        "probes_including_warmup": []
+      },
+      "b-48": {
+        "prompt": "checkpoint-code-station-circuit",
+        "exact": true,
+        "first_difference": null,
+        "decode_us": 3966708,
+        "generation_tokens": 46,
+        "checkpoint_recovery_count": 2,
+        "request_witness_attempts": 0,
+        "request_witness_us": 0,
+        "token_42": 2425,
+        "probes_including_warmup": []
+      },
+      "b-64": {
+        "prompt": "checkpoint-code-station-circuit",
+        "exact": true,
+        "first_difference": null,
+        "decode_us": 3965477,
+        "generation_tokens": 46,
+        "checkpoint_recovery_count": 2,
+        "request_witness_attempts": 0,
+        "request_witness_us": 0,
+        "token_42": 2425,
+        "probes_including_warmup": []
+      }
+    }
   }
 }
