@@ -456,6 +456,92 @@
         "maximum_recovery_us_at_reference_speed": 2969613.5,
         "necessary_fraction_of_timed_recovery_removed_if_all_else_constant": 0.866180399681495,
         "hypothetical_tok_s_at_zero_recovery": 49.50842021737497
+      },
+      "per_request_means": [
+        {
+          "id": "routing-code-python-postings",
+          "generation_tokens": 255,
+          "all_methods_match_direct": true,
+          "ax_mean_decode_us": 7718617.5,
+          "ax_mean_outside_history_us": 5203434.5,
+          "dflash2_mean_decode_us": 5666665.0,
+          "remaining_recovery_budget_us": 463230.5
+        },
+        {
+          "id": "routing-code-rust-reader",
+          "generation_tokens": 255,
+          "all_methods_match_direct": false,
+          "ax_mean_decode_us": 9568095.0,
+          "ax_mean_outside_history_us": 5271268.5,
+          "dflash2_mean_decode_us": 5563299.5,
+          "remaining_recovery_budget_us": 292031.0
+        },
+        {
+          "id": "routing-code-javascript-events",
+          "generation_tokens": 255,
+          "all_methods_match_direct": false,
+          "ax_mean_decode_us": 8180805.0,
+          "ax_mean_outside_history_us": 5463316.5,
+          "dflash2_mean_decode_us": 5753406.5,
+          "remaining_recovery_budget_us": 290090.0
+        },
+        {
+          "id": "routing-code-sql-visits",
+          "generation_tokens": 255,
+          "all_methods_match_direct": true,
+          "ax_mean_decode_us": 9497077.5,
+          "ax_mean_outside_history_us": 5219692.5,
+          "dflash2_mean_decode_us": 5597906.5,
+          "remaining_recovery_budget_us": 378214.0
+        },
+        {
+          "id": "routing-code-go-queue",
+          "generation_tokens": 255,
+          "all_methods_match_direct": true,
+          "ax_mean_decode_us": 5176154.0,
+          "ax_mean_outside_history_us": 5176154.0,
+          "dflash2_mean_decode_us": 5754877.0,
+          "remaining_recovery_budget_us": 578723.0
+        },
+        {
+          "id": "routing-code-cpp-spans",
+          "generation_tokens": 255,
+          "all_methods_match_direct": true,
+          "ax_mean_decode_us": 9455668.0,
+          "ax_mean_outside_history_us": 4813099.5,
+          "dflash2_mean_decode_us": 5259609.5,
+          "remaining_recovery_budget_us": 446510.0
+        },
+        {
+          "id": "routing-code-swift-index",
+          "generation_tokens": 255,
+          "all_methods_match_direct": true,
+          "ax_mean_decode_us": 5084158.0,
+          "ax_mean_outside_history_us": 5084158.0,
+          "dflash2_mean_decode_us": 5015484.0,
+          "remaining_recovery_budget_us": -68674.0
+        },
+        {
+          "id": "routing-code-typescript-tree",
+          "generation_tokens": 255,
+          "all_methods_match_direct": true,
+          "ax_mean_decode_us": 8739095.5,
+          "ax_mean_outside_history_us": 5010201.0,
+          "dflash2_mean_decode_us": 5563477.5,
+          "remaining_recovery_budget_us": 553276.5
+        }
+      ],
+      "same_streams": {
+        "ids": [
+          "routing-code-python-postings",
+          "routing-code-sql-visits",
+          "routing-code-go-queue",
+          "routing-code-cpp-spans",
+          "routing-code-swift-index",
+          "routing-code-typescript-tree"
+        ],
+        "ax_over_dflash2_throughput": 0.7194540214730996,
+        "recovery_budget_us": 2351280.0
       }
     }
   },
