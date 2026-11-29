@@ -1,0 +1,26 @@
+{
+  "implementation": "0d47ae30b6efb3e03a9a1c78761e54af5df5cf72",
+  "server_sha256": "e10197a5dd1d7e226b67de393def4d96e30218a93af5c275c1c2ea7bf8736002",
+  "student_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+  "device": "Apple M2 Ultra",
+  "qualifying_hardware": false,
+  "suites": {
+    "transfer": {
+      "fixture_sha256": "fb75f1bf266e5cbf4ae61e4d93a17ebf9c5e04ab7346af37ce9ec82cacfbb8f7",
+      "runs": {
+        "ordinary": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 26.02563154735201,
+          "history_copy_proposed_tokens": 1,
+          "history_copy_accepted_tokens": 0,
+          "service_tok_s": 25.196083785492107,
+          "history_us": 17556600,
+          "matching_finish_reasons": 8,
+          "replayed_inputs": 567
+        }
+      }
+    }
+  }
+}
