@@ -77,6 +77,20 @@
       "steps": 637,
       "draft_tokens": 3161,
       "accepted_tokens": 1403
+    },
+    "boundary-depth-frontier-6": {
+      "requests": 8,
+      "exact": 8,
+      "mismatches": [],
+      "decode_tok_s": 27.163761369232535,
+      "history_copy_proposed_tokens": 0,
+      "history_copy_accepted_tokens": 0,
+      "service_tok_s": 26.467466585534233,
+      "finish_reasons_equal": 8,
+      "recovery_us": 23804333,
+      "steps": 602,
+      "draft_tokens": 3577,
+      "accepted_tokens": 1438
     }
   },
   "transfer": {}
