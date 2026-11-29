@@ -1,0 +1,2636 @@
+{
+  "chip": "Apple M2 Ultra",
+  "qualifying_hardware": false,
+  "macos": "27.2.1",
+  "server_sha256": "8559faff65659e06425dde3dfbdafef9dcd558f34daf2577664fabe9a4c497ea",
+  "harness_sha256": "66d441b587d06040e7b4954c26bf4e184c2290a2ff87bb0d90a8232c59c544a8",
+  "qualifier_sha256": "c33cb77af40dea608a3e9aac15d98d3dc006d84bc5d4afe7e97800794a47a5e0",
+  "student_weights_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+  "target_manifest_sha256": "ee704531cca3bbe083f8acb3e65d34c972d24b95b076aa51b77f21b01cd62bb1",
+  "readout_sha256": "3054f56b8371f2425fd0b17097a7ded65891647138dba0823f094226a273d612",
+  "student": {
+    "format_version": 1,
+    "target_sha256": "ee704531cca3bbe083f8acb3e65d34c972d24b95b076aa51b77f21b01cd62bb1",
+    "teacher_sha256": "914bef4ec6fcfde83925f9c138559253db030d9138b0a375623d6fdc06ebe898",
+    "student_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+    "inner_size": 8192
+  },
+  "depth": 1,
+  "bits": 4,
+  "ax_replay": "checkpoint-routed-consensus",
+  "ax_adaptive_width": null,
+  "ax_submit": null,
+  "ax_history_tail": "supported",
+  "ax_argmax_only": false,
+  "ax_margin": 0.03125,
+  "ax_adjacent_margin": false,
+  "ax_margin_rows": null,
+  "ax_keep_ties": false,
+  "ax_selective_pair": false,
+  "ax_serial_core": false,
+  "ax_row_qmv": false,
+  "ax_grouped_replay": true,
+  "ax_deferred_fold": false,
+  "ax_window_arithmetic": "throughput",
+  "suites": [
+    {
+      "prompts_sha256": "dce366814722f8f86eb1f0384f68f506741913364c5b5435db6f790e8739add5",
+      "output_cap": 256,
+      "eos_policy": "fixed",
+      "arms": {
+        "direct": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 36.035275354989416,
+          "service_tok_s": 34.6763975049587
+        },
+        "dflash1": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 48.39735366117084,
+          "service_tok_s": 46.11856434350404,
+          "requests_with_dflash2_proposals": 8
+        },
+        "ax1": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 49.999212022222295,
+          "history_copy_proposed_tokens": 9,
+          "history_copy_accepted_tokens": 1,
+          "service_tok_s": 47.54407681822781
+        },
+        "ax2": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 49.92665920605746,
+          "history_copy_proposed_tokens": 9,
+          "history_copy_accepted_tokens": 1,
+          "service_tok_s": 47.47726492749656
+        },
+        "dflash2": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 48.377415553723274,
+          "service_tok_s": 46.101699493680435,
+          "requests_with_dflash2_proposals": 8
+        }
+      },
+      "decode_ratios": [
+        1.033098056812487,
+        1.0320241094858353
+      ],
+      "paired_decode": {
+        "pooled_ratio": 1.0325606932706342,
+        "prompt_bootstrap_95pct": [
+          1.0074528932647369,
+          1.0546573260518848
+        ]
+      },
+      "common_direct_streams": {
+        "total_requests": 8,
+        "ids": [
+          "checkpoint-code-byte-runs",
+          "checkpoint-code-versioned-values",
+          "checkpoint-code-station-circuit",
+          "checkpoint-code-indent-tree",
+          "checkpoint-code-color-groups",
+          "checkpoint-code-photo-index",
+          "checkpoint-code-edit-intervals",
+          "checkpoint-code-booklet-order"
+        ],
+        "paired_decode": {
+          "pooled_ratio": 1.0325606932706342,
+          "prompt_bootstrap_95pct": [
+            1.0074528932647369,
+            1.0546573260518848
+          ]
+        }
+      },
+      "cold_reversed": {
+        "direct": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 36.0524057770375,
+          "service_tok_s": 34.68109815800695
+        },
+        "ax-draft": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 49.98186687270956,
+          "history_copy_proposed_tokens": 9,
+          "history_copy_accepted_tokens": 1,
+          "service_tok_s": 47.50272955137383
+        },
+        "adaptive": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 48.37626260266854,
+          "service_tok_s": 46.07354624800931
+        }
+      },
+      "both_ax_runs_exact": true,
+      "ax_speed_and_parity_pass": false,
+      "paired_decode_ratios_by_prompt": [
+        {
+          "id": "checkpoint-code-byte-runs",
+          "both_ax_passes_match_direct": true,
+          "both_dflash_passes_match_direct": true,
+          "pooled_ax_over_dflash": 1.0171052234223532
+        },
+        {
+          "id": "checkpoint-code-versioned-values",
+          "both_ax_passes_match_direct": true,
+          "both_dflash_passes_match_direct": true,
+          "pooled_ax_over_dflash": 1.082705193641638
+        },
+        {
+          "id": "checkpoint-code-station-circuit",
+          "both_ax_passes_match_direct": true,
+          "both_dflash_passes_match_direct": true,
+          "pooled_ax_over_dflash": 1.0451198638935797
+        },
+        {
+          "id": "checkpoint-code-indent-tree",
+          "both_ax_passes_match_direct": true,
+          "both_dflash_passes_match_direct": true,
+          "pooled_ax_over_dflash": 0.9711789050712666
+        },
+        {
+          "id": "checkpoint-code-color-groups",
+          "both_ax_passes_match_direct": true,
+          "both_dflash_passes_match_direct": true,
+          "pooled_ax_over_dflash": 1.038388195181664
+        },
+        {
+          "id": "checkpoint-code-photo-index",
+          "both_ax_passes_match_direct": true,
+          "both_dflash_passes_match_direct": true,
+          "pooled_ax_over_dflash": 0.9964211957567439
+        },
+        {
+          "id": "checkpoint-code-edit-intervals",
+          "both_ax_passes_match_direct": true,
+          "both_dflash_passes_match_direct": true,
+          "pooled_ax_over_dflash": 1.0400693392123832
+        },
+        {
+          "id": "checkpoint-code-booklet-order",
+          "both_ax_passes_match_direct": true,
+          "both_dflash_passes_match_direct": true,
+          "pooled_ax_over_dflash": 1.0701491772173957
+        }
+      ],
+      "receipts": {
+        "direct": [
+          {
+            "id": "checkpoint-code-byte-runs",
+            "finish": "max_output_tokens",
+            "token_sha256": "cca2abf4716205e15e187f8056c2d88dcdc1f566fe0c52e255a5ffc16522bdfc",
+            "dflash2_proposed": 0,
+            "decode_us": 7076605,
+            "total_us": 7384776,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "checkpoint-code-versioned-values",
+            "finish": "max_output_tokens",
+            "token_sha256": "e0e6286bdd34973d777d00e60b2176c7ab93dccae51775ffa67fe161f9d76719",
+            "dflash2_proposed": 0,
+            "decode_us": 7072501,
+            "total_us": 7379591,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "checkpoint-code-station-circuit",
+            "finish": "max_output_tokens",
+            "token_sha256": "e8cfbfce18b0c72a84236b616ab3988cf262e718c2216a48210b3cf96fe2db57",
+            "dflash2_proposed": 0,
+            "decode_us": 7069823,
+            "total_us": 7374815,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "checkpoint-code-indent-tree",
+            "finish": "max_output_tokens",
+            "token_sha256": "250442ed0f5c3f614e3a7525622ce85655bc40fb4a0e295197cf4c2ee5c60ade",
+            "dflash2_proposed": 0,
+            "decode_us": 7074068,
+            "total_us": 7379171,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "checkpoint-code-color-groups",
+            "finish": "max_output_tokens",
+            "token_sha256": "3a6ecd6048e6660258834662cd59314b0ea71ac7c89b6731c4c86ca105228560",
+            "dflash2_proposed": 0,
+            "decode_us": 7075558,
+            "total_us": 7380545,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "checkpoint-code-photo-index",
+            "finish": "max_output_tokens",
+            "token_sha256": "e5b47be0a50b9b66398c1c9b3fd0151e977dcbc676facd6f214790f5c9bcfdf1",
+            "dflash2_proposed": 0,
+            "decode_us": 7085287,
+            "total_us": 7390469,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "checkpoint-code-edit-intervals",
+            "finish": "max_output_tokens",
+            "token_sha256": "2f92cebde8f8f341a5870d83c00dcaef9fd838d0c5767685b710080434efef6e",
+            "dflash2_proposed": 0,
+            "decode_us": 7077283,
+            "total_us": 7382462,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "checkpoint-code-booklet-order",
+            "finish": "max_output_tokens",
+            "token_sha256": "1694322ca90bacf1a933f463ded5e74e8a0a348730ec5a37501ff3030650f90b",
+            "dflash2_proposed": 0,
+            "decode_us": 7080070,
+            "total_us": 7388516,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          }
+        ],
+        "dflash1": [
+          {
+            "id": "checkpoint-code-byte-runs",
+            "finish": "max_output_tokens",
+            "token_sha256": "cca2abf4716205e15e187f8056c2d88dcdc1f566fe0c52e255a5ffc16522bdfc",
+            "dflash2_proposed": 309,
+            "decode_us": 5253312,
+            "total_us": 5536838,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 309,
+              "accepted_tokens": 190,
+              "decode_steps": 64
+            }
+          },
+          {
+            "id": "checkpoint-code-versioned-values",
+            "finish": "max_output_tokens",
+            "token_sha256": "e0e6286bdd34973d777d00e60b2176c7ab93dccae51775ffa67fe161f9d76719",
+            "dflash2_proposed": 285,
+            "decode_us": 5599114,
+            "total_us": 5881598,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 285,
+              "accepted_tokens": 174,
+              "decode_steps": 82
+            }
+          },
+          {
+            "id": "checkpoint-code-station-circuit",
+            "finish": "max_output_tokens",
+            "token_sha256": "e8cfbfce18b0c72a84236b616ab3988cf262e718c2216a48210b3cf96fe2db57",
+            "dflash2_proposed": 273,
+            "decode_us": 5388589,
+            "total_us": 5668612,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 273,
+              "accepted_tokens": 176,
+              "decode_steps": 78
+            }
+          },
+          {
+            "id": "checkpoint-code-indent-tree",
+            "finish": "max_output_tokens",
+            "token_sha256": "250442ed0f5c3f614e3a7525622ce85655bc40fb4a0e295197cf4c2ee5c60ade",
+            "dflash2_proposed": 261,
+            "decode_us": 4810819,
+            "total_us": 5092862,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 261,
+              "accepted_tokens": 189,
+              "decode_steps": 67
+            }
+          },
+          {
+            "id": "checkpoint-code-color-groups",
+            "finish": "max_output_tokens",
+            "token_sha256": "3a6ecd6048e6660258834662cd59314b0ea71ac7c89b6731c4c86ca105228560",
+            "dflash2_proposed": 254,
+            "decode_us": 5311081,
+            "total_us": 5591718,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 254,
+              "accepted_tokens": 173,
+              "decode_steps": 81
+            }
+          },
+          {
+            "id": "checkpoint-code-photo-index",
+            "finish": "max_output_tokens",
+            "token_sha256": "e5b47be0a50b9b66398c1c9b3fd0151e977dcbc676facd6f214790f5c9bcfdf1",
+            "dflash2_proposed": 297,
+            "decode_us": 5318102,
+            "total_us": 5599312,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 297,
+              "accepted_tokens": 185,
+              "decode_steps": 70
+            }
+          },
+          {
+            "id": "checkpoint-code-edit-intervals",
+            "finish": "max_output_tokens",
+            "token_sha256": "2f92cebde8f8f341a5870d83c00dcaef9fd838d0c5767685b710080434efef6e",
+            "dflash2_proposed": 247,
+            "decode_us": 5187148,
+            "total_us": 5468538,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 247,
+              "accepted_tokens": 176,
+              "decode_steps": 80
+            }
+          },
+          {
+            "id": "checkpoint-code-booklet-order",
+            "finish": "max_output_tokens",
+            "token_sha256": "1694322ca90bacf1a933f463ded5e74e8a0a348730ec5a37501ff3030650f90b",
+            "dflash2_proposed": 294,
+            "decode_us": 5282900,
+            "total_us": 5567802,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 294,
+              "accepted_tokens": 185,
+              "decode_steps": 69
+            }
+          }
+        ],
+        "ax1": [
+          {
+            "id": "checkpoint-code-byte-runs",
+            "finish": "max_output_tokens",
+            "token_sha256": "cca2abf4716205e15e187f8056c2d88dcdc1f566fe0c52e255a5ffc16522bdfc",
+            "dflash2_proposed": 0,
+            "decode_us": 5161301,
+            "total_us": 5447325,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 142,
+              "accepted_tokens": 117,
+              "decode_steps": 138
+            }
+          },
+          {
+            "id": "checkpoint-code-versioned-values",
+            "finish": "max_output_tokens",
+            "token_sha256": "e0e6286bdd34973d777d00e60b2176c7ab93dccae51775ffa67fe161f9d76719",
+            "dflash2_proposed": 0,
+            "decode_us": 5174229,
+            "total_us": 5459510,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 141,
+              "accepted_tokens": 114,
+              "decode_steps": 141
+            }
+          },
+          {
+            "id": "checkpoint-code-station-circuit",
+            "finish": "max_output_tokens",
+            "token_sha256": "e8cfbfce18b0c72a84236b616ab3988cf262e718c2216a48210b3cf96fe2db57",
+            "dflash2_proposed": 0,
+            "decode_us": 5148699,
+            "total_us": 5431831,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 140,
+              "accepted_tokens": 115,
+              "decode_steps": 140
+            }
+          },
+          {
+            "id": "checkpoint-code-indent-tree",
+            "finish": "max_output_tokens",
+            "token_sha256": "250442ed0f5c3f614e3a7525622ce85655bc40fb4a0e295197cf4c2ee5c60ade",
+            "dflash2_proposed": 0,
+            "decode_us": 4953831,
+            "total_us": 5237169,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 134,
+              "accepted_tokens": 121,
+              "decode_steps": 134
+            }
+          },
+          {
+            "id": "checkpoint-code-color-groups",
+            "finish": "max_output_tokens",
+            "token_sha256": "3a6ecd6048e6660258834662cd59314b0ea71ac7c89b6731c4c86ca105228560",
+            "dflash2_proposed": 0,
+            "decode_us": 5113537,
+            "total_us": 5396854,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 141,
+              "accepted_tokens": 115,
+              "decode_steps": 140
+            }
+          },
+          {
+            "id": "checkpoint-code-photo-index",
+            "finish": "max_output_tokens",
+            "token_sha256": "e5b47be0a50b9b66398c1c9b3fd0151e977dcbc676facd6f214790f5c9bcfdf1",
+            "dflash2_proposed": 0,
+            "decode_us": 5340785,
+            "total_us": 5624502,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 144,
+              "accepted_tokens": 110,
+              "decode_steps": 145
+            }
+          },
+          {
+            "id": "checkpoint-code-edit-intervals",
+            "finish": "max_output_tokens",
+            "token_sha256": "2f92cebde8f8f341a5870d83c00dcaef9fd838d0c5767685b710080434efef6e",
+            "dflash2_proposed": 0,
+            "decode_us": 4986777,
+            "total_us": 5270252,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 137,
+              "accepted_tokens": 119,
+              "decode_steps": 136
+            }
+          },
+          {
+            "id": "checkpoint-code-booklet-order",
+            "finish": "max_output_tokens",
+            "token_sha256": "1694322ca90bacf1a933f463ded5e74e8a0a348730ec5a37501ff3030650f90b",
+            "dflash2_proposed": 0,
+            "decode_us": 4921484,
+            "total_us": 5208375,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 135,
+              "accepted_tokens": 119,
+              "decode_steps": 136
+            }
+          }
+        ],
+        "ax2": [
+          {
+            "id": "checkpoint-code-byte-runs",
+            "finish": "max_output_tokens",
+            "token_sha256": "cca2abf4716205e15e187f8056c2d88dcdc1f566fe0c52e255a5ffc16522bdfc",
+            "dflash2_proposed": 0,
+            "decode_us": 5170163,
+            "total_us": 5456208,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 142,
+              "accepted_tokens": 117,
+              "decode_steps": 138
+            }
+          },
+          {
+            "id": "checkpoint-code-versioned-values",
+            "finish": "max_output_tokens",
+            "token_sha256": "e0e6286bdd34973d777d00e60b2176c7ab93dccae51775ffa67fe161f9d76719",
+            "dflash2_proposed": 0,
+            "decode_us": 5172461,
+            "total_us": 5457903,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 141,
+              "accepted_tokens": 114,
+              "decode_steps": 141
+            }
+          },
+          {
+            "id": "checkpoint-code-station-circuit",
+            "finish": "max_output_tokens",
+            "token_sha256": "e8cfbfce18b0c72a84236b616ab3988cf262e718c2216a48210b3cf96fe2db57",
+            "dflash2_proposed": 0,
+            "decode_us": 5165583,
+            "total_us": 5448939,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 140,
+              "accepted_tokens": 115,
+              "decode_steps": 140
+            }
+          },
+          {
+            "id": "checkpoint-code-indent-tree",
+            "finish": "max_output_tokens",
+            "token_sha256": "250442ed0f5c3f614e3a7525622ce85655bc40fb4a0e295197cf4c2ee5c60ade",
+            "dflash2_proposed": 0,
+            "decode_us": 4955508,
+            "total_us": 5239361,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 134,
+              "accepted_tokens": 121,
+              "decode_steps": 134
+            }
+          },
+          {
+            "id": "checkpoint-code-color-groups",
+            "finish": "max_output_tokens",
+            "token_sha256": "3a6ecd6048e6660258834662cd59314b0ea71ac7c89b6731c4c86ca105228560",
+            "dflash2_proposed": 0,
+            "decode_us": 5119166,
+            "total_us": 5402516,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 141,
+              "accepted_tokens": 115,
+              "decode_steps": 140
+            }
+          },
+          {
+            "id": "checkpoint-code-photo-index",
+            "finish": "max_output_tokens",
+            "token_sha256": "e5b47be0a50b9b66398c1c9b3fd0151e977dcbc676facd6f214790f5c9bcfdf1",
+            "dflash2_proposed": 0,
+            "decode_us": 5339598,
+            "total_us": 5623346,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 144,
+              "accepted_tokens": 110,
+              "decode_steps": 145
+            }
+          },
+          {
+            "id": "checkpoint-code-edit-intervals",
+            "finish": "max_output_tokens",
+            "token_sha256": "2f92cebde8f8f341a5870d83c00dcaef9fd838d0c5767685b710080434efef6e",
+            "dflash2_proposed": 0,
+            "decode_us": 4988531,
+            "total_us": 5272286,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 137,
+              "accepted_tokens": 119,
+              "decode_steps": 136
+            }
+          },
+          {
+            "id": "checkpoint-code-booklet-order",
+            "finish": "max_output_tokens",
+            "token_sha256": "1694322ca90bacf1a933f463ded5e74e8a0a348730ec5a37501ff3030650f90b",
+            "dflash2_proposed": 0,
+            "decode_us": 4948924,
+            "total_us": 5235877,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 135,
+              "accepted_tokens": 119,
+              "decode_steps": 136
+            }
+          }
+        ],
+        "dflash2": [
+          {
+            "id": "checkpoint-code-byte-runs",
+            "finish": "max_output_tokens",
+            "token_sha256": "cca2abf4716205e15e187f8056c2d88dcdc1f566fe0c52e255a5ffc16522bdfc",
+            "dflash2_proposed": 309,
+            "decode_us": 5254874,
+            "total_us": 5538418,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 309,
+              "accepted_tokens": 190,
+              "decode_steps": 64
+            }
+          },
+          {
+            "id": "checkpoint-code-versioned-values",
+            "finish": "max_output_tokens",
+            "token_sha256": "e0e6286bdd34973d777d00e60b2176c7ab93dccae51775ffa67fe161f9d76719",
+            "dflash2_proposed": 285,
+            "decode_us": 5603301,
+            "total_us": 5885809,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 285,
+              "accepted_tokens": 174,
+              "decode_steps": 82
+            }
+          },
+          {
+            "id": "checkpoint-code-station-circuit",
+            "finish": "max_output_tokens",
+            "token_sha256": "e8cfbfce18b0c72a84236b616ab3988cf262e718c2216a48210b3cf96fe2db57",
+            "dflash2_proposed": 273,
+            "decode_us": 5391072,
+            "total_us": 5671489,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 273,
+              "accepted_tokens": 176,
+              "decode_steps": 78
+            }
+          },
+          {
+            "id": "checkpoint-code-indent-tree",
+            "finish": "max_output_tokens",
+            "token_sha256": "250442ed0f5c3f614e3a7525622ce85655bc40fb4a0e295197cf4c2ee5c60ade",
+            "dflash2_proposed": 261,
+            "decode_us": 4812922,
+            "total_us": 5094194,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 261,
+              "accepted_tokens": 189,
+              "decode_steps": 67
+            }
+          },
+          {
+            "id": "checkpoint-code-color-groups",
+            "finish": "max_output_tokens",
+            "token_sha256": "3a6ecd6048e6660258834662cd59314b0ea71ac7c89b6731c4c86ca105228560",
+            "dflash2_proposed": 254,
+            "decode_us": 5314437,
+            "total_us": 5594579,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 254,
+              "accepted_tokens": 173,
+              "decode_steps": 81
+            }
+          },
+          {
+            "id": "checkpoint-code-photo-index",
+            "finish": "max_output_tokens",
+            "token_sha256": "e5b47be0a50b9b66398c1c9b3fd0151e977dcbc676facd6f214790f5c9bcfdf1",
+            "dflash2_proposed": 297,
+            "decode_us": 5324058,
+            "total_us": 5605211,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 297,
+              "accepted_tokens": 185,
+              "decode_steps": 70
+            }
+          },
+          {
+            "id": "checkpoint-code-edit-intervals",
+            "finish": "max_output_tokens",
+            "token_sha256": "2f92cebde8f8f341a5870d83c00dcaef9fd838d0c5767685b710080434efef6e",
+            "dflash2_proposed": 247,
+            "decode_us": 5187864,
+            "total_us": 5469270,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 247,
+              "accepted_tokens": 176,
+              "decode_steps": 80
+            }
+          },
+          {
+            "id": "checkpoint-code-booklet-order",
+            "finish": "max_output_tokens",
+            "token_sha256": "1694322ca90bacf1a933f463ded5e74e8a0a348730ec5a37501ff3030650f90b",
+            "dflash2_proposed": 294,
+            "decode_us": 5279909,
+            "total_us": 5564555,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 294,
+              "accepted_tokens": 185,
+              "decode_steps": 69
+            }
+          }
+        ],
+        "cold-direct": [
+          {
+            "id": "checkpoint-code-booklet-order",
+            "finish": "max_output_tokens",
+            "token_sha256": "1694322ca90bacf1a933f463ded5e74e8a0a348730ec5a37501ff3030650f90b",
+            "dflash2_proposed": 0,
+            "decode_us": 7074044,
+            "total_us": 7398644,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "checkpoint-code-edit-intervals",
+            "finish": "max_output_tokens",
+            "token_sha256": "2f92cebde8f8f341a5870d83c00dcaef9fd838d0c5767685b710080434efef6e",
+            "dflash2_proposed": 0,
+            "decode_us": 7074335,
+            "total_us": 7379583,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "checkpoint-code-photo-index",
+            "finish": "max_output_tokens",
+            "token_sha256": "e5b47be0a50b9b66398c1c9b3fd0151e977dcbc676facd6f214790f5c9bcfdf1",
+            "dflash2_proposed": 0,
+            "decode_us": 7066759,
+            "total_us": 7374554,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "checkpoint-code-color-groups",
+            "finish": "max_output_tokens",
+            "token_sha256": "3a6ecd6048e6660258834662cd59314b0ea71ac7c89b6731c4c86ca105228560",
+            "dflash2_proposed": 0,
+            "decode_us": 7067731,
+            "total_us": 7372802,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "checkpoint-code-indent-tree",
+            "finish": "max_output_tokens",
+            "token_sha256": "250442ed0f5c3f614e3a7525622ce85655bc40fb4a0e295197cf4c2ee5c60ade",
+            "dflash2_proposed": 0,
+            "decode_us": 7071990,
+            "total_us": 7377951,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "checkpoint-code-station-circuit",
+            "finish": "max_output_tokens",
+            "token_sha256": "e8cfbfce18b0c72a84236b616ab3988cf262e718c2216a48210b3cf96fe2db57",
+            "dflash2_proposed": 0,
+            "decode_us": 7068153,
+            "total_us": 7373197,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "checkpoint-code-versioned-values",
+            "finish": "max_output_tokens",
+            "token_sha256": "e0e6286bdd34973d777d00e60b2176c7ab93dccae51775ffa67fe161f9d76719",
+            "dflash2_proposed": 0,
+            "decode_us": 7083847,
+            "total_us": 7390505,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "checkpoint-code-byte-runs",
+            "finish": "max_output_tokens",
+            "token_sha256": "cca2abf4716205e15e187f8056c2d88dcdc1f566fe0c52e255a5ffc16522bdfc",
+            "dflash2_proposed": 0,
+            "decode_us": 7077437,
+            "total_us": 7385104,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          }
+        ],
+        "cold-ax-draft": [
+          {
+            "id": "checkpoint-code-booklet-order",
+            "finish": "max_output_tokens",
+            "token_sha256": "1694322ca90bacf1a933f463ded5e74e8a0a348730ec5a37501ff3030650f90b",
+            "dflash2_proposed": 0,
+            "decode_us": 4938954,
+            "total_us": 5242330,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 135,
+              "accepted_tokens": 119,
+              "decode_steps": 136
+            }
+          },
+          {
+            "id": "checkpoint-code-edit-intervals",
+            "finish": "max_output_tokens",
+            "token_sha256": "2f92cebde8f8f341a5870d83c00dcaef9fd838d0c5767685b710080434efef6e",
+            "dflash2_proposed": 0,
+            "decode_us": 4981144,
+            "total_us": 5267313,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 137,
+              "accepted_tokens": 119,
+              "decode_steps": 136
+            }
+          },
+          {
+            "id": "checkpoint-code-photo-index",
+            "finish": "max_output_tokens",
+            "token_sha256": "e5b47be0a50b9b66398c1c9b3fd0151e977dcbc676facd6f214790f5c9bcfdf1",
+            "dflash2_proposed": 0,
+            "decode_us": 5342562,
+            "total_us": 5628881,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 144,
+              "accepted_tokens": 110,
+              "decode_steps": 145
+            }
+          },
+          {
+            "id": "checkpoint-code-color-groups",
+            "finish": "max_output_tokens",
+            "token_sha256": "3a6ecd6048e6660258834662cd59314b0ea71ac7c89b6731c4c86ca105228560",
+            "dflash2_proposed": 0,
+            "decode_us": 5117433,
+            "total_us": 5401169,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 141,
+              "accepted_tokens": 115,
+              "decode_steps": 140
+            }
+          },
+          {
+            "id": "checkpoint-code-indent-tree",
+            "finish": "max_output_tokens",
+            "token_sha256": "250442ed0f5c3f614e3a7525622ce85655bc40fb4a0e295197cf4c2ee5c60ade",
+            "dflash2_proposed": 0,
+            "decode_us": 4947123,
+            "total_us": 5230964,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 134,
+              "accepted_tokens": 121,
+              "decode_steps": 134
+            }
+          },
+          {
+            "id": "checkpoint-code-station-circuit",
+            "finish": "max_output_tokens",
+            "token_sha256": "e8cfbfce18b0c72a84236b616ab3988cf262e718c2216a48210b3cf96fe2db57",
+            "dflash2_proposed": 0,
+            "decode_us": 5152284,
+            "total_us": 5435934,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 140,
+              "accepted_tokens": 115,
+              "decode_steps": 140
+            }
+          },
+          {
+            "id": "checkpoint-code-versioned-values",
+            "finish": "max_output_tokens",
+            "token_sha256": "e0e6286bdd34973d777d00e60b2176c7ab93dccae51775ffa67fe161f9d76719",
+            "dflash2_proposed": 0,
+            "decode_us": 5175920,
+            "total_us": 5461414,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 141,
+              "accepted_tokens": 114,
+              "decode_steps": 141
+            }
+          },
+          {
+            "id": "checkpoint-code-byte-runs",
+            "finish": "max_output_tokens",
+            "token_sha256": "cca2abf4716205e15e187f8056c2d88dcdc1f566fe0c52e255a5ffc16522bdfc",
+            "dflash2_proposed": 0,
+            "decode_us": 5159382,
+            "total_us": 5445307,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 142,
+              "accepted_tokens": 117,
+              "decode_steps": 138
+            }
+          }
+        ],
+        "cold-adaptive": [
+          {
+            "id": "checkpoint-code-booklet-order",
+            "finish": "max_output_tokens",
+            "token_sha256": "1694322ca90bacf1a933f463ded5e74e8a0a348730ec5a37501ff3030650f90b",
+            "dflash2_proposed": 294,
+            "decode_us": 5282924,
+            "total_us": 5591668,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 294,
+              "accepted_tokens": 185,
+              "decode_steps": 69
+            }
+          },
+          {
+            "id": "checkpoint-code-edit-intervals",
+            "finish": "max_output_tokens",
+            "token_sha256": "2f92cebde8f8f341a5870d83c00dcaef9fd838d0c5767685b710080434efef6e",
+            "dflash2_proposed": 247,
+            "decode_us": 5187758,
+            "total_us": 5468716,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 247,
+              "accepted_tokens": 176,
+              "decode_steps": 80
+            }
+          },
+          {
+            "id": "checkpoint-code-photo-index",
+            "finish": "max_output_tokens",
+            "token_sha256": "e5b47be0a50b9b66398c1c9b3fd0151e977dcbc676facd6f214790f5c9bcfdf1",
+            "dflash2_proposed": 297,
+            "decode_us": 5323496,
+            "total_us": 5605143,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 297,
+              "accepted_tokens": 185,
+              "decode_steps": 70
+            }
+          },
+          {
+            "id": "checkpoint-code-color-groups",
+            "finish": "max_output_tokens",
+            "token_sha256": "3a6ecd6048e6660258834662cd59314b0ea71ac7c89b6731c4c86ca105228560",
+            "dflash2_proposed": 254,
+            "decode_us": 5317399,
+            "total_us": 5598661,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 254,
+              "accepted_tokens": 173,
+              "decode_steps": 81
+            }
+          },
+          {
+            "id": "checkpoint-code-indent-tree",
+            "finish": "max_output_tokens",
+            "token_sha256": "250442ed0f5c3f614e3a7525622ce85655bc40fb4a0e295197cf4c2ee5c60ade",
+            "dflash2_proposed": 261,
+            "decode_us": 4812161,
+            "total_us": 5093438,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 261,
+              "accepted_tokens": 189,
+              "decode_steps": 67
+            }
+          },
+          {
+            "id": "checkpoint-code-station-circuit",
+            "finish": "max_output_tokens",
+            "token_sha256": "e8cfbfce18b0c72a84236b616ab3988cf262e718c2216a48210b3cf96fe2db57",
+            "dflash2_proposed": 273,
+            "decode_us": 5391746,
+            "total_us": 5672630,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 273,
+              "accepted_tokens": 176,
+              "decode_steps": 78
+            }
+          },
+          {
+            "id": "checkpoint-code-versioned-values",
+            "finish": "max_output_tokens",
+            "token_sha256": "e0e6286bdd34973d777d00e60b2176c7ab93dccae51775ffa67fe161f9d76719",
+            "dflash2_proposed": 285,
+            "decode_us": 5602964,
+            "total_us": 5885737,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 285,
+              "accepted_tokens": 174,
+              "decode_steps": 82
+            }
+          },
+          {
+            "id": "checkpoint-code-byte-runs",
+            "finish": "max_output_tokens",
+            "token_sha256": "cca2abf4716205e15e187f8056c2d88dcdc1f566fe0c52e255a5ffc16522bdfc",
+            "dflash2_proposed": 309,
+            "decode_us": 5250994,
+            "total_us": 5534677,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 309,
+              "accepted_tokens": 190,
+              "decode_steps": 64
+            }
+          }
+        ]
+      }
+    },
+    {
+      "prompts_sha256": "db870e8d71ce2dc7d0d07d2b05068ca0e8f669747657f607065cfdf4934a0afd",
+      "output_cap": 256,
+      "eos_policy": "fixed",
+      "arms": {
+        "direct": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 36.0519795320188,
+          "service_tok_s": 34.6915351671717
+        },
+        "dflash1": {
+          "requests": 8,
+          "exact": 6,
+          "mismatches": [
+            {
+              "id": "routing-code-rust-reader",
+              "first_difference": 93
+            },
+            {
+              "id": "routing-code-javascript-events",
+              "first_difference": 136
+            }
+          ],
+          "decode_tok_s": 46.21147981504082,
+          "service_tok_s": 44.13555874820004,
+          "requests_with_dflash2_proposals": 8
+        },
+        "ax1": {
+          "requests": 8,
+          "exact": 7,
+          "mismatches": [
+            {
+              "id": "routing-code-rust-reader",
+              "first_difference": 93
+            }
+          ],
+          "decode_tok_s": 35.031758865276,
+          "history_copy_proposed_tokens": 9,
+          "history_copy_accepted_tokens": 1,
+          "service_tok_s": 33.84433486569839
+        },
+        "ax2": {
+          "requests": 8,
+          "exact": 7,
+          "mismatches": [
+            {
+              "id": "routing-code-rust-reader",
+              "first_difference": 93
+            }
+          ],
+          "decode_tok_s": 34.89447449075363,
+          "history_copy_proposed_tokens": 9,
+          "history_copy_accepted_tokens": 1,
+          "service_tok_s": 33.71532289319483
+        },
+        "dflash2": {
+          "requests": 8,
+          "exact": 6,
+          "mismatches": [
+            {
+              "id": "routing-code-rust-reader",
+              "first_difference": 93
+            },
+            {
+              "id": "routing-code-javascript-events",
+              "first_difference": 136
+            }
+          ],
+          "decode_tok_s": 46.14906836794453,
+          "service_tok_s": 44.0746364369754,
+          "requests_with_dflash2_proposals": 8
+        }
+      },
+      "decode_ratios": [
+        0.7580748118322307,
+        0.7561252203953824
+      ],
+      "paired_decode": null,
+      "common_direct_streams": {
+        "total_requests": 8,
+        "ids": [
+          "routing-code-python-postings",
+          "routing-code-sql-visits",
+          "routing-code-go-queue",
+          "routing-code-cpp-spans",
+          "routing-code-swift-index",
+          "routing-code-typescript-tree"
+        ],
+        "paired_decode": {
+          "pooled_ratio": 0.8217600034052825,
+          "prompt_bootstrap_95pct": [
+            0.647989600324154,
+            1.0817708156415695
+          ]
+        }
+      },
+      "cold_reversed": {
+        "direct": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 36.018996206722974,
+          "service_tok_s": 34.65738710614219
+        },
+        "ax-draft": {
+          "requests": 8,
+          "exact": 7,
+          "mismatches": [
+            {
+              "id": "routing-code-rust-reader",
+              "first_difference": 93
+            }
+          ],
+          "decode_tok_s": 35.0034713491611,
+          "history_copy_proposed_tokens": 9,
+          "history_copy_accepted_tokens": 1,
+          "service_tok_s": 33.810720454944374
+        },
+        "adaptive": {
+          "requests": 8,
+          "exact": 6,
+          "mismatches": [
+            {
+              "id": "routing-code-javascript-events",
+              "first_difference": 136
+            },
+            {
+              "id": "routing-code-rust-reader",
+              "first_difference": 93
+            }
+          ],
+          "decode_tok_s": 46.18770424899031,
+          "service_tok_s": 44.106534596310745
+        }
+      },
+      "both_ax_runs_exact": false,
+      "ax_speed_and_parity_pass": false,
+      "paired_decode_ratios_by_prompt": [
+        {
+          "id": "routing-code-python-postings",
+          "both_ax_passes_match_direct": true,
+          "both_dflash_passes_match_direct": true,
+          "pooled_ax_over_dflash": 1.091595412755142
+        },
+        {
+          "id": "routing-code-rust-reader",
+          "both_ax_passes_match_direct": false,
+          "both_dflash_passes_match_direct": false,
+          "pooled_ax_over_dflash": 0.5555925952871646
+        },
+        {
+          "id": "routing-code-javascript-events",
+          "both_ax_passes_match_direct": true,
+          "both_dflash_passes_match_direct": false,
+          "pooled_ax_over_dflash": 0.6890950478550663
+        },
+        {
+          "id": "routing-code-sql-visits",
+          "both_ax_passes_match_direct": true,
+          "both_dflash_passes_match_direct": true,
+          "pooled_ax_over_dflash": 0.5754235557647728
+        },
+        {
+          "id": "routing-code-go-queue",
+          "both_ax_passes_match_direct": true,
+          "both_dflash_passes_match_direct": true,
+          "pooled_ax_over_dflash": 1.1073436250183037
+        },
+        {
+          "id": "routing-code-cpp-spans",
+          "both_ax_passes_match_direct": true,
+          "both_dflash_passes_match_direct": true,
+          "pooled_ax_over_dflash": 0.5434266274640313
+        },
+        {
+          "id": "routing-code-swift-index",
+          "both_ax_passes_match_direct": true,
+          "both_dflash_passes_match_direct": true,
+          "pooled_ax_over_dflash": 0.9855851206925588
+        },
+        {
+          "id": "routing-code-typescript-tree",
+          "both_ax_passes_match_direct": true,
+          "both_dflash_passes_match_direct": true,
+          "pooled_ax_over_dflash": 1.0906678272274017
+        }
+      ],
+      "receipts": {
+        "direct": [
+          {
+            "id": "routing-code-python-postings",
+            "finish": "max_output_tokens",
+            "token_sha256": "64807d68f8839dfe97d314b18894c5c881c90fdb232b06348729f7fbf2349f36",
+            "dflash2_proposed": 0,
+            "decode_us": 7064756,
+            "total_us": 7369528,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "routing-code-rust-reader",
+            "finish": "max_output_tokens",
+            "token_sha256": "19cf8267e00a6f9994d31963848a4fc8bcaeb65259a9ec53a7d4fba6702eebd9",
+            "dflash2_proposed": 0,
+            "decode_us": 7080087,
+            "total_us": 7386430,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "routing-code-javascript-events",
+            "finish": "max_output_tokens",
+            "token_sha256": "a901a45014e361c9ba15a80357b3941548a892da345554238d7a50d8887b5cb5",
+            "dflash2_proposed": 0,
+            "decode_us": 7064425,
+            "total_us": 7369802,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "routing-code-sql-visits",
+            "finish": "max_output_tokens",
+            "token_sha256": "bbb34fd0a81f951ca2e6eaab47c417687b437bdaa78c1e00591118c5d3435ff7",
+            "dflash2_proposed": 0,
+            "decode_us": 7079383,
+            "total_us": 7387581,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "routing-code-go-queue",
+            "finish": "max_output_tokens",
+            "token_sha256": "f2dcda107e63b787d11ca149153d8516d77ad7be288d834fcab88ea7117a7f2f",
+            "dflash2_proposed": 0,
+            "decode_us": 7075592,
+            "total_us": 7381496,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "routing-code-cpp-spans",
+            "finish": "max_output_tokens",
+            "token_sha256": "f49436c78383e0b374b3cb9f4bec84baab7c961bedcd212f4aaa18d171f4fbd6",
+            "dflash2_proposed": 0,
+            "decode_us": 7064972,
+            "total_us": 7372474,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "routing-code-swift-index",
+            "finish": "max_output_tokens",
+            "token_sha256": "302660a93e6d6284487633abd07c0497866a5e3a678e4a586dcda6e6da16a953",
+            "dflash2_proposed": 0,
+            "decode_us": 7074584,
+            "total_us": 7380040,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "routing-code-typescript-tree",
+            "finish": "max_output_tokens",
+            "token_sha256": "12a27bb78ebcf75707122e2bac5b77b170ba62e20d79753198cec3e7a9644d11",
+            "dflash2_proposed": 0,
+            "decode_us": 7081166,
+            "total_us": 7387223,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          }
+        ],
+        "dflash1": [
+          {
+            "id": "routing-code-python-postings",
+            "finish": "max_output_tokens",
+            "token_sha256": "64807d68f8839dfe97d314b18894c5c881c90fdb232b06348729f7fbf2349f36",
+            "dflash2_proposed": 309,
+            "decode_us": 5663711,
+            "total_us": 5945168,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 309,
+              "accepted_tokens": 179,
+              "decode_steps": 76
+            }
+          },
+          {
+            "id": "routing-code-rust-reader",
+            "finish": "max_output_tokens",
+            "token_sha256": "07755dca0d2df66b5b4e3ae0a01f718ec41e28210ce32537ae679bb9b95fcd08",
+            "dflash2_proposed": 267,
+            "decode_us": 5559570,
+            "total_us": 5842805,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 267,
+              "accepted_tokens": 170,
+              "decode_steps": 84
+            }
+          },
+          {
+            "id": "routing-code-javascript-events",
+            "finish": "max_output_tokens",
+            "token_sha256": "a3826a9299908f5bef2576ce0adc4b7a527d9dbe8c734ff2cd2fc3bfe06939a5",
+            "dflash2_proposed": 299,
+            "decode_us": 5750435,
+            "total_us": 6031741,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 299,
+              "accepted_tokens": 173,
+              "decode_steps": 82
+            }
+          },
+          {
+            "id": "routing-code-sql-visits",
+            "finish": "max_output_tokens",
+            "token_sha256": "bbb34fd0a81f951ca2e6eaab47c417687b437bdaa78c1e00591118c5d3435ff7",
+            "dflash2_proposed": 292,
+            "decode_us": 5593538,
+            "total_us": 5877117,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 292,
+              "accepted_tokens": 178,
+              "decode_steps": 78
+            }
+          },
+          {
+            "id": "routing-code-go-queue",
+            "finish": "max_output_tokens",
+            "token_sha256": "f2dcda107e63b787d11ca149153d8516d77ad7be288d834fcab88ea7117a7f2f",
+            "dflash2_proposed": 306,
+            "decode_us": 5744510,
+            "total_us": 6026385,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 306,
+              "accepted_tokens": 175,
+              "decode_steps": 81
+            }
+          },
+          {
+            "id": "routing-code-cpp-spans",
+            "finish": "max_output_tokens",
+            "token_sha256": "f49436c78383e0b374b3cb9f4bec84baab7c961bedcd212f4aaa18d171f4fbd6",
+            "dflash2_proposed": 324,
+            "decode_us": 5258738,
+            "total_us": 5541025,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 324,
+              "accepted_tokens": 196,
+              "decode_steps": 60
+            }
+          },
+          {
+            "id": "routing-code-swift-index",
+            "finish": "max_output_tokens",
+            "token_sha256": "302660a93e6d6284487633abd07c0497866a5e3a678e4a586dcda6e6da16a953",
+            "dflash2_proposed": 301,
+            "decode_us": 5011731,
+            "total_us": 5293050,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 301,
+              "accepted_tokens": 196,
+              "decode_steps": 60
+            }
+          },
+          {
+            "id": "routing-code-typescript-tree",
+            "finish": "max_output_tokens",
+            "token_sha256": "12a27bb78ebcf75707122e2bac5b77b170ba62e20d79753198cec3e7a9644d11",
+            "dflash2_proposed": 323,
+            "decode_us": 5562642,
+            "total_us": 5845203,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 323,
+              "accepted_tokens": 187,
+              "decode_steps": 68
+            }
+          }
+        ],
+        "ax1": [
+          {
+            "id": "routing-code-python-postings",
+            "finish": "max_output_tokens",
+            "token_sha256": "64807d68f8839dfe97d314b18894c5c881c90fdb232b06348729f7fbf2349f36",
+            "dflash2_proposed": 0,
+            "decode_us": 5175811,
+            "total_us": 5459241,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 142,
+              "accepted_tokens": 112,
+              "decode_steps": 143
+            }
+          },
+          {
+            "id": "routing-code-rust-reader",
+            "finish": "max_output_tokens",
+            "token_sha256": "07755dca0d2df66b5b4e3ae0a01f718ec41e28210ce32537ae679bb9b95fcd08",
+            "dflash2_proposed": 0,
+            "decode_us": 10010324,
+            "total_us": 10295520,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 145,
+              "accepted_tokens": 113,
+              "decode_steps": 142
+            }
+          },
+          {
+            "id": "routing-code-javascript-events",
+            "finish": "max_output_tokens",
+            "token_sha256": "a901a45014e361c9ba15a80357b3941548a892da345554238d7a50d8887b5cb5",
+            "dflash2_proposed": 0,
+            "decode_us": 8316641,
+            "total_us": 8600754,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 148,
+              "accepted_tokens": 107,
+              "decode_steps": 148
+            }
+          },
+          {
+            "id": "routing-code-sql-visits",
+            "finish": "max_output_tokens",
+            "token_sha256": "bbb34fd0a81f951ca2e6eaab47c417687b437bdaa78c1e00591118c5d3435ff7",
+            "dflash2_proposed": 0,
+            "decode_us": 9724107,
+            "total_us": 10010524,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 142,
+              "accepted_tokens": 114,
+              "decode_steps": 141
+            }
+          },
+          {
+            "id": "routing-code-go-queue",
+            "finish": "max_output_tokens",
+            "token_sha256": "f2dcda107e63b787d11ca149153d8516d77ad7be288d834fcab88ea7117a7f2f",
+            "dflash2_proposed": 0,
+            "decode_us": 5175274,
+            "total_us": 5460907,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 139,
+              "accepted_tokens": 116,
+              "decode_steps": 139
+            }
+          },
+          {
+            "id": "routing-code-cpp-spans",
+            "finish": "max_output_tokens",
+            "token_sha256": "f49436c78383e0b374b3cb9f4bec84baab7c961bedcd212f4aaa18d171f4fbd6",
+            "dflash2_proposed": 0,
+            "decode_us": 9670034,
+            "total_us": 9955176,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 132,
+              "accepted_tokens": 122,
+              "decode_steps": 133
+            }
+          },
+          {
+            "id": "routing-code-swift-index",
+            "finish": "max_output_tokens",
+            "token_sha256": "302660a93e6d6284487633abd07c0497866a5e3a678e4a586dcda6e6da16a953",
+            "dflash2_proposed": 0,
+            "decode_us": 5085551,
+            "total_us": 5369733,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 140,
+              "accepted_tokens": 115,
+              "decode_steps": 140
+            }
+          },
+          {
+            "id": "routing-code-typescript-tree",
+            "finish": "max_output_tokens",
+            "token_sha256": "12a27bb78ebcf75707122e2bac5b77b170ba62e20d79753198cec3e7a9644d11",
+            "dflash2_proposed": 0,
+            "decode_us": 5075132,
+            "total_us": 5360488,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 139,
+              "accepted_tokens": 117,
+              "decode_steps": 138
+            }
+          }
+        ],
+        "ax2": [
+          {
+            "id": "routing-code-python-postings",
+            "finish": "max_output_tokens",
+            "token_sha256": "64807d68f8839dfe97d314b18894c5c881c90fdb232b06348729f7fbf2349f36",
+            "dflash2_proposed": 0,
+            "decode_us": 5206543,
+            "total_us": 5490107,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 142,
+              "accepted_tokens": 112,
+              "decode_steps": 143
+            }
+          },
+          {
+            "id": "routing-code-rust-reader",
+            "finish": "max_output_tokens",
+            "token_sha256": "07755dca0d2df66b5b4e3ae0a01f718ec41e28210ce32537ae679bb9b95fcd08",
+            "dflash2_proposed": 0,
+            "decode_us": 10016219,
+            "total_us": 10301606,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 145,
+              "accepted_tokens": 113,
+              "decode_steps": 142
+            }
+          },
+          {
+            "id": "routing-code-javascript-events",
+            "finish": "max_output_tokens",
+            "token_sha256": "a901a45014e361c9ba15a80357b3941548a892da345554238d7a50d8887b5cb5",
+            "dflash2_proposed": 0,
+            "decode_us": 8381800,
+            "total_us": 8666926,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 148,
+              "accepted_tokens": 107,
+              "decode_steps": 148
+            }
+          },
+          {
+            "id": "routing-code-sql-visits",
+            "finish": "max_output_tokens",
+            "token_sha256": "bbb34fd0a81f951ca2e6eaab47c417687b437bdaa78c1e00591118c5d3435ff7",
+            "dflash2_proposed": 0,
+            "decode_us": 9732540,
+            "total_us": 10018827,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 142,
+              "accepted_tokens": 114,
+              "decode_steps": 141
+            }
+          },
+          {
+            "id": "routing-code-go-queue",
+            "finish": "max_output_tokens",
+            "token_sha256": "f2dcda107e63b787d11ca149153d8516d77ad7be288d834fcab88ea7117a7f2f",
+            "dflash2_proposed": 0,
+            "decode_us": 5218748,
+            "total_us": 5505759,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 139,
+              "accepted_tokens": 116,
+              "decode_steps": 139
+            }
+          },
+          {
+            "id": "routing-code-cpp-spans",
+            "finish": "max_output_tokens",
+            "token_sha256": "f49436c78383e0b374b3cb9f4bec84baab7c961bedcd212f4aaa18d171f4fbd6",
+            "dflash2_proposed": 0,
+            "decode_us": 9687168,
+            "total_us": 9972566,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 132,
+              "accepted_tokens": 122,
+              "decode_steps": 133
+            }
+          },
+          {
+            "id": "routing-code-swift-index",
+            "finish": "max_output_tokens",
+            "token_sha256": "302660a93e6d6284487633abd07c0497866a5e3a678e4a586dcda6e6da16a953",
+            "dflash2_proposed": 0,
+            "decode_us": 5092127,
+            "total_us": 5375875,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 140,
+              "accepted_tokens": 115,
+              "decode_steps": 140
+            }
+          },
+          {
+            "id": "routing-code-typescript-tree",
+            "finish": "max_output_tokens",
+            "token_sha256": "12a27bb78ebcf75707122e2bac5b77b170ba62e20d79753198cec3e7a9644d11",
+            "dflash2_proposed": 0,
+            "decode_us": 5126833,
+            "total_us": 5412228,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 139,
+              "accepted_tokens": 117,
+              "decode_steps": 138
+            }
+          }
+        ],
+        "dflash2": [
+          {
+            "id": "routing-code-python-postings",
+            "finish": "max_output_tokens",
+            "token_sha256": "64807d68f8839dfe97d314b18894c5c881c90fdb232b06348729f7fbf2349f36",
+            "dflash2_proposed": 309,
+            "decode_us": 5669619,
+            "total_us": 5950990,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 309,
+              "accepted_tokens": 179,
+              "decode_steps": 76
+            }
+          },
+          {
+            "id": "routing-code-rust-reader",
+            "finish": "max_output_tokens",
+            "token_sha256": "07755dca0d2df66b5b4e3ae0a01f718ec41e28210ce32537ae679bb9b95fcd08",
+            "dflash2_proposed": 267,
+            "decode_us": 5567029,
+            "total_us": 5849778,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 267,
+              "accepted_tokens": 170,
+              "decode_steps": 84
+            }
+          },
+          {
+            "id": "routing-code-javascript-events",
+            "finish": "max_output_tokens",
+            "token_sha256": "a3826a9299908f5bef2576ce0adc4b7a527d9dbe8c734ff2cd2fc3bfe06939a5",
+            "dflash2_proposed": 299,
+            "decode_us": 5756378,
+            "total_us": 6037943,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 299,
+              "accepted_tokens": 173,
+              "decode_steps": 82
+            }
+          },
+          {
+            "id": "routing-code-sql-visits",
+            "finish": "max_output_tokens",
+            "token_sha256": "bbb34fd0a81f951ca2e6eaab47c417687b437bdaa78c1e00591118c5d3435ff7",
+            "dflash2_proposed": 292,
+            "decode_us": 5602275,
+            "total_us": 5886771,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 292,
+              "accepted_tokens": 178,
+              "decode_steps": 78
+            }
+          },
+          {
+            "id": "routing-code-go-queue",
+            "finish": "max_output_tokens",
+            "token_sha256": "f2dcda107e63b787d11ca149153d8516d77ad7be288d834fcab88ea7117a7f2f",
+            "dflash2_proposed": 306,
+            "decode_us": 5765244,
+            "total_us": 6048488,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 306,
+              "accepted_tokens": 175,
+              "decode_steps": 81
+            }
+          },
+          {
+            "id": "routing-code-cpp-spans",
+            "finish": "max_output_tokens",
+            "token_sha256": "f49436c78383e0b374b3cb9f4bec84baab7c961bedcd212f4aaa18d171f4fbd6",
+            "dflash2_proposed": 324,
+            "decode_us": 5260481,
+            "total_us": 5543811,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 324,
+              "accepted_tokens": 196,
+              "decode_steps": 60
+            }
+          },
+          {
+            "id": "routing-code-swift-index",
+            "finish": "max_output_tokens",
+            "token_sha256": "302660a93e6d6284487633abd07c0497866a5e3a678e4a586dcda6e6da16a953",
+            "dflash2_proposed": 301,
+            "decode_us": 5019237,
+            "total_us": 5301606,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 301,
+              "accepted_tokens": 196,
+              "decode_steps": 60
+            }
+          },
+          {
+            "id": "routing-code-typescript-tree",
+            "finish": "max_output_tokens",
+            "token_sha256": "12a27bb78ebcf75707122e2bac5b77b170ba62e20d79753198cec3e7a9644d11",
+            "dflash2_proposed": 323,
+            "decode_us": 5564313,
+            "total_us": 5847247,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 323,
+              "accepted_tokens": 187,
+              "decode_steps": 68
+            }
+          }
+        ],
+        "cold-direct": [
+          {
+            "id": "routing-code-typescript-tree",
+            "finish": "max_output_tokens",
+            "token_sha256": "12a27bb78ebcf75707122e2bac5b77b170ba62e20d79753198cec3e7a9644d11",
+            "dflash2_proposed": 0,
+            "decode_us": 7084330,
+            "total_us": 7391581,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "routing-code-swift-index",
+            "finish": "max_output_tokens",
+            "token_sha256": "302660a93e6d6284487633abd07c0497866a5e3a678e4a586dcda6e6da16a953",
+            "dflash2_proposed": 0,
+            "decode_us": 7072614,
+            "total_us": 7378784,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "routing-code-cpp-spans",
+            "finish": "max_output_tokens",
+            "token_sha256": "f49436c78383e0b374b3cb9f4bec84baab7c961bedcd212f4aaa18d171f4fbd6",
+            "dflash2_proposed": 0,
+            "decode_us": 7085442,
+            "total_us": 7394567,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "routing-code-go-queue",
+            "finish": "max_output_tokens",
+            "token_sha256": "f2dcda107e63b787d11ca149153d8516d77ad7be288d834fcab88ea7117a7f2f",
+            "dflash2_proposed": 0,
+            "decode_us": 7078492,
+            "total_us": 7384753,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "routing-code-sql-visits",
+            "finish": "max_output_tokens",
+            "token_sha256": "bbb34fd0a81f951ca2e6eaab47c417687b437bdaa78c1e00591118c5d3435ff7",
+            "dflash2_proposed": 0,
+            "decode_us": 7080769,
+            "total_us": 7388615,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "routing-code-javascript-events",
+            "finish": "max_output_tokens",
+            "token_sha256": "a901a45014e361c9ba15a80357b3941548a892da345554238d7a50d8887b5cb5",
+            "dflash2_proposed": 0,
+            "decode_us": 7075611,
+            "total_us": 7381113,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "routing-code-rust-reader",
+            "finish": "max_output_tokens",
+            "token_sha256": "19cf8267e00a6f9994d31963848a4fc8bcaeb65259a9ec53a7d4fba6702eebd9",
+            "dflash2_proposed": 0,
+            "decode_us": 7066498,
+            "total_us": 7373610,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          },
+          {
+            "id": "routing-code-python-postings",
+            "finish": "max_output_tokens",
+            "token_sha256": "64807d68f8839dfe97d314b18894c5c881c90fdb232b06348729f7fbf2349f36",
+            "dflash2_proposed": 0,
+            "decode_us": 7093025,
+            "total_us": 7399718,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            }
+          }
+        ],
+        "cold-ax-draft": [
+          {
+            "id": "routing-code-typescript-tree",
+            "finish": "max_output_tokens",
+            "token_sha256": "12a27bb78ebcf75707122e2bac5b77b170ba62e20d79753198cec3e7a9644d11",
+            "dflash2_proposed": 0,
+            "decode_us": 5075536,
+            "total_us": 5375306,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 139,
+              "accepted_tokens": 117,
+              "decode_steps": 138
+            }
+          },
+          {
+            "id": "routing-code-swift-index",
+            "finish": "max_output_tokens",
+            "token_sha256": "302660a93e6d6284487633abd07c0497866a5e3a678e4a586dcda6e6da16a953",
+            "dflash2_proposed": 0,
+            "decode_us": 5088497,
+            "total_us": 5372826,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 140,
+              "accepted_tokens": 115,
+              "decode_steps": 140
+            }
+          },
+          {
+            "id": "routing-code-cpp-spans",
+            "finish": "max_output_tokens",
+            "token_sha256": "f49436c78383e0b374b3cb9f4bec84baab7c961bedcd212f4aaa18d171f4fbd6",
+            "dflash2_proposed": 0,
+            "decode_us": 9691154,
+            "total_us": 9975897,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 132,
+              "accepted_tokens": 122,
+              "decode_steps": 133
+            }
+          },
+          {
+            "id": "routing-code-go-queue",
+            "finish": "max_output_tokens",
+            "token_sha256": "f2dcda107e63b787d11ca149153d8516d77ad7be288d834fcab88ea7117a7f2f",
+            "dflash2_proposed": 0,
+            "decode_us": 5183670,
+            "total_us": 5468353,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 139,
+              "accepted_tokens": 116,
+              "decode_steps": 139
+            }
+          },
+          {
+            "id": "routing-code-sql-visits",
+            "finish": "max_output_tokens",
+            "token_sha256": "bbb34fd0a81f951ca2e6eaab47c417687b437bdaa78c1e00591118c5d3435ff7",
+            "dflash2_proposed": 0,
+            "decode_us": 9717735,
+            "total_us": 10004174,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 142,
+              "accepted_tokens": 114,
+              "decode_steps": 141
+            }
+          },
+          {
+            "id": "routing-code-javascript-events",
+            "finish": "max_output_tokens",
+            "token_sha256": "a901a45014e361c9ba15a80357b3941548a892da345554238d7a50d8887b5cb5",
+            "dflash2_proposed": 0,
+            "decode_us": 8334608,
+            "total_us": 8618284,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 148,
+              "accepted_tokens": 107,
+              "decode_steps": 148
+            }
+          },
+          {
+            "id": "routing-code-rust-reader",
+            "finish": "max_output_tokens",
+            "token_sha256": "07755dca0d2df66b5b4e3ae0a01f718ec41e28210ce32537ae679bb9b95fcd08",
+            "dflash2_proposed": 0,
+            "decode_us": 10004074,
+            "total_us": 10289270,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 145,
+              "accepted_tokens": 113,
+              "decode_steps": 142
+            }
+          },
+          {
+            "id": "routing-code-python-postings",
+            "finish": "max_output_tokens",
+            "token_sha256": "64807d68f8839dfe97d314b18894c5c881c90fdb232b06348729f7fbf2349f36",
+            "dflash2_proposed": 0,
+            "decode_us": 5184660,
+            "total_us": 5468394,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 142,
+              "accepted_tokens": 112,
+              "decode_steps": 143
+            }
+          }
+        ],
+        "cold-adaptive": [
+          {
+            "id": "routing-code-typescript-tree",
+            "finish": "max_output_tokens",
+            "token_sha256": "12a27bb78ebcf75707122e2bac5b77b170ba62e20d79753198cec3e7a9644d11",
+            "dflash2_proposed": 323,
+            "decode_us": 5572502,
+            "total_us": 5859911,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 323,
+              "accepted_tokens": 187,
+              "decode_steps": 68
+            }
+          },
+          {
+            "id": "routing-code-swift-index",
+            "finish": "max_output_tokens",
+            "token_sha256": "302660a93e6d6284487633abd07c0497866a5e3a678e4a586dcda6e6da16a953",
+            "dflash2_proposed": 301,
+            "decode_us": 5016461,
+            "total_us": 5298530,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 301,
+              "accepted_tokens": 196,
+              "decode_steps": 60
+            }
+          },
+          {
+            "id": "routing-code-cpp-spans",
+            "finish": "max_output_tokens",
+            "token_sha256": "f49436c78383e0b374b3cb9f4bec84baab7c961bedcd212f4aaa18d171f4fbd6",
+            "dflash2_proposed": 324,
+            "decode_us": 5261340,
+            "total_us": 5543895,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 324,
+              "accepted_tokens": 196,
+              "decode_steps": 60
+            }
+          },
+          {
+            "id": "routing-code-go-queue",
+            "finish": "max_output_tokens",
+            "token_sha256": "f2dcda107e63b787d11ca149153d8516d77ad7be288d834fcab88ea7117a7f2f",
+            "dflash2_proposed": 306,
+            "decode_us": 5749324,
+            "total_us": 6031405,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 306,
+              "accepted_tokens": 175,
+              "decode_steps": 81
+            }
+          },
+          {
+            "id": "routing-code-sql-visits",
+            "finish": "max_output_tokens",
+            "token_sha256": "bbb34fd0a81f951ca2e6eaab47c417687b437bdaa78c1e00591118c5d3435ff7",
+            "dflash2_proposed": 292,
+            "decode_us": 5593934,
+            "total_us": 5877615,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 292,
+              "accepted_tokens": 178,
+              "decode_steps": 78
+            }
+          },
+          {
+            "id": "routing-code-javascript-events",
+            "finish": "max_output_tokens",
+            "token_sha256": "a3826a9299908f5bef2576ce0adc4b7a527d9dbe8c734ff2cd2fc3bfe06939a5",
+            "dflash2_proposed": 299,
+            "decode_us": 5752206,
+            "total_us": 6033677,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 299,
+              "accepted_tokens": 173,
+              "decode_steps": 82
+            }
+          },
+          {
+            "id": "routing-code-rust-reader",
+            "finish": "max_output_tokens",
+            "token_sha256": "07755dca0d2df66b5b4e3ae0a01f718ec41e28210ce32537ae679bb9b95fcd08",
+            "dflash2_proposed": 267,
+            "decode_us": 5560139,
+            "total_us": 5842367,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 267,
+              "accepted_tokens": 170,
+              "decode_steps": 84
+            }
+          },
+          {
+            "id": "routing-code-python-postings",
+            "finish": "max_output_tokens",
+            "token_sha256": "64807d68f8839dfe97d314b18894c5c881c90fdb232b06348729f7fbf2349f36",
+            "dflash2_proposed": 309,
+            "decode_us": 5661693,
+            "total_us": 5945629,
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 309,
+              "accepted_tokens": 179,
+              "decode_steps": 76
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "development_selection": {
+    "eligible": true,
+    "suites": {
+      "newcode": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 50.356756638803994,
+        "history_copy_proposed_tokens": 31,
+        "history_copy_accepted_tokens": 20,
+        "service_tok_s": 48.012995767588784
+      },
+      "math": {
+        "requests": 6,
+        "exact": 6,
+        "mismatches": [],
+        "decode_tok_s": 52.56304979761828,
+        "history_copy_proposed_tokens": 4,
+        "history_copy_accepted_tokens": 2,
+        "service_tok_s": 43.030384407771244
+      },
+      "newlong": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 31.136142711933523,
+        "history_copy_proposed_tokens": 12,
+        "history_copy_accepted_tokens": 9,
+        "service_tok_s": 30.006804280391457
+      },
+      "priorpython": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 49.67275153003032,
+        "history_copy_proposed_tokens": 9,
+        "history_copy_accepted_tokens": 1,
+        "service_tok_s": 47.24573730641071
+      }
+    }
+  }
+}
