@@ -222,6 +222,20 @@
         "service_tok_s": 28.88341875804481,
         "finish_reasons_equal": 8,
         "history_us": 0
+      },
+      "reverse-dflash": {
+        "requests": 8,
+        "exact": 7,
+        "mismatches": [
+          {
+            "id": "prospective-long-chat-album",
+            "first_difference": 54
+          }
+        ],
+        "decode_tok_s": 29.905074233462685,
+        "service_tok_s": 28.876282880295694,
+        "finish_reasons_equal": 8,
+        "history_us": 0
       }
     }
   }
