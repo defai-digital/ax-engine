@@ -860,3 +860,5 @@ Using the paths and fold from the preceding examples, train and export a standal
 .venv/bin/python benchmarks/results/ax-draft-scale/materialize_resident_depth.py \
   trajectory-20/pack trajectory-20/depth-fold trajectory-20-standalone
 ```
+
+The trained 20-layer pack subsequently matched all 6 independent functions, 12 later functions and 8 raw coding prompts on M2 Ultra. It proposed on 6, 12 and 2 requests, respectively. Against its original 20-layer control, verification fell from 181 to 180 rounds on the six functions and from 384 to 374 on the twelve. On M4 Pro the trained 20- and 24-layer models each matched 6/6 and 12/12 on the function cohorts and 7/8 on the raw prompts. The first mismatch on the same raw matrix prompt moved with the checkpoint. Both routed all six math and all six chat requests to direct decoding and matched their outputs. The independent resident's MTP K/V-only catch-up experiment preserved all tested coding streams and round counts, with no consistent throughput improvement in alternating passes on M2 Ultra. [Per-request native results and K/V-only passes](resident-trajectory-runs.json)

@@ -1,5 +1,5 @@
 {
-  "scope": "Development hardware. Coding only. Timing excludes the first token of each request.",
+  "scope": "Offline coding fits and native development checks. Native throughput uses tokens after the first token divided by the measured streaming decode time.",
   "trajectory_fit": [
     {
       "chip": "M2 Ultra",
@@ -597,5 +597,1655 @@
     "backbone_hidden_equal": 48,
     "mtp_hidden_equal": 48
   },
-  "standalone_model_sha256": "68504d51d2c6d9152f273f169c684d63d1240573b8b2b803ba80b49ca3cbb428"
+  "standalone_model_sha256": "68504d51d2c6d9152f273f169c684d63d1240573b8b2b803ba80b49ca3cbb428",
+  "native_trajectory_fit": {
+    "M2 Ultra / 20 layers": {
+      "novel": {
+        "requests": 6,
+        "exact": 6,
+        "active": 6,
+        "rounds": 180,
+        "decode_tok_s": 51.21,
+        "per_request": [
+          {
+            "id": "transfer-event-pairs",
+            "tokens": 79,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.5255865420331247,
+            "proposed": 81,
+            "accepted": 51,
+            "rounds": 28
+          },
+          {
+            "id": "transfer-cap-changes",
+            "tokens": 95,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.6682995409937575,
+            "proposed": 87,
+            "accepted": 66,
+            "rounds": 29
+          },
+          {
+            "id": "transfer-compact-seats",
+            "tokens": 158,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 3.3982306249672547,
+            "proposed": 180,
+            "accepted": 97,
+            "rounds": 61
+          },
+          {
+            "id": "transfer-split-fares",
+            "tokens": 76,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.5501467499998398,
+            "proposed": 79,
+            "accepted": 49,
+            "rounds": 27
+          },
+          {
+            "id": "transfer-stable-badges",
+            "tokens": 73,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.2524129999801517,
+            "proposed": 64,
+            "accepted": 51,
+            "rounds": 22
+          },
+          {
+            "id": "transfer-stride-totals",
+            "tokens": 44,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 0.7391279580187984,
+            "proposed": 39,
+            "accepted": 31,
+            "rounds": 13
+          }
+        ]
+      },
+      "later": {
+        "requests": 12,
+        "exact": 12,
+        "active": 12,
+        "rounds": 374,
+        "decode_tok_s": 53.11,
+        "per_request": [
+          {
+            "id": "long-code-data-018",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.1296398749691434,
+            "proposed": 114,
+            "accepted": 100,
+            "rounds": 27
+          },
+          {
+            "id": "long-code-data-037",
+            "tokens": 113,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.4973750420031138,
+            "proposed": 129,
+            "accepted": 70,
+            "rounds": 43
+          },
+          {
+            "id": "long-code-data-054",
+            "tokens": 91,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.7206874170224182,
+            "proposed": 89,
+            "accepted": 61,
+            "rounds": 30
+          },
+          {
+            "id": "long-code-data-116",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.5879090420203283,
+            "proposed": 133,
+            "accepted": 82,
+            "rounds": 45
+          },
+          {
+            "id": "long-code-data-009",
+            "tokens": 101,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.5898011670215055,
+            "proposed": 84,
+            "accepted": 73,
+            "rounds": 28
+          },
+          {
+            "id": "long-code-data-024",
+            "tokens": 72,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.3202102920040488,
+            "proposed": 67,
+            "accepted": 49,
+            "rounds": 23
+          },
+          {
+            "id": "long-code-data-028",
+            "tokens": 66,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.0322149589774199,
+            "proposed": 55,
+            "accepted": 54,
+            "rounds": 12
+          },
+          {
+            "id": "long-code-data-129",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.6036389590008184,
+            "proposed": 133,
+            "accepted": 83,
+            "rounds": 44
+          },
+          {
+            "id": "long-code-data-053",
+            "tokens": 23,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 0.3399250829825178,
+            "proposed": 18,
+            "accepted": 16,
+            "rounds": 7
+          },
+          {
+            "id": "long-code-data-119",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.184204875025898,
+            "proposed": 113,
+            "accepted": 88,
+            "rounds": 39
+          },
+          {
+            "id": "long-code-data-083",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.8544088330236264,
+            "proposed": 152,
+            "accepted": 83,
+            "rounds": 44
+          },
+          {
+            "id": "long-code-data-029",
+            "tokens": 107,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.7540561250061728,
+            "proposed": 93,
+            "accepted": 75,
+            "rounds": 32
+          }
+        ]
+      },
+      "legacy": {
+        "requests": 8,
+        "exact": 8,
+        "active": 2,
+        "rounds": 228,
+        "decode_tok_s": 36.03,
+        "per_request": [
+          {
+            "id": "tap-test-code-heap",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.120974500023294,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-uri",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.128125458024442,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-join",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.1362065830035135,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-break",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.120021666982211,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.128052082960494,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.202547832974233,
+            "proposed": 373,
+            "accepted": 139,
+            "rounds": 116
+          },
+          {
+            "id": "hybrid-code-log",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.134290250018239,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-sort",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 6.64287795801647,
+            "proposed": 338,
+            "accepted": 143,
+            "rounds": 112
+          }
+        ]
+      }
+    },
+    "M2 Ultra / 24 layers": {
+      "novel": {
+        "requests": 6,
+        "exact": 6,
+        "active": 6,
+        "rounds": 172,
+        "decode_tok_s": 52.2,
+        "per_request": [
+          {
+            "id": "transfer-event-pairs",
+            "tokens": 79,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.4473877910058945,
+            "proposed": 75,
+            "accepted": 53,
+            "rounds": 26
+          },
+          {
+            "id": "transfer-cap-changes",
+            "tokens": 95,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.829172124969773,
+            "proposed": 93,
+            "accepted": 64,
+            "rounds": 31
+          },
+          {
+            "id": "transfer-compact-seats",
+            "tokens": 158,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 3.1981971669592895,
+            "proposed": 165,
+            "accepted": 103,
+            "rounds": 55
+          },
+          {
+            "id": "transfer-split-fares",
+            "tokens": 76,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.5393153330078349,
+            "proposed": 78,
+            "accepted": 49,
+            "rounds": 27
+          },
+          {
+            "id": "transfer-stable-badges",
+            "tokens": 73,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.1467058749985881,
+            "proposed": 58,
+            "accepted": 53,
+            "rounds": 20
+          },
+          {
+            "id": "transfer-stride-totals",
+            "tokens": 44,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 0.7815179160097614,
+            "proposed": 39,
+            "accepted": 31,
+            "rounds": 13
+          }
+        ]
+      },
+      "later": {
+        "requests": 12,
+        "exact": 12,
+        "active": 12,
+        "rounds": 370,
+        "decode_tok_s": 52.58,
+        "per_request": [
+          {
+            "id": "long-code-data-018",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.086463082989212,
+            "proposed": 111,
+            "accepted": 101,
+            "rounds": 26
+          },
+          {
+            "id": "long-code-data-037",
+            "tokens": 113,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.5457339999848045,
+            "proposed": 129,
+            "accepted": 69,
+            "rounds": 44
+          },
+          {
+            "id": "long-code-data-054",
+            "tokens": 91,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.6552567909820937,
+            "proposed": 83,
+            "accepted": 63,
+            "rounds": 28
+          },
+          {
+            "id": "long-code-data-116",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.588600040995516,
+            "proposed": 130,
+            "accepted": 83,
+            "rounds": 44
+          },
+          {
+            "id": "long-code-data-009",
+            "tokens": 101,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.6073911659768783,
+            "proposed": 82,
+            "accepted": 73,
+            "rounds": 28
+          },
+          {
+            "id": "long-code-data-024",
+            "tokens": 72,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.2424416660214774,
+            "proposed": 63,
+            "accepted": 50,
+            "rounds": 22
+          },
+          {
+            "id": "long-code-data-028",
+            "tokens": 66,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.0405141669907607,
+            "proposed": 55,
+            "accepted": 54,
+            "rounds": 12
+          },
+          {
+            "id": "long-code-data-129",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.671285666001495,
+            "proposed": 134,
+            "accepted": 83,
+            "rounds": 44
+          },
+          {
+            "id": "long-code-data-053",
+            "tokens": 23,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 0.3930182500043884,
+            "proposed": 19,
+            "accepted": 16,
+            "rounds": 7
+          },
+          {
+            "id": "long-code-data-119",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.315083916997537,
+            "proposed": 116,
+            "accepted": 87,
+            "rounds": 40
+          },
+          {
+            "id": "long-code-data-083",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.96887758403318,
+            "proposed": 155,
+            "accepted": 82,
+            "rounds": 45
+          },
+          {
+            "id": "long-code-data-029",
+            "tokens": 107,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.7286752500222065,
+            "proposed": 91,
+            "accepted": 77,
+            "rounds": 30
+          }
+        ]
+      },
+      "legacy": {
+        "requests": 8,
+        "exact": 8,
+        "active": 2,
+        "rounds": 228,
+        "decode_tok_s": 35.79,
+        "per_request": [
+          {
+            "id": "tap-test-code-heap",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.134781833970919,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-uri",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.136432208004408,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-join",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.137871958955657,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-break",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.1651733329636045,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.1433160830056295,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.7387215420021676,
+            "proposed": 394,
+            "accepted": 133,
+            "rounds": 122
+          },
+          {
+            "id": "hybrid-code-log",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.1383793340064585,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-sort",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 6.403442042006645,
+            "proposed": 320,
+            "accepted": 149,
+            "rounds": 106
+          }
+        ]
+      }
+    },
+    "M4 Pro / 24 layers": {
+      "novel": {
+        "requests": 6,
+        "exact": 6,
+        "active": 6,
+        "rounds": 169,
+        "decode_tok_s": 32.95,
+        "per_request": [
+          {
+            "id": "transfer-event-pairs",
+            "tokens": 79,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.30731016601203,
+            "proposed": 72,
+            "accepted": 54,
+            "rounds": 25
+          },
+          {
+            "id": "transfer-cap-changes",
+            "tokens": 95,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 3.069598041009158,
+            "proposed": 96,
+            "accepted": 63,
+            "rounds": 32
+          },
+          {
+            "id": "transfer-compact-seats",
+            "tokens": 158,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 4.993873375002295,
+            "proposed": 159,
+            "accepted": 105,
+            "rounds": 53
+          },
+          {
+            "id": "transfer-split-fares",
+            "tokens": 76,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.3160220000427216,
+            "proposed": 72,
+            "accepted": 51,
+            "rounds": 25
+          },
+          {
+            "id": "transfer-stable-badges",
+            "tokens": 73,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.9453957499936223,
+            "proposed": 61,
+            "accepted": 52,
+            "rounds": 21
+          },
+          {
+            "id": "transfer-stride-totals",
+            "tokens": 44,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.1209995829849504,
+            "proposed": 36,
+            "accepted": 31,
+            "rounds": 13
+          }
+        ]
+      },
+      "later": {
+        "requests": 12,
+        "exact": 12,
+        "active": 12,
+        "rounds": 358,
+        "decode_tok_s": 32.51,
+        "per_request": [
+          {
+            "id": "long-code-data-018",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 3.3188291669939645,
+            "proposed": 113,
+            "accepted": 101,
+            "rounds": 26
+          },
+          {
+            "id": "long-code-data-037",
+            "tokens": 113,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 4.171217625029385,
+            "proposed": 129,
+            "accepted": 69,
+            "rounds": 44
+          },
+          {
+            "id": "long-code-data-054",
+            "tokens": 52,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.7497094999998808,
+            "proposed": 54,
+            "accepted": 33,
+            "rounds": 19
+          },
+          {
+            "id": "long-code-data-116",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 4.198926874960307,
+            "proposed": 130,
+            "accepted": 83,
+            "rounds": 44
+          },
+          {
+            "id": "long-code-data-009",
+            "tokens": 101,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.6034903340041637,
+            "proposed": 82,
+            "accepted": 73,
+            "rounds": 28
+          },
+          {
+            "id": "long-code-data-024",
+            "tokens": 72,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.1303227920434438,
+            "proposed": 66,
+            "accepted": 50,
+            "rounds": 22
+          },
+          {
+            "id": "long-code-data-028",
+            "tokens": 66,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.597083583008498,
+            "proposed": 55,
+            "accepted": 54,
+            "rounds": 12
+          },
+          {
+            "id": "long-code-data-129",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 4.161640500009526,
+            "proposed": 131,
+            "accepted": 84,
+            "rounds": 43
+          },
+          {
+            "id": "long-code-data-053",
+            "tokens": 23,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 0.6367377919959836,
+            "proposed": 19,
+            "accepted": 16,
+            "rounds": 7
+          },
+          {
+            "id": "long-code-data-119",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 3.698333124979399,
+            "proposed": 113,
+            "accepted": 88,
+            "rounds": 39
+          },
+          {
+            "id": "long-code-data-083",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 4.676463624986354,
+            "proposed": 152,
+            "accepted": 83,
+            "rounds": 44
+          },
+          {
+            "id": "long-code-data-029",
+            "tokens": 107,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.801284291956108,
+            "proposed": 91,
+            "accepted": 77,
+            "rounds": 30
+          }
+        ]
+      },
+      "legacy": {
+        "requests": 8,
+        "exact": 7,
+        "active": 2,
+        "rounds": 219,
+        "decode_tok_s": 17.15,
+        "per_request": [
+          {
+            "id": "tap-test-code-heap",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 15.98830370802898,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-uri",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 15.983871582953725,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-join",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 15.98986995802261,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-break",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 16.036404874990694,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 16.029339875036385,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": false,
+            "first_different_token": 180,
+            "seconds": 12.23249358299654,
+            "proposed": 361,
+            "accepted": 141,
+            "rounds": 114
+          },
+          {
+            "id": "hybrid-code-log",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 16.065333708014805,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-sort",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 10.641986207978334,
+            "proposed": 319,
+            "accepted": 150,
+            "rounds": 105
+          }
+        ]
+      },
+      "math": {
+        "requests": 6,
+        "exact": 6,
+        "active": 0,
+        "rounds": 0,
+        "decode_tok_s": 15.89,
+        "per_request": [
+          {
+            "id": "readout-math-train",
+            "tokens": 17,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.0057815419859253,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "readout-math-ratio",
+            "tokens": 88,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 5.476112040982116,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "readout-math-gcd",
+            "tokens": 121,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.550662374997046,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "readout-math-boxes",
+            "tokens": 38,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.3285917920293286,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "readout-math-algebra",
+            "tokens": 30,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.83026904205326,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "readout-math-area",
+            "tokens": 88,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 5.469286291976459,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          }
+        ]
+      },
+      "chat": {
+        "requests": 6,
+        "exact": 6,
+        "active": 0,
+        "rounds": 0,
+        "decode_tok_s": 15.98,
+        "per_request": [
+          {
+            "id": "chat-shift",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.94130970799597,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "chat-coffee",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.945607625006232,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "chat-draft",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.958044875005726,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "chat-budget",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.947194707987364,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "chat-bus-zh",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.942765167041216,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "chat-reading-zh",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.941059042001143,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          }
+        ]
+      }
+    },
+    "M4 Pro / 20 layers": {
+      "novel": {
+        "requests": 6,
+        "exact": 6,
+        "active": 6,
+        "rounds": 181,
+        "decode_tok_s": 30.38,
+        "per_request": [
+          {
+            "id": "transfer-event-pairs",
+            "tokens": 79,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.5946696249884553,
+            "proposed": 81,
+            "accepted": 51,
+            "rounds": 28
+          },
+          {
+            "id": "transfer-cap-changes",
+            "tokens": 95,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.79403424996417,
+            "proposed": 87,
+            "accepted": 65,
+            "rounds": 30
+          },
+          {
+            "id": "transfer-compact-seats",
+            "tokens": 158,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 5.7589210830046795,
+            "proposed": 180,
+            "accepted": 97,
+            "rounds": 61
+          },
+          {
+            "id": "transfer-split-fares",
+            "tokens": 76,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.621532457997091,
+            "proposed": 79,
+            "accepted": 49,
+            "rounds": 27
+          },
+          {
+            "id": "transfer-stable-badges",
+            "tokens": 73,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.0739456249866635,
+            "proposed": 64,
+            "accepted": 51,
+            "rounds": 22
+          },
+          {
+            "id": "transfer-stride-totals",
+            "tokens": 44,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.2423427919857204,
+            "proposed": 39,
+            "accepted": 31,
+            "rounds": 13
+          }
+        ]
+      },
+      "later": {
+        "requests": 12,
+        "exact": 12,
+        "active": 12,
+        "rounds": 368,
+        "decode_tok_s": 31.8,
+        "per_request": [
+          {
+            "id": "long-code-data-018",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 3.4037692500278354,
+            "proposed": 114,
+            "accepted": 100,
+            "rounds": 27
+          },
+          {
+            "id": "long-code-data-037",
+            "tokens": 113,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 4.146039707993623,
+            "proposed": 129,
+            "accepted": 70,
+            "rounds": 43
+          },
+          {
+            "id": "long-code-data-054",
+            "tokens": 52,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.9244485840317793,
+            "proposed": 60,
+            "accepted": 31,
+            "rounds": 21
+          },
+          {
+            "id": "long-code-data-116",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 4.450775166042149,
+            "proposed": 138,
+            "accepted": 80,
+            "rounds": 47
+          },
+          {
+            "id": "long-code-data-009",
+            "tokens": 101,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.6201059999875724,
+            "proposed": 84,
+            "accepted": 73,
+            "rounds": 28
+          },
+          {
+            "id": "long-code-data-024",
+            "tokens": 72,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.2895489999791607,
+            "proposed": 70,
+            "accepted": 48,
+            "rounds": 24
+          },
+          {
+            "id": "long-code-data-028",
+            "tokens": 66,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.6166442910325713,
+            "proposed": 55,
+            "accepted": 54,
+            "rounds": 12
+          },
+          {
+            "id": "long-code-data-129",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 4.2413990829954855,
+            "proposed": 133,
+            "accepted": 83,
+            "rounds": 44
+          },
+          {
+            "id": "long-code-data-053",
+            "tokens": 23,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 0.5722809580038302,
+            "proposed": 18,
+            "accepted": 16,
+            "rounds": 7
+          },
+          {
+            "id": "long-code-data-119",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 3.673838666989468,
+            "proposed": 113,
+            "accepted": 88,
+            "rounds": 39
+          },
+          {
+            "id": "long-code-data-083",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 4.712097708019428,
+            "proposed": 152,
+            "accepted": 83,
+            "rounds": 44
+          },
+          {
+            "id": "long-code-data-029",
+            "tokens": 107,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.892914749972988,
+            "proposed": 93,
+            "accepted": 75,
+            "rounds": 32
+          }
+        ]
+      },
+      "legacy": {
+        "requests": 8,
+        "exact": 7,
+        "active": 2,
+        "rounds": 236,
+        "decode_tok_s": 16.95,
+        "per_request": [
+          {
+            "id": "tap-test-code-heap",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 15.993733583949506,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-uri",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 15.9899250419694,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-join",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 16.00905845797388,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "tap-test-code-break",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 16.008396124991123,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-cursor",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 16.03633999999147,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-matrix",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": false,
+            "first_different_token": 109,
+            "seconds": 13.051524416950997,
+            "proposed": 395,
+            "accepted": 131,
+            "rounds": 124
+          },
+          {
+            "id": "hybrid-code-log",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 16.062194625032134,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "hybrid-code-sort",
+            "tokens": 256,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 11.204852083988953,
+            "proposed": 338,
+            "accepted": 143,
+            "rounds": 112
+          }
+        ]
+      },
+      "math": {
+        "requests": 6,
+        "exact": 6,
+        "active": 0,
+        "rounds": 0,
+        "decode_tok_s": 15.9,
+        "per_request": [
+          {
+            "id": "readout-math-train",
+            "tokens": 17,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.0111052500433289,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "readout-math-ratio",
+            "tokens": 88,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 5.474295667023398,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "readout-math-gcd",
+            "tokens": 121,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.549617042008322,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "readout-math-boxes",
+            "tokens": 38,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 2.3257253339979798,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "readout-math-algebra",
+            "tokens": 30,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 1.8222819580114447,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "readout-math-area",
+            "tokens": 88,
+            "finish": "stop",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 5.469193541968707,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          }
+        ]
+      },
+      "chat": {
+        "requests": 6,
+        "exact": 6,
+        "active": 0,
+        "rounds": 0,
+        "decode_tok_s": 15.99,
+        "per_request": [
+          {
+            "id": "chat-shift",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.953974542033393,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "chat-coffee",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.943083958001807,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "chat-draft",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.939947374979965,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "chat-budget",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.942550709005445,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "chat-bus-zh",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.943870707997121,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          },
+          {
+            "id": "chat-reading-zh",
+            "tokens": 128,
+            "finish": "max_output_tokens",
+            "exact": true,
+            "first_different_token": null,
+            "seconds": 7.943009458016604,
+            "proposed": 0,
+            "accepted": 0,
+            "rounds": 0
+          }
+        ]
+      }
+    }
+  },
+  "native_fit_binding": {
+    "M2 Ultra / 20 layers": "M4 20-layer fit, folded overlay representation for coding",
+    "M2 Ultra / 24 layers": "M2 Ultra 24-layer fit",
+    "M4 Pro / 20 layers": "M4 20-layer fit, physically materialized standalone model",
+    "M4 Pro / 24 layers": "M4 24-layer fit"
+  },
+  "native_trajectory_notes": {
+    "novel": "Six independent coding functions, 192 token cap, respect EOS",
+    "later": "Twelve later coding functions, 128 token cap, respect EOS",
+    "legacy": "Eight raw coding prompts, 256 fixed tokens",
+    "math": "Six prompts, 192 tokens maximum, respect EOS",
+    "chat": "Six prompts, 128 fixed tokens",
+    "active": "Requests with at least one draft token. A direct-only request checks routing, not draft accuracy."
+  },
+  "kv_only_catchup": {
+    "chip": "M2 Ultra",
+    "branch_commit": "ad0be29ef",
+    "tests": [
+      "M4 native singleton/full-accept/partial-reject with capped prompt",
+      "M4 standalone 20-layer cache parity after partial rejection"
+    ],
+    "passes": [
+      {
+        "suite": "novel",
+        "arm": "base1",
+        "requests": 6,
+        "exact": 6,
+        "rounds": 166,
+        "decode_tok_s": 53.58
+      },
+      {
+        "suite": "novel",
+        "arm": "on1",
+        "requests": 6,
+        "exact": 6,
+        "rounds": 166,
+        "decode_tok_s": 53.44
+      },
+      {
+        "suite": "novel",
+        "arm": "on2",
+        "requests": 6,
+        "exact": 6,
+        "rounds": 166,
+        "decode_tok_s": 53.66
+      },
+      {
+        "suite": "novel",
+        "arm": "base2",
+        "requests": 6,
+        "exact": 6,
+        "rounds": 166,
+        "decode_tok_s": 53.78
+      },
+      {
+        "suite": "later",
+        "arm": "base1",
+        "requests": 12,
+        "exact": 12,
+        "rounds": 368,
+        "decode_tok_s": 52.51
+      },
+      {
+        "suite": "later",
+        "arm": "on1",
+        "requests": 12,
+        "exact": 12,
+        "rounds": 368,
+        "decode_tok_s": 52.43
+      },
+      {
+        "suite": "later",
+        "arm": "on2",
+        "requests": 12,
+        "exact": 12,
+        "rounds": 368,
+        "decode_tok_s": 51.17
+      },
+      {
+        "suite": "later",
+        "arm": "base2",
+        "requests": 12,
+        "exact": 12,
+        "rounds": 368,
+        "decode_tok_s": 52.53
+      }
+    ]
+  }
 }
