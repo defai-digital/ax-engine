@@ -53,6 +53,19 @@ The target-layer experiment compared layers 15, 31, 47 and the final target hidd
 
 The third-token adapter used 31,713 training positions, of which 26,106 followed two correct guesses. The selected 600-step checkpoint used the ordinary domain-weighted mixture and a residual scale of 0.5. On the two holdouts, the count of fully matched three-token prefixes rose from 883 to 933 and from 737 to 783. The modest change in verifier rounds illustrates why prefix hit counts alone cannot establish native throughput. These are offline coding experiments. [Development checkpoints and held-out replay scores](resident-source-followup-replay.json)
 
+## Native verifier and resident cache timing
+
+Each control → variant → control sequence used the same release executable, source-refresh checkpoint and 12 later coding prompts. The verifier variant selected the final target hidden row on the GPU and submitted it with the greedy decision. The resident cache variant combined deferred MTP transitions into a single batched KV update. The two sequences used separate executables.
+
+| GPU | Verifier staging off → on → off (tok/s) | Batched MTP cache off → on → off (tok/s) | Exact on every run |
+| --- | --- | --- | --- |
+| M2 Ultra | 54.31 → 54.48 → 53.80 | 54.36 → 54.13 → 54.27 | 12/12 |
+| M4 Pro | 33.34 → 33.36 → 33.34 | 33.35 → 33.27 → 33.33 | 12/12 |
+
+All runs used 368 target verification rounds on M2 and 358 on M4. Neither scheduling change produced a clear speed improvement across hosts. The unmodified refreshed adapter achieved 58.55 tok/s on the earlier coding cohort on M2 and 36.25 tok/s on M4. Each host matched 12/12 direct streams.
+
+The M2 math and chat fixtures each matched all six direct streams. All six math outputs ended in the expected integer. The router sent every math and chat request to direct decode, at 35.19 and 35.98 tok/s respectively. These runs establish fallback parity on those prompts. [Per-request token hashes, decode times, verifier counts and math answers](resident-verifier-submission-runs.json)
+
 ## Reproduction
 
 Use the baseline, matched 27B teacher captures, 0.8B captures and tokenized prompts from the resident readout experiments. The capture program reads the active Python interpreter's standard library. Compare the recorded module, function, source and tokenizer digests when reproducing on a different installation. Generated activations and source snippets stay local.
