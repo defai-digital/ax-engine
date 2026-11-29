@@ -3803,7 +3803,15 @@
           "checkpoint_replayed_inputs": 251,
           "checkpoint_recovery_us": 5258989
         }
-      ]
+      ],
+      "recovery_budget_estimate": {
+        "counted_decode_tokens": 2040,
+        "decode_s": 52.569426,
+        "recovery_s": 11.561974,
+        "historical_dflash_decode_tok_s": 48.00228,
+        "saved_seconds_to_match_at_fixed_work": 10.07145,
+        "optimistic_tok_s_without_recovery_at_fixed_work": 49.74706
+      }
     }
   },
   "prospective_protocol_qa": {
@@ -3883,6 +3891,216 @@
       "claude": {
         "exit": "0",
         "reply_sha256": "cfc308f3ea745fa107a535fb5ad118b518c9a2d70a6b03465fb18d6eb28bb77c"
+      }
+    }
+  },
+  "local-ties-cross": {
+    "hardware": "Apple M4 Pro",
+    "M4_Pro_long": {
+      "absolute": {
+        "requests": 8,
+        "exact": 3,
+        "mismatches": [
+          {
+            "id": "prospective-long-chat-radio",
+            "first_difference": 13
+          },
+          {
+            "id": "prospective-long-chat-\u71c8\u7bb1",
+            "first_difference": 347
+          },
+          {
+            "id": "prospective-long-chat-taller",
+            "first_difference": 28
+          },
+          {
+            "id": "prospective-long-chat-\u4fbf\u7b8b",
+            "first_difference": 104
+          },
+          {
+            "id": "prospective-long-chat-\u98a8\u666f",
+            "first_difference": 229
+          }
+        ],
+        "decode_tok_s": 10.261104285854543,
+        "history_copy_proposed_tokens": 11,
+        "history_copy_accepted_tokens": 8,
+        "service_tok_s": 10.02427219568122,
+        "local_rechecks": 0,
+        "profiled_replay_us": 149475300
+      },
+      "adjacent": {
+        "requests": 8,
+        "exact": 0,
+        "mismatches": [
+          {
+            "id": "prospective-long-chat-radio",
+            "first_difference": 175
+          },
+          {
+            "id": "prospective-long-chat-map",
+            "first_difference": 219
+          },
+          {
+            "id": "prospective-long-chat-\u71c8\u7bb1",
+            "first_difference": 226
+          },
+          {
+            "id": "prospective-long-chat-\u9418\u9336",
+            "first_difference": 28
+          },
+          {
+            "id": "prospective-long-chat-album",
+            "first_difference": 147
+          },
+          {
+            "id": "prospective-long-chat-taller",
+            "first_difference": 28
+          },
+          {
+            "id": "prospective-long-chat-\u4fbf\u7b8b",
+            "first_difference": 181
+          },
+          {
+            "id": "prospective-long-chat-\u98a8\u666f",
+            "first_difference": 57
+          }
+        ],
+        "decode_tok_s": 10.015931991033552,
+        "history_copy_proposed_tokens": 15,
+        "history_copy_accepted_tokens": 11,
+        "service_tok_s": 9.787500711298998,
+        "local_rechecks": 131,
+        "profiled_replay_us": 142742490
+      }
+    }
+  },
+  "acceptance-checkpoint-cross": {
+    "hardware": "Apple M4 Pro",
+    "M4_Pro_long": {
+      "absolute": {
+        "requests": 8,
+        "exact": 3,
+        "mismatches": [
+          {
+            "id": "prospective-long-chat-radio",
+            "first_difference": 13
+          },
+          {
+            "id": "prospective-long-chat-\u71c8\u7bb1",
+            "first_difference": 347
+          },
+          {
+            "id": "prospective-long-chat-taller",
+            "first_difference": 28
+          },
+          {
+            "id": "prospective-long-chat-\u4fbf\u7b8b",
+            "first_difference": 104
+          },
+          {
+            "id": "prospective-long-chat-\u98a8\u666f",
+            "first_difference": 229
+          }
+        ],
+        "decode_tok_s": 10.719287153226496,
+        "history_copy_proposed_tokens": 11,
+        "history_copy_accepted_tokens": 8,
+        "service_tok_s": 10.459727496921532,
+        "local_rechecks": 0,
+        "profiled_replay_us": 136865628,
+        "selected_recent": {
+          "prospective-long-chat-radio": true,
+          "prospective-long-chat-map": false,
+          "prospective-long-chat-\u71c8\u7bb1": false,
+          "prospective-long-chat-\u9418\u9336": false,
+          "prospective-long-chat-album": false,
+          "prospective-long-chat-taller": false,
+          "prospective-long-chat-\u4fbf\u7b8b": false,
+          "prospective-long-chat-\u98a8\u666f": false
+        }
+      },
+      "adjacent": {
+        "requests": 8,
+        "exact": 3,
+        "mismatches": [
+          {
+            "id": "prospective-long-chat-radio",
+            "first_difference": 13
+          },
+          {
+            "id": "prospective-long-chat-\u71c8\u7bb1",
+            "first_difference": 347
+          },
+          {
+            "id": "prospective-long-chat-taller",
+            "first_difference": 28
+          },
+          {
+            "id": "prospective-long-chat-\u4fbf\u7b8b",
+            "first_difference": 104
+          },
+          {
+            "id": "prospective-long-chat-\u98a8\u666f",
+            "first_difference": 229
+          }
+        ],
+        "decode_tok_s": 10.374330480160294,
+        "history_copy_proposed_tokens": 11,
+        "history_copy_accepted_tokens": 8,
+        "service_tok_s": 10.13209384906942,
+        "local_rechecks": 0,
+        "profiled_replay_us": 146363711,
+        "selected_recent": {
+          "prospective-long-chat-radio": true,
+          "prospective-long-chat-map": false,
+          "prospective-long-chat-\u71c8\u7bb1": false,
+          "prospective-long-chat-\u9418\u9336": false,
+          "prospective-long-chat-album": false,
+          "prospective-long-chat-taller": false,
+          "prospective-long-chat-\u4fbf\u7b8b": false,
+          "prospective-long-chat-\u98a8\u666f": false
+        }
+      }
+    }
+  },
+  "qa-routed-consensus": {
+    "review": {
+      "grok": {
+        "exit": "0",
+        "reply_sha256": "461ecb52751c93142e3613779e08356d5afffe6aad92f528611ac57dc586dccb"
+      },
+      "claude": {
+        "exit": "0",
+        "reply_sha256": "f9c53213a65b78887fee1b4486bbb620e98f115e9fcb0e8791ccc8ba6169f35f"
+      },
+      "agy": {
+        "exit": "0",
+        "reply_sha256": "3d7c7080e9cb9321c2aa49ef15e4750e1a85a8b98deca021a3d355b009fa80ed"
+      },
+      "qwen": {
+        "exit": "0",
+        "reply_sha256": "2a679bf4852de9493c9c26503ab52fc1b6e4b0198385e4d93e41b576a62074ce"
+      }
+    }
+  },
+  "qa-routed-depth": {
+    "review": {
+      "grok": {
+        "exit": "0",
+        "reply_sha256": "ead815d9f8b2582168da679dc28d8f73dc1a91e39eab8c321a062540257513c1"
+      },
+      "claude": {
+        "exit": "0",
+        "reply_sha256": "98c456c947b121d31dc06fba4707cd856f1a7ed7f84902a4b8bf67309545222f"
+      },
+      "agy": {
+        "exit": "0",
+        "reply_sha256": "414119cc32de0820edf75702a847dd802accf469fe445fb89c05c48849a383aa"
+      },
+      "qwen": {
+        "exit": "0",
+        "reply_sha256": "0bd6f76f46043aab9b5d8e6074a07e916506dee4e43c7ad0560f0e52b89da496"
       }
     }
   }
