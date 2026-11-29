@@ -191,3 +191,7 @@ Each M2 Ultra development run below compares all output tokens and stop reasons 
 | Arithmetic | 6/6 · 52.20 | 6/6 · 57.18 |
 
 The FP32 arm recovered all three earlier first divergences on the newer long multilingual suite. A different Japanese response diverged at output index 174. The frozen tail-replay policy matched 5/8 at 33.01 and DFlash2 matched 7/8 at 29.71–29.79. The new settings were chosen after inspecting these cases. [Per-request output hashes, counters and timings](fitted-chat-head-controls.json)
+
+### Target vocabulary coverage on longer multilingual training topics
+
+The M4 Pro direct target supplied 192 tokens per prompt for 48 English, Traditional Chinese, Spanish and Japanese conversations. Three topics per language entered the fit and one topic per language was reserved for selection. At a fixed 49,152 candidate rows, replacing 1,054 rows increased development coverage from 1,716/2,304 target tokens (74.5%) to 1,954/2,304 (84.8%). The full 32,768-row coding vocabulary and its priors were retained. Coverage counts representable tokens; proposal acceptance and output parity require a native decoding comparison. [Training prompts](fitted-long-chat-training.jsonl) · [Target tokens](fitted-long-chat-teacher.jsonl) · [Splits, per-language counts and checkpoint hashes](fitted-chat-head-controls.json)

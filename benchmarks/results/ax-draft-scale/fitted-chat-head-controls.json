@@ -7827,5 +7827,89 @@
         "scope": "Design review. All four requested end-to-end checks of the unconsumed anchor, cache suffix, EOS and direct stream parity. The FP32 projection uses the batched hidden state."
       }
     }
+  },
+  "long_chat_readout_fit": {
+    "selected": 1054,
+    "trials": [
+      {
+        "replaced": 0,
+        "development_hits": {
+          "en": 521,
+          "zh": 455,
+          "es": 398,
+          "ja": 342
+        }
+      },
+      {
+        "replaced": 128,
+        "development_hits": {
+          "en": 527,
+          "zh": 469,
+          "es": 419,
+          "ja": 399
+        }
+      },
+      {
+        "replaced": 512,
+        "development_hits": {
+          "en": 530,
+          "zh": 480,
+          "es": 451,
+          "ja": 439
+        }
+      },
+      {
+        "replaced": 1054,
+        "development_hits": {
+          "en": 530,
+          "zh": 498,
+          "es": 464,
+          "ja": 462
+        }
+      }
+    ],
+    "development_topics": [
+      [
+        "en",
+        "0"
+      ],
+      [
+        "es",
+        "0"
+      ],
+      [
+        "ja",
+        "1"
+      ],
+      [
+        "zh",
+        "0"
+      ]
+    ],
+    "positions": {
+      "fit": {
+        "en": 1728,
+        "zh": 1728,
+        "es": 1728,
+        "ja": 1728
+      },
+      "development": {
+        "en": 576,
+        "zh": 576,
+        "es": 576,
+        "ja": 576
+      }
+    },
+    "sources_sha256": {
+      "parent": "3aef25f224efb279de6cbd56bf1fa5e8e290c4347d700c727e60e8a11689b8c5",
+      "protected": "1101bb2f3d9bb62116646ea9e54ec065b820bfeb0d910bfa09ccb93cb2967267",
+      "prompts": "c4d4469d53391825d0ec7f9317612e0570d8cf9793fab7935f9051d1c6377a0c",
+      "teacher": "1a31dfbc22d3b69fa923fbd2001e915a5a95367e3418b010cd9f084b20c78118"
+    },
+    "teacher_token_file_sha256": "23106cf5e126fb9dca740be6feb03353aed274d95d1d44344c8e2a30581568b0",
+    "output_readout_sha256": "3054f56b8371f2425fd0b17097a7ded65891647138dba0823f094226a273d612",
+    "teacher_platform": "M4 Pro, direct, 192 output tokens",
+    "protected_coding_rows": 32768,
+    "total_rows": 49152
   }
 }
