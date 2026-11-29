@@ -1,0 +1,26 @@
+# Predicting AX draft blocks from earlier target states
+
+The fitted bank contains 22,794 coded positions from 215 training tasks. Each key contains 256 scaled, normalized channels of the final target state that emitted the current anchor. Its value contains up to seven subsequent target-generated token IDs. On MLX the speculative decoder checks its existing in-request history copy first. It then searches training states with the same anchor, ranks them by cosine similarity plus a recency-independent bonus for a matching token suffix, and finds the longest prefix shared by five of eight neighbors. At least three tokens must agree. The 27B target verifies the proposed span. The 0.8B resident processes the accepted prefix when it next runs. A lookup miss takes the existing resident path.
+
+The fitter and native implementation are on branch `experiment/mlx-state-retrieval`. The tested release is commit `17d77cf55`. Add `--ax-draft-state-retrieval PATH` to the [native context-gated resident comparison](RESIDENT-CONTEXT-GATE.md). The fitted bank with the independent NumPy reference fixture is stored locally under `ax-draft-qwen38-27b-state-retrieval/mlx-bank-v1`. Neither the search nor the 0.8B resident uses DFlash2 weights.
+
+## Fit and replay
+
+A first fit used 48 MBPP tasks and evaluated a fixed policy on 24 others. The independent Rust lookup matched the reference on all 568 held-out decisions, including shorter budgets and EOS. Complete prompt hashes and MBPP source digests were disjoint across training and this evaluation. The six independent serving functions, twelve later HumanEval requests and eight original coding prompts had no complete prompt in the bank. These checks allow partial code overlap. Five agreeing neighbors include the nearest row itself.
+
+A separate capture read the actual 256 features supplied by the running M2 verifier on 119 requests. Only training tasks contributed bank entries. Each fit query excluded its own task, then each of 24 held-out tasks queried the frozen bank. The new fit chose the same policy. In the held-out 683 three-proposal rounds, it selected 139 replacements, offering 591 tokens of which 543 matched the recorded continuation. The resident had 344 accepted tokens on those 139 rounds. These are local alternatives on an existing trajectory. Overlapping future positions can contribute to multiple hypothetical rounds.
+
+On the earlier 568-round reference, the first eight generated positions accounted for zero additional matched tokens compared with the resident on the selected rounds. Positions 8 through 31 added 49 matches and positions 32 onward added 93. An expanded 54,786-row bank and a learned 64-dimensional retrieval metric gave similar or lower modeled gains. The smaller 256-channel bank was used for serving.
+
+## Greedy MLX serving
+
+Each arm used the same executable, frozen admission logic, target and prompts. Decode tok/s pools post-anchor tokens over generation time. The middle column for each GPU uses the fitted bank and the standard throughput verifier. Both controls disable training-bank retrieval.
+
+| Coding cohort | M2 Ultra off / on / off | M4 Pro off / on / off | Full streams equal to direct |
+| --- | --- | --- | --- |
+| Six independent functions | 54.15 / 54.70 / 54.13 | 32.71 / 32.96 / 32.73 | 6/6 on both GPUs |
+| Twelve later HumanEval requests | 52.92 / 53.50 / 53.03 | 32.23 / 32.66 / 32.26 | 12/12 on both GPUs |
+
+On the six independent functions, the M2 service rate including prefill increased from 43.85 to 44.22 tok/s. AX reduced verifier calls by one on each host. DFlash2's separate same-workload decode rates were 61.68 on M2 and 42.47 on M4. On later HumanEval, the fitted bank saved three M2 verifier calls and four M4 calls. A separate M4 run retained 8/8 exact original long-code outputs.
+
+The diagnostic exact-arithmetic verifier yielded 4/6 direct-equivalent outputs on M4, diverging on cap changes and split fares. Standard throughput arithmetic gave 6/6 on that host. The alternative is excluded from the selected configuration. Claude Code Opus 5.5, AX Code Qwen 4 Max and Antigravity reviewed causal alignment, vote counting, cache replay and full-stream equivalence. Grok Build returned HTTP 402. [Per-task output hashes, service times, verifier counts and fit records](resident-state-retrieval-runs.json)
