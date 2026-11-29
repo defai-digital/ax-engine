@@ -3364,5 +3364,104 @@
         }
       }
     }
+  },
+  "m4_tie_head_diagnostic": {
+    "platform": "M4 Pro MLX development",
+    "commit": "44c3334cf",
+    "binary_sha256": "b9038c47a336064706f4bb7d05a55539f60a5cbd21d27c07d613941daadace2b",
+    "reference": "Target advanced one input at a time along the emitted prefix, from prompt prefill. Following a prior disagreement this is a teacher-forced comparison.",
+    "cases": {
+      "quote": {
+        "prompt": "prospective-code-quoted-record",
+        "rows": [
+          {
+            "offset": 89,
+            "row": 1,
+            "chosen": 2002,
+            "singleton": 79657,
+            "raw": 2002,
+            "tied": [
+              2002,
+              79657
+            ],
+            "scores": [
+              28.44635,
+              28.545662
+            ],
+            "fp32": 79657
+          },
+          {
+            "offset": 163,
+            "row": 1,
+            "chosen": 25,
+            "singleton": 25,
+            "raw": 25,
+            "tied": [
+              25,
+              4732
+            ],
+            "scores": [
+              24.88879,
+              24.811646
+            ],
+            "fp32": 25
+          }
+        ],
+        "matches": {
+          "raw": 1,
+          "fp32": 2
+        }
+      },
+      "budget": {
+        "prompt": "chat-budget",
+        "rows": [
+          {
+            "offset": 128,
+            "row": 1,
+            "chosen": 799,
+            "singleton": 85123,
+            "raw": 799,
+            "tied": [
+              799,
+              85123
+            ],
+            "scores": [
+              21.940413,
+              21.973154
+            ],
+            "fp32": 85123
+          }
+        ],
+        "matches": {
+          "raw": 0,
+          "fp32": 1
+        }
+      },
+      "reading": {
+        "prompt": "chat-reading-zh",
+        "rows": [
+          {
+            "offset": 98,
+            "row": 1,
+            "chosen": 102283,
+            "singleton": 97033,
+            "raw": 102283,
+            "tied": [
+              102283,
+              134519
+            ],
+            "scores": [
+              16.987541,
+              16.98689
+            ],
+            "fp32": 102283
+          }
+        ],
+        "matches": {
+          "raw": 0,
+          "fp32": 0
+        }
+      }
+    }
   }
 }

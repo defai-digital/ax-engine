@@ -135,3 +135,7 @@ Direct, DFlash2, AX, AX and DFlash2 ran on the same M2 Ultra executable with the
 ### Separate multilingual evaluation
 
 Direct, DFlash2, AX, AX and DFlash2 ran on the same M2 Ultra executable with the previously selected two-proposal bilingual head. AX matched 5/8 and 5/8 direct token streams and stop reasons at 39.45 and 39.44 decode tok/s. DFlash2 matched 7/8 and 7/8 at 35.89 and 35.90. Service throughput including prefill was 37.13/37.13 for AX and 33.98/33.99 for DFlash2. 7 of 8 direct answers reached the 256-token cap. On the 4 requests whose outputs matched direct in every pass, the paired AX/DFlash2 decode ratio was 1.125 (95% prompt-bootstrap interval 1.069–1.179). [All timings, output hashes and mismatches](fitted-chat-head-controls.json)
+
+### Candidate-row FP32 audit
+
+A native M4 Pro diagnostic gathered the tied target output rows, dequantized them and recomputed their dot products with the batch hidden state in FP32. Across three probed prompts, four emitted positions had a finite tie. The raw tie choice matched the singleton target on the same input history once. Rescoring matched it three times. On the reading-group prompt at offset 98, the singleton selected 97033, outside the pair {102283, 134519}. Rescoring those two output rows could not recover the singleton choice. This small diagnostic retains the existing output policy. [Token IDs, scores and singleton decisions](fitted-chat-head-controls.json)
