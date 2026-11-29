@@ -31,6 +31,11 @@ def main():
         p.add_argument(n, type=Path)
     for n in ["train", "fresh", "later"]:
         p.add_argument("--" + n, nargs=3, type=Path, required=True)
+    p.add_argument(
+        "--source-depth-one",
+        action="store_true",
+        help="compare confirmed two-anchor source prefixes with matched on-policy second guesses",
+    )
     args = p.parse_args()
     args.out.mkdir(exist_ok=True, parents=True)
     data = {k: read_scope(*getattr(args, k)) for k in ["train", "fresh", "later"]}
@@ -144,6 +149,17 @@ def main():
             ys.extend(q["target"][mask])
             ds.extend([0] * count)
             flags.extend([2] * count)
+            if args.source_depth_one:
+                # The context comes from before the first anchor in the round.
+                # At the second guess the resident has consumed both anchors.
+                second = np.flatnonzero(mask[1:] & mask[:-1]) + 1
+                if not np.array_equal(q["target"][second - 1], q["anchor"][second]):
+                    raise ValueError(f"consecutive teacher anchors differ for {row['symbol']}")
+                xs.append(mx.array(q["x"][second]))
+                hs.append(mx.array(q["h"][second - 1]))
+                ys.extend(q["target"][second])
+                ds.extend([1] * len(second))
+                flags.extend([3] * len(second))
     x = mx.concatenate(xs)
     h = mx.concatenate(hs)
     dep = mx.array(ds, dtype=mx.int32)
@@ -171,10 +187,11 @@ def main():
     mx.eval(slot, emb, ref)
     base_dev = measure(adjust, scopes["dev"])
     candidates = {"baseline": base_dev}
+    groups = (0, 1, 2, 3) if args.source_depth_one else (0, 1, 2)
     report = dict(
         excluded_source=excluded_source,
         baseline=base_dev,
-        counts={str(k): int((flags == k).sum()) for k in [0, 1, 2]},
+        counts={str(k): int((flags == k).sum()) for k in groups},
         dev=candidates,
     )
     print("baseline", report["counts"], base_dev, flush=True)
@@ -186,8 +203,9 @@ def main():
         model.depth.weight = mx.array(np.array(base["depth"]))
         return model
 
-    pools = {k: np.flatnonzero(flags == k) for k in [0, 1, 2]}
-    pools[3] = np.flatnonzero((flags == 1) & (np.asarray(ds) == 0))
+    pools = {k: np.flatnonzero(flags == k) for k in groups}
+    comparison_depth = int(args.source_depth_one)
+    generated_control = np.flatnonzero((flags == 1) & (np.asarray(ds) == comparison_depth))
 
     def train_arm(extra):
         model = start()
@@ -207,16 +225,24 @@ def main():
             opt.update(model, g)
             return val
 
+        if args.source_depth_one:
+            extra_pool = pools[3] if extra else generated_control
+            batches = [(pools[0], 64), (pools[1], 128), (pools[2], 32), (extra_pool, 32)]
+            label = "source-d1" if extra else "onpolicy-d1"
+        else:
+            extra_pool = pools[2] if extra else generated_control
+            batches = [(pools[0], 64), (pools[1], 128), (extra_pool, 64)]
+            label = "mixed" if extra else "onpolicy"
+        if any(not len(pool) for pool, _ in batches):
+            raise ValueError("source or generated training pool is empty")
         rng = np.random.default_rng(184)
         for step in range(1, 601):
             # Keep the number of coding rows and optimizer steps fixed across arms.
-            ix = np.concatenate(
-                [rng.choice(pools[k], n) for k, n in [(0, 64), (1, 128), (2 if extra else 3, 64)]]
-            )
+            ix = np.concatenate([rng.choice(pool, n) for pool, n in batches])
             v = update(mx.array(ix.astype(np.int32)))
             mx.eval(v, state)
             if step in (150, 350, 600):
-                key = ("mixed" if extra else "onpolicy") + "-" + str(step)
+                key = f"{label}-{step}"
                 candidates[key] = measure(model, scopes["dev"])
                 model.export(args.out / (key + ".safetensors"), 1.0)
                 print(key, candidates[key], flush=True)

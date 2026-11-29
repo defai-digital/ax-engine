@@ -4,6 +4,7 @@ import argparse
 import ast
 import hashlib
 import json
+import shutil
 import sysconfig
 from pathlib import Path
 
@@ -13,7 +14,8 @@ from mlx_lm import load
 from tokenizers import Tokenizer
 
 
-def windows(tok, wanted):
+def windows(tok, wanted, previous=None):
+    """The initial corpus uses one top-level function per file. Extensions include methods."""
     root = Path(sysconfig.get_path("stdlib"))
     found = []
     excluded = {
@@ -36,7 +38,8 @@ def windows(tok, wanted):
         except (ValueError, SyntaxError, UnicodeError):
             continue
         lines = text.splitlines(keepends=True)
-        for node in tree.body:
+        nodes = tree.body if previous is None else ast.walk(tree)
+        for node in nodes:
             if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 continue
             body = "".join(lines[node.lineno - 1 : node.end_lineno])
@@ -45,7 +48,9 @@ def windows(tok, wanted):
             ids = tok.encode(body, add_special_tokens=False).ids[:224]
             if len(ids) < 96:
                 continue
-            name = str(rel) + ":" + node.name
+            name = f"{rel}:{node.name}"
+            if previous is not None:
+                name += f":{node.lineno}"
             found.append(
                 (
                     hashlib.sha256(name.encode()).hexdigest(),
@@ -55,13 +60,18 @@ def windows(tok, wanted):
                     hashlib.sha256(body.encode()).hexdigest(),
                 )
             )
-    seen = set()
+    per_file = {}
+    limit = 1 if previous is None else 4
+    hashes = {r["source_sha256"] for r in previous or []}
+    emitted = 0
     for _, file, name, ids, digest in sorted(found):
-        if file in seen:
+        if per_file.get(file, 0) >= limit or (previous is not None and digest in hashes):
             continue
-        seen.add(file)
+        hashes.add(digest)
+        per_file[file] = per_file.get(file, 0) + 1
         yield name, ids, digest
-        if len(seen) >= wanted:
+        emitted += 1
+        if emitted == wanted:
             break
 
 
@@ -70,6 +80,11 @@ def main():
     for k in ["target", "small", "output"]:
         p.add_argument(k, type=Path)
     p.add_argument("--windows", type=int, default=128)
+    p.add_argument(
+        "--extend-from",
+        type=Path,
+        help="copy a corpus and capture additional functions, up to four per file",
+    )
     a = p.parse_args()
     if a.windows < 1:
         p.error("--windows must be positive")
@@ -77,14 +92,24 @@ def main():
     tok = Tokenizer.from_file(str(a.target / "tokenizer.json"))
     if tok.get_vocab() != Tokenizer.from_file(str(a.small / "tokenizer.json")).get_vocab():
         raise ValueError("token ID mismatch")
-    corpus = list(windows(tok, a.windows))
+    previous = None
+    if a.extend_from:
+        previous = json.loads((a.extend_from / "manifest.json").read_text())
+        for row in previous:
+            filename = row["file"]
+            if Path(filename).name != filename or not filename.endswith(".npz"):
+                raise ValueError("expected a local capture filename")
+            shutil.copyfile(a.extend_from / filename, a.output / filename)
+    corpus = list(windows(tok, a.windows, previous))
     print("modules", len(corpus), flush=True)
     target = load(str(a.target))[0].language_model
     small = load(str(a.small))[0].language_model
     head = (
         target.model.embed_tokens.as_linear if target.args.tie_word_embeddings else target.lm_head
     )
-    manifest = []
+    manifest = list(previous or [])
+    prior_files = {row["file"] for row in manifest}
+    next_extra = 0
     for i, (name, ids, digest) in enumerate(corpus):
         src = mx.array([ids], dtype=mx.int32)
         hidden = target.model(src)[0]
@@ -98,6 +123,11 @@ def main():
         anchor = np.arange(16, len(ids) - 1)
         same_anchor = pred[anchor - 1] == np.asarray(ids)[anchor]
         name_file = f"window-{i:04d}.npz"
+        if previous is not None:
+            while f"extra-{next_extra:04d}.npz" in prior_files:
+                next_extra += 1
+            name_file = f"extra-{next_extra:04d}.npz"
+            next_extra += 1
         np.savez(
             a.output / name_file,
             tokens=np.asarray(ids, dtype=np.int32),

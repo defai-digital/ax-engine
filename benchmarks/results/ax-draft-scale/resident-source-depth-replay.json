@@ -1,0 +1,140 @@
+{
+  "selection": {
+    "excluded_source": [],
+    "baseline": {
+      "positions": 2113,
+      "hits": [
+        1945,
+        1759,
+        1409
+      ],
+      "rounds": 631
+    },
+    "counts": {
+      "0": 49025,
+      "1": 16814,
+      "2": 61992,
+      "3": 48544
+    },
+    "dev": {
+      "baseline": {
+        "positions": 2113,
+        "hits": [
+          1945,
+          1759,
+          1409
+        ],
+        "rounds": 631
+      },
+      "onpolicy-d1-150": {
+        "positions": 2113,
+        "hits": [
+          1947,
+          1769,
+          1411
+        ],
+        "rounds": 632
+      },
+      "onpolicy-d1-350": {
+        "positions": 2113,
+        "hits": [
+          1952,
+          1774,
+          1418
+        ],
+        "rounds": 631
+      },
+      "onpolicy-d1-600": {
+        "positions": 2113,
+        "hits": [
+          1953,
+          1776,
+          1419
+        ],
+        "rounds": 634
+      },
+      "source-d1-150": {
+        "positions": 2113,
+        "hits": [
+          1945,
+          1774,
+          1418
+        ],
+        "rounds": 634
+      },
+      "source-d1-350": {
+        "positions": 2113,
+        "hits": [
+          1952,
+          1777,
+          1422
+        ],
+        "rounds": 630
+      },
+      "source-d1-600": {
+        "positions": 2113,
+        "hits": [
+          1949,
+          1776,
+          1422
+        ],
+        "rounds": 633
+      }
+    },
+    "selected": "source-d1-350",
+    "fresh": {
+      "baseline": {
+        "positions": 1298,
+        "hits": [
+          1205,
+          1093,
+          883
+        ],
+        "rounds": 385
+      },
+      "source-d1-350": {
+        "positions": 1298,
+        "hits": [
+          1210,
+          1103,
+          888
+        ],
+        "rounds": 385
+      }
+    },
+    "later": {
+      "baseline": {
+        "positions": 1208,
+        "hits": [
+          1079,
+          945,
+          737
+        ],
+        "rounds": 381
+      },
+      "source-d1-350": {
+        "positions": 1208,
+        "hits": [
+          1081,
+          944,
+          739
+        ],
+        "rounds": 381
+      }
+    }
+  },
+  "source": {
+    "total_windows": 512,
+    "initial_windows": 128,
+    "extra_windows": 384,
+    "unique_token_sha256": 512,
+    "positions": 83130,
+    "teacher_anchor_matches": 61992,
+    "two_consecutive_teacher_anchors": 48544,
+    "evaluation_unique_24grams": 19977,
+    "windows_overlapping_evaluation_24grams": 0,
+    "windows_sharing_any_24gram_with_earlier_training_window": 10,
+    "manifest_sha256": "cbb13189d05f592b787103f99827cf5bc590d8b03f97b66f26a7e1ccfd000e67"
+  },
+  "selected_sha256": "09e0fd6f14450dc9b1d4a36ac7239871132897b371b89a32a4c7ee6c15aa2917"
+}
