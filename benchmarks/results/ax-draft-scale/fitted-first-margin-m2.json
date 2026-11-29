@@ -269,6 +269,17 @@
         "service_tok_s": 21.23498364664634,
         "finish_reasons_equal": 8,
         "history_us": 31518493
+      },
+      "reverse-selected": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 26.690927401604235,
+        "history_copy_proposed_tokens": 3,
+        "history_copy_accepted_tokens": 0,
+        "service_tok_s": 25.86424870972843,
+        "finish_reasons_equal": 8,
+        "history_us": 33502192
       }
     }
   }
