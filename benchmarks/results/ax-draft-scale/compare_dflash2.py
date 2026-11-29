@@ -68,7 +68,12 @@ parser.add_argument(
 parser.add_argument(
     "--mtp-depth", type=int, choices=range(1, 8), help="recurrent proposal depth for target-mtp"
 )
+parser.add_argument(
+    "--mtp-readout-gate", type=Path, help="use the fitted prompt gate with the compact MTP head"
+)
 args = parser.parse_args()
+if args.mtp_readout_gate and not args.mtp_readout:
+    parser.error("--mtp-readout-gate requires --mtp-readout")
 if args.lane != "target-mtp" and (args.mtp_readout or args.mtp_depth):
     parser.error("--mtp-readout and --mtp-depth require target-mtp")
 lane = args.lane
@@ -203,6 +208,8 @@ elif lane == "target-mtp":
     env.update(AX_MLX_DFLASH2="0", AX_MLX_INVARIANT_MXFP4_QMV_FAST="1")
     if args.mtp_readout:
         env["AX_MLX_EXPERIMENT_MTP_READOUT"] = str(args.mtp_readout.resolve())
+    if args.mtp_readout_gate:
+        env["AX_MLX_EXPERIMENT_MTP_READOUT_GATE"] = str(args.mtp_readout_gate.resolve())
     if args.mtp_depth:
         env["AX_MLX_QWEN_LINEAR_THROUGHPUT_MTP_DEPTH"] = str(args.mtp_depth)
 elif lane == "direct":
@@ -248,7 +255,8 @@ def run(prompt, budget):
         url + "/v1/generate/stream", data=body, headers={"Content-Type": "application/json"}
     )
     route_log = folder / f"{lane}.log"
-    log_offset = route_log.stat().st_size if args.ax_draft_resident_gate else None
+    gated = args.ax_draft_resident_gate or args.mtp_readout_gate
+    log_offset = route_log.stat().st_size if gated else None
     start = time.monotonic()
     first = last = result = None
     seen = []
@@ -299,7 +307,8 @@ def run(prompt, budget):
             raise RuntimeError(f"expected one prefill route for {prompt['id']}")
         decision, score = decisions[0]
         expected_active = decision == b"true"
-        route = {"resident_selected": expected_active, "resident_score": float(score)}
+        route_name = "compact_mtp" if args.mtp_readout_gate else "resident"
+        route = {f"{route_name}_selected": expected_active, f"{route_name}_score": float(score)}
     if args.ax_draft_resident_copy:
         decisions = result["route"].get("crossover_decisions", {})
         route["history_copy_proposed_tokens"] = decisions.get("ax_mtp_draft_source_ngram_tokens", 0)

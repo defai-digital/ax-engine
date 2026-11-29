@@ -17023,7 +17023,15 @@ impl MlxRunner {
         state.mtp_skip_argmax = None;
         state.mtp_skip_hidden = None;
         state.mtp_decode_count = 0;
-        state.mtp_bypassed = false;
+        state.mtp_bypassed = is_greedy
+            && self.mtp_requested
+            && self
+                .weights
+                .mtp
+                .as_ref()
+                .and_then(|head| head.compact_readout.as_ref())
+                .and_then(|readout| readout.gate.as_ref())
+                .is_some_and(|gate| !gate.use_resident(&state.prompt_prefix_tokens));
         state.mtp_suspended_for_batched_decode = false;
         // Cost-model depth controller: opt-in, Qwen linear MTP head only. The
         // fixed-depth harness contract preempts it outright, and every other

@@ -21,3 +21,9 @@ python3 "$bench/compare_dflash2.py" target-mtp \
 ```
 
 The raw JSON SHA-256 is `52b78da5fc57a041f681f8845b10d5597f41415a43a53bdb52927aa45e42eab3`. To reproduce it from the teacher capture, run `fit_mtp_vocabulary.py sequences.jsonl output.json`. The deterministic stratified split withholds 201 of 1,006 requests. The benchmark starts one server per arm, warms it with a 32-token request and excludes warm-up and first-token latency from pooled decode throughput. The results also record service time, rounds, draft and acceptance counts and per-request token hashes.
+
+## Optional prompt routing
+
+Add `--mtp-readout-gate "$bench/compact-mtp-prompt-gate.safetensors"` to use the previously fitted AX resident yield predictor. The score uses the entire prompt and its last 32 tokens. Greedy requests below its frozen threshold take direct decode after MTP prefill. They still pay the prefill cost. The predictor was trained for the resident draft and is reused here without fitting on the speed tests.
+
+On M2 Ultra this policy routed two of eight original long coding requests to the compact head. All eight matched direct decoding. The ungated compact head diverged on the URI task. All six original chat requests took the direct path and matched. Prompt selection predicts yield and cannot guarantee greedy equivalence on arbitrary requests. See the measurements below for both selected and bypassed workloads.

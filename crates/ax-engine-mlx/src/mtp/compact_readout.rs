@@ -14,6 +14,7 @@ struct Vocabulary {
 }
 
 pub(crate) struct CompactReadout {
+    pub(crate) gate: Option<crate::ax_draft::resident_gate::ResidentGate>,
     weight: QuantizedWeight,
     tokens: MlxArray,
     bias: MlxArray,
@@ -99,6 +100,9 @@ impl CompactReadout {
             "loaded AX compact greedy MTP readout"
         );
         Ok(Self {
+            gate: std::env::var_os("AX_MLX_EXPERIMENT_MTP_READOUT_GATE")
+                .map(|path| crate::ax_draft::resident_gate::ResidentGate::load(Path::new(&path)))
+                .transpose()?,
             weight,
             tokens,
             bias,
