@@ -2948,6 +2948,96 @@
       "claude": "50534f8b08bb116818c976193b952603cb2c7c3a4f5f3d9d71e59b1bb839039f",
       "agy": "de449d12b1630bca25127e9c063fa7ca7fba09f5a7daa00844c3d7aa1978f4ef",
       "qwen": "e71b9331560a73e9037bb8d212613d6d2b4d2bc33b46cbc2401696592ba210e8"
+    },
+    "earlier_python_retest": {
+      "requests": 8,
+      "exact": 7,
+      "mismatches": [
+        {
+          "id": "checkpoint-code-color-groups",
+          "first_difference": 159
+        }
+      ],
+      "decode_tok_s": 45.961216663698714,
+      "history_copy_proposed_tokens": 9,
+      "history_copy_accepted_tokens": 1,
+      "service_tok_s": 43.88344300408566,
+      "against_direct_server_sha256": "29f4a383e904f85705050679bf80eb3c1f4b07338fbe2edfbdd0cbb7338a2bbf",
+      "server_sha256": "8c6d414bb7073546b012fe44a8ee39498022c41651cbc1b9ce2a3b228a613957",
+      "runs": [
+        {
+          "id": "checkpoint-code-byte-runs",
+          "accepted": 117,
+          "proposed": 142,
+          "decode_us": 5771371,
+          "exact": true,
+          "first_divergence": null,
+          "token_sha256": "cca2abf4716205e15e187f8056c2d88dcdc1f566fe0c52e255a5ffc16522bdfc"
+        },
+        {
+          "id": "checkpoint-code-versioned-values",
+          "accepted": 115,
+          "proposed": 140,
+          "decode_us": 5709666,
+          "exact": true,
+          "first_divergence": null,
+          "token_sha256": "e0e6286bdd34973d777d00e60b2176c7ab93dccae51775ffa67fe161f9d76719"
+        },
+        {
+          "id": "checkpoint-code-station-circuit",
+          "accepted": 115,
+          "proposed": 140,
+          "decode_us": 5454553,
+          "exact": true,
+          "first_divergence": null,
+          "token_sha256": "e8cfbfce18b0c72a84236b616ab3988cf262e718c2216a48210b3cf96fe2db57"
+        },
+        {
+          "id": "checkpoint-code-indent-tree",
+          "accepted": 121,
+          "proposed": 134,
+          "decode_us": 5159657,
+          "exact": true,
+          "first_divergence": null,
+          "token_sha256": "250442ed0f5c3f614e3a7525622ce85655bc40fb4a0e295197cf4c2ee5c60ade"
+        },
+        {
+          "id": "checkpoint-code-color-groups",
+          "accepted": 115,
+          "proposed": 142,
+          "decode_us": 5475465,
+          "exact": false,
+          "first_divergence": 159,
+          "token_sha256": "a3d672c74763354d981341270bca9b06811f140fd2cf58fe3417f2e43718134d"
+        },
+        {
+          "id": "checkpoint-code-photo-index",
+          "accepted": 110,
+          "proposed": 144,
+          "decode_us": 5875406,
+          "exact": true,
+          "first_divergence": null,
+          "token_sha256": "e5b47be0a50b9b66398c1c9b3fd0151e977dcbc676facd6f214790f5c9bcfdf1"
+        },
+        {
+          "id": "checkpoint-code-edit-intervals",
+          "accepted": 119,
+          "proposed": 137,
+          "decode_us": 5649215,
+          "exact": true,
+          "first_divergence": null,
+          "token_sha256": "2f92cebde8f8f341a5870d83c00dcaef9fd838d0c5767685b710080434efef6e"
+        },
+        {
+          "id": "checkpoint-code-booklet-order",
+          "accepted": 119,
+          "proposed": 135,
+          "decode_us": 5289915,
+          "exact": true,
+          "first_divergence": null,
+          "token_sha256": "1694322ca90bacf1a933f463ded5e74e8a0a348730ec5a37501ff3030650f90b"
+        }
+      ]
     }
   },
   "m4_adjacent_logit_screen": {
@@ -3037,6 +3127,661 @@
         "history_copy_accepted_tokens": 8,
         "service_tok_s": 11.832348096141423,
         "replayed_inputs": 1587
+      }
+    }
+  },
+  "rejected-draft": {
+    "implementation": "a69ec6cfc",
+    "server_sha256": "170a98318df9ce9fc2407e81c0893856aa0358b20e3bfa0528fb8bcd220be231",
+    "depth": 1,
+    "margin": 0.03125,
+    "grouped": true,
+    "M2_Ultra": {
+      "newcode": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 46.6980923463017,
+        "history_copy_proposed_tokens": 31,
+        "history_copy_accepted_tokens": 20,
+        "service_tok_s": 44.68507961046218,
+        "runs": [
+          {
+            "id": "prospective-code-quoted-record",
+            "finish": "max_output_tokens",
+            "length": 256,
+            "token_sha256": "f073e2ebfdfa37eab962472b001da70096d811765b7511629f880fd3f711ca54",
+            "decode_us": 5019456,
+            "total_us": 5303410,
+            "proposed": 137,
+            "accepted": 121,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 2,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "prospective-code-sparse-calendar",
+            "finish": "max_output_tokens",
+            "length": 256,
+            "token_sha256": "c55b78cef164f050d4381ed0bb51576604d8eeeeb4337bda399c0c8e8be2828c",
+            "decode_us": 5093314,
+            "total_us": 5375679,
+            "proposed": 142,
+            "accepted": 119,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 0,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "prospective-code-folded-config",
+            "finish": "max_output_tokens",
+            "length": 256,
+            "token_sha256": "b7e321f778c4da9e38973b981d1c3bf0275111f3129d04cd4a113aaab7c847a4",
+            "decode_us": 8257166,
+            "total_us": 8540794,
+            "proposed": 147,
+            "accepted": 112,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 1,
+            "checkpoint_recovery_us": 2959080,
+            "checkpoint_replayed_inputs": 139,
+            "checkpoint_local_margin_recoveries": 0,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "prospective-code-first-fit",
+            "finish": "max_output_tokens",
+            "length": 256,
+            "token_sha256": "7982eb06f8675e59ed91d51ae79d20cd724df2593a2ae4b3400da75705601a8f",
+            "decode_us": 5199711,
+            "total_us": 5482602,
+            "proposed": 140,
+            "accepted": 115,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 2,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "prospective-code-staggered-tiles",
+            "finish": "max_output_tokens",
+            "length": 256,
+            "token_sha256": "74f58890b3f00dc35609b23ae7855b06265ae2fbceafb6a4cf2d3a8d289065c6",
+            "decode_us": 4932151,
+            "total_us": 5097394,
+            "proposed": 136,
+            "accepted": 121,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 1,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "prospective-code-version-catalog",
+            "finish": "max_output_tokens",
+            "length": 256,
+            "token_sha256": "b5a1f6d413135bb8588b4167d2c6ea43bbd28acdc68bd36a71f7afe043e77ab3",
+            "decode_us": 4756469,
+            "total_us": 5039651,
+            "proposed": 138,
+            "accepted": 127,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 0,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "prospective-code-sensor-plateau",
+            "finish": "max_output_tokens",
+            "length": 256,
+            "token_sha256": "d485412c461470a109965d5d3f3f894eba6fd83366e682fe74f8c329e8496ffb",
+            "decode_us": 5215932,
+            "total_us": 5499366,
+            "proposed": 141,
+            "accepted": 116,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 2,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "prospective-code-prefix-ledger",
+            "finish": "max_output_tokens",
+            "length": 256,
+            "token_sha256": "a6e62956d993bb232bb6845e056d84936f079f8145f23f8368d7fdb270f2b6d1",
+            "decode_us": 5210669,
+            "total_us": 5492957,
+            "proposed": 142,
+            "accepted": 115,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 2,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          }
+        ]
+      },
+      "math": {
+        "requests": 6,
+        "exact": 6,
+        "mismatches": [],
+        "decode_tok_s": 52.656558381348596,
+        "history_copy_proposed_tokens": 4,
+        "history_copy_accepted_tokens": 2,
+        "service_tok_s": 43.03528544166989,
+        "runs": [
+          {
+            "id": "readout-math-train",
+            "finish": "stop",
+            "length": 17,
+            "token_sha256": "7dddeb4372a2e39bc1135044381aaf868636dd20ab4a31f528bc1018f4e8bde2",
+            "decode_us": 339064,
+            "total_us": 626434,
+            "proposed": 9,
+            "accepted": 8,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 0,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "readout-math-ratio",
+            "finish": "stop",
+            "length": 88,
+            "token_sha256": "009000f8f6d09d8f8cf4bc7f0687f0ec433f77e2a750fd8fc0f601d9d7bfb3d3",
+            "decode_us": 1709552,
+            "total_us": 1998367,
+            "proposed": 47,
+            "accepted": 41,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 0,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "readout-math-gcd",
+            "finish": "stop",
+            "length": 121,
+            "token_sha256": "34dee77c475097271c8987b7c65419e4228672f7cc1c6200e5f1ac42beafed10",
+            "decode_us": 2222931,
+            "total_us": 2516617,
+            "proposed": 63,
+            "accepted": 61,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 0,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "readout-math-boxes",
+            "finish": "stop",
+            "length": 38,
+            "token_sha256": "0a0a8a9a57ea49cdae8da6f2eb19e927be3604368aaca901f5f2ff3b8d4c833a",
+            "decode_us": 687937,
+            "total_us": 978875,
+            "proposed": 19,
+            "accepted": 19,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 0,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "readout-math-algebra",
+            "finish": "stop",
+            "length": 30,
+            "token_sha256": "39535e1e072687187f68db3fbb267125dece73f5efc6567494c53f73b0431825",
+            "decode_us": 556562,
+            "total_us": 843961,
+            "proposed": 16,
+            "accepted": 15,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 0,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "readout-math-area",
+            "finish": "stop",
+            "length": 88,
+            "token_sha256": "a96098e23f20eb80fe75ee6bd24a1daf7f6c03f10058e73bb1127373ad1b7a66",
+            "decode_us": 1624565,
+            "total_us": 1912183,
+            "proposed": 45,
+            "accepted": 43,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 0,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          }
+        ]
+      },
+      "newlong": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 28.337428719629788,
+        "history_copy_proposed_tokens": 12,
+        "history_copy_accepted_tokens": 9,
+        "service_tok_s": 27.403781882779544,
+        "runs": [
+          {
+            "id": "prospective-long-chat-radio",
+            "finish": "max_output_tokens",
+            "length": 384,
+            "token_sha256": "5c76baec3618d3096c1fbcb2e2e95962839d81aec2852fac0dee49df43177ec5",
+            "decode_us": 15689584,
+            "total_us": 16191539,
+            "proposed": 240,
+            "accepted": 142,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 2,
+            "checkpoint_recovery_us": 6587599,
+            "checkpoint_replayed_inputs": 312,
+            "checkpoint_local_margin_recoveries": 2,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 1
+          },
+          {
+            "id": "prospective-long-chat-map",
+            "finish": "max_output_tokens",
+            "length": 384,
+            "token_sha256": "94dff160f6d1146abfa93c27f3e341d8e9bc777e1a39bca9181785a8166f1d67",
+            "decode_us": 15748907,
+            "total_us": 16252221,
+            "proposed": 229,
+            "accepted": 155,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 1,
+            "checkpoint_recovery_us": 7204812,
+            "checkpoint_replayed_inputs": 344,
+            "checkpoint_local_margin_recoveries": 3,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "prospective-long-chat-\u71c8\u7bb1",
+            "finish": "max_output_tokens",
+            "length": 384,
+            "token_sha256": "6ab5995df4191f7fd65258a2024a5e2ce36bac7571ac1d90f09ebc1aa22b6092",
+            "decode_us": 9898321,
+            "total_us": 10398296,
+            "proposed": 263,
+            "accepted": 120,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 2,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "prospective-long-chat-\u9418\u9336",
+            "finish": "max_output_tokens",
+            "length": 384,
+            "token_sha256": "37ae9dc8bdd775392a007b0f4b87357c1989c670aff99e4166257b8be594dda5",
+            "decode_us": 9935774,
+            "total_us": 10341344,
+            "proposed": 259,
+            "accepted": 126,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 8,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "prospective-long-chat-album",
+            "finish": "max_output_tokens",
+            "length": 384,
+            "token_sha256": "e4c9da334883ea2881816f95fa1e0a775706864e8bc0f37e42b213ebed8535d0",
+            "decode_us": 14875629,
+            "total_us": 15382012,
+            "proposed": 260,
+            "accepted": 123,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 1,
+            "checkpoint_recovery_us": 5058359,
+            "checkpoint_replayed_inputs": 240,
+            "checkpoint_local_margin_recoveries": 3,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "prospective-long-chat-taller",
+            "finish": "max_output_tokens",
+            "length": 384,
+            "token_sha256": "29342c82cf5587f2c82b6c7e3293af90e5278a6b9191c12ed1b69b03d7c0c2aa",
+            "decode_us": 11071076,
+            "total_us": 11575840,
+            "proposed": 260,
+            "accepted": 122,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 1,
+            "checkpoint_recovery_us": 1172175,
+            "checkpoint_replayed_inputs": 53,
+            "checkpoint_local_margin_recoveries": 6,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "prospective-long-chat-\u4fbf\u7b8b",
+            "finish": "stop",
+            "length": 352,
+            "token_sha256": "440ea54bdee103a5b978dbd0e2354a80cf6aff678ecba14493b4f5e306a103af",
+            "decode_us": 12012233,
+            "total_us": 12515655,
+            "proposed": 244,
+            "accepted": 114,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 1,
+            "checkpoint_recovery_us": 2929040,
+            "checkpoint_replayed_inputs": 139,
+            "checkpoint_local_margin_recoveries": 5,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "prospective-long-chat-\u98a8\u666f",
+            "finish": "stop",
+            "length": 376,
+            "token_sha256": "e5a3597719f0b72bd34d9f1d73ca9e2780ebce702e0bd858576b7e1208a04826",
+            "decode_us": 17482463,
+            "total_us": 17984756,
+            "proposed": 268,
+            "accepted": 109,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 4,
+            "checkpoint_recovery_us": 7289857,
+            "checkpoint_replayed_inputs": 343,
+            "checkpoint_local_margin_recoveries": 5,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          }
+        ]
+      },
+      "short": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 40.08387386327719,
+        "history_copy_proposed_tokens": 1,
+        "history_copy_accepted_tokens": 1,
+        "service_tok_s": 24.27936987026808,
+        "runs": [
+          {
+            "id": "prospective-short-chat-locker",
+            "finish": "stop",
+            "length": 17,
+            "token_sha256": "040728c82251d163517cce38ae3069bd914d26fe9702fc0ec3073770fa375c31",
+            "decode_us": 382280,
+            "total_us": 774154,
+            "proposed": 10,
+            "accepted": 7,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 0,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "prospective-short-chat-prints",
+            "finish": "stop",
+            "length": 35,
+            "token_sha256": "2d096f58e6926c20fedcb51d854f8a20c1002594c633adb8c4e61f3a3873246e",
+            "decode_us": 722964,
+            "total_us": 1123727,
+            "proposed": 19,
+            "accepted": 16,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 1,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "prospective-short-chat-umbrella-zh",
+            "finish": "stop",
+            "length": 14,
+            "token_sha256": "0eee249234ea2c6c893272706c88a6956971b27a5d65278e8bb0096c5c1739d2",
+            "decode_us": 307671,
+            "total_us": 704438,
+            "proposed": 8,
+            "accepted": 6,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 0,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "prospective-short-chat-storybook-zh",
+            "finish": "stop",
+            "length": 50,
+            "token_sha256": "feeaf6dce82a8fc9d79ce1cf1b5f07b875da3a72b804bac94cd85422d0b3d7aa",
+            "decode_us": 1245380,
+            "total_us": 1642804,
+            "proposed": 33,
+            "accepted": 17,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 1,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "prospective-short-chat-postcard-es",
+            "finish": "stop",
+            "length": 11,
+            "token_sha256": "51c23330d38fd51512fdfd2c5cb13aa23abfff7e160ef659897b4ced2f6d2f38",
+            "decode_us": 396842,
+            "total_us": 806788,
+            "proposed": 9,
+            "accepted": 2,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 2,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "prospective-short-chat-tray-es",
+            "finish": "stop",
+            "length": 29,
+            "token_sha256": "54ecaa93a2c21d7106438271ed02203f175252fe381b930df414fe669a8c1901",
+            "decode_us": 613281,
+            "total_us": 1114646,
+            "proposed": 17,
+            "accepted": 13,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 0,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "prospective-short-chat-ticket-ja",
+            "finish": "stop",
+            "length": 14,
+            "token_sha256": "cac61580734152e46064190d5233df32b6ecfd12203625ddb9ecd7b2277ce63b",
+            "decode_us": 375503,
+            "total_us": 775144,
+            "proposed": 10,
+            "accepted": 4,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 0,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          },
+          {
+            "id": "prospective-short-chat-window-ja",
+            "finish": "stop",
+            "length": 21,
+            "token_sha256": "d93760d38599ea84570022c3b23fae8efa689964a62c07ceca34de0578aec131",
+            "decode_us": 521506,
+            "total_us": 925060,
+            "proposed": 14,
+            "accepted": 7,
+            "direct_steps": 0,
+            "checkpoint_recovery_count": 0,
+            "checkpoint_recovery_us": 0,
+            "checkpoint_replayed_inputs": 0,
+            "checkpoint_local_margin_recoveries": 0,
+            "checkpoint_local_tie_agreements": 0,
+            "checkpoint_rejected_adjudications": 0
+          }
+        ]
+      }
+    },
+    "qa_exit_status": {
+      "grok": "0",
+      "claude": "0",
+      "agy": "0",
+      "qwen": "0"
+    },
+    "qa_reply_sha256": {
+      "grok": "465aaea797b59404954f481e2aa8c4699112de497784a9c65dd951656c0c03e9",
+      "claude": "34d8308b955acc0fc60c9e940d1a2be9f49b2ff13bf09222bc3e1f90c4aa3567",
+      "agy": "b817601520c12013121cdc26b3d284d94150098fba9a938cac803a0992f440f8",
+      "qwen": "ca5e4584b7fe3d2aa48846ee098df92600199dfd0a285a36a7ce79ff4c33ed93"
+    }
+  },
+  "prospective_protocol_qa": {
+    "grok": {
+      "exit": "0",
+      "reply_sha256": "0667d5ccd82b430356d40546071ce384dead3db0120bb06992175a0cec72ec53"
+    },
+    "agy": {
+      "exit": "0",
+      "reply_sha256": "42e5f64fdfe6274cad2a63dee408ef1a3176bc907c7f9177ed36ff7ed8ea7ed3"
+    },
+    "qwen": {
+      "exit": "0",
+      "reply_sha256": "4ac3753027dec14401952620a8d31d21e9a895b8a7ddbfb441968032eb7814ca"
+    },
+    "claude": {
+      "exit": "0",
+      "reply_sha256": "43e68cc7d99980117d2114412077103bf5d763c061286b74044ecf7052455432"
+    }
+  },
+  "scatter_margin_reduction": {
+    "implementation": "24ebd6f26",
+    "hardware": "Apple M4",
+    "metric": "median warmed MLX Python graph construction and synchronous GPU evaluation, microseconds",
+    "rows_per_dtype": [
+      {
+        "dtype": "mlx.core.float16",
+        "rows": 2,
+        "median_us": {
+          "mask": 377.31,
+          "scatter": 342.92,
+          "tile": 355.23
+        }
+      },
+      {
+        "dtype": "mlx.core.float16",
+        "rows": 5,
+        "median_us": {
+          "mask": 358.06,
+          "scatter": 303.33,
+          "tile": 309.33
+        }
+      },
+      {
+        "dtype": "mlx.core.bfloat16",
+        "rows": 2,
+        "median_us": {
+          "mask": 327.58,
+          "scatter": 302.0,
+          "tile": 303.48
+        }
+      },
+      {
+        "dtype": "mlx.core.bfloat16",
+        "rows": 5,
+        "median_us": {
+          "mask": 360.31,
+          "scatter": 304.79,
+          "tile": 309.48
+        }
+      }
+    ],
+    "native_unit_tests": 6,
+    "qa": {
+      "grok": {
+        "exit": "0",
+        "reply_sha256": "981ea71d0bf44138d25ec3f40f5f7a8afba2b89dcdf8aa0e33f770b80e7004d2"
+      },
+      "agy": {
+        "exit": "0",
+        "reply_sha256": "69731e803306b1fed3ce3daebdd2aaa1b94b247eb032ff34f3f18efb737d3cad"
+      },
+      "qwen": {
+        "exit": "0",
+        "reply_sha256": "f6ce9fa44f553192293ee5203110cf77c3d7832d792c738ca8caf2ac9af38c16"
+      },
+      "claude": {
+        "exit": "0",
+        "reply_sha256": "cfc308f3ea745fa107a535fb5ad118b518c9a2d70a6b03465fb18d6eb28bb77c"
       }
     }
   }
