@@ -163,6 +163,19 @@
         "finish_reasons_equal": 8,
         "history_us": 15294230
       }
+    },
+    "long": {
+      "selected": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 26.694753832041183,
+        "history_copy_proposed_tokens": 3,
+        "history_copy_accepted_tokens": 0,
+        "service_tok_s": 25.868922341136788,
+        "finish_reasons_equal": 8,
+        "history_us": 33560253
+      }
     }
   }
 }
