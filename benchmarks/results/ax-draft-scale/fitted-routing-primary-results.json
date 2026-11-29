@@ -2920,5 +2920,34 @@
         }
       }
     }
+  },
+  "blind_prefix_review": {
+    "scope": "Rust reader, JavaScript events, C++ spans and Go queue, 256-token first warm AX and direct outputs",
+    "key": {
+      "routing-code-rust-reader": {
+        "A": "ax",
+        "B": "direct"
+      },
+      "routing-code-javascript-events": {
+        "A": "direct",
+        "B": "ax"
+      },
+      "routing-code-cpp-spans": {
+        "A": "ax",
+        "B": "direct"
+      },
+      "routing-code-go-queue": {
+        "A": "direct",
+        "B": "ax"
+      }
+    },
+    "prompt_sha256": "b661217a93717a246999b432f961adbf1ce9181b669c3c84666a587c784d0159",
+    "response_sha256": {
+      "grok": "1c5b9621fb0f677f2fdda4fa45253cfad4cc2db607e69453f6cb474337e7fef8",
+      "claude": "ed1ae5966f5606e57544d6d16717863a87b1cd12043b9a7c32b489c8c20728f1",
+      "agy": "07a956baa2a712e94333c68c942a19784e5137a55cc04537e3013974943c8bdf",
+      "qwen": "f081b3ceb0fe3ea8b046db3ea079f2266f55f5ea9117e1f93e95fae6daf7cdbd"
+    },
+    "finding": "None of the four tasks contained a complete implementation in either prefix. Reviewers differed over the direct Rust discussion of Interrupted. Complete program correctness could not be assessed."
   }
 }
