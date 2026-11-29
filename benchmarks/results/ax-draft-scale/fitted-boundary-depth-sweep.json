@@ -107,6 +107,20 @@
       "steps": 626,
       "draft_tokens": 2469,
       "accepted_tokens": 1414
+    },
+    "boundary-depth-confirm-reverse": {
+      "requests": 8,
+      "exact": 8,
+      "mismatches": [],
+      "decode_tok_s": 40.165679490084884,
+      "history_copy_proposed_tokens": 1,
+      "history_copy_accepted_tokens": 0,
+      "service_tok_s": 38.585527657561734,
+      "finish_reasons_equal": 8,
+      "recovery_us": 11884127,
+      "steps": 626,
+      "draft_tokens": 2469,
+      "accepted_tokens": 1414
     }
   },
   "selected_depth": 4
