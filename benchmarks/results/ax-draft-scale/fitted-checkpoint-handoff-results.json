@@ -1,0 +1,329 @@
+{
+  "implementation": "986c48fc2",
+  "server_sha256": "29f4a383e904f85705050679bf80eb3c1f4b07338fbe2edfbdd0cbb7338a2bbf",
+  "profile": "Checkpoint timing enabled for both M4 arms. Depth one, trained 49152-row head, one additional history-supported slot, zero margin, singleton replay.",
+  "qa": {
+    "grok": {
+      "successful": true,
+      "response_sha256": "4aae71700094d9efe0e0e692c3d08e24f4d9b72e406387e0928d3c41d83e21b8"
+    },
+    "claude": {
+      "successful": true,
+      "response_sha256": "f63ca25d87b221db7a8c1b38c7ec44d4e7967f5121fe9dfada11363ea06fd32b"
+    },
+    "agy": {
+      "successful": true,
+      "response_sha256": "cad5c2d5a68d1dfe3ab170873b1213d4c97bfd68844d28fa94db2284d894640d"
+    },
+    "qwen": {
+      "successful": true,
+      "response_sha256": "d9ae50b3ba2ea02bba38a83b9cf29b945e03e012a2981a30517537adbd813e8c"
+    }
+  },
+  "m4": {
+    "serial": {
+      "requests": 8,
+      "exact": 3,
+      "mismatches": [
+        {
+          "id": "prospective-long-chat-radio",
+          "first_difference": 13
+        },
+        {
+          "id": "prospective-long-chat-\u71c8\u7bb1",
+          "first_difference": 347
+        },
+        {
+          "id": "prospective-long-chat-taller",
+          "first_difference": 28
+        },
+        {
+          "id": "prospective-long-chat-\u4fbf\u7b8b",
+          "first_difference": 104
+        },
+        {
+          "id": "prospective-long-chat-\u98a8\u666f",
+          "first_difference": 229
+        }
+      ],
+      "decode_tok_s": 9.999875986841886,
+      "history_copy_proposed_tokens": 11,
+      "history_copy_accepted_tokens": 8,
+      "service_tok_s": 9.775241983477745,
+      "per_request": [
+        {
+          "id": "prospective-long-chat-radio",
+          "token_sha256": "1c0cd66334177a9d79c18d3738a21468c176c7c4e2d5ba2762b15dd1067f7da5",
+          "tokens": 384,
+          "finish": "max_output_tokens",
+          "generated": 383,
+          "decode_us": 36342342,
+          "total_us": 37328389,
+          "proposed": 231,
+          "accepted": 152,
+          "direct_steps": 0,
+          "recoveries": 8,
+          "replayed_inputs": 347,
+          "recovery_us": 20032216
+        },
+        {
+          "id": "prospective-long-chat-map",
+          "token_sha256": "490f63618ea20da8e7330e428c71b02175a0a8dbfdd115c273300cbf94ac6a9e",
+          "tokens": 384,
+          "finish": "max_output_tokens",
+          "generated": 383,
+          "decode_us": 38324168,
+          "total_us": 39317728,
+          "proposed": 244,
+          "accepted": 141,
+          "direct_steps": 0,
+          "recoveries": 12,
+          "replayed_inputs": 357,
+          "recovery_us": 21174386
+        },
+        {
+          "id": "prospective-long-chat-\u71c8\u7bb1",
+          "token_sha256": "97a8ade1c54242e48cdd3380074d00e1815d9caf3201bf0a614ad9fcd7274970",
+          "tokens": 384,
+          "finish": "max_output_tokens",
+          "generated": 383,
+          "decode_us": 35599133,
+          "total_us": 36586269,
+          "proposed": 263,
+          "accepted": 120,
+          "direct_steps": 0,
+          "recoveries": 9,
+          "replayed_inputs": 287,
+          "recovery_us": 16922047
+        },
+        {
+          "id": "prospective-long-chat-\u9418\u9336",
+          "token_sha256": "f24e3df83a207b382c302610e1396b7baa9d55ea7d5afcb6fa47987a7bb306d0",
+          "tokens": 384,
+          "finish": "max_output_tokens",
+          "generated": 383,
+          "decode_us": 39515311,
+          "total_us": 40285851,
+          "proposed": 264,
+          "accepted": 121,
+          "direct_steps": 0,
+          "recoveries": 17,
+          "replayed_inputs": 344,
+          "recovery_us": 20896519
+        },
+        {
+          "id": "prospective-long-chat-album",
+          "token_sha256": "574befeec25113eb2003b1a3517901cbb0008202918bbba3538223082929171f",
+          "tokens": 384,
+          "finish": "max_output_tokens",
+          "generated": 383,
+          "decode_us": 40713862,
+          "total_us": 41709724,
+          "proposed": 268,
+          "accepted": 114,
+          "direct_steps": 0,
+          "recoveries": 15,
+          "replayed_inputs": 364,
+          "recovery_us": 21628113
+        },
+        {
+          "id": "prospective-long-chat-taller",
+          "token_sha256": "507af9954134061da67725aad34e072fef695e13d86e259a47710f7396e70c0b",
+          "tokens": 384,
+          "finish": "max_output_tokens",
+          "generated": 383,
+          "decode_us": 36846130,
+          "total_us": 37836987,
+          "proposed": 255,
+          "accepted": 127,
+          "direct_steps": 0,
+          "recoveries": 6,
+          "replayed_inputs": 322,
+          "recovery_us": 18700023
+        },
+        {
+          "id": "prospective-long-chat-\u4fbf\u7b8b",
+          "token_sha256": "6ea05f442f02f56f506d817aea19fd0e51c155f1d25d051e840bd1f1011a224b",
+          "tokens": 318,
+          "finish": "stop",
+          "generated": 317,
+          "decode_us": 32826546,
+          "total_us": 33813947,
+          "proposed": 216,
+          "accepted": 106,
+          "direct_steps": 0,
+          "recoveries": 8,
+          "replayed_inputs": 304,
+          "recovery_us": 17750643
+        },
+        {
+          "id": "prospective-long-chat-\u98a8\u666f",
+          "token_sha256": "f4b94b220173c1ef9b561f2b2fe3f18598ff7288d2d31856b4923c2e0da21cd5",
+          "tokens": 380,
+          "finish": "stop",
+          "generated": 379,
+          "decode_us": 39236221,
+          "total_us": 40223477,
+          "proposed": 273,
+          "accepted": 110,
+          "direct_steps": 0,
+          "recoveries": 6,
+          "replayed_inputs": 348,
+          "recovery_us": 20016913
+        }
+      ],
+      "counts": {
+        "proposed": 2014,
+        "accepted": 991,
+        "direct_steps": 0,
+        "recoveries": 81,
+        "replayed_inputs": 2673,
+        "recovery_us": 157120860
+      }
+    },
+    "direct-tail": {
+      "requests": 8,
+      "exact": 7,
+      "mismatches": [
+        {
+          "id": "prospective-long-chat-radio",
+          "first_difference": 13
+        }
+      ],
+      "decode_tok_s": 15.079942731816173,
+      "history_copy_proposed_tokens": 0,
+      "history_copy_accepted_tokens": 0,
+      "service_tok_s": 14.559444007875374,
+      "per_request": [
+        {
+          "id": "prospective-long-chat-radio",
+          "token_sha256": "75350746b1f57167e270793c0665819e463ffed7be35b69b6ddfadba16beb1cd",
+          "tokens": 384,
+          "finish": "max_output_tokens",
+          "generated": 383,
+          "decode_us": 25345574,
+          "total_us": 26330967,
+          "proposed": 17,
+          "accepted": 13,
+          "direct_steps": 352,
+          "recoveries": 1,
+          "replayed_inputs": 29,
+          "recovery_us": 1692874
+        },
+        {
+          "id": "prospective-long-chat-map",
+          "token_sha256": "490f63618ea20da8e7330e428c71b02175a0a8dbfdd115c273300cbf94ac6a9e",
+          "tokens": 384,
+          "finish": "max_output_tokens",
+          "generated": 383,
+          "decode_us": 24638178,
+          "total_us": 25626675,
+          "proposed": 4,
+          "accepted": 1,
+          "direct_steps": 377,
+          "recoveries": 1,
+          "replayed_inputs": 4,
+          "recovery_us": 289480
+        },
+        {
+          "id": "prospective-long-chat-\u71c8\u7bb1",
+          "token_sha256": "056569b79b3aedd0e17869aacb200a7156ca6b8e48946fcd02f9be5be40e050c",
+          "tokens": 384,
+          "finish": "max_output_tokens",
+          "generated": 383,
+          "decode_us": 26742730,
+          "total_us": 27729233,
+          "proposed": 39,
+          "accepted": 20,
+          "direct_steps": 323,
+          "recoveries": 1,
+          "replayed_inputs": 58,
+          "recovery_us": 3324793
+        },
+        {
+          "id": "prospective-long-chat-\u9418\u9336",
+          "token_sha256": "f24e3df83a207b382c302610e1396b7baa9d55ea7d5afcb6fa47987a7bb306d0",
+          "tokens": 384,
+          "finish": "max_output_tokens",
+          "generated": 383,
+          "decode_us": 25759655,
+          "total_us": 26542023,
+          "proposed": 21,
+          "accepted": 7,
+          "direct_steps": 354,
+          "recoveries": 1,
+          "replayed_inputs": 26,
+          "recovery_us": 1591882
+        },
+        {
+          "id": "prospective-long-chat-album",
+          "token_sha256": "574befeec25113eb2003b1a3517901cbb0008202918bbba3538223082929171f",
+          "tokens": 384,
+          "finish": "max_output_tokens",
+          "generated": 383,
+          "decode_us": 25544774,
+          "total_us": 26567617,
+          "proposed": 18,
+          "accepted": 5,
+          "direct_steps": 359,
+          "recoveries": 1,
+          "replayed_inputs": 22,
+          "recovery_us": 1302304
+        },
+        {
+          "id": "prospective-long-chat-taller",
+          "token_sha256": "6c059fec79caf62d330adcc567067d3c723da85baefc7ec54cff3370423ef9bf",
+          "tokens": 384,
+          "finish": "max_output_tokens",
+          "generated": 383,
+          "decode_us": 24802741,
+          "total_us": 25807749,
+          "proposed": 6,
+          "accepted": 1,
+          "direct_steps": 375,
+          "recoveries": 1,
+          "replayed_inputs": 6,
+          "recovery_us": 401317
+        },
+        {
+          "id": "prospective-long-chat-\u4fbf\u7b8b",
+          "token_sha256": "062f3994e99a726f838e02d97efc828dedb37003bdc9db2f934df3c67df57552",
+          "tokens": 375,
+          "finish": "stop",
+          "generated": 374,
+          "decode_us": 24560413,
+          "total_us": 25562705,
+          "proposed": 10,
+          "accepted": 2,
+          "direct_steps": 363,
+          "recoveries": 1,
+          "replayed_inputs": 11,
+          "recovery_us": 682717
+        },
+        {
+          "id": "prospective-long-chat-\u98a8\u666f",
+          "token_sha256": "f9765e3ece72bf3a06837683152169910ae459b2d1878639f8e0eda34b7f70dd",
+          "tokens": 379,
+          "finish": "stop",
+          "generated": 378,
+          "decode_us": 24861345,
+          "total_us": 25868524,
+          "proposed": 11,
+          "accepted": 3,
+          "direct_steps": 365,
+          "recoveries": 1,
+          "replayed_inputs": 13,
+          "recovery_us": 796395
+        }
+      ],
+      "counts": {
+        "proposed": 126,
+        "accepted": 52,
+        "direct_steps": 2868,
+        "recoveries": 8,
+        "replayed_inputs": 169,
+        "recovery_us": 10081762
+      }
+    }
+  }
+}
