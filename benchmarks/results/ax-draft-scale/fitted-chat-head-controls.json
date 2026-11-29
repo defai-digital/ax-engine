@@ -1917,5 +1917,455 @@
         ]
       }
     }
+  },
+  "middle_depth_screen": {
+    "frozen_setting": {
+      "depth": 2,
+      "margin": 0.03125,
+      "keep_ties": true,
+      "readout_sha256": "3aef25f224efb279de6cbd56bf1fa5e8e290c4347d700c727e60e8a11689b8c5",
+      "readout_rows": 49152,
+      "head_bits": 4
+    },
+    "selection_rule": "Froze the first middle-depth screen that matched all six chat streams and exceeded the previous 36.1 decode tok/s DFlash2 measurement. The later three depth trials did not affect selection.",
+    "arms": {
+      "crossed-mixed-1": {
+        "requests": 6,
+        "exact": 5,
+        "mismatches": [
+          {
+            "id": "chat-reading-zh",
+            "first_difference": 22
+          }
+        ],
+        "decode_tok_s": 43.942050657351835,
+        "service_tok_s": 38.01956755587681,
+        "samples": [
+          {
+            "id": "chat-shift",
+            "decode_us": 2698093,
+            "service_us": 3099326,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+            "proposed": 73,
+            "accepted": 54
+          },
+          {
+            "id": "chat-coffee",
+            "decode_us": 2692805,
+            "service_us": 3094964,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+            "proposed": 72,
+            "accepted": 55
+          },
+          {
+            "id": "chat-draft",
+            "decode_us": 643240,
+            "service_us": 1040925,
+            "tokens": 28,
+            "stop": "stop",
+            "sha256": "b2777645227903b5343fe2a78e2ab6f5c552337ae53f069ee9df7ef53702d820",
+            "proposed": 17,
+            "accepted": 11
+          },
+          {
+            "id": "chat-budget",
+            "decode_us": 2680017,
+            "service_us": 3181405,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d",
+            "proposed": 70,
+            "accepted": 56
+          },
+          {
+            "id": "chat-bus-zh",
+            "decode_us": 3179493,
+            "service_us": 3580252,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+            "proposed": 80,
+            "accepted": 46
+          },
+          {
+            "id": "chat-reading-zh",
+            "decode_us": 3171648,
+            "service_us": 3573028,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "5455802c609f003d0deba8575bae99dd03a8c29ea74f64490862d924de4850a5",
+            "proposed": 82,
+            "accepted": 45
+          }
+        ]
+      },
+      "crossed-compact-4": {
+        "requests": 6,
+        "exact": 6,
+        "mismatches": [],
+        "decode_tok_s": 34.036316955849394,
+        "service_tok_s": 30.421250062903223,
+        "samples": [
+          {
+            "id": "chat-shift",
+            "decode_us": 3409970,
+            "service_us": 3813184,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+            "proposed": 210,
+            "accepted": 74
+          },
+          {
+            "id": "chat-coffee",
+            "decode_us": 3772201,
+            "service_us": 4175979,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+            "proposed": 226,
+            "accepted": 69
+          },
+          {
+            "id": "chat-draft",
+            "decode_us": 791878,
+            "service_us": 1189728,
+            "tokens": 28,
+            "stop": "stop",
+            "sha256": "b2777645227903b5343fe2a78e2ab6f5c552337ae53f069ee9df7ef53702d820",
+            "proposed": 48,
+            "accepted": 16
+          },
+          {
+            "id": "chat-budget",
+            "decode_us": 2773456,
+            "service_us": 3279533,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d",
+            "proposed": 163,
+            "accepted": 85
+          },
+          {
+            "id": "chat-bus-zh",
+            "decode_us": 4426690,
+            "service_us": 4825957,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+            "proposed": 265,
+            "accepted": 60
+          },
+          {
+            "id": "chat-reading-zh",
+            "decode_us": 4275618,
+            "service_us": 4673954,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c",
+            "proposed": 268,
+            "accepted": 60
+          }
+        ]
+      },
+      "mid-mixed-2": {
+        "requests": 6,
+        "exact": 6,
+        "mismatches": [],
+        "decode_tok_s": 41.3662200198008,
+        "service_tok_s": 36.08557120596142,
+        "samples": [
+          {
+            "id": "chat-shift",
+            "decode_us": 2948681,
+            "service_us": 3350261,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+            "proposed": 122,
+            "accepted": 66
+          },
+          {
+            "id": "chat-coffee",
+            "decode_us": 2888080,
+            "service_us": 3292031,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+            "proposed": 117,
+            "accepted": 68
+          },
+          {
+            "id": "chat-draft",
+            "decode_us": 584707,
+            "service_us": 983814,
+            "tokens": 28,
+            "stop": "stop",
+            "sha256": "b2777645227903b5343fe2a78e2ab6f5c552337ae53f069ee9df7ef53702d820",
+            "proposed": 24,
+            "accepted": 16
+          },
+          {
+            "id": "chat-budget",
+            "decode_us": 2702776,
+            "service_us": 3206123,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d",
+            "proposed": 108,
+            "accepted": 72
+          },
+          {
+            "id": "chat-bus-zh",
+            "decode_us": 3512306,
+            "service_us": 3913157,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+            "proposed": 138,
+            "accepted": 58
+          },
+          {
+            "id": "chat-reading-zh",
+            "decode_us": 3366846,
+            "service_us": 3766168,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c",
+            "proposed": 137,
+            "accepted": 58
+          }
+        ]
+      },
+      "mid-compact-2": {
+        "requests": 6,
+        "exact": 6,
+        "mismatches": [],
+        "decode_tok_s": 40.792757326043386,
+        "service_tok_s": 35.651908217684785,
+        "samples": [
+          {
+            "id": "chat-shift",
+            "decode_us": 2944280,
+            "service_us": 3346637,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+            "proposed": 122,
+            "accepted": 66
+          },
+          {
+            "id": "chat-coffee",
+            "decode_us": 2887453,
+            "service_us": 3290211,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+            "proposed": 117,
+            "accepted": 68
+          },
+          {
+            "id": "chat-draft",
+            "decode_us": 636757,
+            "service_us": 1035115,
+            "tokens": 28,
+            "stop": "stop",
+            "sha256": "b2777645227903b5343fe2a78e2ab6f5c552337ae53f069ee9df7ef53702d820",
+            "proposed": 26,
+            "accepted": 15
+          },
+          {
+            "id": "chat-budget",
+            "decode_us": 2711818,
+            "service_us": 3215911,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d",
+            "proposed": 108,
+            "accepted": 72
+          },
+          {
+            "id": "chat-bus-zh",
+            "decode_us": 3498539,
+            "service_us": 3901380,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+            "proposed": 138,
+            "accepted": 58
+          },
+          {
+            "id": "chat-reading-zh",
+            "decode_us": 3549524,
+            "service_us": 3947471,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c",
+            "proposed": 145,
+            "accepted": 54
+          }
+        ]
+      },
+      "mid-mixed-3": {
+        "requests": 6,
+        "exact": 6,
+        "mismatches": [],
+        "decode_tok_s": 39.95262174294097,
+        "service_tok_s": 35.01310999861205,
+        "samples": [
+          {
+            "id": "chat-shift",
+            "decode_us": 3026430,
+            "service_us": 3429500,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+            "proposed": 167,
+            "accepted": 71
+          },
+          {
+            "id": "chat-coffee",
+            "decode_us": 3001498,
+            "service_us": 3404915,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+            "proposed": 162,
+            "accepted": 72
+          },
+          {
+            "id": "chat-draft",
+            "decode_us": 657845,
+            "service_us": 1057441,
+            "tokens": 28,
+            "stop": "stop",
+            "sha256": "b2777645227903b5343fe2a78e2ab6f5c552337ae53f069ee9df7ef53702d820",
+            "proposed": 36,
+            "accepted": 16
+          },
+          {
+            "id": "chat-budget",
+            "decode_us": 2410707,
+            "service_us": 2914205,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d",
+            "proposed": 129,
+            "accepted": 83
+          },
+          {
+            "id": "chat-bus-zh",
+            "decode_us": 3796996,
+            "service_us": 4197983,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+            "proposed": 200,
+            "accepted": 60
+          },
+          {
+            "id": "chat-reading-zh",
+            "decode_us": 3676150,
+            "service_us": 4074524,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c",
+            "proposed": 201,
+            "accepted": 59
+          }
+        ]
+      },
+      "mid-compact-3": {
+        "requests": 6,
+        "exact": 6,
+        "mismatches": [],
+        "decode_tok_s": 39.58843338402885,
+        "service_tok_s": 34.73776162136734,
+        "samples": [
+          {
+            "id": "chat-shift",
+            "decode_us": 3054107,
+            "service_us": 3457128,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+            "proposed": 170,
+            "accepted": 70
+          },
+          {
+            "id": "chat-coffee",
+            "decode_us": 3070452,
+            "service_us": 3473114,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+            "proposed": 168,
+            "accepted": 70
+          },
+          {
+            "id": "chat-draft",
+            "decode_us": 707044,
+            "service_us": 1106273,
+            "tokens": 28,
+            "stop": "stop",
+            "sha256": "b2777645227903b5343fe2a78e2ab6f5c552337ae53f069ee9df7ef53702d820",
+            "proposed": 39,
+            "accepted": 15
+          },
+          {
+            "id": "chat-budget",
+            "decode_us": 2388029,
+            "service_us": 2891342,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d",
+            "proposed": 129,
+            "accepted": 83
+          },
+          {
+            "id": "chat-bus-zh",
+            "decode_us": 3763603,
+            "service_us": 4164825,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+            "proposed": 200,
+            "accepted": 60
+          },
+          {
+            "id": "chat-reading-zh",
+            "decode_us": 3738821,
+            "service_us": 4137112,
+            "tokens": 128,
+            "stop": "max_output_tokens",
+            "sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c",
+            "proposed": 207,
+            "accepted": 57
+          }
+        ]
+      }
+    },
+    "reading_probe": {
+      "output_index": 22,
+      "offset": 98,
+      "row": 1,
+      "depth_one_pre_recheck_scores": [
+        16.984375,
+        16.96875
+      ],
+      "depth_one_raw": 134519,
+      "depth_one_recheck": 134519,
+      "same_boundary_replay": 102283,
+      "from_prefill_singleton": 102283,
+      "depth_four_pre_recheck_scores": [
+        16.984375,
+        16.984375
+      ],
+      "depth_four_raw": 102283
+    }
   }
 }

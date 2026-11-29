@@ -121,3 +121,9 @@ With exact finite ties retaining the original target argmax, the 32,768-row teac
 ### Long coding after keeping exact ties
 
 At one proposal and margin 0.03125, keeping finite ties matched 8/8 of the newer raw coding streams at 49.73 decode tok/s and 14/14 of the earlier streams at 49.08 tok/s. These are single passes against the earlier M2 Ultra direct references. The quoted-record prompt informed this change. It is development data for this variant. [Full output digests and timings](fitted-prospective-long-runs.json)
+
+### Two-proposal chat candidate
+
+At two proposals and margin 0.03125, the 49,152-row bilingual readout matched all six direct conversations at 41.37 decode tok/s and 36.09 service tok/s on M2 Ultra. This was the first middle-depth candidate to clear the development screen. Its settings were frozen for same-executable repetition and the separate multilingual suite. With one proposal the bilingual readout matched 5/6 at 43.94 tok/s. With four proposals the compact teacher-supported head matched 6/6 at 34.04 tok/s and the larger bilingual head matched 6/6 at 34.64 tok/s.
+
+At output index 22 of the reading-group conversation, one-proposal verification selected 134519 on a margin of 0.015625. Its partial-cache recheck also selected 134519. Both a singleton replay from the block boundary and the direct trajectory selected 102283. Four-proposal verification had an exact tie on the same output position and selected 102283. [All head and depth screens with per-request counters](fitted-chat-head-controls.json)
