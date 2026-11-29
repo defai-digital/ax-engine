@@ -1,0 +1,277 @@
+{
+  "development": [
+    {
+      "name": "canonical",
+      "server_sha256": "10a2220b52fb516005bfde16980b253f1e4c1fb09a3e0c02c136b4f7ffc7856a",
+      "config": [
+        "--ax-fitted-replay",
+        "checkpoint-routed-consensus",
+        "--ax-fitted-native-bonus"
+      ],
+      "fresh": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 31.57063246531324,
+        "history_copy_proposed_tokens": 6,
+        "history_copy_accepted_tokens": 0,
+        "service_tok_s": 30.614501967004173
+      },
+      "python": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 39.974906732076064,
+        "history_copy_proposed_tokens": 9,
+        "history_copy_accepted_tokens": 1,
+        "service_tok_s": 38.404489244764655
+      },
+      "math": {
+        "requests": 6,
+        "exact": 6,
+        "mismatches": [],
+        "decode_tok_s": 52.24765667175479,
+        "history_copy_proposed_tokens": 4,
+        "history_copy_accepted_tokens": 2,
+        "service_tok_s": 42.80653061809941
+      },
+      "long": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 28.130811660336786,
+        "history_copy_proposed_tokens": 12,
+        "history_copy_accepted_tokens": 9,
+        "service_tok_s": 27.21167999976163
+      }
+    },
+    {
+      "name": "journal-ffn",
+      "server_sha256": "c720a005ab7aafce00f75bce6c40f454991f0bb3acbe8afacab29ccf1819fcb4",
+      "config": [
+        "--ax-fitted-replay",
+        "checkpoint-routed-consensus",
+        "--ax-fitted-native-bonus",
+        "--ax-fitted-journal-ffn"
+      ],
+      "fresh": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 32.15481775555621,
+        "history_copy_proposed_tokens": 6,
+        "history_copy_accepted_tokens": 0,
+        "service_tok_s": 31.161634683970586
+      },
+      "python": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 42.0498138172349,
+        "history_copy_proposed_tokens": 9,
+        "history_copy_accepted_tokens": 1,
+        "service_tok_s": 40.32150493716943
+      },
+      "math": {
+        "requests": 6,
+        "exact": 6,
+        "mismatches": [],
+        "decode_tok_s": 52.5597801100093,
+        "history_copy_proposed_tokens": 4,
+        "history_copy_accepted_tokens": 2,
+        "service_tok_s": 43.025537796696
+      },
+      "long": {
+        "requests": 8,
+        "exact": 8,
+        "mismatches": [],
+        "decode_tok_s": 28.565024921142253,
+        "history_copy_proposed_tokens": 12,
+        "history_copy_accepted_tokens": 9,
+        "service_tok_s": 27.61465821031513
+      }
+    },
+    {
+      "name": "journal-ffn-depth-2",
+      "server_sha256": "c720a005ab7aafce00f75bce6c40f454991f0bb3acbe8afacab29ccf1819fcb4",
+      "config": [
+        "--ax-fitted-verifier-depth",
+        "2",
+        "--ax-fitted-replay",
+        "checkpoint-routed-consensus",
+        "--ax-fitted-native-bonus",
+        "--ax-fitted-journal-ffn"
+      ],
+      "fresh": {
+        "requests": 8,
+        "exact": 5,
+        "mismatches": [
+          {
+            "id": "routing-code-rust-reader",
+            "first_difference": 93
+          },
+          {
+            "id": "routing-code-javascript-events",
+            "first_difference": 136
+          },
+          {
+            "id": "routing-code-cpp-spans",
+            "first_difference": 233
+          }
+        ],
+        "decode_tok_s": 36.16989467610356,
+        "history_copy_proposed_tokens": 3,
+        "history_copy_accepted_tokens": 0,
+        "service_tok_s": 34.897361033613485
+      }
+    },
+    {
+      "name": "journal-ffn-depth-4",
+      "server_sha256": "c720a005ab7aafce00f75bce6c40f454991f0bb3acbe8afacab29ccf1819fcb4",
+      "config": [
+        "--ax-fitted-verifier-depth",
+        "4",
+        "--ax-fitted-replay",
+        "checkpoint-routed-consensus",
+        "--ax-fitted-native-bonus",
+        "--ax-fitted-journal-ffn"
+      ],
+      "fresh": {
+        "requests": 8,
+        "exact": 7,
+        "mismatches": [
+          {
+            "id": "routing-code-rust-reader",
+            "first_difference": 93
+          }
+        ],
+        "decode_tok_s": 33.968412772962424,
+        "history_copy_proposed_tokens": 0,
+        "history_copy_accepted_tokens": 0,
+        "service_tok_s": 32.853681349642066
+      }
+    },
+    {
+      "name": "tail16",
+      "server_sha256": "74d9612fb1a73a9969cdf16ec4c3920d84e6ca2c6b4b096d896e22308df65f79",
+      "config": [
+        "--ax-fitted-replay",
+        "checkpoint-prefill-vote",
+        "--ax-fitted-witness-singleton-tail",
+        "16",
+        "--ax-fitted-native-bonus"
+      ],
+      "fresh": {
+        "requests": 8,
+        "exact": 6,
+        "mismatches": [
+          {
+            "id": "routing-code-rust-reader",
+            "first_difference": 93
+          },
+          {
+            "id": "routing-code-javascript-events",
+            "first_difference": 136
+          }
+        ],
+        "decode_tok_s": 41.3909443065975,
+        "history_copy_proposed_tokens": 9,
+        "history_copy_accepted_tokens": 1,
+        "service_tok_s": 39.71510770841928
+      }
+    },
+    {
+      "name": "tail32",
+      "server_sha256": "74d9612fb1a73a9969cdf16ec4c3920d84e6ca2c6b4b096d896e22308df65f79",
+      "config": [
+        "--ax-fitted-replay",
+        "checkpoint-prefill-vote",
+        "--ax-fitted-witness-singleton-tail",
+        "32",
+        "--ax-fitted-native-bonus"
+      ],
+      "fresh": {
+        "requests": 8,
+        "exact": 6,
+        "mismatches": [
+          {
+            "id": "routing-code-rust-reader",
+            "first_difference": 93
+          },
+          {
+            "id": "routing-code-javascript-events",
+            "first_difference": 136
+          }
+        ],
+        "decode_tok_s": 39.60072299272913,
+        "history_copy_proposed_tokens": 9,
+        "history_copy_accepted_tokens": 1,
+        "service_tok_s": 38.06969471803991
+      }
+    },
+    {
+      "name": "tail16canonical",
+      "server_sha256": "74d9612fb1a73a9969cdf16ec4c3920d84e6ca2c6b4b096d896e22308df65f79",
+      "config": [
+        "--ax-fitted-replay",
+        "checkpoint-prefill-vote",
+        "--ax-fitted-witness-singleton-tail",
+        "16",
+        "--ax-fitted-native-bonus",
+        "canonical"
+      ],
+      "fresh": {
+        "requests": 8,
+        "exact": 7,
+        "mismatches": [
+          {
+            "id": "routing-code-javascript-events",
+            "first_difference": 136
+          }
+        ],
+        "decode_tok_s": 36.222600665537016,
+        "history_copy_proposed_tokens": 6,
+        "history_copy_accepted_tokens": 0,
+        "service_tok_s": 34.947794598773974
+      }
+    },
+    {
+      "name": "tail32canonical",
+      "server_sha256": "74d9612fb1a73a9969cdf16ec4c3920d84e6ca2c6b4b096d896e22308df65f79",
+      "config": [
+        "--ax-fitted-replay",
+        "checkpoint-prefill-vote",
+        "--ax-fitted-witness-singleton-tail",
+        "32",
+        "--ax-fitted-native-bonus",
+        "canonical"
+      ],
+      "fresh": {
+        "requests": 8,
+        "exact": 7,
+        "mismatches": [
+          {
+            "id": "routing-code-javascript-events",
+            "first_difference": 136
+          }
+        ],
+        "decode_tok_s": 35.775919004441754,
+        "history_copy_proposed_tokens": 6,
+        "history_copy_accepted_tokens": 0,
+        "service_tok_s": 34.53730991557567
+      }
+    }
+  ],
+  "selected": [
+    36.442579695902396,
+    "journal-ffn",
+    "journal-ffn",
+    [
+      "--ax-fitted-replay",
+      "checkpoint-routed-consensus",
+      "--ax-fitted-native-bonus",
+      "--ax-fitted-journal-ffn"
+    ]
+  ],
+  "new_fixture_sha256": "fb75f1bf266e5cbf4ae61e4d93a17ebf9c5e04ab7346af37ce9ec82cacfbb8f7"
+}
