@@ -1,0 +1,146 @@
+{
+  "fixture_sha256": "db870e8d71ce2dc7d0d07d2b05068ca0e8f669747657f607065cfdf4934a0afd",
+  "device": "Apple M2 Ultra",
+  "qualifying_hardware": false,
+  "qa": {
+    "grok": {
+      "exit": 0,
+      "answer_sha256": "52fd6047790d63ae7f1a8435dfad93903616de4405b18fe94c4fce8ebfcbc8dc"
+    },
+    "claude": {
+      "exit": 0,
+      "answer_sha256": "7ea826a3b7c43de69616380dd7448526f084b17ab24df6cc396e807ce9551f73"
+    },
+    "agy": {
+      "exit": 0,
+      "answer_sha256": "a77847965e3d0e035364f4e3bf22fb7cc7c3d4d0d1e237d80f5dfc23ab16c9bd"
+    },
+    "qwen": {
+      "exit": 1,
+      "answer_sha256": null
+    }
+  },
+  "runs": {
+    "ordinary": {
+      "requests": 8,
+      "exact": 8,
+      "mismatches": [],
+      "decode_tok_s": 33.34590724675708,
+      "history_copy_proposed_tokens": 0,
+      "history_copy_accepted_tokens": 0,
+      "service_tok_s": 32.27027159215217,
+      "high_route_ids": [
+        "routing-code-cpp-spans",
+        "routing-code-swift-index"
+      ],
+      "recovery_us": 18542434,
+      "server_sha256": "374a82e5a03e5b36da38ca1835cb71ccb1f8ba7c4853093f8f4cf74e02366cea",
+      "opts": [
+        "--ax-fitted-verifier-depth",
+        "4",
+        "--ax-fitted-replay",
+        "checkpoint-routed-consensus",
+        "--ax-fitted-native-bonus",
+        "boundary",
+        "--ax-fitted-journal-ffn"
+      ]
+    },
+    "lead": {
+      "requests": 8,
+      "exact": 8,
+      "mismatches": [],
+      "decode_tok_s": 35.64808151024705,
+      "history_copy_proposed_tokens": 0,
+      "history_copy_accepted_tokens": 0,
+      "service_tok_s": 34.40605233372238,
+      "high_route_ids": [
+        "routing-code-python-postings",
+        "routing-code-rust-reader",
+        "routing-code-sql-visits",
+        "routing-code-go-queue",
+        "routing-code-cpp-spans",
+        "routing-code-swift-index",
+        "routing-code-typescript-tree"
+      ],
+      "recovery_us": 14295691,
+      "server_sha256": "374a82e5a03e5b36da38ca1835cb71ccb1f8ba7c4853093f8f4cf74e02366cea",
+      "opts": [
+        "--ax-fitted-verifier-depth",
+        "4",
+        "--ax-fitted-replay",
+        "checkpoint-routed-consensus",
+        "--ax-fitted-native-bonus",
+        "boundary",
+        "--ax-fitted-journal-ffn",
+        "--ax-fitted-lead-acceptance"
+      ]
+    },
+    "witness64": {
+      "requests": 8,
+      "exact": 6,
+      "mismatches": [
+        {
+          "id": "routing-code-javascript-events",
+          "first_difference": 136
+        },
+        {
+          "id": "routing-code-sql-visits",
+          "first_difference": 215
+        }
+      ],
+      "decode_tok_s": 36.797110257995364,
+      "history_copy_proposed_tokens": 6,
+      "history_copy_accepted_tokens": 0,
+      "service_tok_s": 35.481136336058476,
+      "high_route_ids": [
+        "routing-code-rust-reader",
+        "routing-code-javascript-events",
+        "routing-code-sql-visits",
+        "routing-code-go-queue",
+        "routing-code-cpp-spans",
+        "routing-code-swift-index",
+        "routing-code-typescript-tree"
+      ],
+      "recovery_us": 11053151,
+      "server_sha256": "de279efec20af88c48d237a4d0415a70ad47359c4d0d4f2cf53114ba895fe3b3",
+      "opts": [
+        "--ax-fitted-verifier-depth",
+        "1",
+        "--ax-fitted-replay",
+        "checkpoint-prefill-vote",
+        "--ax-fitted-native-bonus",
+        "canonical"
+      ]
+    },
+    "witness8": {
+      "requests": 8,
+      "exact": 8,
+      "mismatches": [],
+      "decode_tok_s": 32.304428829511096,
+      "history_copy_proposed_tokens": 6,
+      "history_copy_accepted_tokens": 0,
+      "service_tok_s": 31.298415691925292,
+      "high_route_ids": [
+        "routing-code-rust-reader",
+        "routing-code-javascript-events",
+        "routing-code-sql-visits",
+        "routing-code-go-queue",
+        "routing-code-cpp-spans",
+        "routing-code-swift-index",
+        "routing-code-typescript-tree"
+      ],
+      "recovery_us": 13917834,
+      "server_sha256": "de279efec20af88c48d237a4d0415a70ad47359c4d0d4f2cf53114ba895fe3b3",
+      "opts": [
+        "--ax-fitted-verifier-depth",
+        "1",
+        "--ax-fitted-replay",
+        "checkpoint-prefill-vote",
+        "--ax-fitted-native-bonus",
+        "canonical",
+        "--ax-fitted-witness-serial-layers",
+        "0"
+      ]
+    }
+  }
+}
