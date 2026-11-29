@@ -89,6 +89,88 @@
           "generation_us": 8934586
         }
       ]
+    },
+    "code": {
+      "requests": 8,
+      "exact": 8,
+      "mismatches": [],
+      "decode_tok_s": 36.30025973369667,
+      "history_copy_proposed_tokens": 0,
+      "history_copy_accepted_tokens": 0,
+      "service_tok_s": 35.01488979123278,
+      "stop_equal": 8,
+      "draft_tokens": 2624,
+      "accepted_tokens": 1376,
+      "decode_steps": 664,
+      "checkpoint_recovery_count": 6,
+      "checkpoint_replayed_inputs": 721,
+      "checkpoint_recovery_us": 14808363,
+      "requests_detail": [
+        {
+          "id": "recovery-code-python-bursts",
+          "trace_sha256": "2a53eb36a732cc2c6252461a7f8deaafa90cf45c2680f999b65ed1aad3c7d1af",
+          "steps": 86,
+          "replayed": 97,
+          "replay_us": 1995322,
+          "generation_us": 7298591
+        },
+        {
+          "id": "recovery-code-rust-grid",
+          "trace_sha256": "70aa8327433a7bad81c9d6ad263a69ded8f267a19b79f95603fc592c79fd1c30",
+          "steps": 74,
+          "replayed": 0,
+          "replay_us": 0,
+          "generation_us": 4593380
+        },
+        {
+          "id": "recovery-code-javascript-barrier",
+          "trace_sha256": "05217d14333341969b25584804f22944741a4cbd7c576ec088c2516af75744a2",
+          "steps": 83,
+          "replayed": 148,
+          "replay_us": 3030852,
+          "generation_us": 8161015
+        },
+        {
+          "id": "recovery-code-sql-gap",
+          "trace_sha256": "f13b5d3c79c4188b10dd72bfdc5f7e5bb6933425c142264bf227a1c48d530045",
+          "steps": 87,
+          "replayed": 210,
+          "replay_us": 4228534,
+          "generation_us": 9625712
+        },
+        {
+          "id": "recovery-code-go-merge",
+          "trace_sha256": "06ef23cd06da35daeeee2c405c601beaa0d7059e3a4c0874b7948d96e7ac4ebc",
+          "steps": 90,
+          "replayed": 25,
+          "replay_us": 653148,
+          "generation_us": 6298929
+        },
+        {
+          "id": "recovery-code-cpp-chunks",
+          "trace_sha256": "ae11e4c7494d7de8e92e5513e738765db290837eff7afde73588b38b77041889",
+          "steps": 76,
+          "replayed": 73,
+          "replay_us": 1520109,
+          "generation_us": 6275382
+        },
+        {
+          "id": "recovery-code-swift-ledger",
+          "trace_sha256": "7495fcb97f71e22923d6fd27fe9f44661e26bc413f827c2c11c8d54cd5ead047",
+          "steps": 78,
+          "replayed": 0,
+          "replay_us": 0,
+          "generation_us": 4849976
+        },
+        {
+          "id": "recovery-code-typescript-tree",
+          "trace_sha256": "ab8ddfffb280500bf0813582b6e4c822d34b340e3d406d3345d3289f0aa0143b",
+          "steps": 90,
+          "replayed": 168,
+          "replay_us": 3380398,
+          "generation_us": 9094960
+        }
+      ]
     }
   },
   "same_binary_baselines": {
