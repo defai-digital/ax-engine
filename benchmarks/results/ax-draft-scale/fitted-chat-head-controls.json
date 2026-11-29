@@ -435,5 +435,920 @@
       "proposed": 1185,
       "head_sha256": "e549568030f7326d5334177d91c9fa5a0e62cb019b0b077f670b8f041bf73736"
     }
+  },
+  "same_size_teacher_rows": {
+    "server_sha256": "8fed138508751185308424d5124dfb488fbb30e71977216a0d4d34ee2683b493",
+    "teacher_head_sha256": "d91dc20f67fed2650d19f29c48cbf939fddc902b7d32b26f7c96e6c0d110c990",
+    "training": {
+      "rows": 32768,
+      "training_examples": 128,
+      "training_sha256": "769f908d9af4ecccc03ae5cfe04f9ab8e22e88333a514950568d0d62386c364c",
+      "retained_parent_rows": 24576,
+      "teacher_positions": 3974,
+      "order": "mixed",
+      "sha256": "d91dc20f67fed2650d19f29c48cbf939fddc902b7d32b26f7c96e6c0d110c990"
+    },
+    "arms": {
+      "direct": {
+        "requests": 6,
+        "exact": 6,
+        "mismatches": [],
+        "decode_tok_s": 35.743849209766665,
+        "service_tok_s": 31.593620529118418,
+        "per_request": [
+          {
+            "id": "chat-shift",
+            "tokens": 128,
+            "token_sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+            "decode_us": 3542025,
+            "service_us": 3964915,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-coffee",
+            "tokens": 128,
+            "token_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+            "decode_us": 3548629,
+            "service_us": 3971040,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-draft",
+            "tokens": 28,
+            "token_sha256": "b2777645227903b5343fe2a78e2ab6f5c552337ae53f069ee9df7ef53702d820",
+            "decode_us": 792169,
+            "service_us": 1209494,
+            "finish_reason": "stop",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-budget",
+            "tokens": 128,
+            "token_sha256": "67756520b0ff72f35f1f01c6b7e98a5da31641709224738e23f3fe74a95f026d",
+            "decode_us": 3545447,
+            "service_us": 4066947,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-bus-zh",
+            "tokens": 128,
+            "token_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+            "decode_us": 3543209,
+            "service_us": 3963637,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-reading-zh",
+            "tokens": 128,
+            "token_sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c",
+            "decode_us": 3549190,
+            "service_us": 3967476,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": false,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 0,
+              "accepted_tokens": 0,
+              "decode_steps": 0
+            },
+            "dflash2_proposals": null
+          }
+        ]
+      },
+      "parent": {
+        "requests": 6,
+        "exact": 5,
+        "mismatches": [
+          {
+            "id": "chat-budget",
+            "first_difference": 82
+          }
+        ],
+        "decode_tok_s": 32.98169630444079,
+        "service_tok_s": 29.58726649091476,
+        "per_request": [
+          {
+            "id": "chat-shift",
+            "tokens": 128,
+            "token_sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+            "decode_us": 3545221,
+            "service_us": 3946389,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 218,
+              "accepted_tokens": 72,
+              "decode_steps": 55
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-coffee",
+            "tokens": 128,
+            "token_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+            "decode_us": 3634189,
+            "service_us": 4037200,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 218,
+              "accepted_tokens": 71,
+              "decode_steps": 56
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-draft",
+            "tokens": 28,
+            "token_sha256": "b2777645227903b5343fe2a78e2ab6f5c552337ae53f069ee9df7ef53702d820",
+            "decode_us": 787776,
+            "service_us": 1186068,
+            "finish_reason": "stop",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 48,
+              "accepted_tokens": 16,
+              "decode_steps": 12
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-budget",
+            "tokens": 128,
+            "token_sha256": "b261076c1dd855d504f8f9996ec88f3bbfbb8113081101e7ab39dc15e27750e8",
+            "decode_us": 2937826,
+            "service_us": 3443560,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 169,
+              "accepted_tokens": 84,
+              "decode_steps": 43
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-bus-zh",
+            "tokens": 128,
+            "token_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+            "decode_us": 4687699,
+            "service_us": 5087615,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 281,
+              "accepted_tokens": 56,
+              "decode_steps": 71
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-reading-zh",
+            "tokens": 128,
+            "token_sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c",
+            "decode_us": 4479028,
+            "service_us": 4876448,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 280,
+              "accepted_tokens": 57,
+              "decode_steps": 70
+            },
+            "dflash2_proposals": null
+          }
+        ]
+      },
+      "expanded": {
+        "requests": 6,
+        "exact": 5,
+        "mismatches": [
+          {
+            "id": "chat-budget",
+            "first_difference": 82
+          }
+        ],
+        "decode_tok_s": 34.08677287494073,
+        "service_tok_s": 30.46475859073128,
+        "per_request": [
+          {
+            "id": "chat-shift",
+            "tokens": 128,
+            "token_sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+            "decode_us": 3508846,
+            "service_us": 3911413,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 214,
+              "accepted_tokens": 73,
+              "decode_steps": 54
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-coffee",
+            "tokens": 128,
+            "token_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+            "decode_us": 3650414,
+            "service_us": 4052106,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 218,
+              "accepted_tokens": 71,
+              "decode_steps": 56
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-draft",
+            "tokens": 28,
+            "token_sha256": "b2777645227903b5343fe2a78e2ab6f5c552337ae53f069ee9df7ef53702d820",
+            "decode_us": 732968,
+            "service_us": 1131963,
+            "finish_reason": "stop",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 44,
+              "accepted_tokens": 17,
+              "decode_steps": 11
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-budget",
+            "tokens": 128,
+            "token_sha256": "b261076c1dd855d504f8f9996ec88f3bbfbb8113081101e7ab39dc15e27750e8",
+            "decode_us": 2953816,
+            "service_us": 3457864,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 169,
+              "accepted_tokens": 84,
+              "decode_steps": 43
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-bus-zh",
+            "tokens": 128,
+            "token_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+            "decode_us": 4454350,
+            "service_us": 4855150,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 265,
+              "accepted_tokens": 60,
+              "decode_steps": 67
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-reading-zh",
+            "tokens": 128,
+            "token_sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c",
+            "decode_us": 4120629,
+            "service_us": 4518479,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 256,
+              "accepted_tokens": 63,
+              "decode_steps": 64
+            },
+            "dflash2_proposals": null
+          }
+        ]
+      },
+      "compact": {
+        "requests": 6,
+        "exact": 5,
+        "mismatches": [
+          {
+            "id": "chat-budget",
+            "first_difference": 82
+          }
+        ],
+        "decode_tok_s": 33.593473001326636,
+        "service_tok_s": 30.07680752157921,
+        "per_request": [
+          {
+            "id": "chat-shift",
+            "tokens": 128,
+            "token_sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+            "decode_us": 3491656,
+            "service_us": 3894344,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 214,
+              "accepted_tokens": 73,
+              "decode_steps": 54
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-coffee",
+            "tokens": 128,
+            "token_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+            "decode_us": 3775340,
+            "service_us": 4177773,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 226,
+              "accepted_tokens": 69,
+              "decode_steps": 58
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-draft",
+            "tokens": 28,
+            "token_sha256": "b2777645227903b5343fe2a78e2ab6f5c552337ae53f069ee9df7ef53702d820",
+            "decode_us": 790289,
+            "service_us": 1188570,
+            "finish_reason": "stop",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 48,
+              "accepted_tokens": 16,
+              "decode_steps": 12
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-budget",
+            "tokens": 128,
+            "token_sha256": "b261076c1dd855d504f8f9996ec88f3bbfbb8113081101e7ab39dc15e27750e8",
+            "decode_us": 2930179,
+            "service_us": 3432313,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 169,
+              "accepted_tokens": 84,
+              "decode_steps": 43
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-bus-zh",
+            "tokens": 128,
+            "token_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+            "decode_us": 4432163,
+            "service_us": 4832875,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 265,
+              "accepted_tokens": 60,
+              "decode_steps": 67
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-reading-zh",
+            "tokens": 128,
+            "token_sha256": "4d67efe7b085fd3a3c5179205cc50b9f89548eef1d58a8a4fd8bf52f8cfc572c",
+            "decode_us": 4286582,
+            "service_us": 4683929,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 268,
+              "accepted_tokens": 60,
+              "decode_steps": 67
+            },
+            "dflash2_proposals": null
+          }
+        ]
+      },
+      "adaptive": {
+        "requests": 6,
+        "exact": 4,
+        "mismatches": [
+          {
+            "id": "chat-budget",
+            "first_difference": 82
+          },
+          {
+            "id": "chat-reading-zh",
+            "first_difference": 22
+          }
+        ],
+        "decode_tok_s": 40.741560404225204,
+        "service_tok_s": 35.61700353616062,
+        "per_request": [
+          {
+            "id": "chat-shift",
+            "tokens": 128,
+            "token_sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+            "decode_us": 3246272,
+            "service_us": 3649248,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 186,
+              "accepted_tokens": 70,
+              "decode_steps": 57
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-coffee",
+            "tokens": 128,
+            "token_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+            "decode_us": 2939518,
+            "service_us": 3344587,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 134,
+              "accepted_tokens": 65,
+              "decode_steps": 62
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-draft",
+            "tokens": 28,
+            "token_sha256": "b2777645227903b5343fe2a78e2ab6f5c552337ae53f069ee9df7ef53702d820",
+            "decode_us": 716767,
+            "service_us": 1114184,
+            "finish_reason": "stop",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 26,
+              "accepted_tokens": 11,
+              "decode_steps": 17
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-budget",
+            "tokens": 128,
+            "token_sha256": "b261076c1dd855d504f8f9996ec88f3bbfbb8113081101e7ab39dc15e27750e8",
+            "decode_us": 2683319,
+            "service_us": 3184944,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 108,
+              "accepted_tokens": 67,
+              "decode_steps": 60
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-bus-zh",
+            "tokens": 128,
+            "token_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+            "decode_us": 3361879,
+            "service_us": 3762991,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 114,
+              "accepted_tokens": 48,
+              "decode_steps": 79
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-reading-zh",
+            "tokens": 128,
+            "token_sha256": "5455802c609f003d0deba8575bae99dd03a8c29ea74f64490862d924de4850a5",
+            "decode_us": 3301009,
+            "service_us": 3699133,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 105,
+              "accepted_tokens": 46,
+              "decode_steps": 81
+            },
+            "dflash2_proposals": null
+          }
+        ]
+      },
+      "narrow": {
+        "requests": 6,
+        "exact": 4,
+        "mismatches": [
+          {
+            "id": "chat-budget",
+            "first_difference": 82
+          },
+          {
+            "id": "chat-reading-zh",
+            "first_difference": 22
+          }
+        ],
+        "decode_tok_s": 44.18458155666152,
+        "service_tok_s": 38.19826995003289,
+        "per_request": [
+          {
+            "id": "chat-shift",
+            "tokens": 128,
+            "token_sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+            "decode_us": 2730090,
+            "service_us": 3132764,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 73,
+              "accepted_tokens": 54,
+              "decode_steps": 73
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-coffee",
+            "tokens": 128,
+            "token_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+            "decode_us": 2680612,
+            "service_us": 3083689,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 72,
+              "accepted_tokens": 55,
+              "decode_steps": 72
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-draft",
+            "tokens": 28,
+            "token_sha256": "b2777645227903b5343fe2a78e2ab6f5c552337ae53f069ee9df7ef53702d820",
+            "decode_us": 632514,
+            "service_us": 1029340,
+            "finish_reason": "stop",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 17,
+              "accepted_tokens": 11,
+              "decode_steps": 17
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-budget",
+            "tokens": 128,
+            "token_sha256": "b261076c1dd855d504f8f9996ec88f3bbfbb8113081101e7ab39dc15e27750e8",
+            "decode_us": 2704513,
+            "service_us": 3206269,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 71,
+              "accepted_tokens": 55,
+              "decode_steps": 72
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-bus-zh",
+            "tokens": 128,
+            "token_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+            "decode_us": 3140267,
+            "service_us": 3539788,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 80,
+              "accepted_tokens": 46,
+              "decode_steps": 81
+            },
+            "dflash2_proposals": null
+          },
+          {
+            "id": "chat-reading-zh",
+            "tokens": 128,
+            "token_sha256": "5455802c609f003d0deba8575bae99dd03a8c29ea74f64490862d924de4850a5",
+            "decode_us": 3094606,
+            "service_us": 3495853,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 81,
+              "accepted_tokens": 46,
+              "decode_steps": 81
+            },
+            "dflash2_proposals": null
+          }
+        ]
+      },
+      "dflash": {
+        "requests": 6,
+        "exact": 4,
+        "mismatches": [
+          {
+            "id": "chat-budget",
+            "first_difference": 82
+          },
+          {
+            "id": "chat-reading-zh",
+            "first_difference": 22
+          }
+        ],
+        "decode_tok_s": 36.1568067182187,
+        "service_tok_s": 32.13007176549742,
+        "per_request": [
+          {
+            "id": "chat-shift",
+            "tokens": 128,
+            "token_sha256": "42eb23919908f5681bdb8b8b28366c89091acccd4b9c1815982b10035763918c",
+            "decode_us": 3425750,
+            "service_us": 3824121,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 166,
+              "accepted_tokens": 78,
+              "decode_steps": 50
+            },
+            "dflash2_proposals": 166
+          },
+          {
+            "id": "chat-coffee",
+            "tokens": 128,
+            "token_sha256": "5d1d01f2b4ea8e44d075e0dab166a8381dece5a48cc1331ced447a6df35cc22f",
+            "decode_us": 3390244,
+            "service_us": 3789966,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 160,
+              "accepted_tokens": 76,
+              "decode_steps": 52
+            },
+            "dflash2_proposals": 160
+          },
+          {
+            "id": "chat-draft",
+            "tokens": 28,
+            "token_sha256": "b2777645227903b5343fe2a78e2ab6f5c552337ae53f069ee9df7ef53702d820",
+            "decode_us": 616872,
+            "service_us": 1010061,
+            "finish_reason": "stop",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 30,
+              "accepted_tokens": 19,
+              "decode_steps": 9
+            },
+            "dflash2_proposals": 30
+          },
+          {
+            "id": "chat-budget",
+            "tokens": 128,
+            "token_sha256": "b261076c1dd855d504f8f9996ec88f3bbfbb8113081101e7ab39dc15e27750e8",
+            "decode_us": 2542916,
+            "service_us": 3041852,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 133,
+              "accepted_tokens": 91,
+              "decode_steps": 35
+            },
+            "dflash2_proposals": 133
+          },
+          {
+            "id": "chat-bus-zh",
+            "tokens": 128,
+            "token_sha256": "47f0a92e7b06be658fb66a1da36daa6d9f2ac1fefaa7ca33b68af18acf09d7e7",
+            "decode_us": 4300321,
+            "service_us": 4696612,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 197,
+              "accepted_tokens": 62,
+              "decode_steps": 65
+            },
+            "dflash2_proposals": 197
+          },
+          {
+            "id": "chat-reading-zh",
+            "tokens": 128,
+            "token_sha256": "5455802c609f003d0deba8575bae99dd03a8c29ea74f64490862d924de4850a5",
+            "decode_us": 4033036,
+            "service_us": 4427880,
+            "finish_reason": "max_output_tokens",
+            "mtp": {
+              "available": true,
+              "requested": false,
+              "active": true,
+              "direct_fallback_steps": 0,
+              "draft_tokens": 184,
+              "accepted_tokens": 66,
+              "decode_steps": 60
+            },
+            "dflash2_proposals": 184
+          }
+        ]
+      }
+    },
+    "narrow_vs_dflash": {
+      "requests": 6,
+      "exact": 6,
+      "mismatches": [],
+      "decode_tok_s": 44.18458155666152,
+      "service_tok_s": 38.19826995003289
+    }
+  },
+  "first_divergences": {
+    "quote": {
+      "output_index": 144,
+      "offset": 184,
+      "row": 0,
+      "raw_argmax": 1122,
+      "top_pair": [
+        32.09375,
+        32.09375
+      ],
+      "chosen": 3542,
+      "local": 3542,
+      "sequential": 1122,
+      "proposed": 1,
+      "accepted": 0
+    },
+    "budget": {
+      "output_index": 82,
+      "offset": 184,
+      "row": 2,
+      "raw_argmax": 3487,
+      "top_pair": [
+        21.671875,
+        21.671875
+      ],
+      "chosen": 16556,
+      "local": 3487,
+      "sequential": 3487,
+      "proposed": 4,
+      "accepted": 2
+    }
   }
 }

@@ -99,3 +99,11 @@ The 49,152-row mixed Han and non-Han readout reached 34.06 and 34.12 decode tok/
 ### Prospective long-code check
 
 Eight new coding requests were committed before benchmarking at 256 tokens per request. On M2 Ultra, AX reached 49.64/49.39 decode tok/s and DFlash2 reached 48.22/48.17. Each decoder matched 7/8 direct streams on each pass. Both generated token 3542 in place of direct token 1122 at zero-based index 144 of the quoted-record parser. The complete outputs of the two speculative decoders matched one another on every request. Their paired decode difference was +2.7%. The direct agreement requirement failed on this suite. [Frozen prompts](fitted-prospective-long-code.jsonl) · [Per-request digests and timings](fitted-prospective-long-runs.json)
+
+### Teacher-supported head at 32,768 rows
+
+Using 3,974 assistant continuation positions from 128 separate chat-training prompts, AX replaced 8,192 parent rows. It preserved every parent row used by the 77 coding-fit tasks, every nonzero prior and the byte and special-token rows. The resulting head matched 5/6 direct chat streams at depth four, reaching 33.59 decode tok/s. In the same executable, the larger mixed head reached 34.09 at 5/6.
+
+With one proposal and margin 0.03125, the compact head reached 44.18 tok/s. DFlash2 reached 36.16. Both produced identical outputs to one another on all six requests and matched the direct baseline on four. Switching dynamically between one and four proposals reached 40.74 tok/s at 4/6.
+
+The audit found two types of divergence on exact score ties. On the quoted-record parser, the raw verifier selected direct token 1122. The recheck from the live boundary selected 3542. On the budget conversation, the raw verifier selected direct token 3487 at offset 184, row two. A singleton replay from the same block boundary also selected 3487. The tail recheck from the partially committed target window selected 16556. [Training, native output digests, per-request timings and first differing decisions](fitted-chat-head-controls.json)
