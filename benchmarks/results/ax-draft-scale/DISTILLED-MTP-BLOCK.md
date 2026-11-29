@@ -95,3 +95,7 @@ Two of the fourteen requests served to select the threshold. Among the other twe
 ### Native bilingual draft readout comparison
 
 The 49,152-row mixed Han and non-Han readout reached 34.06 and 34.12 decode tok/s on M2 Ultra. Both runs reproduced 5/6 direct conversations. The 32,768-row coding head, timed between them, reached 32.99 tok/s and matched 5/6. The target accepted 369/1,166 mixed-head proposals per pass (31.6%), compared with 357/1,214 (29.4%) for the coding head. The same-size rank-only expansion matched 4/6. All heads first diverged at token 82 of the budget conversation. Prior same-executable DFlash2 runs reached 35.97 and 36.15 tok/s. Five direct conversations hit the 128-token cap. [Per-conversation timing, token digests and proposal counts](fitted-chat-head-controls.json)
+
+### Prospective long-code check
+
+Eight new coding requests were committed before benchmarking at 256 tokens per request. On M2 Ultra, AX reached 49.64/49.39 decode tok/s and DFlash2 reached 48.22/48.17. Each decoder matched 7/8 direct streams on each pass. Both generated token 3542 in place of direct token 1122 at zero-based index 144 of the quoted-record parser. The complete outputs of the two speculative decoders matched one another on every request. Their paired decode difference was +2.7%. The direct agreement requirement failed on this suite. [Frozen prompts](fitted-prospective-long-code.jsonl) · [Per-request digests and timings](fitted-prospective-long-runs.json)
