@@ -143,3 +143,7 @@ A native M4 Pro diagnostic gathered the tied target output rows, dequantized the
 ### Tracing the three multilingual differences
 
 On the museum and Traditional Chinese theatre prompts, the raw verified token matched direct at the first difference. A singleton replay from the start of that same block confirmed the raw choice. The recheck from a partially committed window replaced it with a different token. Both raw top-two margins were 0.015625. The affected rows were the second row of the museum window and the third row of the theatre window. On the Spanish market dialogue, direct selected 10838 and AX emitted 220 at output index 57. The raw window selected 10838 and a singleton from the same block boundary chose 220. [Per-prompt scores, cache comparisons and tied vocabulary rows](fitted-chat-head-controls.json)
+
+### Multilingual recovery screen
+
+After inspecting the earlier eight multilingual prompts, we compared five verification settings against their original direct token streams and stop reasons on M2 Ultra. Keeping each raw verified winner matched 7/8 at 39.86 decode tok/s. The remaining divergence was the Traditional Chinese theatre dialogue at index 235. Replaying uncertain prefixes matched 6/8 at 39.44 tok/s, grouped replay matched 6/8 at 39.33 tok/s, and replaying partial windows matched 5/8 at 25.99 tok/s. Restricting prefix replay to tail rows matched 7/8 at 39.39 tok/s. These single-pass results use development data. [Per-request digests, timings and mismatches](fitted-chat-head-controls.json)

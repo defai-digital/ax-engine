@@ -3543,5 +3543,378 @@
         }
       }
     }
+  },
+  "post_diagnostic_multilingual_screen": {
+    "platform": "Apple M2 Ultra",
+    "scope": "Development screen after inspection of the earlier eight multilingual prompts. One pass per setting.",
+    "executable_sha256": "d1439f38836cabfc678ba70f6d70755939a0629283f1f4396de4e9e76877a7a3",
+    "arms": {
+      "raw": {
+        "requests": 8,
+        "exact": 7,
+        "mismatches": [
+          {
+            "id": "chat-holdout-theatre-zh",
+            "first_difference": 235
+          }
+        ],
+        "decode_tok_s": 39.86414480185415,
+        "service_tok_s": 37.48763235115352,
+        "per_request": [
+          {
+            "id": "chat-holdout-rehearsal",
+            "digest": "2cc890c9e2cf13b9e717078c2884cefb949ae78aa35552649c9bab15d3bc5160",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 5454438
+          },
+          {
+            "id": "chat-holdout-move",
+            "digest": "d6f1760ad50782569627f8a273c83cd86241b9a539a8b22279a547ec22f71b46",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 5716066
+          },
+          {
+            "id": "chat-holdout-museum",
+            "digest": "459c92c5e762a373b22c58df0cd786557efab3c0232cf0cda9e8c2bb3001c185",
+            "finish_reason": "stop",
+            "tokens": 157,
+            "decode_us": 3614357
+          },
+          {
+            "id": "chat-holdout-drawing",
+            "digest": "6e5fce42b87a25fbb4ea5a6de2ac1fd127fc8ebe6baf2f0200204cd8147c75c7",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 5322668
+          },
+          {
+            "id": "chat-holdout-theatre-zh",
+            "digest": "d64496f9d256675744149100d2d8cf5c8e83be6a1794ffb791aa295311622492",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 6073704
+          },
+          {
+            "id": "chat-holdout-seed-zh",
+            "digest": "260dace5c3a1d594f8936974e6125e1c657f97df760e2e4b6ae44527b368fd46",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 7216089
+          },
+          {
+            "id": "chat-holdout-market-es",
+            "digest": "3a5b2827bc3b1b06ae4b39bebb79dc9e64d4c1f1d426dd8f780af3d3c91d7b30",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 7828116
+          },
+          {
+            "id": "chat-holdout-garden-ja",
+            "digest": "e948e60596771e8aada9de28d6133c1cd9b1ae2d20a867fade9592a563602b99",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 7464933
+          }
+        ]
+      },
+      "uncertain_prefix": {
+        "requests": 8,
+        "exact": 6,
+        "mismatches": [
+          {
+            "id": "chat-holdout-theatre-zh",
+            "first_difference": 235
+          },
+          {
+            "id": "chat-holdout-market-es",
+            "first_difference": 57
+          }
+        ],
+        "decode_tok_s": 39.44066352322614,
+        "service_tok_s": 37.11103201876626,
+        "per_request": [
+          {
+            "id": "chat-holdout-rehearsal",
+            "digest": "2cc890c9e2cf13b9e717078c2884cefb949ae78aa35552649c9bab15d3bc5160",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 5604704
+          },
+          {
+            "id": "chat-holdout-move",
+            "digest": "d6f1760ad50782569627f8a273c83cd86241b9a539a8b22279a547ec22f71b46",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 5893174
+          },
+          {
+            "id": "chat-holdout-museum",
+            "digest": "459c92c5e762a373b22c58df0cd786557efab3c0232cf0cda9e8c2bb3001c185",
+            "finish_reason": "stop",
+            "tokens": 157,
+            "decode_us": 3703116
+          },
+          {
+            "id": "chat-holdout-drawing",
+            "digest": "6e5fce42b87a25fbb4ea5a6de2ac1fd127fc8ebe6baf2f0200204cd8147c75c7",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 5364884
+          },
+          {
+            "id": "chat-holdout-theatre-zh",
+            "digest": "d64496f9d256675744149100d2d8cf5c8e83be6a1794ffb791aa295311622492",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 6159516
+          },
+          {
+            "id": "chat-holdout-seed-zh",
+            "digest": "260dace5c3a1d594f8936974e6125e1c657f97df760e2e4b6ae44527b368fd46",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 7254556
+          },
+          {
+            "id": "chat-holdout-market-es",
+            "digest": "70f7c432f4f5c7dc982910ea63d610643b8b9f48872e8a8aaa4e3272a653cdbc",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 7719659
+          },
+          {
+            "id": "chat-holdout-garden-ja",
+            "digest": "e948e60596771e8aada9de28d6133c1cd9b1ae2d20a867fade9592a563602b99",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 7513559
+          }
+        ]
+      },
+      "grouped_uncertain_prefix": {
+        "requests": 8,
+        "exact": 6,
+        "mismatches": [
+          {
+            "id": "chat-holdout-theatre-zh",
+            "first_difference": 235
+          },
+          {
+            "id": "chat-holdout-market-es",
+            "first_difference": 57
+          }
+        ],
+        "decode_tok_s": 39.33387345638358,
+        "service_tok_s": 37.01564206204589,
+        "per_request": [
+          {
+            "id": "chat-holdout-rehearsal",
+            "digest": "2cc890c9e2cf13b9e717078c2884cefb949ae78aa35552649c9bab15d3bc5160",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 5600714
+          },
+          {
+            "id": "chat-holdout-move",
+            "digest": "d6f1760ad50782569627f8a273c83cd86241b9a539a8b22279a547ec22f71b46",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 5895225
+          },
+          {
+            "id": "chat-holdout-museum",
+            "digest": "459c92c5e762a373b22c58df0cd786557efab3c0232cf0cda9e8c2bb3001c185",
+            "finish_reason": "stop",
+            "tokens": 157,
+            "decode_us": 3696418
+          },
+          {
+            "id": "chat-holdout-drawing",
+            "digest": "6e5fce42b87a25fbb4ea5a6de2ac1fd127fc8ebe6baf2f0200204cd8147c75c7",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 5368120
+          },
+          {
+            "id": "chat-holdout-theatre-zh",
+            "digest": "d64496f9d256675744149100d2d8cf5c8e83be6a1794ffb791aa295311622492",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 6133317
+          },
+          {
+            "id": "chat-holdout-seed-zh",
+            "digest": "260dace5c3a1d594f8936974e6125e1c657f97df760e2e4b6ae44527b368fd46",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 7262957
+          },
+          {
+            "id": "chat-holdout-market-es",
+            "digest": "70f7c432f4f5c7dc982910ea63d610643b8b9f48872e8a8aaa4e3272a653cdbc",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 7762006
+          },
+          {
+            "id": "chat-holdout-garden-ja",
+            "digest": "e948e60596771e8aada9de28d6133c1cd9b1ae2d20a867fade9592a563602b99",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 7628023
+          }
+        ]
+      },
+      "partial": {
+        "requests": 8,
+        "exact": 5,
+        "mismatches": [
+          {
+            "id": "chat-holdout-rehearsal",
+            "first_difference": 45
+          },
+          {
+            "id": "chat-holdout-museum",
+            "first_difference": 132
+          },
+          {
+            "id": "chat-holdout-market-es",
+            "first_difference": 57
+          }
+        ],
+        "decode_tok_s": 25.985279881144052,
+        "service_tok_s": 24.984291239049966,
+        "per_request": [
+          {
+            "id": "chat-holdout-rehearsal",
+            "digest": "6b389d09dd7e1bc87e278ce29b8a2ce00df18ba1d03c56e82aaea315179a96df",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 8314518
+          },
+          {
+            "id": "chat-holdout-move",
+            "digest": "d6f1760ad50782569627f8a273c83cd86241b9a539a8b22279a547ec22f71b46",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 8395096
+          },
+          {
+            "id": "chat-holdout-museum",
+            "digest": "d97a06a341dfab1a3f34fc60d67af290d118adec1f3df32716e859de1f80ec53",
+            "finish_reason": "stop",
+            "tokens": 157,
+            "decode_us": 5368640
+          },
+          {
+            "id": "chat-holdout-drawing",
+            "digest": "6e5fce42b87a25fbb4ea5a6de2ac1fd127fc8ebe6baf2f0200204cd8147c75c7",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 7501415
+          },
+          {
+            "id": "chat-holdout-theatre-zh",
+            "digest": "4db24d9df5b874b811bdccfba585ffd5712d6264f95fb20e7c2efde5026b2179",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 9307396
+          },
+          {
+            "id": "chat-holdout-seed-zh",
+            "digest": "260dace5c3a1d594f8936974e6125e1c657f97df760e2e4b6ae44527b368fd46",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 11429704
+          },
+          {
+            "id": "chat-holdout-market-es",
+            "digest": "70f7c432f4f5c7dc982910ea63d610643b8b9f48872e8a8aaa4e3272a653cdbc",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 12365884
+          },
+          {
+            "id": "chat-holdout-garden-ja",
+            "digest": "e948e60596771e8aada9de28d6133c1cd9b1ae2d20a867fade9592a563602b99",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 12013483
+          }
+        ]
+      },
+      "tail_rows_only": {
+        "requests": 8,
+        "exact": 7,
+        "mismatches": [
+          {
+            "id": "chat-holdout-theatre-zh",
+            "first_difference": 235
+          }
+        ],
+        "decode_tok_s": 39.39478248275377,
+        "service_tok_s": 37.06723926834481,
+        "per_request": [
+          {
+            "id": "chat-holdout-rehearsal",
+            "digest": "2cc890c9e2cf13b9e717078c2884cefb949ae78aa35552649c9bab15d3bc5160",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 5607962
+          },
+          {
+            "id": "chat-holdout-move",
+            "digest": "d6f1760ad50782569627f8a273c83cd86241b9a539a8b22279a547ec22f71b46",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 5898334
+          },
+          {
+            "id": "chat-holdout-museum",
+            "digest": "459c92c5e762a373b22c58df0cd786557efab3c0232cf0cda9e8c2bb3001c185",
+            "finish_reason": "stop",
+            "tokens": 157,
+            "decode_us": 3680244
+          },
+          {
+            "id": "chat-holdout-drawing",
+            "digest": "6e5fce42b87a25fbb4ea5a6de2ac1fd127fc8ebe6baf2f0200204cd8147c75c7",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 5329561
+          },
+          {
+            "id": "chat-holdout-theatre-zh",
+            "digest": "d64496f9d256675744149100d2d8cf5c8e83be6a1794ffb791aa295311622492",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 6153746
+          },
+          {
+            "id": "chat-holdout-seed-zh",
+            "digest": "260dace5c3a1d594f8936974e6125e1c657f97df760e2e4b6ae44527b368fd46",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 7266726
+          },
+          {
+            "id": "chat-holdout-market-es",
+            "digest": "3a5b2827bc3b1b06ae4b39bebb79dc9e64d4c1f1d426dd8f780af3d3c91d7b30",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 7862124
+          },
+          {
+            "id": "chat-holdout-garden-ja",
+            "digest": "e948e60596771e8aada9de28d6133c1cd9b1ae2d20a867fade9592a563602b99",
+            "finish_reason": "max_output_tokens",
+            "tokens": 256,
+            "decode_us": 7471787
+          }
+        ]
+      }
+    }
   }
 }
