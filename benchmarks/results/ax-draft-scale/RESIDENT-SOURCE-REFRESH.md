@@ -125,6 +125,23 @@ All five runs matched direct on 6/6 streams. At width seven the conditional and 
 
 Two distillation fits also tested changes to existing 0.8B parameters without adding inference operations. They fitted the final normalization gain or the last feedforward projection on 65,839 depth-labeled examples. The MXFP4 arm kept the existing group scales and checked a bit-exact encode/decode round trip on the original packed tensor. The first fit perturbed too many quantization codes. A second fit scaled its updates by each group's quantization step and applied Adam bias correction. Its selected normalization checkpoint improved complete three-token matches on development from 1,409 to 1,412, with 631 rounds for both checkpoints. Earlier and later held-out round counts stayed at 385 and 381. In M2 native serving the selected checkpoint again used 368 later HumanEval rounds and 96 rounds to serve the three resident-selected requests in the six-function transfer suite. The deployed checkpoint is unchanged. [Development timings, token hashes, training ablations and causal screen](resident-extension-dev.json)
 
+### Per-round cost and learned fourth and fifth proposals
+
+A second M2 release build timed proposal construction, target verification and resident cache commit on the six development requests. It recorded the exact proposed IDs and the accepted prefix length for every measured round. Startup warmups were excluded by matching the prompt and request instance, the direct stream's anchor at the logged offset and the per-request serving round count. The entire measured stream matched direct in all five arms. The timers cover host-visible execution through the existing synchronization points.
+
+| M2 rounds with an incorrect first-three-token prefix | Rounds | Mean propose (ms) | Mean verify (ms) | Mean resident commit (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Always extend to five | 50 | 8.0 | 72.0 | 0.1 |
+| Conditional width five | 50 | 8.3 | 52.8 | 0.1 |
+| Always extend to seven | 34 | 10.1 | 91.8 | 0.1 |
+| Conditional width seven | 34 | 10.1 | 52.7 | 0.1 |
+
+The M4 direct comparison qualified only the conditional width-five diagnostic on all six streams (41.98 tok/s). The width-three control reached 36.88 tok/s on 5/6 and conditional width seven reached 46.09 tok/s on 5/6.
+
+A recurrent resident MTP head produced positions four and five after the two ordinary backbone proposals and the standard third-token MTP proposal. A separately trained rank-64 residual changed the last two readouts. Training used only pre-existing training requests, the gold continuation and seven mined alternatives. The corrected fourth and fifth positions consumed the target history available at the start of the speculative round. The two-step MTP attention retained the preceding predicted hidden state and the speculative K/V rows. A development-only selection chose step 600. Relative to frozen width five, complete five-token matches rose from 516 to 585 out of 1,298 earlier coding positions and from 391 to 448 out of 1,208 later positions. Teacher-forced later verifier rounds fell from 316 to 306.
+
+On M2, native width three decoded the six development requests at 58.94 tok/s. Frozen width five reached 53.34 and trained width five reached 52.22. All three matched every direct output. The trained fixed-width model decoded the earlier and later 12-request cohorts at 53.50 and 49.11 tok/s with 12/12 exact on each. In a separate exact-copy build, requiring a third-proposal margin of 1, 3 or 5 before extending yielded 51.10, 52.94 and 53.93 tok/s on development, versus 55.37 for the same binary at width three. All four matched 6/6. Fixed width three remained the selected deployment setting. [Training, native token hashes and per-phase timings](resident-long-mtp-runs.json)
+
 ## Reproduction
 
 Use the baseline, matched 27B teacher captures, 0.8B captures and tokenized prompts from the resident readout experiments. The capture program reads the active Python interpreter's standard library. Compare the recorded module, function, source and tokenizer digests when reproducing on a different installation. Generated activations and source snippets stay local.
