@@ -35,6 +35,22 @@
         "service_tok_s": 37.90288588464512,
         "finish_reasons_equal": 8,
         "history_us": 11857108
+      },
+      "zero": {
+        "requests": 8,
+        "exact": 7,
+        "mismatches": [
+          {
+            "id": "recovery-code-javascript-barrier",
+            "first_difference": 151
+          }
+        ],
+        "decode_tok_s": 39.30172244422344,
+        "history_copy_proposed_tokens": 1,
+        "history_copy_accepted_tokens": 0,
+        "service_tok_s": 37.78938448215092,
+        "finish_reasons_equal": 8,
+        "history_us": 11860846
       }
     }
   }
