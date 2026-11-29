@@ -1,0 +1,51 @@
+{
+  "selected": {
+    "selected": "ridge64",
+    "controls": {
+      "mean": {
+        "observed_prefix_delta": -14,
+        "net_correct": -5,
+        "ci": [
+          -28.0,
+          -2.0
+        ]
+      },
+      "ridge64": {
+        "observed_prefix_delta": -9,
+        "net_correct": 3,
+        "ci": [
+          -29.0,
+          10.0
+        ]
+      },
+      "rank8": {
+        "observed_prefix_delta": -54,
+        "net_correct": -11,
+        "ci": [
+          -87.0,
+          -24.0
+        ]
+      }
+    },
+    "selection": "Highest family-held-out observed accepted-prefix delta through the full native compact readout; raw correct count breaks ties. The rank-matched zero arm exercises the same operations."
+  },
+  "candidate_sha256": "f74476c1bd3af430fc38ad9b53ecb88a18765a94eb487971ee5af820c8a59e49",
+  "zero_sha256": "f3b0a3d2de971714ad87db48359d3a8359fb6ff27479a938dd31852335c27d92",
+  "device": "Apple M2 Ultra",
+  "qualifying_hardware": false,
+  "scope": "Eight frozen multilingual code requests, 256 output tokens, respect_eos disabled as in the original fixed-length baseline. Same executable, native direct greedy, unmodified AX, rank-matched zero factors and fitted residual on the full compact vocabulary; compare forward and reversed request order.",
+  "fixture_sha256": "fb75f1bf266e5cbf4ae61e4d93a17ebf9c5e04ab7346af37ce9ec82cacfbb8f7",
+  "server_sha256": "774e003a2233ea285f48cabfac56bd3de8a6e3a77ed24ba0bf470878af353d29",
+  "readout_sha256": "3054f56b8371f2425fd0b17097a7ded65891647138dba0823f094226a273d612",
+  "student_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+  "runs": {
+    "direct": {
+      "requests": 8,
+      "exact": 8,
+      "mismatches": [],
+      "decode_tok_s": 35.97665199936187,
+      "service_tok_s": 34.61748014054494,
+      "stop_equal": 8
+    }
+  }
+}
