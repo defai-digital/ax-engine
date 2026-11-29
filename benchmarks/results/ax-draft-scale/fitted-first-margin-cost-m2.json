@@ -78,6 +78,76 @@
       "history_us": 0,
       "replay_inputs": 0,
       "source_sha256": "0db5dbf6034e6aae2e2c2bbb20a308bf857f00707b7c27192391c0ecc33b93a6"
+    },
+    "reverse-selected": {
+      "generation_tokens": 2040,
+      "generation_us": 52775217,
+      "decode_tok_s": 38.65450709563165,
+      "decode_steps": 734,
+      "emitted_per_step": 2.779291553133515,
+      "ms_per_step": 71.90084059945504,
+      "ms_per_step_excluding_timed_history": 51.06401498637602,
+      "accepted": 1306,
+      "proposed": 1846,
+      "history_us": 15294230,
+      "replay_inputs": 743,
+      "source_sha256": "0233f070a9f328421cd9eb9b11c965768c9b88e5aad2b30fce35491e3b686276"
+    },
+    "reverse-wide": {
+      "generation_tokens": 2040,
+      "generation_us": 51614304,
+      "decode_tok_s": 39.52392732061252,
+      "decode_steps": 635,
+      "emitted_per_step": 3.2125984251968505,
+      "ms_per_step": 81.28236850393701,
+      "ms_per_step_excluding_timed_history": 62.60747559055118,
+      "accepted": 1405,
+      "proposed": 2505,
+      "history_us": 11858557,
+      "replay_inputs": 567,
+      "source_sha256": "ad0b7caa066f24d00d1f52f14605c055570194df96d0e60a9d1e167bc489e26a"
+    },
+    "reverse-zero": {
+      "generation_tokens": 2040,
+      "generation_us": 51869449,
+      "decode_tok_s": 39.32950974667188,
+      "decode_steps": 635,
+      "emitted_per_step": 3.2125984251968505,
+      "ms_per_step": 81.6841716535433,
+      "ms_per_step_excluding_timed_history": 63.00503622047244,
+      "accepted": 1405,
+      "proposed": 2505,
+      "history_us": 11861251,
+      "replay_inputs": 567,
+      "source_sha256": "e4a99a5aaea08f1df45f75be35fef3585c18a6055cb96fcb8dfac98b35157620"
+    },
+    "reverse-shallow": {
+      "generation_tokens": 2040,
+      "generation_us": 55708245,
+      "decode_tok_s": 36.61935499852849,
+      "decode_steps": 1113,
+      "emitted_per_step": 1.8328840970350404,
+      "ms_per_step": 50.05233153638814,
+      "ms_per_step_excluding_timed_history": 36.9625274034142,
+      "accepted": 927,
+      "proposed": 1133,
+      "history_us": 14568952,
+      "replay_inputs": 714,
+      "source_sha256": "4c4d06f149fb54d3fd33e77830791c3def1cc1be0dfd4dfbec3e2d307d3840e8"
+    },
+    "reverse-dflash": {
+      "generation_tokens": 2040,
+      "generation_us": 40783316,
+      "decode_tok_s": 50.02045444269417,
+      "decode_steps": 565,
+      "emitted_per_step": 3.6106194690265485,
+      "ms_per_step": 72.18286017699114,
+      "ms_per_step_excluding_timed_history": 72.18286017699114,
+      "accepted": 1473,
+      "proposed": 2171,
+      "history_us": 0,
+      "replay_inputs": 0,
+      "source_sha256": "00a2e576053f43f7d92ba7ce45fc89280661acf61a1d01d2a2b5823b6bf1d8ff"
     }
   }
 }
