@@ -1,0 +1,205 @@
+{
+  "chip": "Apple M2 Ultra",
+  "qualifying_hardware": false,
+  "macos": "27.2.1",
+  "activation_dtype": "auto",
+  "server_sha256": "c720a005ab7aafce00f75bce6c40f454991f0bb3acbe8afacab29ccf1819fcb4",
+  "harness_sha256": "f86dfdf26f948e9174eefd2940865b209fcc6f4b571b38ea7514e44b9e737aab",
+  "qualifier_sha256": "01a9365c31757626ba1467eee560a6f8960bd1b93d7dcbf819136a1194695507",
+  "student_weights_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+  "dflash_config_sha256": "873e3556509b0da06e29654ba00d4944888d4b5e8a33afde25f7eb27d321e980",
+  "dflash_weights_sha256": "67fc76d68dc5a9415511a4f394ef744d67510cd20e93b37cc2cc7d28e4bab65c",
+  "target_manifest_sha256": "ee704531cca3bbe083f8acb3e65d34c972d24b95b076aa51b77f21b01cd62bb1",
+  "readout_sha256": "3054f56b8371f2425fd0b17097a7ded65891647138dba0823f094226a273d612",
+  "student": {
+    "format_version": 1,
+    "target_sha256": "ee704531cca3bbe083f8acb3e65d34c972d24b95b076aa51b77f21b01cd62bb1",
+    "teacher_sha256": "914bef4ec6fcfde83925f9c138559253db030d9138b0a375623d6fdc06ebe898",
+    "student_sha256": "fd26eeffee79166bdf204534dc85f01fd785c7cf4c867e087c35c004976301cb",
+    "inner_size": 8192
+  },
+  "depth": 1,
+  "bits": 4,
+  "ax_replay": "checkpoint-routed-consensus",
+  "ax_adaptive_width": null,
+  "ax_submit": null,
+  "ax_history_tail": "supported",
+  "ax_argmax_only": false,
+  "ax_margin": 0.03125,
+  "ax_witness_singleton_tail": null,
+  "ax_journal_ffn": true,
+  "ax_native_bonus": "adjudicate",
+  "ax_bf16_bonus": false,
+  "ax_adjacent_margin": false,
+  "ax_margin_rows": null,
+  "ax_keep_ties": false,
+  "ax_selective_pair": false,
+  "ax_serial_core": false,
+  "ax_row_qmv": false,
+  "ax_grouped_replay": true,
+  "ax_deferred_fold": false,
+  "ax_window_arithmetic": "throughput",
+  "suites": [
+    {
+      "prompts_sha256": "fb75f1bf266e5cbf4ae61e4d93a17ebf9c5e04ab7346af37ce9ec82cacfbb8f7",
+      "output_cap": 256,
+      "eos_policy": "fixed",
+      "arms": {
+        "direct": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 36.04898526966011,
+          "service_tok_s": 34.6834974208806
+        },
+        "dflash1": {
+          "requests": 8,
+          "exact": 7,
+          "mismatches": [
+            {
+              "id": "recovery-code-typescript-tree",
+              "first_difference": 170
+            }
+          ],
+          "decode_tok_s": 49.95669684949071,
+          "service_tok_s": 47.50726393720579,
+          "requests_with_dflash2_proposals": 8
+        },
+        "ax1": {
+          "requests": 8,
+          "exact": 6,
+          "mismatches": [
+            {
+              "id": "recovery-code-javascript-barrier",
+              "first_difference": 151
+            },
+            {
+              "id": "recovery-code-cpp-chunks",
+              "first_difference": 75
+            }
+          ],
+          "decode_tok_s": 36.59552610006376,
+          "history_copy_proposed_tokens": 24,
+          "history_copy_accepted_tokens": 6,
+          "service_tok_s": 35.2870413871336
+        },
+        "ax2": {
+          "requests": 8,
+          "exact": 6,
+          "mismatches": [
+            {
+              "id": "recovery-code-javascript-barrier",
+              "first_difference": 151
+            },
+            {
+              "id": "recovery-code-cpp-chunks",
+              "first_difference": 75
+            }
+          ],
+          "decode_tok_s": 36.62237770535922,
+          "history_copy_proposed_tokens": 24,
+          "history_copy_accepted_tokens": 6,
+          "service_tok_s": 35.31284168903046
+        },
+        "dflash2": {
+          "requests": 8,
+          "exact": 7,
+          "mismatches": [
+            {
+              "id": "recovery-code-typescript-tree",
+              "first_difference": 170
+            }
+          ],
+          "decode_tok_s": 50.07196617884136,
+          "service_tok_s": 47.620000949144746,
+          "requests_with_dflash2_proposals": 8
+        }
+      },
+      "direct_vs_default_precision": null,
+      "decode_ratios": [
+        0.7325449520875765,
+        0.7313948402696147
+      ],
+      "paired_decode": null,
+      "common_direct_streams": {
+        "total_requests": 8,
+        "ids": [
+          "recovery-code-python-bursts",
+          "recovery-code-rust-grid",
+          "recovery-code-sql-gap",
+          "recovery-code-go-merge",
+          "recovery-code-swift-ledger"
+        ],
+        "paired_decode": {
+          "pooled_ratio": 0.6930425840557548,
+          "prompt_bootstrap_95pct": [
+            0.5731637190643264,
+            0.9037059396582309
+          ]
+        }
+      },
+      "cold_reversed": {
+        "direct": {
+          "requests": 8,
+          "exact": 8,
+          "mismatches": [],
+          "decode_tok_s": 36.02967022148816,
+          "service_tok_s": 34.6581167168603
+        },
+        "ax-draft": {
+          "requests": 8,
+          "exact": 6,
+          "mismatches": [
+            {
+              "id": "recovery-code-cpp-chunks",
+              "first_difference": 75
+            },
+            {
+              "id": "recovery-code-javascript-barrier",
+              "first_difference": 151
+            }
+          ],
+          "decode_tok_s": 36.612870813226245,
+          "history_copy_proposed_tokens": 24,
+          "history_copy_accepted_tokens": 6,
+          "service_tok_s": 35.3020774462422
+        },
+        "adaptive": {
+          "requests": 8,
+          "exact": 7,
+          "mismatches": [
+            {
+              "id": "recovery-code-typescript-tree",
+              "first_difference": 170
+            }
+          ],
+          "decode_tok_s": 50.01248596034294,
+          "service_tok_s": 47.56213407579806
+        }
+      },
+      "both_ax_runs_exact": false,
+      "ax_speed_and_parity_pass": false
+    }
+  ],
+  "fitted_verification_runtime": {
+    "active": false,
+    "ax_port_active": false,
+    "metallib_has_qmv_nax": null,
+    "metallib_has_sdpa_split": null,
+    "mlx_version": "0.32.4",
+    "native_sdpa_active": false,
+    "neural_accelerator": false,
+    "version_ok": false
+  },
+  "selected_development_candidate": [
+    36.442579695902396,
+    "journal-ffn",
+    "journal-ffn",
+    [
+      "--ax-fitted-replay",
+      "checkpoint-routed-consensus",
+      "--ax-fitted-native-bonus",
+      "--ax-fitted-journal-ffn"
+    ]
+  ]
+}
