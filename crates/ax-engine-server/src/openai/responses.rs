@@ -825,6 +825,14 @@ fn parse_tool_call_function(value: &Value) -> Option<OpenAiFunctionCall> {
 fn parse_qwen_function_tool_call(body: &str) -> Option<OpenAiFunctionCall> {
     let function_marker = "<function=";
     let function_start = body.find(function_marker)?;
+    // An opener or closer before the function opener means this body spans
+    // another call's tags: the scan tries the later opener on its own, and a
+    // closed earlier call must not be bridged into this one.
+    if body[..function_start].contains("<tool_call>")
+        || body[..function_start].contains("</tool_call>")
+    {
+        return None;
+    }
     let name_start = function_start + function_marker.len();
     let name_end = name_start + body[name_start..].find('>')?;
     let name = unescape_xml_text(body[name_start..name_end].trim());
@@ -1440,5 +1448,22 @@ mod xml_tool_call_tests {
             extract_xml_tool_call_payload_at(content, 0).expect("lenient call must be extracted");
         assert_eq!(function.arguments, r#"{"text":"hi"}"#);
         assert_eq!(remaining, " tail");
+    }
+
+    #[test]
+    fn qwen_xml_tool_call_does_not_bridge_an_earlier_closed_call() {
+        // The invalid first call ends at its own closer; its opener must not
+        // swallow the prose and the later function into one call.
+        let content =
+            "Example <tool_call>{bad</tool_call> STOP <function=lookup></function></tool_call>";
+        assert!(extract_xml_tool_call_payload_at(content, 8).is_none());
+        // A stray opener before a real call is left as text; the inner
+        // opener parses on its own (the scan tries every opener).
+        let nested = "<tool_call><tool_call><function=lookup></function></tool_call>";
+        assert!(extract_xml_tool_call_payload_at(nested, 0).is_none());
+        let (function, remaining) = extract_xml_tool_call_payload_at(nested, "<tool_call>".len())
+            .expect("inner call must be extracted");
+        assert_eq!(function.name, "lookup");
+        assert_eq!(remaining, "<tool_call>");
     }
 }

@@ -489,7 +489,9 @@ class CliTests(unittest.TestCase):
                     "intercepts": report["pooled_intercepts"],
                 },
             )
-            self.assertEqual(self.run_main(args)[0], 2)
+            status, output, err = self.run_main(args)
+            self.assertEqual((status, output), (2, ""))
+            self.assertIn("calibration output exists", err)
             status, output, err = self.run_main(
                 [str(trace), "--eval-calibration", str(model), "--json"]
             )
@@ -503,8 +505,11 @@ class CliTests(unittest.TestCase):
 
     def test_calibration_load_matches_rust_acceptance(self):
         # The serving side parses with serde into f32: strings, booleans,
-        # non-integer versions and values outside the finite f32 range are
-        # all rejected. The simulator must accept and reject the same files.
+        # non-integer versions, values outside the finite f32 range and
+        # coefficients that overflow the kernel's f32 sigmoid are all
+        # rejected. The simulator rejects the same files. It also rejects a
+        # wrong intercept count, which serving accepts and then ignores
+        # (uncalibrated scores) for drafts of another depth.
         positions = 2
         bad_models = [
             {"version": True, "slope": 1.0, "intercepts": [0.0, 0.0]},
@@ -521,6 +526,8 @@ class CliTests(unittest.TestCase):
             {"version": 1, "slope": 1.0, "intercepts": [0.0, True]},
             {"version": 1, "slope": 1.0, "intercepts": "0,0"},
             {"version": 1, "slope": 1.0, "intercepts": [0.0, 1e40]},
+            {"version": 1, "slope": 1.0, "intercepts": [0.0, -90.0]},
+            {"version": 1, "slope": 6.0, "intercepts": [0.0, 0.0]},
         ]
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "model.json"
@@ -534,6 +541,36 @@ class CliTests(unittest.TestCase):
             loaded = sim.Calibration.load(path, positions)
             self.assertEqual(loaded.slope, 0.5)
             self.assertEqual(loaded.intercepts, (0.0, -1.5))
+
+    def test_calibration_rejects_mixed_draft_depths(self):
+        # Serving applies a model only to drafts of its own depth, so a replay
+        # over mixed depths cannot score or fit one model for all of them.
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            two = write_trace(
+                folder,
+                [start(), draft(1, [[10, 11], [20, 21]]), commit([10, 20, 30])],
+                name="two.jsonl",
+            )
+            three = write_trace(
+                folder,
+                [start(), draft(1, [[10, 11], [20, 21], [30, 31]]), commit([10, 20, 30, 40])],
+                name="three.jsonl",
+            )
+            model = folder / "model.json"
+            model.write_text(
+                json.dumps({"version": 1, "slope": 1.0, "intercepts": [0.0, 0.0, 0.0]}),
+                encoding="utf-8",
+            )
+            for flag, path in (
+                ("--eval-calibration", model),
+                ("--export-calibration", folder / "out.json"),
+            ):
+                with self.subTest(flag=flag):
+                    status, output, err = self.run_main([str(two), str(three), flag, str(path)])
+                    self.assertEqual((status, output), (2, ""))
+                    self.assertIn("one draft depth", err)
+            self.assertFalse((folder / "out.json").exists())
 
     def test_sparse_exact_and_bad_anchor_exit_non_zero(self):
         with tempfile.TemporaryDirectory() as tmp:

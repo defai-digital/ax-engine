@@ -644,6 +644,15 @@ async fn metrics_count_dflash2_step_deltas_once_despite_cohort_changes() {
     ] {
         metrics.record_step_report("qwen3", &step);
     }
+    // A delta without a step id has nothing to deduplicate against and must
+    // still count: the route fallback skips every step that carries a delta.
+    metrics.record_step_report(
+        "qwen3",
+        &EngineStepReport {
+            step_id: None,
+            ..report(0, 20, 2, 1)
+        },
+    );
 
     let (status, _, body) = text_response(
         &app,
@@ -655,10 +664,10 @@ async fn metrics_count_dflash2_step_deltas_once_despite_cohort_changes() {
     .await;
     assert_eq!(status, StatusCode::OK);
     assert!(
-        body.contains("ax_engine_speculative_draft_tokens_total{draft_source=\"dflash2\"} 15\n")
+        body.contains("ax_engine_speculative_draft_tokens_total{draft_source=\"dflash2\"} 17\n")
     );
     assert!(
-        body.contains("ax_engine_speculative_accepted_tokens_total{draft_source=\"dflash2\"} 9\n")
+        body.contains("ax_engine_speculative_accepted_tokens_total{draft_source=\"dflash2\"} 10\n")
     );
 }
 

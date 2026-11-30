@@ -48,6 +48,13 @@ pub(crate) struct TreeCalibration {
     device: OnceLock<MlxArray>,
 }
 
+/// Bound on the branch logit the tree kernel feeds the calibration.
+const TREE_LOGIT_LIMIT: f32 = 14.0;
+/// Largest `|slope * logit + intercept|` a model may reach. The kernel's f32
+/// sigmoid `1 / (1 + exp(-z))` overflows past about 88 and would tie every
+/// branch at zero; 80 keeps every estimate a normal float.
+const TREE_CALIBRATION_MAX_Z: f32 = 80.0;
+
 impl TreeCalibration {
     fn parse(json: &str) -> Result<Self, String> {
         let model: Self = serde_json::from_str(json).map_err(|error| error.to_string())?;
@@ -58,6 +65,13 @@ impl TreeCalibration {
             || model.intercepts.iter().any(|value| !value.is_finite())
         {
             return Err("expected version 1, a positive slope and finite depth intercepts".into());
+        }
+        if model.intercepts.iter().any(|intercept| {
+            model.slope * TREE_LOGIT_LIMIT + intercept.abs() > TREE_CALIBRATION_MAX_Z
+        }) {
+            return Err(format!(
+                "slope * {TREE_LOGIT_LIMIT} + |intercept| must stay within {TREE_CALIBRATION_MAX_Z}"
+            ));
         }
         Ok(model)
     }
@@ -380,7 +394,7 @@ const TREE_KERNEL_SOURCE: &str = r#"
             }
             float total = 0.0f;
             for (int j = 0; j < K; ++j) {
-                share[j] = Calibrated && top == -INFINITY ? 1.0f
+                share[j] = top == -INFINITY ? 1.0f
                     : metal::precise::exp(share[j] - top);
                 total += share[j];
             }
@@ -560,7 +574,7 @@ pub(crate) fn reference_tree(
                 .collect();
             let top = share.iter().copied().fold(f32::NEG_INFINITY, f32::max);
             for value in &mut share {
-                *value = if calibration.is_some() && top == f32::NEG_INFINITY {
+                *value = if top == f32::NEG_INFINITY {
                     1.0
                 } else {
                     (*value - top).exp()
@@ -720,6 +734,8 @@ mod tests {
             (4, 8, 3.0, Some(&calibration)),
             (2, 16, 1.5, Some(&calibration)),
             (5, 4, 3.0, Some(&calibration)),
+            (6, 8, 3.0, None),
+            (6, 8, 3.0, Some(&calibration)),
         ] {
             let cand_data: Vec<u32> = (0..P * K)
                 .map(|i| 1000 + (i as u32 * 37 + seed as u32) % 5000)
@@ -731,6 +747,11 @@ mod tests {
                 for position in 0..P {
                     unary_data[position * K] += 14.0;
                 }
+            }
+            if seed == 6 {
+                // A fully masked first position: every branch is equally
+                // likely, with or without the fit, instead of NaN scores.
+                unary_data[..K].fill(f32::NEG_INFINITY);
             }
             let edge0_data = pattern(K, seed + 100, -1.0, 1.0);
             let edges_data = pattern((P - 1) * K * K, seed + 200, -2.0, 2.0);
@@ -829,6 +850,9 @@ mod tests {
             r#"{"version":1,"slope":0,"intercepts":[0]}"#,
             r#"{"version":1,"slope":1,"intercepts":[]}"#,
             r#"{"version":1,"slope":1,"intercepts":[null]}"#,
+            // The f32 sigmoid would overflow and tie every branch at zero.
+            r#"{"version":1,"slope":1,"intercepts":[0,-90]}"#,
+            r#"{"version":1,"slope":6,"intercepts":[0]}"#,
         ] {
             assert!(TreeCalibration::parse(json).is_err(), "{json}");
         }

@@ -1688,6 +1688,7 @@ impl EngineSession {
         } else {
             EngineStepReport {
                 step_id: step.step_id,
+                dflash2_token_delta: step.dflash2_token_delta,
                 scheduled_requests: step.scheduled_requests,
                 scheduled_tokens: step.scheduled_tokens,
                 ttft_events: step.ttft_events,

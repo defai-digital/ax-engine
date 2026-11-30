@@ -95,8 +95,12 @@ The uncalibrated tree ranks a branch by the product of its per-step softmax
 probabilities. A candidate trace can fit a small logistic model for the
 probability that the target picks a candidate given that it reached the
 candidate's parent. The model has one shared slope and one intercept per
-draft position. The offline report holds out each request in turn. The
-exported model is refit on the whole training trace.
+draft position. When the trace holds two or more requests, the offline
+report holds out each request in turn. A single-request trace is scored
+in-sample. The exported model is refit on the whole training trace. Every
+round in the traces must have the same draft depth. The export is refused
+when the fit would overflow the kernel's float sigmoid (slope x 14 +
+|intercept| above 80), and when the output file already exists.
 
 ```bash
 python3 scripts/simulate_dflash2_tree.py train.jsonl \
@@ -112,8 +116,9 @@ the server to use the exported model on the Metal tree route. The tree must
 also be enabled through the normal hardware default or
 `AX_MLX_DFLASH2_TREE_ROWS`. The target's verifier still selects the output
 tokens. A missing setting, unreadable model, or model for a different draft
-depth uses the original branch scores. Train with the same target, drafter,
-precision and draft-head settings used in serving. With
+depth (intercept count) uses the original branch scores. A model whose
+depth does not match logs one warning. Train with the same target, drafter,
+precision, draft-head settings and `AX_MLX_DFLASH2_BLOCK` used in serving. With
 `AX_MLX_DFLASH2_TRACE_ACCEPT_CAP=0` and `AX_MLX_DFLASH2_TREE_ROWS=0`, the
 simulator can replay every output position using `--mode exact`. Replay
 estimates acceptance, while serving measures the cost of the changed paths.

@@ -2228,7 +2228,7 @@ pub(crate) fn dflash2_tree_rows_setting() -> Option<i32> {
 
 /// Path to an optional fitted DFlash2 branch probability model.
 pub(crate) fn dflash2_tree_calibration_path() -> Option<std::ffi::OsString> {
-    std::env::var_os("AX_MLX_DFLASH2_TREE_CALIBRATION")
+    std::env::var_os("AX_MLX_DFLASH2_TREE_CALIBRATION").filter(|path| !path.is_empty())
 }
 
 /// `AX_MLX_DFLASH2_BLOCK`: experimental. Draft and verify this many rows per

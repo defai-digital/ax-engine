@@ -66,6 +66,9 @@ LOGIT_LIMIT = 14.0
 BIN_WIDTH = 0.25
 RIDGE = 1.0
 MIN_SLOPE = 0.05
+# Largest |slope * logit + intercept| a served model may reach: the Metal
+# kernel's f32 sigmoid overflows past about 88 (TREE_CALIBRATION_MAX_Z).
+MAX_CALIBRATED_Z = 80.0
 
 Estimate = Callable[[Sequence[float], int], Sequence[float]]
 
@@ -312,6 +315,17 @@ class Calibration:
 
     @classmethod
     def load(cls, path: Path, positions: int) -> Calibration:
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError as error:
+            raise TraceError(f"{path}: invalid calibration: {error}") from error
+        return cls.from_raw(raw, positions, str(path))
+
+    @classmethod
+    def from_raw(cls, raw: object, positions: int, source: str) -> Calibration:
+        """Validate a model as the serving side does, plus the draft depth
+        this replay needs (serving falls back to uncalibrated scores there)."""
+
         def f32(value: object, name: str) -> float:
             # Mirror the serving-side serde/f32 parsing: JSON strings and
             # booleans are not numbers, and values outside the finite f32
@@ -324,7 +338,6 @@ class Calibration:
             return narrowed
 
         try:
-            raw = json.loads(path.read_text(encoding="utf-8"))
             if not isinstance(raw, dict):
                 raise ValueError("expected a JSON object")
             version = raw["version"]
@@ -341,8 +354,12 @@ class Calibration:
             ):
                 raise ValueError("intercepts must list one value per draft position")
             intercepts = tuple(f32(value, "intercept") for value in raw_intercepts)
+            if any(slope * LOGIT_LIMIT + abs(value) > MAX_CALIBRATED_Z for value in intercepts):
+                raise ValueError(
+                    f"slope * {LOGIT_LIMIT:g} + |intercept| must stay within {MAX_CALIBRATED_Z:g}"
+                )
         except (TypeError, KeyError, ValueError, OverflowError) as error:
-            raise TraceError(f"{path}: invalid calibration: {error}") from error
+            raise TraceError(f"{source}: invalid calibration: {error}") from error
         return cls(slope, intercepts)
 
     def intercept(self, depth: int) -> float:
@@ -924,12 +941,26 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.error("--rows and --children must be >= 1")
     if (args.export_calibration or args.eval_calibration) and "calibrated" not in args.est:
         parser.error("calibration import and export require the calibrated estimator")
+    if args.export_calibration and args.export_calibration.exists():
+        # Checked before the replay, which can take minutes on real traces.
+        print(
+            f"simulate_dflash2_tree: calibration output exists: {args.export_calibration}",
+            file=sys.stderr,
+        )
+        return 2
     costs = dict(args.cost) or None
     try:
         requests = load_traces(args.traces)
         if not any(request.rounds for request in requests):
             raise TraceError("the trace holds no drafted round")
-        positions = max(rnd.draft.positions for request in requests for rnd in request.rounds)
+        depths = {rnd.draft.positions for request in requests for rnd in request.rounds}
+        positions = max(depths)
+        if (args.export_calibration or args.eval_calibration) and len(depths) > 1:
+            # Serving applies a model only to drafts of its own depth.
+            raise TraceError(
+                "calibration import and export need one draft depth; "
+                f"the traces mix {sorted(depths)}"
+            )
         policies = default_grid(positions, args.rows, args.children, args.est)
         fitted = (
             Calibration.load(args.eval_calibration, positions) if args.eval_calibration else None
@@ -944,6 +975,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "slope": fit["pooled_slope"],
                 "intercepts": fit["pooled_intercepts"],
             }
+            # Refuse to write a model the server would reject.
+            Calibration.from_raw(model, positions, "fitted model")
             with args.export_calibration.open("x", encoding="utf-8") as output:
                 output.write(json.dumps(model, indent=2, allow_nan=False) + "\n")
     except (TraceError, OSError) as error:

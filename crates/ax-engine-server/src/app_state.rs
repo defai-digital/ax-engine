@@ -1165,10 +1165,17 @@ impl ServerMetrics {
         entry.request_terminal_snapshots = report.request_terminal_snapshots;
         entry.request_terminal_snapshot_order = report.request_terminal_snapshot_order;
         entry.request_terminal_snapshot_bytes = report.request_terminal_snapshot_bytes;
-        if let (Some(delta), Some(step_id)) = (report.dflash2_token_delta, report.step_id)
-            && entry.dflash2_last_step_id.is_none_or(|last| step_id > last)
+        // A report without a step id cannot be a duplicate of a counted step;
+        // count it, because the route fallback below skips every step that
+        // carries a delta.
+        if let Some(delta) = report.dflash2_token_delta
+            && report
+                .step_id
+                .is_none_or(|step_id| entry.dflash2_last_step_id.is_none_or(|last| step_id > last))
         {
-            entry.dflash2_last_step_id = Some(step_id);
+            if report.step_id.is_some() {
+                entry.dflash2_last_step_id = report.step_id;
+            }
             let drafted = &mut entry.speculative_drafted_by_source_total[DFLASH2_SOURCE_INDEX];
             let accepted = &mut entry.speculative_accepted_by_source_total[DFLASH2_SOURCE_INDEX];
             *drafted = drafted.saturating_add(u64::from(delta.drafted));
