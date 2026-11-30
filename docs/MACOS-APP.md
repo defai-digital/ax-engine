@@ -19,7 +19,7 @@ conversations on upgrade. Use `bash -s -- --verify-only` to verify the download
 without installing. Version 8.1.0 and later can check from
 **AX Engine → Check for Updates…**. Enable scheduled checks in
 **Settings → General → App updates**. See the [macOS update guide](MACOS-UPDATES.md)
-and the [installer options](../README.md#update-or-verify-the-app).
+and the [installer options](GETTING-STARTED.md#install-the-macos-app).
 
 ## Build and open from source
 
@@ -42,8 +42,9 @@ rounded-plate and multi-resolution checks used by AX Code Desktop.
 ## Runtime setup
 
 The curl distribution bundles its runtime. For a source build, install a runtime
-using the README's advanced CLI/Python instructions or bundle one explicitly. The app
-honors an explicit executable in Settings or `AX_ENGINE_BIN`, then searches
+from one of the documented CLI channels or bundle one explicitly. [Installation options](GETTING-STARTED.md#installation)
+
+The app honors an explicit executable in Settings or `AX_ENGINE_BIN`, then searches
 an app-bundled runtime, PATH and standard install directories (including the curl
 installer at `~/.local/ax-engine/ax-engine`), the complete AX Code managed
 installation record, and a source-build runtime hint. It also discovers
