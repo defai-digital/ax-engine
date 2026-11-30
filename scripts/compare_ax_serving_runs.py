@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 import json
 import math
 from pathlib import Path
@@ -167,6 +167,7 @@ def trace_requests(path: Path, rows: dict[str, dict[str, Any]]) -> dict[str, Any
     result = {}
     for request_id, row in by_id.items():
         records = rounds[request_id]
+        shapes: Counter[tuple[int, int | None]] = Counter()
         previous_end = 0
         for item in records:
             start = item["generated"]
@@ -176,11 +177,21 @@ def trace_requests(path: Path, rows: dict[str, dict[str, Any]]) -> dict[str, Any
                 or item["proposed"] != item["window"] - 1
                 or not 0 <= item["accepted"] <= min(item["proposed"], item["emitted"])):
                 raise ValueError(f"{path}: inconsistent DFlash2 trace for request {request_id}")
+            tree_rows = item.get("tree_rows")
+            if tree_rows not in (None, 0) and not 4 <= tree_rows <= 16:
+                raise ValueError(f"{path}: invalid DFlash2 tree_rows={tree_rows} for request {request_id}")
+            shapes[item["cohort_lanes"], tree_rows] += 1
             previous_end = end
         emitted = sum(item["emitted"] for item in records)
+        ordered_shapes = sorted(shapes, key=lambda pair: (pair[0], -1 if pair[1] is None else pair[1]))
         result[row["prompt_id"]] = {
             "request_id": request_id, "rounds": len(records),
             "cohort_rounds": sum(item["cohort_lanes"] > 1 for item in records),
+            # Counts are per request. One packed forward can appear in several requests.
+            "verify_shapes": [
+                {"lanes": lanes, "tree_rows": tree_rows, "rounds": shapes[lanes, tree_rows]}
+                for lanes, tree_rows in ordered_shapes
+            ],
             "drafts_proposed": sum(item["proposed"] for item in records),
             "drafts_committed": sum(item["accepted"] for item in records),
             "tokens_emitted_by_dflash2": emitted,
@@ -197,12 +208,17 @@ def main() -> None:
     parser.add_argument("--arm", action="append", required=True, metavar="NAME=ARTIFACT")
     parser.add_argument("--reference", required=True)
     parser.add_argument("--trace", action="append", default=[], metavar="ARTIFACT=SERVER_LOG")
+    parser.add_argument(
+        "--require-cohort-tree", action="append", default=[], metavar="ARM",
+        help="require a measured multi-lane tree round in every pass of this arm (needs --trace)",
+    )
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     try:
         traces = dict(pair.split("=", 1) for pair in args.trace)
         if len(traces) != len(args.trace):
             raise ValueError("an artifact may have only one server trace")
+        required = set(args.require_cohort_tree)
         completed_traces = {}
         repeats = defaultdict(list)
         passes = defaultdict(list)
@@ -220,10 +236,20 @@ def main() -> None:
                 expected = current
             elif current != expected:
                 raise ValueError(f"{filename}: workload differs from the first artifact")
+            if name in required and filename not in traces:
+                raise ValueError(f"{filename}: --require-cohort-tree needs a server trace")
             if filename in traces:
-                completed_traces[filename] = trace_requests(Path(traces[filename]), rows)
+                diagnostic = trace_requests(Path(traces[filename]), rows)
+                if name in required and not any(
+                    shape["lanes"] > 1 and (shape["tree_rows"] or 0) > 0
+                    for request in diagnostic.values() for shape in request["verify_shapes"]
+                ):
+                    raise ValueError(f"{filename}: no measured multi-lane DFlash2 tree round")
+                completed_traces[filename] = diagnostic
             repeats[name].append(rows)
             passes[name].append({"artifact": filename, "load": run["load"], "summary": run["summary"]})
+        if required - repeats.keys():
+            raise ValueError("--require-cohort-tree names an unknown arm")
         if args.reference not in repeats or len(repeats) < 2 or set(traces) != set(completed_traces):
             raise ValueError("expected a reference and another arm, with every trace attached to an artifact")
         report = {
