@@ -640,6 +640,14 @@ pub struct DiskReadStageTimings {
     pub bytes_read: u64,
 }
 
+/// Stage measurements for the native, streaming restore path.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct NativeRestoreTimings {
+    pub(crate) io: DiskReadStageTimings,
+    /// Host wall time inside the native decoder, excluding its reader calls.
+    pub(crate) deserialize_wall_us: u64,
+}
+
 /// Metadata restored with a native L2 hit (no payload buffer retained).
 pub struct DiskPrefixCacheRestored {
     /// Native MLX cache reconstructed by streaming deserialize.
@@ -949,7 +957,7 @@ impl DiskPrefixCache {
     pub(crate) fn get_restored_timed(
         &self,
         key_bytes: &[u8],
-    ) -> Result<Option<(DiskPrefixCacheRestored, DiskReadStageTimings)>, DiskPrefixCacheError> {
+    ) -> Result<Option<(DiskPrefixCacheRestored, NativeRestoreTimings)>, DiskPrefixCacheError> {
         let path = self.path_for(key_bytes);
         match self.read_entry_restored(&path, key_bytes) {
             Ok(Some(hit)) => {
@@ -1162,7 +1170,7 @@ impl DiskPrefixCache {
         &self,
         path: &Path,
         expected_key: &[u8],
-    ) -> Result<Option<(DiskPrefixCacheRestored, DiskReadStageTimings)>, ReadEntryError> {
+    ) -> Result<Option<(DiskPrefixCacheRestored, NativeRestoreTimings)>, ReadEntryError> {
         use std::io::{Read, Take};
 
         let meta = match fs::symlink_metadata(path) {
@@ -1289,8 +1297,7 @@ impl DiskPrefixCache {
             )
             .map_err(page_read_error)?;
             let mut reader = page_store.reader(manifest);
-            let cache = crate::kv_cache::MlxKVCache::try_deserialize_from_reader(&mut reader)
-                .map_err(|_| ReadEntryError::Invalid)?;
+            let (cache, deserialize_wall_us) = deserialize_timed(&mut reader)?;
             let page_stats = reader.finish().map_err(page_read_error)?;
             timings.read_wall_us = timings.read_wall_us.saturating_add(page_stats.read_wall_us);
             timings.checksum_wall_us = timings
@@ -1309,20 +1316,20 @@ impl DiskPrefixCache {
                     producer_cold_prefill_us,
                     producer_serialize_us,
                 },
-                timings,
+                NativeRestoreTimings {
+                    io: timings,
+                    deserialize_wall_us,
+                },
             )));
         }
         let mut limited: Take<&mut fs::File> = (&mut file).take(payload_len);
-        let cache = {
+        let (cache, deserialize_wall_us) = {
             let mut hashing = HashingRead {
                 inner: &mut limited,
                 hasher: &mut hasher,
                 timings: &mut timings,
             };
-            match crate::kv_cache::MlxKVCache::try_deserialize_from_reader(&mut hashing) {
-                Ok(cache) => cache,
-                Err(_) => return Err(ReadEntryError::Invalid),
-            }
+            deserialize_timed(&mut hashing)?
         };
         // Fail closed on trailing payload bytes the deserializer did not consume.
         if limited.limit() != 0 {
@@ -1349,7 +1356,10 @@ impl DiskPrefixCache {
                 producer_cold_prefill_us,
                 producer_serialize_us,
             },
-            timings,
+            NativeRestoreTimings {
+                io: timings,
+                deserialize_wall_us,
+            },
         )))
     }
 
@@ -1986,6 +1996,39 @@ impl EntryStat {
         (u128::from(self.producer_cold_prefill_us.max(1))).saturating_mul(1_000_000)
             / u128::from(self.logical_size)
     }
+}
+
+/// Exclude the complete nested reader calls, including checksum work and page
+/// transitions. Accumulate at clock precision before converting to microseconds.
+fn deserialize_timed(
+    reader: &mut dyn std::io::Read,
+) -> Result<(crate::kv_cache::MlxKVCache, u64), ReadEntryError> {
+    struct TimedReader<'a> {
+        inner: &'a mut dyn std::io::Read,
+        reading: std::time::Duration,
+    }
+
+    impl std::io::Read for TimedReader<'_> {
+        fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+            let started = std::time::Instant::now();
+            let result = self.inner.read(buf);
+            self.reading += started.elapsed();
+            result
+        }
+    }
+
+    let mut reader = TimedReader {
+        inner: reader,
+        reading: std::time::Duration::ZERO,
+    };
+    let started = std::time::Instant::now();
+    let cache = crate::kv_cache::MlxKVCache::try_deserialize_from_reader(&mut reader)
+        .map_err(|_| ReadEntryError::Invalid)?;
+    let exclusive = started.elapsed().saturating_sub(reader.reading);
+    Ok((
+        cache,
+        u64::try_from(exclusive.as_micros()).unwrap_or(u64::MAX),
+    ))
 }
 
 /// `Read` adapter that updates the entry checksum and stage timings while

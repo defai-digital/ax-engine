@@ -4778,6 +4778,27 @@ fn prefill_item_with_claim(claim: usize, item_len: usize) -> ax_engine_core::Exe
 }
 
 #[test]
+fn only_a_complete_unclaimed_sampling_prefill_skips_an_exact_disk_read() {
+    let sampled = ctx_with_argmax(false);
+    let greedy = ctx_with_argmax(true);
+    let item = prefill_item_with_claim(0, 8);
+    let skip = |item: &ax_engine_core::ExecutionItem, ctx: Option<&RunnerRequestContext>, len| {
+        exact_disk_prefill_requires_recompute(item, ctx, len, MlxSamplingParams::greedy())
+    };
+    assert!(skip(&item, Some(&sampled), 8));
+    assert!(!skip(&item, Some(&greedy), 8));
+    assert!(!skip(&item, None, 8));
+    assert!(!skip(&item, Some(&sampled), 4));
+    let partial = prefill_item_with_claim(0, 4);
+    assert!(!skip(&partial, Some(&sampled), 4));
+    let claimed = prefill_item_with_claim(4, 4);
+    assert!(!skip(&claimed, Some(&sampled), 8));
+    let mut decode = item;
+    decode.mode = ExecutionMode::Decode;
+    assert!(!skip(&decode, Some(&sampled), 8));
+}
+
+#[test]
 fn warm_restore_beyond_scheduler_claim_keeps_the_restored_prefix() {
     // A value-priced restore may adopt a snapshot longer than the scheduler
     // claim (a semantic cut beyond it). Truncating `prompt_prefix_tokens`

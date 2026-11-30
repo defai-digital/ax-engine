@@ -1,0 +1,18 @@
+{
+  "top_k=1": {
+    "entry_filename": "f588adc4f5e04d8bceb747f52d6b2159a3afc1f9e8d6736325a6b7452f5d03ed.axkv",
+    "prefix_tokens": 2048,
+    "token_content_sha256": "3409cc7ed1db718f6d619fa99339f0d872061bddea0312556fa7607407300380",
+    "payload_bytes": 44705596,
+    "prefill_slot_raw": 4294967295,
+    "prefill_output_token": null
+  },
+  "top_k=0": {
+    "entry_filename": "f588adc4f5e04d8bceb747f52d6b2159a3afc1f9e8d6736325a6b7452f5d03ed.axkv",
+    "prefix_tokens": 2048,
+    "token_content_sha256": "3409cc7ed1db718f6d619fa99339f0d872061bddea0312556fa7607407300380",
+    "payload_bytes": 44705596,
+    "prefill_slot_raw": 200,
+    "prefill_output_token": 200
+  }
+}

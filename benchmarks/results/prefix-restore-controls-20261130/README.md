@@ -7,6 +7,13 @@ existing optimized binary (SHA-256
 with the stall target off. It measures the input to the scheduling problem.
 There is no before/after scheduler performance comparison in these results.
 
+**Measurement correction.** The v1 overlap probe used `top_k=1`. An exact
+snapshot could be read and then discarded for a cold prefill while the
+counters still credited all its tokens to L2. The v1 chunk gaps and TTFT
+include that possible replay. The checksum and file-read measurements cover
+the actual reader calls. See the [v2 controls and legacy-entry replay](restore-accounting/)
+for the corrected interpretation and comparison.
+
 ## Disk restore during decode
 
 The server used a private cache directory, content-addressed copies of the
@@ -52,7 +59,7 @@ cargo build --release --locked -p ax-engine-server --features accelerated-sha2
 
 All four raw receipts in `paired/` bind to `prime.json`. Each reported a
 mixed prefill/decode batch, a 2,048-token L2 restore, identical restore and
-solo/mixed decode output IDs, and no fallback. TTFT and chunk gaps include
+solo/mixed decode output IDs, and no *reported* fallback. TTFT and chunk gaps include
 work outside the checksum stage. Two runs per build on this host support
 the checksum experiment only. M5 measurements remain open.
 

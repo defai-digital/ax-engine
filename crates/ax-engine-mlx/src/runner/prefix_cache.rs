@@ -2027,29 +2027,35 @@ impl MlxPrefixCacheTelemetry {
 
     pub(crate) fn record_disk_restore_stages(
         &mut self,
-        timings: crate::disk_prefix_cache::DiskReadStageTimings,
-        deserialize_wall_us: u64,
+        timings: crate::disk_prefix_cache::NativeRestoreTimings,
+        restore_wall_us: u32,
     ) {
         self.disk_read_wall_us = self
             .disk_read_wall_us
-            .saturating_add(saturating_u32(timings.read_wall_us as usize));
+            .saturating_add(saturating_u32_from_u64(timings.io.read_wall_us));
         self.disk_checksum_wall_us = self
             .disk_checksum_wall_us
-            .saturating_add(saturating_u32(timings.checksum_wall_us as usize));
+            .saturating_add(saturating_u32_from_u64(timings.io.checksum_wall_us));
         self.disk_deserialize_wall_us = self
             .disk_deserialize_wall_us
-            .saturating_add(saturating_u32(deserialize_wall_us as usize));
-        self.disk_restore_total_wall_us =
-            self.disk_restore_total_wall_us
-                .saturating_add(saturating_u32(
-                    (timings
-                        .read_wall_us
-                        .saturating_add(timings.checksum_wall_us)
-                        .saturating_add(deserialize_wall_us)) as usize,
-                ));
+            .saturating_add(saturating_u32_from_u64(timings.deserialize_wall_us));
+        self.disk_restore_total_wall_us = self
+            .disk_restore_total_wall_us
+            .saturating_add(restore_wall_us);
         self.disk_bytes_read_kib = self
             .disk_bytes_read_kib
-            .saturating_add(kib_ceil(timings.bytes_read));
+            .saturating_add(kib_ceil(timings.io.bytes_read));
+    }
+
+    /// The full-prefix fast path loaded state but could not return its first
+    /// token. Keep physical hit and timing counters, clear credited token reuse.
+    pub(crate) fn record_discarded_prefix(&mut self) {
+        match self.restore_source_code {
+            RESTORE_SOURCE_DISK_L2 => self.record_disk_fallback_recompute(),
+            RESTORE_SOURCE_MEMORY_L1 => self.record_restore_source(RESTORE_SOURCE_RECOMPUTED),
+            _ => return,
+        }
+        self.reused_tokens = 0;
     }
 
     pub(crate) fn record_disk_fallback_recompute(&mut self) {
@@ -2061,6 +2067,46 @@ impl MlxPrefixCacheTelemetry {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn discarded_prefix_keeps_physical_hit_and_removes_reuse_credit() {
+        for source in [RESTORE_SOURCE_MEMORY_L1, RESTORE_SOURCE_DISK_L2] {
+            let mut telemetry = MlxPrefixCacheTelemetry {
+                reused_tokens: 2048,
+                restore_source_code: source,
+                disk_hits: u32::from(source == RESTORE_SOURCE_DISK_L2),
+                ..Default::default()
+            };
+            telemetry.record_discarded_prefix();
+            assert_eq!(telemetry.reused_tokens, 0);
+            assert_eq!(telemetry.restore_source_code, RESTORE_SOURCE_RECOMPUTED);
+            assert_eq!(
+                telemetry.disk_hits,
+                u32::from(source == RESTORE_SOURCE_DISK_L2)
+            );
+            assert_eq!(telemetry.disk_fallback_recompute, telemetry.disk_hits);
+        }
+    }
+
+    #[test]
+    fn disk_restore_total_includes_work_outside_the_measured_stages() {
+        let stages = crate::disk_prefix_cache::NativeRestoreTimings {
+            io: crate::disk_prefix_cache::DiskReadStageTimings {
+                read_wall_us: 11,
+                checksum_wall_us: 23,
+                bytes_read: 4096,
+            },
+            deserialize_wall_us: 37,
+        };
+        let mut telemetry = MlxPrefixCacheTelemetry::default();
+        telemetry.record_disk_restore_stages(stages, 100);
+        telemetry.record_disk_restore_stages(stages, 120);
+        assert_eq!(telemetry.disk_read_wall_us, 22);
+        assert_eq!(telemetry.disk_checksum_wall_us, 46);
+        assert_eq!(telemetry.disk_deserialize_wall_us, 74);
+        assert_eq!(telemetry.disk_restore_total_wall_us, 220);
+        assert_eq!(telemetry.disk_bytes_read_kib, 8);
+    }
 
     #[test]
     fn portable_policy_rejects_oversized_lower_bound_before_serialization() {

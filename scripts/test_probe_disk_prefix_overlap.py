@@ -20,6 +20,7 @@ class DiskPrefixOverlapTests(unittest.TestCase):
         active = False
 
         def stream(url, payload, timeout, started):
+            self.assertEqual(payload["sampling"]["top_k"], 0)
             long = len(payload["input_tokens"]) > 1
             ids = [73] * payload["max_output_tokens"]
             for index, token in enumerate(ids):
@@ -59,8 +60,12 @@ class DiskPrefixOverlapTests(unittest.TestCase):
                 timeout=2,
                 primed=Path(tmp) / "prime.json",
             )
-            args.primed.write_text(json.dumps(probe.run(args, stream)))
+            prime = probe.run(args, stream)
             args.prime = False
+            args.primed.write_text(json.dumps({**prime, "schema_version": "ax.disk_prefix_overlap.v1"}))
+            with self.assertRaisesRegex(ValueError, "different workload"):
+                probe.run(args, stream)
+            args.primed.write_text(json.dumps(prime))
             # The first short request is the solo control. Arm the rendezvous
             # only for the mixed decode request and its concurrent restore.
             calls = 0
@@ -85,7 +90,7 @@ class DiskPrefixOverlapTests(unittest.TestCase):
             "ax_mlx_prefix_cache_disk_hits": 1,
             "ax_mlx_prefix_cache_reused_tokens": 16,
         }
-        restore = {"started_at_s": 0.015, "ttft_ms": 35.0, "route_decisions": route}
+        restore = {"input_tokens": 16, "started_at_s": 0.015, "ttft_ms": 35.0, "route_decisions": route}
         self.assertEqual(
             probe.overlap_metrics(decode, restore)["overlapping_chunk_gaps_ms"], [20.0, 30.0]
         )
@@ -97,6 +102,7 @@ class DiskPrefixOverlapTests(unittest.TestCase):
         for key, value in (
             ("ax_mlx_prefix_cache_restore_source", 4),
             ("ax_mlx_prefix_cache_reused_tokens", 0),
+            ("ax_mlx_prefix_cache_reused_tokens", 15),
             ("ax_mlx_prefix_cache_disk_hits", 0),
             ("ax_mlx_prefix_cache_disk_fallback_recompute", 1),
         ):

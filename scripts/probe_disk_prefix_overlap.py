@@ -24,7 +24,7 @@ else:
     from build_serving_shared_prefix_corpus import build_prefix_tokens
 
 
-SCHEMA = "ax.disk_prefix_overlap.v1"
+SCHEMA = "ax.disk_prefix_overlap.v2"
 
 
 def prompt(name, tokens, budget):
@@ -47,7 +47,7 @@ def request(args, item, origin, stream):
         base_url=args.base_url,
         input_kind="tokens",
         temperature=0,
-        top_k=1,
+        top_k=0,
         top_p=1,
         seed=1234,
         ignore_eos=True,
@@ -61,6 +61,7 @@ def request(args, item, origin, stream):
     if (
         not row["ok"]
         or terminal_status != "finished"
+        or row["prompt_token_ids"] != item.input_tokens
         or row["output_tokens"] != item.max_output_tokens
         or not isinstance(ids, list)
         or len(ids) != item.max_output_tokens
@@ -79,7 +80,7 @@ def overlap_metrics(decode, restore):
     if (
         route.get("ax_mlx_prefix_cache_restore_source") != 3
         or route.get("ax_mlx_prefix_cache_disk_hits", 0) < 1
-        or route.get("ax_mlx_prefix_cache_reused_tokens", 0) < 1
+        or route.get("ax_mlx_prefix_cache_reused_tokens", 0) != restore["input_tokens"]
         or route.get("ax_mlx_prefix_cache_disk_fallback_recompute", 0) != 0
     ):
         raise ValueError("long request lacks a successful physical L2 restore")
@@ -112,6 +113,7 @@ def run(args, stream=bench.http_sse_events):
     short = prompt("decode", [42], args.decode_tokens)
     workload = {
         "model_id": args.model_id,
+        "sampling": {"temperature": 0, "top_k": 0, "top_p": 1, "seed": 1234},
         "prefix_tokens": len(tokens),
         "input_sha256": hashlib.sha256(json.dumps(tokens).encode()).hexdigest(),
     }

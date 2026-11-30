@@ -8605,6 +8605,7 @@ impl MlxRunner {
                             // Fall back to an exact cold prefill — `cache`
                             // is reset on the line below, so the cold chunk
                             // size applies regardless of how we got here.
+                            prefix_cache.record_discarded_prefix();
                             state.cache.reset();
                             state.prompt_prefix_tokens.clear();
                             effective_prefill_token_count = token_ids.len();
@@ -10977,28 +10978,29 @@ impl MlxRunner {
             && let Some(disk) = self.disk_prefix_cache.as_ref()
             && let Some(key_bytes) = self.disk_prefix_key_bytes(&key, reused_tokens)
         {
+            if media_key.is_empty()
+                && exact_disk_prefill_requires_recompute(item, ctx, reused_tokens.len(), sampling)
+            {
+                telemetry.record_disk_fallback_recompute();
+                return telemetry;
+            }
             // Reserve capacity before reading the payload: materializing a
             // snapshot that cannot fit must fall back to recompute instead of
             // failing halfway through the read.
-            let reserve_needed = disk
-                .probe_metadata(&key_bytes)
-                .map(|metadata| metadata.materialized_bytes)
-                .unwrap_or(0);
+            let restore_started = Instant::now();
             if crate::fastpath::prefix_restore_value_enabled()
-                && reserve_needed > self.prefix_restore_capacity_bytes()
+                && disk.probe_metadata(&key_bytes).is_some_and(|metadata| {
+                    metadata.materialized_bytes > self.prefix_restore_capacity_bytes()
+                })
             {
                 telemetry.record_disk_miss();
                 telemetry.record_disk_fallback_recompute();
             } else {
-                let restore_started = Instant::now();
+                let load_started = Instant::now();
                 match disk.get_restored_timed(&key_bytes) {
                     Ok(Some((mut restored, read_timings))) => {
-                        // Streaming restore materializes tensors while reading;
-                        // stage timings already include payload IO + checksum.
-                        let deserialize_us = 0u64;
                         telemetry.record_disk_hit();
-                        telemetry.record_disk_restore_stages(read_timings, deserialize_us);
-                        if restored.cache.has_rotated_sliding_layers() {
+                        let adopted = if restored.cache.has_rotated_sliding_layers() {
                             telemetry.record_blocked_unsupported_layout();
                             telemetry.record_disk_admission(
                                 crate::disk_prefix_cache::DiskAdmissionReason::UnsupportedLayout,
@@ -11009,6 +11011,7 @@ impl MlxRunner {
                                 "disk prefix-cache payload contains slot-ordered rotating KV; \
                                  treating as miss and recomputing ordered prefix state",
                             );
+                            false
                         } else if let Err(e) = self.verify_restored_prefix_snapshot(
                             &mut restored.cache,
                             reused_tokens.len(),
@@ -11021,6 +11024,7 @@ impl MlxRunner {
                                 "disk prefix-cache payload is structurally incomplete; \
                                  treating as miss and recomputing",
                             );
+                            false
                         } else {
                             let prepared = self.prepare_portable_prefix_restore(
                                 restored.cache,
@@ -11042,16 +11046,7 @@ impl MlxRunner {
                                     telemetry.reused_tokens = telemetry
                                         .reused_tokens
                                         .saturating_add(saturating_u32(reused_tokens.len()));
-                                    // Feed the complete successful restore (read +
-                                    // verification + materialization + repage)
-                                    // back into the admission cost model.
-                                    if let Some(writer) = self.disk_prefix_writer.as_ref() {
-                                        writer.cost_model().record_restore(
-                                            read_timings.bytes_read,
-                                            u64::from(elapsed_us(restore_started)),
-                                        );
-                                    }
-                                    return telemetry;
+                                    true
                                 }
                                 Err(e) => {
                                     tracing::warn!(
@@ -11061,8 +11056,20 @@ impl MlxRunner {
                                     );
                                     telemetry.record_blocked_restore_error();
                                     telemetry.record_disk_fallback_recompute();
+                                    false
                                 }
                             }
+                        };
+                        let restore_us = elapsed_us(restore_started);
+                        telemetry.record_disk_restore_stages(read_timings, restore_us);
+                        if adopted {
+                            if let Some(writer) = self.disk_prefix_writer.as_ref() {
+                                writer.cost_model().record_restore(
+                                    read_timings.io.bytes_read,
+                                    u64::from(elapsed_us(load_started)),
+                                );
+                            }
+                            return telemetry;
                         }
                     }
                     Ok(None) => {
@@ -19758,6 +19765,23 @@ fn cache_rotation_for_execution_with_prefill_flag(
 fn prefill_drain_async_eval_count(token_count: usize, prefill_chunk: usize) -> u32 {
     let count = token_count.saturating_sub(1) / prefill_chunk.max(1);
     count.min(u32::MAX as usize) as u32
+}
+
+/// An exact KV snapshot alone has no logits for sampling the first output.
+/// Only skip its read when this item can replay the entire prompt itself.
+fn exact_disk_prefill_requires_recompute(
+    item: &ax_engine_core::ExecutionItem,
+    ctx: Option<&RunnerRequestContext>,
+    prefix_len: usize,
+    sampling: MlxSamplingParams,
+) -> bool {
+    item.mode == ExecutionMode::Prefill
+        && item.position_range.start == 0
+        && item.reused_prefix_token_slice.is_empty()
+        && prefix_len == item.input_token_slice.len()
+        && ctx
+            .is_some_and(|c| c.processed_prompt_tokens == 0 && c.prompt_len as usize == prefix_len)
+        && !prefill_output_token_cacheable(ctx, sampling)
 }
 
 /// Whether the prefill output token may be reused as a request's first generated

@@ -1529,6 +1529,40 @@ fn get_timed_reports_stage_timings_and_bytes() {
 }
 
 #[test]
+fn native_deserialize_excludes_time_blocked_in_the_reader() {
+    use std::io::{Cursor, Read};
+    use std::time::{Duration, Instant};
+
+    struct DelayedReader {
+        payload: Cursor<Vec<u8>>,
+        waited: Duration,
+    }
+
+    impl Read for DelayedReader {
+        fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+            if self.waited.is_zero() {
+                let started = Instant::now();
+                std::thread::sleep(Duration::from_millis(5));
+                self.waited = started.elapsed();
+            }
+            self.payload.read(buf)
+        }
+    }
+
+    let mut reader = DelayedReader {
+        payload: Cursor::new(crate::kv_cache::MlxKVCache::new(2).serialize_to_bytes()),
+        waited: Duration::ZERO,
+    };
+    let started = Instant::now();
+    let Ok((_, deserialize_us)) = deserialize_timed(&mut reader) else {
+        panic!("failed to restore valid payload");
+    };
+    // Use the observed wait rather than a scheduling-dependent time ceiling.
+    assert!(!reader.waited.is_zero());
+    assert!(u128::from(deserialize_us) <= (started.elapsed() - reader.waited).as_micros());
+}
+
+#[test]
 fn get_restored_timed_streams_native_kv_without_payload_vec() {
     let dir = unique_tempdir("restored-native");
     let cache = DiskPrefixCache::open(&dir).expect("open");
@@ -1546,7 +1580,7 @@ fn get_restored_timed_streams_native_kv_without_payload_vec() {
     assert_eq!(restored.producer_cold_prefill_us, 50_000);
     assert_eq!(restored.cache.seq_len(), 0);
     assert!(
-        timings.bytes_read >= payload.len() as u64,
+        timings.io.bytes_read >= payload.len() as u64,
         "streamed read covers header + key + payload"
     );
     // Corrupt trailing payload must miss (fail closed).
@@ -1736,7 +1770,7 @@ fn page_manifest_streams_native_restore_without_payload_vec() {
         .expect("hit");
     assert_eq!(restored.cache.seq_len(), 0);
     assert_eq!(restored.prefill_output_token, Some(23));
-    assert!(timings.bytes_read >= payload.len() as u64);
+    assert!(timings.io.bytes_read >= payload.len() as u64);
 
     let trailing_key = test_key("m", "p", "standard-fa", 4, 4, 0xab, &[1, 2, 3, 4]);
     let mut trailing = payload.clone();
