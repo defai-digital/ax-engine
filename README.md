@@ -139,7 +139,12 @@ still depend on memory capacity and workload; see the
   `incoai/Qwen3.6-35B-A3B-DFlash2`). The server does not download it, and it
   is not inside the AXQ pack. Sampled requests, grammars, images, and a
   missing checkpoint stay on the normal routes. MTP stays explicit opt-in.
-  See [DFlash2](docs/mtp/README.md#dflash2).
+  See [DFlash2](docs/mtp/README.md#dflash2). An experimental opt-in
+  branch-probability model (`AX_MLX_DFLASH2_TREE_CALIBRATION`) can re-rank
+  the draft tree. The target still selects every token. On a small M2 Ultra
+  run it saved one verify round in 64 (about 1.2% throughput). It has not
+  been measured on M5.
+  [Calibration evidence](benchmarks/results/dflash2-tree-calibration-20261127/README.md).
 - **NAX attention on M5** — on M5 or later with macOS 26.2 or newer, MLX
   selects Neural Accelerator GEMM and SDPA. AX keeps native causal attention
   for allowlisted full-attention prefill of at least 1024 tokens, including
