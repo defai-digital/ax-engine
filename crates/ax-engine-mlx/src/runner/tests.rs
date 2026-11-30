@@ -12264,6 +12264,26 @@ fn live_prefix_snapshot_restores_an_independent_clone_without_a_payload() {
     assert_eq!(again.usage_snapshot().logical_bytes, logical);
 }
 
+#[test]
+fn prefix_work_filters_only_restore_and_replay_cost_samples() {
+    let (runner, _artifacts) = tiny_linear_dflash_runner(2);
+    let mut route = ax_engine_core::RouteMetadata::empty();
+    assert!(!runner.prefix_work_distorts_step_cost(&route));
+    for key in [
+        ROUTE_DECISION_AX_MLX_PREFIX_CACHE_REUSED_TOKENS,
+        ROUTE_DECISION_AX_MLX_PREFIX_CACHE_WARMUP_TOKENS,
+        ROUTE_DECISION_AX_MLX_PREFIX_CACHE_DISK_HITS,
+        ROUTE_DECISION_AX_MLX_PREFIX_CACHE_DISK_FALLBACK_RECOMPUTE,
+    ] {
+        route.crossover_decisions = vec![(key.into(), 0)];
+        assert!(!runner.prefix_work_distorts_step_cost(&route));
+        route.crossover_decisions[0].1 = 1;
+        assert!(runner.prefix_work_distorts_step_cost(&route));
+    }
+    route.crossover_decisions = vec![(ROUTE_DECISION_AX_MLX_PREFIX_CACHE_STORES.into(), 1)];
+    assert!(!runner.prefix_work_distorts_step_cost(&route));
+}
+
 pub(super) fn tiny_qwen_hybrid_runner() -> (MlxRunner, NativeModelArtifacts) {
     let (mut runner, artifacts) = tiny_linear_dflash_runner(2);
     runner

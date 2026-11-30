@@ -6,6 +6,7 @@ publish = false
 version.workspace = true
 
 [features]
+accelerated-sha2 = ["mlx-native-server", "ax-engine-sdk/accelerated-sha2"]
 # Mac shipping build. `delegated-server` is the same Mac HTTP/SSE control plane
 # without MLX linkage (llama.cpp / mlx_lm adapters only). There is no Linux
 # engine or server artifact.

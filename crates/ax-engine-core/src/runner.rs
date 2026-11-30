@@ -335,6 +335,12 @@ impl EmbeddingMatrix {
 pub trait ExecutionRunner: fmt::Debug + Send + Sync {
     fn run(&self, input: RunnerInput) -> RunnerOutput;
 
+    /// Whether prefix restore or replay made this step unrepresentative of
+    /// ordinary compute time for its scheduled token count.
+    fn prefix_work_distorts_step_cost(&self, _route: &RouteMetadata) -> bool {
+        false
+    }
+
     /// Physical prefill geometry that can yield without changing forward widths.
     fn prefill_split_geometry(&self) -> Option<crate::scheduler::PrefillSplitGeometry> {
         None

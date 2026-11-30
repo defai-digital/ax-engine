@@ -1,0 +1,328 @@
+{
+  "aggregate": {
+    "prompts_matching_exactly": 5,
+    "prompts_total": 5,
+    "verdict": "PASS"
+  },
+  "config": {
+    "corpus_source": "default",
+    "extend_suffix": null,
+    "max_output_tokens": 8,
+    "mode": "warm_repeat",
+    "pack_sha256": "12d776cd5052c32975608982c74054d580994799d76171e3a8aa15cbefb1d951",
+    "pad_to_block_size": 512,
+    "prompt_count": 5,
+    "seed": 1234
+  },
+  "environment_flags": {
+    "AX_ALLOW_MLA_PREFIX_RESTORE": {
+      "set": false,
+      "truthy": false,
+      "value": null
+    },
+    "AX_DISABLE_MLA_PREFIX_RESTORE": {
+      "set": false,
+      "truthy": false,
+      "value": null
+    },
+    "AX_MLX_MLA_PREFILL_CHUNK": {
+      "set": false,
+      "truthy": null,
+      "value": null
+    },
+    "AX_NO_SPEC": {
+      "set": true,
+      "truthy": true,
+      "value": "1"
+    }
+  },
+  "generated_at_utc": "2026-11-30T17:45:44Z",
+  "host": "macOS-27.2.1-arm64-arm-64bit",
+  "model": {
+    "artifacts_dir": "/Volumes/Ext16TR0/models/AX-Qwen3.5-0.8B-decision-MLX-AXQ-MXFP4-MTP",
+    "model_id": "qwen3.5-0.8b"
+  },
+  "native_extension_sha256": "51ba18ea47a71fc72f133269e6ff21dac3eda0523aa514c3f10b69759cc54de1",
+  "per_prompt": [
+    {
+      "cold_output_token_count": 8,
+      "cold_telemetry": {
+        "ax_mlx_prefix_cache_blocked": 0,
+        "ax_mlx_prefix_cache_blocked_policy_disabled": 0,
+        "ax_mlx_prefix_cache_blocked_unsupported_layout": 0,
+        "ax_mlx_prefix_cache_entries": 1,
+        "ax_mlx_prefix_cache_hits": 0,
+        "ax_mlx_prefix_cache_misses": 0,
+        "ax_mlx_prefix_cache_restore_source": 0,
+        "ax_mlx_prefix_cache_reused_tokens": 0,
+        "ax_mlx_prefix_cache_stores": 1,
+        "ax_mlx_prefix_cache_warmup_tokens": 0,
+        "prefix_reused_blocks": 0,
+        "prefix_reused_tokens": 0,
+        "retained_cache_hits": 0
+      },
+      "first_divergence_index": null,
+      "id": "p1_short_factoid",
+      "prompt_preview": "What is the capital of France? Answer in one short sentence.",
+      "prompt_token_count": 512,
+      "shared_prefix_len": 8,
+      "tokens_match": true,
+      "warm_output_token_count": 8,
+      "warm_record": {
+        "input_sha256": "97f176615bec2a351be3847624acbffb6e4e683e0b74a692ea4141f5bcf7127e",
+        "output_ids": [
+          9338,
+          30,
+          21134,
+          303,
+          799,
+          2716,
+          11316,
+          13
+        ],
+        "restore_source": 2,
+        "reused_tokens": 512
+      },
+      "warm_telemetry": {
+        "ax_mlx_prefix_cache_blocked": 0,
+        "ax_mlx_prefix_cache_blocked_policy_disabled": 0,
+        "ax_mlx_prefix_cache_blocked_unsupported_layout": 0,
+        "ax_mlx_prefix_cache_entries": 1,
+        "ax_mlx_prefix_cache_hits": 1,
+        "ax_mlx_prefix_cache_misses": 0,
+        "ax_mlx_prefix_cache_restore_source": 2,
+        "ax_mlx_prefix_cache_reused_tokens": 512,
+        "ax_mlx_prefix_cache_stores": 0,
+        "ax_mlx_prefix_cache_warmup_tokens": 0,
+        "prefix_reused_blocks": 32,
+        "prefix_reused_tokens": 512,
+        "retained_cache_hits": 1
+      }
+    },
+    {
+      "cold_output_token_count": 8,
+      "cold_telemetry": {
+        "ax_mlx_prefix_cache_blocked": 0,
+        "ax_mlx_prefix_cache_blocked_policy_disabled": 0,
+        "ax_mlx_prefix_cache_blocked_unsupported_layout": 0,
+        "ax_mlx_prefix_cache_entries": 2,
+        "ax_mlx_prefix_cache_hits": 0,
+        "ax_mlx_prefix_cache_misses": 0,
+        "ax_mlx_prefix_cache_restore_source": 0,
+        "ax_mlx_prefix_cache_reused_tokens": 0,
+        "ax_mlx_prefix_cache_stores": 1,
+        "ax_mlx_prefix_cache_warmup_tokens": 0,
+        "prefix_reused_blocks": 0,
+        "prefix_reused_tokens": 0,
+        "retained_cache_hits": 0
+      },
+      "first_divergence_index": null,
+      "id": "p2_medium_explain",
+      "prompt_preview": "Explain the difference between supervised and unsupervised learning, and give one concrete example f",
+      "prompt_token_count": 512,
+      "shared_prefix_len": 8,
+      "tokens_match": true,
+      "warm_output_token_count": 8,
+      "warm_record": {
+        "input_sha256": "b061c948f72d817eac36338c83150ad97edc1dc7be81a99714298663b888462b",
+        "output_ids": [
+          279,
+          6463,
+          1881,
+          56994,
+          321,
+          6758,
+          446,
+          75318
+        ],
+        "restore_source": 2,
+        "reused_tokens": 512
+      },
+      "warm_telemetry": {
+        "ax_mlx_prefix_cache_blocked": 0,
+        "ax_mlx_prefix_cache_blocked_policy_disabled": 0,
+        "ax_mlx_prefix_cache_blocked_unsupported_layout": 0,
+        "ax_mlx_prefix_cache_entries": 2,
+        "ax_mlx_prefix_cache_hits": 1,
+        "ax_mlx_prefix_cache_misses": 0,
+        "ax_mlx_prefix_cache_restore_source": 2,
+        "ax_mlx_prefix_cache_reused_tokens": 512,
+        "ax_mlx_prefix_cache_stores": 0,
+        "ax_mlx_prefix_cache_warmup_tokens": 0,
+        "prefix_reused_blocks": 32,
+        "prefix_reused_tokens": 512,
+        "retained_cache_hits": 1
+      }
+    },
+    {
+      "cold_output_token_count": 8,
+      "cold_telemetry": {
+        "ax_mlx_prefix_cache_blocked": 0,
+        "ax_mlx_prefix_cache_blocked_policy_disabled": 0,
+        "ax_mlx_prefix_cache_blocked_unsupported_layout": 0,
+        "ax_mlx_prefix_cache_entries": 3,
+        "ax_mlx_prefix_cache_hits": 0,
+        "ax_mlx_prefix_cache_misses": 0,
+        "ax_mlx_prefix_cache_restore_source": 0,
+        "ax_mlx_prefix_cache_reused_tokens": 0,
+        "ax_mlx_prefix_cache_stores": 1,
+        "ax_mlx_prefix_cache_warmup_tokens": 0,
+        "prefix_reused_blocks": 0,
+        "prefix_reused_tokens": 0,
+        "retained_cache_hits": 0
+      },
+      "first_divergence_index": null,
+      "id": "p3_long_story",
+      "prompt_preview": "Write the opening paragraph of a noir detective story set in 1947 Shanghai. The narrator should be t",
+      "prompt_token_count": 512,
+      "shared_prefix_len": 8,
+      "tokens_match": true,
+      "warm_output_token_count": 8,
+      "warm_record": {
+        "input_sha256": "b966edc7b1a303931535cd8466aa9a844326b5350649b51dae7e5187b4eaa534",
+        "output_ids": [
+          16,
+          17,
+          15,
+          4105,
+          13,
+          271,
+          332,
+          16
+        ],
+        "restore_source": 2,
+        "reused_tokens": 512
+      },
+      "warm_telemetry": {
+        "ax_mlx_prefix_cache_blocked": 0,
+        "ax_mlx_prefix_cache_blocked_policy_disabled": 0,
+        "ax_mlx_prefix_cache_blocked_unsupported_layout": 0,
+        "ax_mlx_prefix_cache_entries": 3,
+        "ax_mlx_prefix_cache_hits": 1,
+        "ax_mlx_prefix_cache_misses": 0,
+        "ax_mlx_prefix_cache_restore_source": 2,
+        "ax_mlx_prefix_cache_reused_tokens": 512,
+        "ax_mlx_prefix_cache_stores": 0,
+        "ax_mlx_prefix_cache_warmup_tokens": 0,
+        "prefix_reused_blocks": 32,
+        "prefix_reused_tokens": 512,
+        "retained_cache_hits": 1
+      }
+    },
+    {
+      "cold_output_token_count": 8,
+      "cold_telemetry": {
+        "ax_mlx_prefix_cache_blocked": 0,
+        "ax_mlx_prefix_cache_blocked_policy_disabled": 0,
+        "ax_mlx_prefix_cache_blocked_unsupported_layout": 0,
+        "ax_mlx_prefix_cache_entries": 4,
+        "ax_mlx_prefix_cache_hits": 0,
+        "ax_mlx_prefix_cache_misses": 0,
+        "ax_mlx_prefix_cache_restore_source": 0,
+        "ax_mlx_prefix_cache_reused_tokens": 0,
+        "ax_mlx_prefix_cache_stores": 1,
+        "ax_mlx_prefix_cache_warmup_tokens": 0,
+        "prefix_reused_blocks": 0,
+        "prefix_reused_tokens": 0,
+        "retained_cache_hits": 0
+      },
+      "first_divergence_index": null,
+      "id": "p4_code_request",
+      "prompt_preview": "Write a Python function `fibonacci(n)` that returns the nth Fibonacci number using memoization. Incl",
+      "prompt_token_count": 512,
+      "shared_prefix_len": 8,
+      "tokens_match": true,
+      "warm_output_token_count": 8,
+      "warm_record": {
+        "input_sha256": "86ac124bcd92f5e2daa00a47f0b055663396934218e0bba635ff382a19264fb3",
+        "output_ids": [
+          21592,
+          264,
+          9522,
+          4479,
+          889,
+          321,
+          799,
+          3010
+        ],
+        "restore_source": 2,
+        "reused_tokens": 512
+      },
+      "warm_telemetry": {
+        "ax_mlx_prefix_cache_blocked": 0,
+        "ax_mlx_prefix_cache_blocked_policy_disabled": 0,
+        "ax_mlx_prefix_cache_blocked_unsupported_layout": 0,
+        "ax_mlx_prefix_cache_entries": 4,
+        "ax_mlx_prefix_cache_hits": 1,
+        "ax_mlx_prefix_cache_misses": 0,
+        "ax_mlx_prefix_cache_restore_source": 2,
+        "ax_mlx_prefix_cache_reused_tokens": 512,
+        "ax_mlx_prefix_cache_stores": 0,
+        "ax_mlx_prefix_cache_warmup_tokens": 0,
+        "prefix_reused_blocks": 32,
+        "prefix_reused_tokens": 512,
+        "retained_cache_hits": 1
+      }
+    },
+    {
+      "cold_output_token_count": 8,
+      "cold_telemetry": {
+        "ax_mlx_prefix_cache_blocked": 0,
+        "ax_mlx_prefix_cache_blocked_policy_disabled": 0,
+        "ax_mlx_prefix_cache_blocked_unsupported_layout": 0,
+        "ax_mlx_prefix_cache_entries": 5,
+        "ax_mlx_prefix_cache_hits": 0,
+        "ax_mlx_prefix_cache_misses": 0,
+        "ax_mlx_prefix_cache_restore_source": 0,
+        "ax_mlx_prefix_cache_reused_tokens": 0,
+        "ax_mlx_prefix_cache_stores": 1,
+        "ax_mlx_prefix_cache_warmup_tokens": 0,
+        "prefix_reused_blocks": 0,
+        "prefix_reused_tokens": 0,
+        "retained_cache_hits": 0
+      },
+      "first_divergence_index": null,
+      "id": "p5_repetition_safe",
+      "prompt_preview": "List five fruits and for each give one short adjective describing its colour. Format: `<fruit>: <adj",
+      "prompt_token_count": 512,
+      "shared_prefix_len": 8,
+      "tokens_match": true,
+      "warm_output_token_count": 8,
+      "warm_record": {
+        "input_sha256": "880a71585560cc53249cd3478c2c67ec786b2c3dd3577111bb9705ee40a83b74",
+        "output_ids": [
+          2716,
+          81578,
+          21988,
+          1141,
+          12106,
+          13,
+          14606,
+          25
+        ],
+        "restore_source": 2,
+        "reused_tokens": 512
+      },
+      "warm_telemetry": {
+        "ax_mlx_prefix_cache_blocked": 0,
+        "ax_mlx_prefix_cache_blocked_policy_disabled": 0,
+        "ax_mlx_prefix_cache_blocked_unsupported_layout": 0,
+        "ax_mlx_prefix_cache_entries": 5,
+        "ax_mlx_prefix_cache_hits": 1,
+        "ax_mlx_prefix_cache_misses": 0,
+        "ax_mlx_prefix_cache_restore_source": 2,
+        "ax_mlx_prefix_cache_reused_tokens": 512,
+        "ax_mlx_prefix_cache_stores": 0,
+        "ax_mlx_prefix_cache_warmup_tokens": 0,
+        "prefix_reused_blocks": 32,
+        "prefix_reused_tokens": 512,
+        "retained_cache_hits": 1
+      }
+    }
+  ],
+  "schema_version": "ax.prefix_reuse_equivalence.v1",
+  "warm_reference": {
+    "differences": [],
+    "sha256": "19e1f9cf624b6bbb053761de54c3451087e65ad663a093e59747ba38db71ffda"
+  }
+}

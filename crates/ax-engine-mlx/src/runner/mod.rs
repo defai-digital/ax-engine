@@ -5259,6 +5259,19 @@ impl ExecutionRunner for MlxRunner {
             || self.cfg.model_family == "qwen4_exp"
     }
 
+    fn prefix_work_distorts_step_cost(&self, route: &ax_engine_core::RouteMetadata) -> bool {
+        route.crossover_decisions.iter().any(|(key, value)| {
+            *value > 0
+                && matches!(
+                    key.as_str(),
+                    ROUTE_DECISION_AX_MLX_PREFIX_CACHE_REUSED_TOKENS
+                        | ROUTE_DECISION_AX_MLX_PREFIX_CACHE_WARMUP_TOKENS
+                        | ROUTE_DECISION_AX_MLX_PREFIX_CACHE_DISK_HITS
+                        | ROUTE_DECISION_AX_MLX_PREFIX_CACHE_DISK_FALLBACK_RECOMPUTE
+                )
+        })
+    }
+
     fn prefill_split_geometry(&self) -> Option<PrefillSplitGeometry> {
         if !crate::fastpath::flash_next_prefill_split_enabled()
             || self.configured_live_sequences != Some(2)

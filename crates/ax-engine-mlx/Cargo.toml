@@ -10,6 +10,8 @@ unsafe_code = "allow"
 
 [features]
 qwen-replay-diagnostics = []
+# Use the RustCrypto runtime-dispatched SHA-2 backend in opt-in comparison builds.
+accelerated-sha2 = ["sha2/asm"]
 
 [dependencies]
 mlx-sys = { path = "../mlx-sys" }

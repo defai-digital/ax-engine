@@ -127,7 +127,12 @@ request for each prefill step it takes. `--prefill-stall-target-ms <ms>`
 1. While a decode is scheduled in the same step, each text prefill item is
    capped to `target / measured prefill cost per token`, at least 256 tokens.
    The cost is smoothed from prefill-only steps and from mixed steps net of
-   a decode-only step (`ax_engine_core::prefill_stall`).
+   a decode-only step (`ax_engine_core::prefill_stall`). Steps with fewer
+   than 256 scheduled prefill tokens still count toward decode debt but do
+   not update the cost estimate for bulk chunks. When MLX reports physical
+   prefix reuse, warmup replay, a disk hit or a disk fallback, that step
+   updates neither the prefill nor the decode cost estimate. Debt still
+   accounts for the observed wall time.
 2. Every mixed step adds half its wall time as decode debt; decode-only steps
    repay it, and prefills wait (`SchedulerInput.prefill_cap_while_decoding =
    Some(0)`) until the debt is gone. Steps without a decode clear the debt.

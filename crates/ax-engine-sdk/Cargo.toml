@@ -6,6 +6,7 @@ publish = false
 version.workspace = true
 
 [features]
+accelerated-sha2 = ["mlx-native", "ax-engine-mlx/accelerated-sha2"]
 # mlx-sys rides along so build.rs receives DEP_MLX_LIB_DIR and can embed the
 # libmlx rpath in this package's test binaries when mlx linkage is active.
 mlx-native = ["dep:ax-engine-mlx", "dep:mlx-sys"]

@@ -299,7 +299,9 @@ bash scripts/check-qa.sh
   scripts/probe_mlx_model_support.py \
   scripts/test_probe_mlx_model_support.py \
   scripts/diagnose_server_rss.py \
+  scripts/probe_disk_prefix_overlap.py \
   scripts/verify_prefix_reuse_equivalence.py \
+  scripts/test_probe_disk_prefix_overlap.py \
   scripts/test_verify_prefix_reuse_equivalence.py \
   scripts/profile_kv_long_context_evidence.py \
   scripts/profile_kv_multiturn_chat_evidence.py \
@@ -412,6 +414,7 @@ bash scripts/check-qa.sh
   scripts/test_run_native_generation_fault_soak.py \
   scripts/test_run_axq_endurance.py \
   scripts/test_run_mlx_artifact_wrappers.py \
+  scripts/test_probe_disk_prefix_overlap.py \
   scripts/test_verify_prefix_reuse_equivalence.py \
   scripts/test_profile_kv_multiturn_chat_evidence.py \
   scripts/test_report_direct_model_weight_bytes.py \

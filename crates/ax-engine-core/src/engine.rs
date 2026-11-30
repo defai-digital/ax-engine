@@ -758,8 +758,15 @@ impl EngineCore {
                 .items
                 .iter()
                 .any(|item| item.mode == crate::scheduler::ExecutionMode::Decode);
-            self.prefill_stall
-                .record_step(prefill_tokens, decoded, runner_time_us);
+            let learn_cost = !self
+                .runner
+                .prefix_work_distorts_step_cost(&batch.route_metadata);
+            self.prefill_stall.record_timed_step(
+                prefill_tokens,
+                decoded,
+                runner_time_us,
+                learn_cost,
+            );
         }
 
         let cpu_time_us = step_started.elapsed().as_micros() as u64;

@@ -39,6 +39,7 @@ Artifact schema: ax.prefix_reuse_equivalence.v1
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import platform
@@ -158,6 +159,13 @@ def parse_args() -> argparse.Namespace:
             "hit the physical prefix cache). 16 is the typical block_size_tokens."
         ),
     )
+    p.add_argument("--record-warm", action="store_true", help=(
+        "Fingerprint the local pack and save warm token IDs for a later --warm-reference run."
+    ))
+    p.add_argument("--warm-reference", type=Path, help=(
+        "Compare this run against a known-good artifact captured with --record-warm. "
+        "Both runs must restore the same physical prefix and emit identical warm token IDs."
+    ))
     return p.parse_args()
 
 
@@ -222,6 +230,7 @@ PREFIX_TELEMETRY_KEYS = [
     "prefix_reused_blocks",
     "prefix_reused_tokens",
     "ax_mlx_prefix_cache_hits",
+    "ax_mlx_prefix_cache_restore_source",
     "ax_mlx_prefix_cache_misses",
     "ax_mlx_prefix_cache_blocked",
     "ax_mlx_prefix_cache_blocked_unsupported_layout",
@@ -257,6 +266,7 @@ def collect_environment_flags() -> dict[str, dict[str, object]]:
 def run_generate(session, tokens: list[int], max_output_tokens: int, seed: int) -> dict:
     output_tokens: list[int] = []
     crossover_decisions: dict[str, int] = {}
+    terminal = None
     for event in session.stream_generate(
         input_tokens=tokens,
         max_output_tokens=max_output_tokens,
@@ -267,8 +277,12 @@ def run_generate(session, tokens: list[int], max_output_tokens: int, seed: int) 
         if event.delta_tokens:
             output_tokens.extend(event.delta_tokens)
         if event.event == "response" and event.response is not None:
+            terminal = event.response
             if event.response.route and event.response.route.crossover_decisions:
                 crossover_decisions = dict(event.response.route.crossover_decisions)
+    if (terminal is None or terminal.status != "finished" or not output_tokens
+            or terminal.output_tokens != output_tokens or terminal.prompt_tokens != tokens):
+        raise SystemExit("generation did not finish with matching prompt and streamed token IDs")
     return {
         "output_tokens": output_tokens,
         "telemetry": {k: crossover_decisions.get(k, 0) for k in PREFIX_TELEMETRY_KEYS},
@@ -289,6 +303,111 @@ def compare_token_lists(cold: list[int], warm: list[int]) -> dict:
         "shared_prefix_len": first_div,
         "first_divergence_index": first_div,
     }
+
+
+def pack_fingerprint(directory):
+    # The native manifest can reference a shard in a subdirectory. Bind those
+    # weights as well as optional top-level MTP weights and execution configs.
+    manifest = directory / "model-manifest.json"
+    paths = set(directory.glob("*.safetensors"))
+    if manifest.is_file():
+        tensors = json.loads(manifest.read_bytes())["tensors"]
+        paths.update(directory / tensor["file"] for tensor in tensors)
+        paths.add(manifest)
+    if not paths or paths == {manifest}:
+        raise ValueError("warm comparison requires local weights")
+    for name in (
+        "config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "generation_config.json",
+        "model.safetensors.index.json",
+        "mtplx_runtime.json",
+    ):
+        if (directory / name).is_file():
+            paths.add(directory / name)
+    entries = []
+    for path in sorted(paths):
+        with path.open("rb") as stream:
+            entries.append(
+                (
+                    str(path.relative_to(directory)),
+                    hashlib.file_digest(stream, "sha256").hexdigest(),
+                )
+            )
+    return hashlib.sha256(json.dumps(entries).encode()).hexdigest()
+
+
+def require_cold(telemetry):
+    if (
+        telemetry["ax_mlx_prefix_cache_restore_source"] in (2, 3)
+        or telemetry["ax_mlx_prefix_cache_hits"] > 0
+        or telemetry["ax_mlx_prefix_cache_reused_tokens"] > 0
+    ):
+        raise ValueError("cold control reused a physical prefix")
+
+
+def warm_record(base, requested, cold, warm):
+    """Bind the checkpoint boundary and the exact tokenized continuation."""
+    require_cold(cold["telemetry"])
+    encoded = json.dumps([base, requested], separators=(",", ":")).encode()
+    telemetry = warm["telemetry"]
+    if telemetry["ax_mlx_prefix_cache_restore_source"] not in (2, 3) or not 0 < telemetry[
+        "ax_mlx_prefix_cache_reused_tokens"
+    ] <= len(requested):
+        raise ValueError(
+            f"warm request of {len(requested)} tokens did not restore a physical prefix"
+        )
+    return {
+        "input_sha256": hashlib.sha256(encoded).hexdigest(),
+        "restore_source": telemetry["ax_mlx_prefix_cache_restore_source"],
+        "reused_tokens": telemetry["ax_mlx_prefix_cache_reused_tokens"],
+        "output_ids": warm["output_tokens"],
+    }
+
+
+def compare_warm_reference(current, reference):
+    if (
+        not isinstance(reference, dict)
+        or reference.get("schema_version") != SCHEMA_VERSION
+        or not isinstance(reference.get("aggregate"), dict)
+        or reference["aggregate"].get("verdict") != "PASS"
+    ):
+        raise ValueError("reference must be a passing prefix equivalence artifact")
+    keys = ("mode", "max_output_tokens", "seed", "pad_to_block_size", "pack_sha256")
+    if (
+        not current["config"].get("pack_sha256")
+        or any(current["config"][key] != reference["config"].get(key) for key in keys)
+        or current["model"]["model_id"] != reference["model"]["model_id"]
+    ):
+        raise ValueError("warm reference model, fingerprint or generation configuration differs")
+    expected = reference["per_prompt"]
+    rows = current["per_prompt"]
+    if not rows or [r["id"] for r in rows] != [r["id"] for r in expected]:
+        raise ValueError("warm reference prompt sequence differs")
+    failures = []
+    for row, old in zip(rows, expected, strict=True):
+        record = row["warm_record"]
+        require_cold(old["cold_telemetry"])
+        prior = old.get("warm_record")
+        if not isinstance(prior, dict) or record["input_sha256"] != prior.get("input_sha256"):
+            raise ValueError(f"{row['id']}: warm reference tokenized input differs")
+        if (
+            record["restore_source"] not in (2, 3)
+            or record["reused_tokens"] <= 0
+            or (record["restore_source"], record["reused_tokens"])
+            != (prior.get("restore_source"), prior.get("reused_tokens"))
+        ):
+            raise ValueError(
+                f"{row['id']}: physical restore source or prefix length differs or is missing"
+            )
+        ids = prior.get("output_ids")
+        if not isinstance(ids, list) or not ids or any(type(t) is not int or t < 0 for t in ids):
+            raise ValueError(f"{row['id']}: warm reference output IDs missing or invalid")
+        comparison = compare_token_lists(ids, record["output_ids"])
+        if not comparison["tokens_match"]:
+            failures.append({"id": row["id"], **comparison})
+    return failures
 
 
 def run(args: argparse.Namespace) -> tuple[dict, int]:
@@ -330,6 +449,7 @@ def run(args: argparse.Namespace) -> tuple[dict, int]:
     def pad_to_block(tokens: list[int]) -> list[int]:
         return pad_tokens_to_block_size(tokens, args.pad_to_block_size)
 
+    record_warm = args.record_warm or args.warm_reference is not None
     per_prompt = []
     total_pass = 0
     if args.mode == "warm_repeat":
@@ -365,6 +485,8 @@ def run(args: argparse.Namespace) -> tuple[dict, int]:
                     "warm_telemetry": warm["telemetry"],
                 }
             )
+            if record_warm:
+                per_prompt[-1]["warm_record"] = warm_record(tokens, tokens, cold, warm)
     else:
         # warm_extend: cold baseline runs in a fresh Session A (no cache hits
         # possible — Session is fresh, only the allocator-warmup "hello" call
@@ -433,9 +555,13 @@ def run(args: argparse.Namespace) -> tuple[dict, int]:
                 }
             )
 
+            if record_warm:
+                per_prompt[-1]["warm_record"] = warm_record(base_tokens, extended_tokens, cold, warm)
+
     all_pass = total_pass == len(corpus)
     verdict = "PASS" if all_pass else "FAIL"
 
+    pack_sha256 = pack_fingerprint(args.mlx_artifacts_dir) if record_warm else None
     artifact = {
         "schema_version": SCHEMA_VERSION,
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -447,6 +573,7 @@ def run(args: argparse.Namespace) -> tuple[dict, int]:
         },
         "config": {
             "mode": args.mode,
+            "pack_sha256": pack_sha256,
             "extend_suffix": args.extend_suffix if args.mode == "warm_extend" else None,
             "pad_to_block_size": args.pad_to_block_size,
             "max_output_tokens": args.max_output_tokens,
@@ -461,12 +588,32 @@ def run(args: argparse.Namespace) -> tuple[dict, int]:
         },
         "per_prompt": per_prompt,
     }
+    if record_warm:
+        from ax_engine import _ax_engine
+        with Path(_ax_engine.__file__).open("rb") as native:
+            artifact["native_extension_sha256"] = hashlib.file_digest(native, "sha256").hexdigest()
+    if args.warm_reference:
+        try:
+            raw = args.warm_reference.read_bytes()
+            differences = compare_warm_reference(artifact, json.loads(raw))
+        except (OSError, KeyError, TypeError, ValueError) as error:
+            raise SystemExit(f"invalid warm comparison: {error}") from error
+        artifact["warm_reference"] = {
+            "sha256": hashlib.sha256(raw).hexdigest(),
+            "differences": differences,
+        }
+        if differences:
+            artifact["aggregate"]["verdict"] = "FAIL"
+            all_pass = False
     return artifact, 0 if all_pass else 3
 
 
 def main() -> int:
     args = parse_args()
-    artifact, exit_code = run(args)
+    try:
+        artifact, exit_code = run(args)
+    except (OSError, ValueError) as error:
+        raise SystemExit(str(error)) from error
     out_path = args.output
     if out_path.is_dir() or (not out_path.exists() and out_path.suffix != ".json"):
         out_path.mkdir(parents=True, exist_ok=True)
@@ -477,12 +624,16 @@ def main() -> int:
         out_path = out_path / f"{safe_id}-{args.mode}-{date_part}.json"
     else:
         out_path.parent.mkdir(parents=True, exist_ok=True)
+    if args.warm_reference and (args.warm_reference.resolve() == out_path.resolve()
+                                or (out_path.exists() and out_path.samefile(args.warm_reference))):
+        raise SystemExit("--output must be distinct from --warm-reference")
     out_path.write_text(json.dumps(artifact, indent=2, sort_keys=True) + "\n")
     print(f"\nwrote {out_path}")
     a = artifact["aggregate"]
-    print(f"verdict: {a['verdict']} ({a['prompts_matching_exactly']}/{a['prompts_total']})")
+    print(f"verdict: {a['verdict']} (cold/warm matches: {a['prompts_matching_exactly']}/{a['prompts_total']})")
     if exit_code != 0:
-        print("FAIL — at least one prompt diverged between cold and warm.")
+        for diff in artifact.get("warm_reference", {}).get("differences", []):
+            print(f"  {diff['id']}: warm reference diverged at idx={diff['first_divergence_index']}")
         for p in artifact["per_prompt"]:
             if not p["tokens_match"]:
                 print(

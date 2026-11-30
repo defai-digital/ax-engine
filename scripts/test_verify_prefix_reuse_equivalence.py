@@ -3,13 +3,16 @@
 
 from __future__ import annotations
 
+from copy import deepcopy
 import importlib.util
 import json
 import os
 import sys
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
 SCRIPT_PATH = Path(__file__).with_name("verify_prefix_reuse_equivalence.py")
 REPO_ROOT = SCRIPT_PATH.resolve().parents[1]
@@ -166,6 +169,70 @@ class PrefixReuseEquivalenceProvenanceTests(unittest.TestCase):
                 for row in artifact["per_prompt"]
             )
         )
+
+
+class WarmReferenceTests(unittest.TestCase):
+    def artifact(self):
+        return {
+            "schema_version": verify_prefix.SCHEMA_VERSION, "aggregate": {"verdict": "PASS"},
+            "model": {"model_id": "fixture"},
+            "config": dict(mode="warm_extend", seed=1, max_output_tokens=2,
+                           pad_to_block_size=16, pack_sha256="test-pack"),
+            "per_prompt": [{"id": "a", "cold_telemetry": {
+                "ax_mlx_prefix_cache_restore_source": 0, "ax_mlx_prefix_cache_hits": 0,
+                "ax_mlx_prefix_cache_reused_tokens": 0,
+            }, "warm_record": {
+                "input_sha256": "fixture", "output_ids": [0, 2],
+                "restore_source": 2, "reused_tokens": 16,
+            }}],
+        }
+
+    def test_known_good_warm_ids_find_shared_cold_and_warm_drift(self):
+        reference = self.artifact()
+        current = deepcopy(reference)
+        self.assertEqual(verify_prefix.compare_warm_reference(current, reference), [])
+        current["per_prompt"][0]["warm_record"]["output_ids"][1] = 3
+        failures = verify_prefix.compare_warm_reference(current, reference)
+        self.assertEqual(failures[0]["first_divergence_index"], 1)
+
+    def test_requires_same_workload_and_physical_boundary(self):
+        for part, key, val in (("config", "pack_sha256", "other"),
+                               ("record", "input_sha256", "other"),
+                               ("record", "restore_source", 3),
+                               ("record", "restore_source", 0),
+                               ("record", "reused_tokens", 32)):
+            reference = self.artifact()
+            current = deepcopy(reference)
+            obj = current["config"] if part == "config" else current["per_prompt"][0]["warm_record"]
+            obj[key] = val
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify_prefix.compare_warm_reference(current, reference)
+
+    def test_reference_whose_cold_control_restored_cannot_pass(self):
+        reference = self.artifact()
+        reference["per_prompt"][0]["cold_telemetry"]["ax_mlx_prefix_cache_restore_source"] = 3
+        with self.assertRaisesRegex(ValueError, "cold control"):
+            verify_prefix.compare_warm_reference(self.artifact(), reference)
+
+    def test_missing_or_truncated_stream_is_rejected(self):
+        session = Mock()
+        session.stream_generate.return_value = []
+        with self.assertRaises(SystemExit):
+            verify_prefix.run_generate(session, [5], 2, 1)
+        terminal = SimpleNamespace(status="finished", route=None, output_tokens=[3], prompt_tokens=[5])
+        session.stream_generate.return_value = [
+            SimpleNamespace(event="response", delta_tokens=[], response=terminal)]
+        with self.assertRaises(SystemExit):
+            verify_prefix.run_generate(session, [5], 2, 1)
+
+    def test_fingerprint_changes_with_weights(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            weights = folder / "model.safetensors"
+            weights.write_bytes(b"a")
+            before = verify_prefix.pack_fingerprint(folder)
+            weights.write_bytes(b"b")
+            self.assertNotEqual(before, verify_prefix.pack_fingerprint(folder))
 
 
 if __name__ == "__main__":

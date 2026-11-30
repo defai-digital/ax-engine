@@ -55,6 +55,16 @@ impl PrefillStallPolicy {
     /// Account one executed step: its prefill tokens, whether it decoded,
     /// and the runner wall time.
     pub fn record_step(&mut self, prefill_tokens: u32, decoded: bool, runner_time_us: u64) {
+        self.record_timed_step(prefill_tokens, decoded, runner_time_us, true);
+    }
+
+    pub(crate) fn record_timed_step(
+        &mut self,
+        prefill_tokens: u32,
+        decoded: bool,
+        runner_time_us: u64,
+        learn_cost: bool,
+    ) {
         if !self.enabled() {
             return;
         }
@@ -63,7 +73,10 @@ impl PrefillStallPolicy {
                 self.decode_debt_us = self.decode_debt_us.saturating_add(runner_time_us / 2);
                 // The prefill share of a mixed step: its wall time less one
                 // decode-only step.
-                if let Some(decode_us) = self.decode_step_us {
+                if learn_cost
+                    && prefill_tokens >= MIN_PREFILL_CAP_TOKENS
+                    && let Some(decode_us) = self.decode_step_us
+                {
                     let prefill_us = runner_time_us as f64 - decode_us;
                     if prefill_us > 0.0 {
                         self.observe_prefill_cost(prefill_us / f64::from(prefill_tokens));
@@ -72,16 +85,21 @@ impl PrefillStallPolicy {
             }
             (true, false) => {
                 self.decode_debt_us = self.decode_debt_us.saturating_sub(runner_time_us);
+                if !learn_cost {
+                    return;
+                }
                 let step = runner_time_us as f64;
                 self.decode_step_us = Some(match self.decode_step_us {
                     Some(previous) => previous + COST_EWMA_WEIGHT * (step - previous),
                     None => step,
                 });
             }
-            (false, has_prefill) => {
+            (false, _) => {
                 // Nobody is decoding, so nobody is owed decode time.
                 self.decode_debt_us = 0;
-                if has_prefill && runner_time_us > 0 {
+                // Fixed step overhead dominates short prompt tails. Learn the
+                // bulk chunk cost only from work at least as large as the floor.
+                if learn_cost && prefill_tokens >= MIN_PREFILL_CAP_TOKENS && runner_time_us > 0 {
                     self.observe_prefill_cost(runner_time_us as f64 / f64::from(prefill_tokens));
                 }
             }
@@ -123,8 +141,39 @@ mod tests {
         assert_eq!(policy.cap(), Some(1024));
         // A very slow model never drops below the floor.
         let mut slow = PrefillStallPolicy::new(500);
-        slow.record_step(16, false, 1_000_000);
+        slow.record_step(MIN_PREFILL_CAP_TOKENS, false, 1_000_000);
         assert_eq!(slow.cap(), Some(MIN_PREFILL_CAP_TOKENS));
+    }
+
+    #[test]
+    fn short_tails_preserve_bulk_cost_and_still_charge_decode_debt() {
+        let mut policy = PrefillStallPolicy::new(500);
+        policy.record_step(1, false, 10_000);
+        assert_eq!(policy.us_per_prefill_token, None);
+        policy.record_step(2048, false, 1_000_000);
+        policy.record_step(0, true, 10_000);
+        policy.record_step(1, true, 30_000);
+        assert_eq!(policy.decode_debt_us(), 15_000);
+        policy.record_step(0, true, 15_000);
+        assert_eq!(policy.cap(), Some(1024));
+        policy.record_step(MIN_PREFILL_CAP_TOKENS - 1, false, 900_000);
+        assert_eq!(policy.cap(), Some(1024));
+        policy.record_step(MIN_PREFILL_CAP_TOKENS, false, 1_000_000);
+        assert_eq!(policy.cap(), Some(330));
+    }
+
+    #[test]
+    fn prefix_restore_keeps_measured_costs_and_accounts_for_wall_time() {
+        let mut policy = PrefillStallPolicy::new(500);
+        policy.record_step(2048, false, 1_000_000);
+        policy.record_step(0, true, 10_000);
+        policy.record_timed_step(2048, true, 2_000_000, false);
+        assert_eq!(policy.decode_debt_us(), 1_000_000);
+        policy.record_timed_step(0, true, 1_250_000, false);
+        assert_eq!(policy.decode_debt_us(), 0);
+        assert_eq!(policy.decode_step_us, Some(10_000.0));
+        policy.record_timed_step(2048, false, 2_000_000, false);
+        assert_eq!(policy.cap(), Some(1024));
     }
 
     #[test]

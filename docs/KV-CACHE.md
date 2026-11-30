@@ -481,6 +481,45 @@ failure, or missing content-derived model artifact fingerprint yields a miss.
 The runner never continues with partial KV state. Decode never performs
 filesystem I/O against an `.axkv` file.
 
+### Experimental hardware SHA-256 build
+
+For an Apple Silicon comparison build, use
+`cargo build --release -p ax-engine-server --features accelerated-sha2`.
+This opt-in Cargo feature enables the hardware-dispatched SHA-2 backend of
+the existing RustCrypto dependency. Cargo unifies that dependency feature
+across the build. The default build uses the existing backend. Both compute
+the same disk key and verify the same stored SHA-256 digest.
+
+### Measuring a disk restore during active decode
+
+Use a dedicated server with two request slots, a content-identified model pack
+and a private disk cache directory. Prime the long input, wait for its durable
+write, then restart the server with the same pack, cache directory and runtime
+settings. Run the second command after the restart.
+
+```sh
+python scripts/probe_disk_prefix_overlap.py --model-id "$MODEL_ID" --prime --output prime.json
+python scripts/probe_disk_prefix_overlap.py --model-id "$MODEL_ID" --primed prime.json --output mixed.json
+```
+
+The mixed trial submits the long request after the short request emits its
+first output chunk. Its receipt includes the short request alone, both mixed
+streams, the long request's time to first token, and the full lengths of the
+short stream's chunk gaps intersecting that interval. Each gap also records
+its portion inside the interval. A successful trial
+requires matching control token IDs, a confirmed L2 restore and short-stream
+output on both sides of the interval. These are client timings. Use a fresh
+server per trial to clear L1. The OS may retain file pages across restarts.
+
+To compare physical prefix correctness between two builds, run
+`scripts/verify_prefix_reuse_equivalence.py` on a known-good build with
+`--record-warm --output reference.json`. On the candidate build pass
+`--warm-reference reference.json --output candidate.json` with the same
+model, corpus, mode, token budget, seed and padding. Both invocations hash
+the pack and check that the cold controls did no physical restore. Every warm prompt must hit the same physical tier and prefix length and
+produce identical warm output token IDs. Use `--pad-to-block-size` to select
+a restore boundary supported by the pack.
+
 ### Disk Telemetry
 
 When the disk tier is active, route metadata can include:
