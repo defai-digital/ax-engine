@@ -134,6 +134,7 @@ impl GenerateRouteReport {
         let crossover_decisions = route
             .crossover_decisions
             .iter()
+            .filter(|(key, _)| !ax_engine_core::scheduler::is_request_dflash2_decision(key))
             .cloned()
             .collect::<BTreeMap<_, _>>();
 

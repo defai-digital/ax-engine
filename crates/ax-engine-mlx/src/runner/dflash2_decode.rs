@@ -892,6 +892,7 @@ pub(super) struct Dflash2StagedVerify {
 
 /// The verified tree of a solo round and the path its walk accepted.
 pub(super) struct Dflash2StagedTree {
+    rows: usize,
     forward: crate::model::draft_tree::TreeVerifyForward,
     /// Rows from the anchor down the accepted path.
     path: Vec<usize>,
@@ -2003,6 +2004,7 @@ impl MlxRunner {
             post_norm: keep_post_norm.then(|| forward.post_norm.clone()),
             candidates,
             tree: Some(Dflash2StagedTree {
+                rows,
                 forward,
                 path: walk.path,
                 tokens: walk.tokens,
@@ -2527,7 +2529,7 @@ impl MlxRunner {
             rollback_wall_us,
             draft_wall_us,
             mtp_draft_wall_us: draft_wall_us,
-            verify_tokens: saturating_u32(verify_len),
+            verify_tokens: saturating_u32(tree.as_ref().map_or(verify_len, |tree| tree.rows)),
             emitted_tokens: saturating_u32(emitted.len()),
             ..MtpStepTimings::default()
         });
@@ -2620,11 +2622,7 @@ impl MlxRunner {
                 proposed,
                 tokens.len(),
                 u8::from(!adopted),
-                tree.as_ref().map_or(0, |tree| tree
-                    .forward
-                    .attention_rows
-                    .first()
-                    .map_or(0, |(_, k, _)| k.shape()[2])),
+                tree.as_ref().map_or(0, |tree| tree.rows),
                 mlx_sys::get_peak_memory(),
             );
             dflash.trace_last_end = Some(now);

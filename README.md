@@ -22,6 +22,12 @@ to download models, chat, and serve models through an OpenAI-compatible API.
   <img src="docs/images/ax-engine-macos-preview.gif" width="620" alt="AX Engine for macOS mockups with sample data showing Home, Models, Playground, Compare, API and Logs, System, and Settings.">
 </picture>
 
+## Related projects
+
+- [AX Quant](https://github.com/defai-digital/ax-quant) — Quantizes model checkpoints and builds AXQ packs.
+- [AX Engine for SGLang](https://github.com/defai-digital/ax-engine-sglang) — Runs CUDA inference and speculative verification through SGLang.
+- [AX Tendem](https://github.com/defai-digital/ax-tendem) — Develops speculative draft models and integrations for MLX and SGLang.
+
 ## Performance
 
 Results are grouped by machine, then by model: Qwen 3.8 Flash Next,

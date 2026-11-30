@@ -89,6 +89,35 @@ tables with `AX_MLX_DFLASH2_CANDIDATE_TRACE=<path>` and replay them:
 python3 scripts/simulate_dflash2_tree.py <trace.jsonl> --rows 8 12 16 --children 2 4
 ```
 
+### Train a branch probability calibrator
+
+The uncalibrated tree ranks a branch by the product of its per-step softmax
+probabilities. A candidate trace can fit a small logistic model for the
+probability that the target picks a candidate given that it reached the
+candidate's parent. The model has one shared slope and one intercept per
+draft position. The offline report holds out each request in turn. The
+exported model is refit on the whole training trace.
+
+```bash
+python3 scripts/simulate_dflash2_tree.py train.jsonl \
+  --rows 8 --children 4 --est q calibrated \
+  --export-calibration tree-calibration.json
+python3 scripts/simulate_dflash2_tree.py holdout.jsonl \
+  --rows 8 --children 4 --est q calibrated \
+  --eval-calibration tree-calibration.json
+```
+
+Set `AX_MLX_DFLASH2_TREE_CALIBRATION=/absolute/path/tree-calibration.json` on
+the server to use the exported model on the Metal tree route. The tree must
+also be enabled through the normal hardware default or
+`AX_MLX_DFLASH2_TREE_ROWS`. The target's verifier still selects the output
+tokens. A missing setting, unreadable model, or model for a different draft
+depth uses the original branch scores. Train with the same target, drafter,
+precision and draft-head settings used in serving. With
+`AX_MLX_DFLASH2_TRACE_ACCEPT_CAP=0` and `AX_MLX_DFLASH2_TREE_ROWS=0`, the
+simulator can replay every output position using `--mode exact`. Replay
+estimates acceptance, while serving measures the cost of the changed paths.
+
 ## Historical experiments
 
 The SGLang version of this work (automatosx `track_l`, Qwen3.8-27B on one NVIDIA B200) verifies a

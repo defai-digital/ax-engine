@@ -98,9 +98,9 @@ pub use mlx_lm::{
     run_blocking_chat_generate_with_reasoning, start_streaming_chat_generate,
 };
 pub use request::{
-    EngineStepReport, MetalDispatchKernelStepReport, MetalDispatchNumericStepReport,
-    MetalDispatchStepReport, MetalDispatchValidationStepReport, SessionRequestReport,
-    SessionRequestState,
+    Dflash2TokenDelta, EngineStepReport, MetalDispatchKernelStepReport,
+    MetalDispatchNumericStepReport, MetalDispatchStepReport, MetalDispatchValidationStepReport,
+    SessionRequestReport, SessionRequestState,
 };
 pub use session::{
     EngineSession, EngineSessionConfig, EngineSessionError, GenerateStream,

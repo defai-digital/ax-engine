@@ -283,10 +283,10 @@ contract instead of guessing Homebrew versus source mode from paths.
 When `--mlx-model-artifacts-dir <path>` is provided, the doctor JSON includes a
 structured `model_artifacts` report for `config.json`, `model-manifest.json`,
 safetensors presence, `model_type`, quantization metadata, and readiness
-blockers. AXQuant checkpoints additionally expose `model_artifacts.axquant`,
+blockers. AX Quant checkpoints additionally expose `model_artifacts.axquant`,
 including the measured total BPW, precision widths, evidence kind, source
 revision, quantized/failed/fallback module counts, and metadata-lineage status.
-Doctor fails closed when AXQuant metadata is malformed, its recorded SHA-256
+Doctor fails closed when AX Quant metadata is malformed, its recorded SHA-256
 bindings do not match, the canonical plan-content digest or embedded runtime
 metadata differs, execution records do not exactly cover the plan's quantized
 modules, BPW metadata is incomplete/inconsistent, or conversion used
@@ -294,7 +294,7 @@ failed/fallback modules. Development evidence remains runnable but is reported
 as non-release-quality. Readiness and performance advice come from the same
 artifact inspection snapshot. Callers should use these fields directly instead
 of parsing performance-advice text. Separately from doctor, the MLX runtime
-verifies an AXQuant `vision.safetensors` sidecar against its
+verifies an AX Quant `vision.safetensors` sidecar against its
 `axquant_vision_sidecar_manifest.json` (failing closed on any mismatch) and
 consumes the checkpoint's per-layer KV-cache quantization table via the
 manifest's `kv_cache_quantization` field.

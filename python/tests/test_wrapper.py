@@ -873,6 +873,11 @@ class ReplacementSuffixDecoder:
         return "ok" + "\ufffd" if tokens else ""
 
 
+class HeldStopSuffixDecoder(ReplacementSuffixDecoder):
+    def decode(self, tokens: list[int]) -> str:
+        return "okO\ufffd" if tokens else ""
+
+
 class ScriptedTokenStepSession:
     """Session double yielding step events with token deltas but no
     delta_text — the native MLX stream shape — then a terminal response.
@@ -3592,6 +3597,75 @@ class WrapperContractTests(unittest.TestCase):
         self.assertIn('"finish_reason":"stop"', body)
         self.assertNotIn("tool_calls", body)
 
+    def test_openai_mlx_shim_stop_ignores_later_calls_and_leading_whitespace(self) -> None:
+        client, session = self._make_openai_shim_client()
+        session.finish_reason = "stop"
+        cases = (
+            (
+                'Example <tool_call>invalid</tool_call> STOP '
+                '<tool_call>{"name":"lookup","arguments":{}}</tool_call>',
+                "STOP",
+                "Example <tool_call>invalid</tool_call> ",
+            ),
+            (
+                "Example <tool_call>invalid</tool_call> STOP "
+                "<tool_call><function=lookup>{}</function></tool_call>",
+                "STOP",
+                "Example <tool_call>invalid</tool_call> ",
+            ),
+            (
+                "Example <tool_call>invalid</tool_call> STOP "
+                "<function=lookup>{}</function></tool_call>",
+                "STOP",
+                "Example <tool_call>invalid</tool_call> ",
+            ),
+            (
+                '\n\n<tool_call>{"name":"lookup","arguments":{}}</tool_call>',
+                "\n\n",
+                "",
+            ),
+        )
+        for output_text, stop, expected_content in cases:
+            with self.subTest(stop=stop):
+                session.output_text = output_text
+                nonstream = self._shim_tool_chat(client, stop=[stop])
+                choice = nonstream.json()["choices"][0]
+                self.assertEqual(choice["finish_reason"], "stop")
+                self.assertEqual(choice["message"]["content"], expected_content)
+                self.assertNotIn("tool_calls", choice["message"])
+
+                stream = self._shim_tool_chat(client, stream=True, stop=[stop])
+                payloads = _sse_data_payloads(
+                    [line for line in stream.text.splitlines() if line.startswith("data: ")]
+                )
+                choices = [payload["choices"][0] for payload in payloads]
+                content = "".join(choice["delta"].get("content") or "" for choice in choices)
+                self.assertEqual(content, expected_content)
+                self.assertFalse(any("tool_calls" in choice["delta"] for choice in choices))
+                self.assertEqual(choices[-1]["finish_reason"], "stop")
+
+    def test_openai_mlx_shim_client_stop_does_not_create_streamed_tool_call(self) -> None:
+        client, session = self._make_openai_shim_client()
+        session.finish_reason = "stop"
+        session.output_text = (
+            '<tool_call>{"name":"lookup","arguments":{}}STOP</tool_call>'
+        )
+
+        nonstream = self._shim_tool_chat(client, stop=["STOP"])
+        nonstream_choice = nonstream.json()["choices"][0]
+        self.assertEqual(nonstream_choice["finish_reason"], "stop")
+        self.assertNotIn("tool_calls", nonstream_choice["message"])
+
+        stream = self._shim_tool_chat(client, stream=True, stop=["STOP"])
+        payloads = _sse_data_payloads(
+            [line for line in stream.text.splitlines() if line.startswith("data: ")]
+        )
+        streamed_choices = [payload["choices"][0] for payload in payloads]
+        content = "".join(choice["delta"].get("content") or "" for choice in streamed_choices)
+        self.assertEqual(content, nonstream_choice["message"]["content"])
+        self.assertFalse(any("tool_calls" in choice["delta"] for choice in streamed_choices))
+        self.assertEqual(streamed_choices[-1]["finish_reason"], "stop")
+
     def test_openai_mlx_shim_rejects_choice_options_it_cannot_honor(self) -> None:
         client, _session = self._make_openai_shim_client()
         base = {"model": "qwen3_dense", "max_tokens": 4}
@@ -4495,6 +4569,41 @@ hello
         for model_id in ("qwen3", "Qwen3-8B", "Qwen3-8B-4bit", "tiel-coder-35b-axq-mxfp4-extra"):
             self.assertEqual(openai_server.qwen_tool_contract_style(model_id), "json_tools")
 
+    def test_openai_mlx_shim_tiel_tool_prompt_matches_server(self) -> None:
+        openai_server = importlib.import_module("ax_engine.openai_server")
+        model_ids = (
+            "tiel-coder-35b-axq-mxfp4",
+            "tiel-coder-35b-axq-mxfp8",
+            "cyber-tiel-coder-35b-axq-mxfp4",
+            "cyber-tiel-coder-35b-axq-mxfp8",
+            "AutomatosX/AX-Tiel-Coder-35B-A3B-MLX-AXQ-MXFP4-MTP",
+            "AutomatosX/AX-Tiel-Coder-35B-A3B-MLX-AXQ-MXFP8-MTP",
+            "AutomatosX/AX-Cyber-Tiel-Coder-35B-A3B-MLX-AXQ-MXFP4-MTP",
+            "AutomatosX/AX-Cyber-Tiel-Coder-35B-A3B-MLX-AXQ-MXFP8-MTP",
+        )
+        tools = [
+            {
+                "type": "function",
+                "function": {"name": "read_file", "parameters": {"type": "object"}},
+            }
+        ]
+        for model_id in model_ids:
+            with self.subTest(model_id=model_id):
+                prompt = openai_server.render_chat_prompt(
+                    [{"role": "user", "content": "Read README.md"}],
+                    model_id,
+                    tools,
+                    "required",
+                )
+                self.assertTrue(prompt.startswith("<|im_start|>system\n# Tools"), prompt)
+                self.assertIn('"name":"read_file"', prompt)
+                self.assertIn("<function=example_function_name>", prompt)
+                self.assertIn("<|im_start|>user\nRead README.md<|im_end|>\n", prompt)
+                self.assertTrue(
+                    prompt.endswith(openai_server.QWEN_CHATML_ASSISTANT_GENERATION_PROMPT),
+                    prompt,
+                )
+
     def test_openai_mlx_shim_tool_choice_none_disables_tools(self) -> None:
         openai_server = importlib.import_module("ax_engine.openai_server")
         tools = [{"type": "function", "function": {"name": "lookup", "parameters": {}}}]
@@ -4547,6 +4656,35 @@ hello
         self.assertEqual("".join(texts), "ok")
         self.assertNotIn("\ufffd", "".join(texts))
         self.assertEqual(finishes[-1], "length")
+
+    def test_openai_mlx_shim_legacy_final_flush_applies_client_stop(self) -> None:
+        openai_server = importlib.import_module("ax_engine.openai_server")
+        cases = ((ReplacementSuffixDecoder(), "\ufffd"), (HeldStopSuffixDecoder(), "O\ufffd"))
+        for decoder, stop in cases:
+            for kind in ("completion", "chat"):
+                with self.subTest(decoder=type(decoder).__name__, kind=kind):
+                    session = ScriptedTokenStepSession(
+                        ([1],), finish_reason="max_output_tokens"
+                    )
+                    chunks = list(
+                        openai_server.stream_completion_chunks(
+                            session,
+                            decoder,
+                            "qwen3_dense",
+                            [1],
+                            {"max_tokens": 1, "stop": [stop]},
+                            kind,
+                        )
+                    )
+                    choices = [payload["choices"][0] for payload in _sse_data_payloads(chunks)]
+                    if kind == "chat":
+                        text = "".join(
+                            choice["delta"].get("content") or "" for choice in choices
+                        )
+                    else:
+                        text = "".join(choice["text"] for choice in choices)
+                    self.assertEqual(text, "ok")
+                    self.assertEqual(choices[-1]["finish_reason"], "stop")
 
     def test_openai_mlx_shim_streaming_stop_split_across_deltas(self) -> None:
         # A stop string split across two deltas must not leak its prefix,

@@ -42,10 +42,10 @@ use native::build_native_core;
 #[cfg(feature = "mlx-native")]
 use native::{build_native_core_with_mlx_shares, load_native_whisper_model};
 use routes::{
-    apply_native_step_route_to_report, llama_cpp_stream_route, merge_native_route_into,
-    native_step_local_route, native_step_needs_route_capture, restrict_prefill_split_telemetry,
-    route_has_decode_path_work, stream_prefill_split_route, strip_prefix_reuse_telemetry,
-    update_flash_next_mtp_counters,
+    apply_dflash2_step, apply_native_step_route_to_report, llama_cpp_stream_route,
+    merge_native_route_into, native_step_local_route, native_step_needs_route_capture,
+    restrict_prefill_split_telemetry, route_has_decode_path_work, stream_prefill_split_route,
+    strip_batch_dflash2_counters, strip_prefix_reuse_telemetry, update_flash_next_mtp_counters,
 };
 pub use stream::{GenerateStream, GenerateStreamPerformance, GenerateStreamState};
 use stream::{
@@ -988,7 +988,7 @@ impl EngineSession {
             any_request_missing_route,
             any_stored_route_lacks_decode_work,
         );
-        let report = if needs_route {
+        let mut report = if needs_route {
             let report = EngineStepReport::from_native_outcome(&outcome, metal_dispatch);
             if let Some(route) = report.route.as_ref() {
                 let batch_request_ids = outcome
@@ -1046,6 +1046,7 @@ impl EngineSession {
                 let multi_request = batch_request_ids.len() > 1;
                 for request_id in batch_request_ids {
                     let mut request_route = route.clone();
+                    strip_batch_dflash2_counters(&mut request_route);
                     if multi_request && decode_request_ids.contains(&request_id) {
                         strip_prefix_reuse_telemetry(&mut request_route);
                     }
@@ -1067,6 +1068,12 @@ impl EngineSession {
             }
             report
         };
+        if let Some(batch) = outcome.schedule_plan.execution_batch.as_ref() {
+            report.dflash2_token_delta = Some(apply_dflash2_step(
+                &batch.route_metadata.crossover_decisions,
+                &mut self.native_request_routes,
+            ));
+        }
         // Memory starvation can terminate a request without executing
         // a batch item. Shared stream consumers still need that transition;
         // otherwise their cached request state and admission permit stay live.

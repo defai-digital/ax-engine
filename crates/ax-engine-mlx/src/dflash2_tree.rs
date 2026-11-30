@@ -8,8 +8,8 @@
 //! continuations, so a round whose first choice misses can still accept a
 //! runner-up and what follows it.
 //!
-//! [`build_tree_layout`] grows the tree on the device, best first by the
-//! product of each step's softmax share (the rule
+//! [`build_calibrated_tree_layout`] grows the tree on the device, best first by the
+//! product of each step's softmax share or its learned calibration (the rules
 //! `scripts/simulate_dflash2_tree.py` measures), and emits it in pre-order
 //! with the best child first. The verify graph can therefore be built from
 //! lazy arrays while the drafter still runs, with no host round trip between
@@ -19,6 +19,7 @@
 use std::sync::OnceLock;
 
 use mlx_sys::{KernelOutputSpec, KernelTemplateArg, MlxArray, MlxDtype, MlxMetalKernel, reshape};
+use serde::Deserialize;
 
 /// Children one node may add to the frontier.
 pub(crate) const TREE_MAX_CHILDREN: i32 = 4;
@@ -35,6 +36,68 @@ pub(crate) const TREE_TAIL_LEN: i32 = 3;
 /// eight-row kernels, the projections read a second row tile), which 16 rows
 /// repay only on the longer outputs.
 pub(crate) const DEFAULT_TREE_ROWS: i32 = 8;
+
+/// Logistic fit of P(target picks candidate | target reached its parent).
+/// We keep token selection in the target and use the fit only to rank branches.
+#[derive(Deserialize)]
+pub(crate) struct TreeCalibration {
+    version: u32,
+    slope: f32,
+    intercepts: Vec<f32>,
+    #[serde(skip)]
+    device: OnceLock<MlxArray>,
+}
+
+impl TreeCalibration {
+    fn parse(json: &str) -> Result<Self, String> {
+        let model: Self = serde_json::from_str(json).map_err(|error| error.to_string())?;
+        if model.version != 1
+            || !model.slope.is_finite()
+            || model.slope <= 0.0
+            || model.intercepts.is_empty()
+            || model.intercepts.iter().any(|value| !value.is_finite())
+        {
+            return Err("expected version 1, a positive slope and finite depth intercepts".into());
+        }
+        Ok(model)
+    }
+
+    fn device_coefficients(&self, positions: i32) -> Option<&MlxArray> {
+        if self.intercepts.len() != positions as usize {
+            return None;
+        }
+        Some(self.device.get_or_init(|| {
+            let values: Vec<_> = std::iter::once(self.slope)
+                .chain(self.intercepts.iter().copied())
+                .collect();
+            MlxArray::from_raw_data(
+                values.as_ptr().cast::<u8>(),
+                std::mem::size_of_val(values.as_slice()),
+                &[positions + 1],
+                MlxDtype::Float32,
+            )
+        }))
+    }
+}
+
+pub(crate) fn configured_tree_calibration() -> Option<&'static TreeCalibration> {
+    static MODEL: OnceLock<Option<TreeCalibration>> = OnceLock::new();
+    MODEL
+        .get_or_init(|| {
+            let path = crate::fastpath::dflash2_tree_calibration_path()?;
+            let result = std::fs::read_to_string(&path)
+                .map_err(|error| error.to_string())
+                .and_then(|json| TreeCalibration::parse(&json));
+            match result {
+                Ok(model) => Some(model),
+                Err(error) => {
+                    tracing::warn!(?path, %error, "DFlash2 tree calibration could not be loaded");
+                    None
+                }
+            }
+        })
+        .as_ref()
+}
 
 /// Rows of the draft tree this process verifies, or `None` for the chain.
 /// Call it after Metal is initialized: the host default probes the NAX
@@ -138,14 +201,16 @@ static TREE_KERNEL: OnceLock<MlxMetalKernel> = OnceLock::new();
 /// the anchor) and `edges` is `[1, P - 1, K, K]` (`[p - 1][i][j]`: candidate
 /// `j` at position `p` after candidate `i` at `p - 1`). `anchor` is `[1]`.
 /// Rows the table cannot fill repeat the anchor with no parent; the walk
-/// never reaches them.
-pub(crate) fn build_tree_layout(
+/// never reaches them. `calibration` re-ranks branches with the fitted
+/// logistic model when its intercept count matches the draft depth.
+pub(crate) fn build_calibrated_tree_layout(
     candidates: &MlxArray,
     unary: &MlxArray,
     edge0: &MlxArray,
     edges: &MlxArray,
     anchor: &MlxArray,
     rows: i32,
+    calibration: Option<&TreeCalibration>,
 ) -> Option<TreeLayout> {
     let shape = candidates.shape();
     if shape.len() != 3 || shape[0] != 1 {
@@ -167,10 +232,28 @@ pub(crate) fn build_tree_layout(
     {
         return None;
     }
+    let coefficients = calibration.and_then(|model| model.device_coefficients(positions));
+    if calibration.is_some() && coefficients.is_none() {
+        static DEPTH_MISMATCH_WARN: std::sync::Once = std::sync::Once::new();
+        DEPTH_MISMATCH_WARN.call_once(|| {
+            tracing::warn!(
+                "DFlash2 tree calibration intercept count does not match the draft depth; \
+                 using uncalibrated branch scores"
+            );
+        });
+    }
+    let edge0 = reshape(edge0, &[top_k], None);
     let kernel = TREE_KERNEL.get_or_init(|| {
         MlxMetalKernel::new(
             "ax_dflash2_draft_tree_v1",
-            &["candidates", "unary", "edge0", "edges", "anchor"],
+            &[
+                "candidates",
+                "unary",
+                "edge0",
+                "edges",
+                "anchor",
+                "calibration",
+            ],
             &["ids", "node_depth", "parent", "tail_src", "visible"],
             TREE_KERNEL_SOURCE,
             "",
@@ -182,9 +265,10 @@ pub(crate) fn build_tree_layout(
             &[
                 &reshape(candidates, &[positions, top_k], None),
                 &reshape(unary, &[positions, top_k], None),
-                &reshape(edge0, &[top_k], None),
+                &edge0,
                 &reshape(edges, &[positions - 1, top_k, top_k], None),
                 anchor,
+                coefficients.unwrap_or(&edge0),
             ],
             &[
                 KernelOutputSpec {
@@ -228,6 +312,10 @@ pub(crate) fn build_tree_layout(
                 KernelTemplateArg::Int {
                     name: "TailLen",
                     value: TREE_TAIL_LEN,
+                },
+                KernelTemplateArg::Bool {
+                    name: "Calibrated",
+                    value: coefficients.is_some(),
                 },
             ],
             (1, 1, 1),
@@ -292,8 +380,25 @@ const TREE_KERNEL_SOURCE: &str = r#"
             }
             float total = 0.0f;
             for (int j = 0; j < K; ++j) {
-                share[j] = metal::precise::exp(share[j] - top);
+                share[j] = Calibrated && top == -INFINITY ? 1.0f
+                    : metal::precise::exp(share[j] - top);
                 total += share[j];
+            }
+            float calibrated_share[K];
+            if (Calibrated) {
+                float mass = 0.0f;
+                for (int j = 0; j < K; ++j) {
+                    const float q = share[j] / total;
+                    const float logit = q <= 0.0f ? -14.0f : q >= 1.0f ? 14.0f
+                        : clamp(metal::precise::log(q / (1.0f - q)), -14.0f, 14.0f);
+                    const float z = calibration[0] * logit + calibration[d + 1];
+                    calibrated_share[j] = 1.0f / (1.0f + metal::precise::exp(-z));
+                    mass += calibrated_share[j];
+                }
+                const float normalizer = max(1.0f, mass);
+                for (int j = 0; j < K; ++j) {
+                    calibrated_share[j] /= normalizer;
+                }
             }
             for (int c = 0; c < MaxChildren; ++c) {
                 int best = -1;
@@ -303,7 +408,8 @@ const TREE_KERNEL_SOURCE: &str = r#"
                     }
                 }
                 taken[best] = true;
-                f_score[f_count] = n_score[node] * (share[best] / total);
+                const float probability = Calibrated ? calibrated_share[best] : share[best] / total;
+                f_score[f_count] = n_score[node] * probability;
                 f_depth[f_count] = d + 1;
                 f_cand[f_count] = best;
                 f_parent[f_count] = node;
@@ -419,7 +525,7 @@ pub(crate) fn accepted_path(ids: &[u32], parent: &[i32], predicted: &[u32]) -> O
 
 /// Host form of the device tree: `(token, depth, parent)` per row, pre-order.
 /// `unary[p][j]`, `edge0[j]` and `edges[p - 1][i][j]` are as in
-/// [`build_tree_layout`].
+/// [`build_calibrated_tree_layout`].
 #[cfg(test)]
 pub(crate) fn reference_tree(
     anchor: u32,
@@ -428,9 +534,13 @@ pub(crate) fn reference_tree(
     edge0: &[f32],
     edges: &[Vec<Vec<f32>>],
     rows: usize,
+    calibration: Option<&TreeCalibration>,
 ) -> Vec<(u32, i32, i32)> {
     let positions = candidates.len();
     let top_k = edge0.len();
+    // Match the device path: a model fitted for another draft depth falls
+    // back to the uncalibrated branch scores.
+    let calibration = calibration.filter(|model| model.intercepts.len() == positions);
     // (depth, candidate, parent, score), best-first order.
     let mut nodes: Vec<(usize, usize, i32, f32)> = vec![(0, usize::MAX, -1, 1.0)];
     let mut frontier: Vec<(f32, usize, usize, usize, bool)> = Vec::new();
@@ -450,9 +560,35 @@ pub(crate) fn reference_tree(
                 .collect();
             let top = share.iter().copied().fold(f32::NEG_INFINITY, f32::max);
             for value in &mut share {
-                *value = (*value - top).exp();
+                *value = if calibration.is_some() && top == f32::NEG_INFINITY {
+                    1.0
+                } else {
+                    (*value - top).exp()
+                };
             }
             let total: f32 = share.iter().sum();
+            let calibrated = calibration.map(|model| {
+                let mut probabilities: Vec<_> = share
+                    .iter()
+                    .map(|value| {
+                        let q = value / total;
+                        // Same three branches as the device kernel: float sums
+                        // keep q in [0, 1], and the guards pin the endpoints.
+                        let logit = if q <= 0.0 {
+                            -14.0
+                        } else if q >= 1.0 {
+                            14.0
+                        } else {
+                            (q / (1.0 - q)).ln().clamp(-14.0, 14.0)
+                        };
+                        let z = model.slope * logit + model.intercepts[depth];
+                        1.0 / (1.0 + (-z).exp())
+                    })
+                    .collect();
+                let mass = probabilities.iter().sum::<f32>().max(1.0);
+                probabilities.iter_mut().for_each(|value| *value /= mass);
+                probabilities
+            });
             let mut taken = vec![false; top_k];
             for _ in 0..TREE_MAX_CHILDREN {
                 let mut best: Option<usize> = None;
@@ -463,7 +599,10 @@ pub(crate) fn reference_tree(
                 }
                 let Some(best) = best else { break };
                 taken[best] = true;
-                frontier.push((score * (share[best] / total), depth + 1, best, node, false));
+                let probability = calibrated
+                    .as_ref()
+                    .map_or_else(|| share[best] / total, |values| values[best]);
+                frontier.push((score * probability, depth + 1, best, node, false));
             }
         }
         if nodes.len() >= rows {
@@ -568,26 +707,42 @@ mod tests {
     fn device_tree_matches_host_reference() {
         const P: usize = 7;
         const K: usize = 16;
-        for (seed, rows, spread) in [
-            (1u64, 16usize, 6.0f32),
-            (2, 16, 1.5),
-            (3, 12, 12.0),
-            (4, 8, 3.0),
+        let calibration = TreeCalibration::parse(
+            r#"{"version":1,"slope":0.2,"intercepts":[10,-10,-10,-10,-10,-10,-10]}"#,
+        )
+        .expect("valid model");
+        let mut ranking_changed = false;
+        for (seed, rows, spread, model) in [
+            (1u64, 16usize, 6.0f32, None),
+            (2, 16, 1.5, None),
+            (3, 12, 12.0, None),
+            (4, 8, 3.0, None),
+            (4, 8, 3.0, Some(&calibration)),
+            (2, 16, 1.5, Some(&calibration)),
+            (5, 4, 3.0, Some(&calibration)),
         ] {
             let cand_data: Vec<u32> = (0..P * K)
                 .map(|i| 1000 + (i as u32 * 37 + seed as u32) % 5000)
                 .collect();
-            let unary_data = pattern(P * K, seed, -spread, spread);
+            let mut unary_data = pattern(P * K, seed, -spread, spread);
+            if seed == 5 {
+                // The default follows the strong first candidate down the tree.
+                // The fit suppresses depth enough to rank its siblings ahead.
+                for position in 0..P {
+                    unary_data[position * K] += 14.0;
+                }
+            }
             let edge0_data = pattern(K, seed + 100, -1.0, 1.0);
             let edges_data = pattern((P - 1) * K * K, seed + 200, -2.0, 2.0);
             let anchor = 42u32;
-            let layout = build_tree_layout(
+            let layout = build_calibrated_tree_layout(
                 &u32_array(&cand_data, &[1, P as i32, K as i32]),
                 &f32_array(&unary_data, &[1, P as i32, K as i32]),
                 &f32_array(&edge0_data, &[1, K as i32]),
                 &f32_array(&edges_data, &[1, P as i32 - 1, K as i32, K as i32]),
                 &u32_array(&[anchor], &[1]),
                 rows as i32,
+                model,
             )
             .expect("tree kernel");
             mlx_sys::eval(&[
@@ -603,7 +758,15 @@ mod tests {
                 .chunks(K * K)
                 .map(|block| block.chunks(K).map(<[f32]>::to_vec).collect())
                 .collect();
-            let expected = reference_tree(anchor, &candidates, &unary, &edge0_data, &edges, rows);
+            let expected = reference_tree(
+                anchor,
+                &candidates,
+                &unary,
+                &edge0_data,
+                &edges,
+                rows,
+                model,
+            );
             let ids = layout.ids.data_u32().to_vec();
             let depth = host_i32(&layout.depth);
             let parent = host_i32(&layout.parent);
@@ -611,6 +774,10 @@ mod tests {
                 .map(|row| (ids[row], depth[row], parent[row]))
                 .collect();
             assert_eq!(got, expected, "seed {seed}");
+            if model.is_some() {
+                ranking_changed |= got
+                    != reference_tree(anchor, &candidates, &unary, &edge0_data, &edges, rows, None);
+            }
             // Pre-order with the best child first: a row's parent is the
             // nearest earlier row one level up, and the first child of the
             // anchor chain is always the next row.
@@ -652,6 +819,24 @@ mod tests {
                 }
             }
         }
+        assert!(ranking_changed);
+    }
+
+    #[test]
+    fn calibration_rejects_invalid_models_and_checks_draft_depth() {
+        for json in [
+            r#"{"version":2,"slope":1,"intercepts":[0]}"#,
+            r#"{"version":1,"slope":0,"intercepts":[0]}"#,
+            r#"{"version":1,"slope":1,"intercepts":[]}"#,
+            r#"{"version":1,"slope":1,"intercepts":[null]}"#,
+        ] {
+            assert!(TreeCalibration::parse(json).is_err(), "{json}");
+        }
+        let model = TreeCalibration::parse(r#"{"version":1,"slope":0.5,"intercepts":[0,-1]}"#)
+            .expect("valid model");
+        let coefficients = model.device_coefficients(2).expect("matching depth");
+        assert_eq!(coefficients.data_f32(), &[0.5, 0.0, -1.0]);
+        assert!(model.device_coefficients(1).is_none());
     }
 
     #[test]

@@ -2226,6 +2226,11 @@ pub(crate) fn dflash2_tree_rows_setting() -> Option<i32> {
     })
 }
 
+/// Path to an optional fitted DFlash2 branch probability model.
+pub(crate) fn dflash2_tree_calibration_path() -> Option<std::ffi::OsString> {
+    std::env::var_os("AX_MLX_DFLASH2_TREE_CALIBRATION")
+}
+
 /// `AX_MLX_DFLASH2_BLOCK`: experimental. Draft and verify this many rows per
 /// round (anchor plus drafts, 4 to 32) instead of the block size the drafter
 /// checkpoint records (8). The drafter was trained at the recorded size; longer

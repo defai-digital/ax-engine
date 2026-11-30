@@ -1,12 +1,57 @@
+use std::collections::BTreeMap;
+
 use ax_engine_core::RequestId;
 use ax_engine_core::scheduler::{
-    ExecutionMode, PREFILL_SPLIT_END_ROUTE_PREFIX, prefill_split_end_route_key,
+    DFLASH2_ACCEPTED_REQUEST_PREFIX, DFLASH2_DRAFTED_REQUEST_PREFIX, ExecutionMode,
+    PREFILL_SPLIT_END_ROUTE_PREFIX, prefill_split_end_route_key,
 };
 
 use crate::generate::GenerateRouteReport;
-use crate::request::{EngineStepReport, SessionRequestReport};
+use crate::request::{Dflash2TokenDelta, EngineStepReport, SessionRequestReport};
 
 use super::LLAMA_CPP_STREAM_EXECUTION_PLAN;
+
+const DFLASH2_DRAFTED: &str = "ax_mtp_draft_source_dflash2_tokens";
+const DFLASH2_ACCEPTED: &str = "ax_mtp_accepted_source_dflash2_tokens";
+
+pub(super) fn strip_batch_dflash2_counters(route: &mut GenerateRouteReport) {
+    for key in [DFLASH2_DRAFTED, DFLASH2_ACCEPTED] {
+        if let Some(count) = route.crossover_decisions.get_mut(key) {
+            *count = 0;
+        }
+    }
+}
+
+pub(super) fn apply_dflash2_step(
+    decisions: &[(String, u32)],
+    routes: &mut BTreeMap<u64, GenerateRouteReport>,
+) -> Dflash2TokenDelta {
+    let mut delta = Dflash2TokenDelta::default();
+    for (key, count) in decisions {
+        let (request, route_key, total) =
+            if let Some(id) = key.strip_prefix(DFLASH2_DRAFTED_REQUEST_PREFIX) {
+                (id, DFLASH2_DRAFTED, &mut delta.drafted)
+            } else if let Some(id) = key.strip_prefix(DFLASH2_ACCEPTED_REQUEST_PREFIX) {
+                (id, DFLASH2_ACCEPTED, &mut delta.accepted)
+            } else {
+                continue;
+            };
+        let Ok(request_id) = request.parse::<u64>() else {
+            continue;
+        };
+        *total = total.saturating_add(*count);
+        // The full-route branch creates the record before the first decode.
+        // A compact step still has that live record, including on cancellation.
+        if let Some(route) = routes.get_mut(&request_id) {
+            let value = route
+                .crossover_decisions
+                .entry(route_key.into())
+                .or_default();
+            *value = value.saturating_add(*count);
+        }
+    }
+    delta
+}
 
 // Crossover-decision keys that monotonically grow within a single Session.generate()
 // call and would be silently zeroed by a plain last-step-wins merge. Prefix-reuse
@@ -53,6 +98,8 @@ const MONOTONIC_CROSSOVER_DECISION_KEYS: &[&str] = &[
     "ax_mlx_ngram_decode_steps",
     "ax_mlx_ngram_decode_wall_us",
     "ax_mlx_production_decode_evals",
+    DFLASH2_DRAFTED,
+    DFLASH2_ACCEPTED,
 ];
 
 /// True when the stored route already observed real decode work (pipeline /
@@ -259,13 +306,122 @@ pub(super) fn apply_native_step_route_to_report(
     step: &EngineStepReport,
 ) {
     if let Some(route) = step.route.as_ref() {
-        merge_native_route_into(&mut report.route, route.clone());
+        // The step route carries batch-level DFlash2 sums. A per-request
+        // report keeps only what apply_dflash2_step recorded for this
+        // request; max-merging the batch sum would pin a sibling's tokens
+        // on this request's terminal report.
+        let mut route = route.clone();
+        strip_batch_dflash2_counters(&mut route);
+        merge_native_route_into(&mut report.route, route);
     }
 }
 
 #[cfg(test)]
+#[allow(clippy::unwrap_used)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn dflash2_tokens_stay_with_their_request_across_cohort_changes() {
+        let mut routes = BTreeMap::from([
+            (11, GenerateRouteReport::default()),
+            (22, GenerateRouteReport::default()),
+        ]);
+        let step = [
+            (format!("{DFLASH2_DRAFTED_REQUEST_PREFIX}11"), 8),
+            (format!("{DFLASH2_ACCEPTED_REQUEST_PREFIX}11"), 6),
+            (format!("{DFLASH2_DRAFTED_REQUEST_PREFIX}22"), 4),
+            (format!("{DFLASH2_ACCEPTED_REQUEST_PREFIX}22"), 2),
+        ];
+        assert_eq!(
+            apply_dflash2_step(&step, &mut routes),
+            Dflash2TokenDelta {
+                drafted: 12,
+                accepted: 8
+            }
+        );
+
+        let mut batch_route = GenerateRouteReport::default();
+        batch_route
+            .crossover_decisions
+            .insert(DFLASH2_DRAFTED.into(), 12);
+        batch_route
+            .crossover_decisions
+            .insert(DFLASH2_ACCEPTED.into(), 8);
+        strip_batch_dflash2_counters(&mut batch_route);
+        merge_native_route_into(routes.get_mut(&11).unwrap(), batch_route);
+
+        // Request 22 leaves the cohort. A compact step updates only request 11.
+        let next = [
+            (format!("{DFLASH2_DRAFTED_REQUEST_PREFIX}11"), 3),
+            (format!("{DFLASH2_ACCEPTED_REQUEST_PREFIX}11"), 1),
+        ];
+        assert_eq!(
+            apply_dflash2_step(&next, &mut routes),
+            Dflash2TokenDelta {
+                drafted: 3,
+                accepted: 1
+            }
+        );
+        assert_eq!(routes[&11].decision(DFLASH2_ACCEPTED), Some(7));
+        assert_eq!(routes[&22].decision(DFLASH2_ACCEPTED), Some(2));
+        assert_eq!(routes[&11].decision(DFLASH2_DRAFTED), Some(11));
+        assert_eq!(routes[&22].decision(DFLASH2_DRAFTED), Some(4));
+        assert_eq!(
+            apply_dflash2_step(&[], &mut routes),
+            Dflash2TokenDelta::default()
+        );
+    }
+
+    #[test]
+    fn terminal_report_merge_drops_batch_dflash2_sums() {
+        use crate::request::SessionRequestState;
+
+        let mut report = SessionRequestReport {
+            request_id: 11,
+            model_id: "qwen3".into(),
+            state: SessionRequestState::Finished,
+            prompt_tokens: Vec::new(),
+            processed_prompt_tokens: 0,
+            output_tokens: Vec::new(),
+            output_token_logprobs: Vec::new(),
+            prompt_len: 0,
+            output_len: 0,
+            max_output_tokens: 0,
+            cancel_requested: false,
+            execution_plan_ref: None,
+            route: GenerateRouteReport::default(),
+            finish_reason: None,
+            terminal_stop_reason: None,
+            last_error: None,
+        };
+        // The stored per-request route holds this request's own counters.
+        report
+            .route
+            .crossover_decisions
+            .insert(DFLASH2_DRAFTED.into(), 8);
+        report
+            .route
+            .crossover_decisions
+            .insert(DFLASH2_ACCEPTED.into(), 6);
+        // The terminal step's batch route carries the cohort sum (8 + 4).
+        let step = EngineStepReport {
+            route: Some(GenerateRouteReport {
+                crossover_decisions: BTreeMap::from([
+                    (DFLASH2_DRAFTED.into(), 12),
+                    (DFLASH2_ACCEPTED.into(), 8),
+                    ("ax_mlx_step_request_set".into(), 7),
+                ]),
+                ..Default::default()
+            }),
+            ..Default::default()
+        };
+        apply_native_step_route_to_report(&mut report, &step);
+        assert_eq!(report.route.decision(DFLASH2_DRAFTED), Some(8));
+        assert_eq!(report.route.decision(DFLASH2_ACCEPTED), Some(6));
+        // Other batch telemetry still merges into the terminal report.
+        assert_eq!(report.route.decision("ax_mlx_step_request_set"), Some(7));
+    }
 
     #[test]
     fn merge_native_route_preserves_prefix_reuse_counters_across_steps() {

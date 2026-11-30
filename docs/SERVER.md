@@ -1315,7 +1315,7 @@ architecture signature against the requested id. Directory names, HF config
 hints, and substring matches cannot admit a mismatched model. A sole-model
 `replace` remains the unrestricted historical hot-swap.
 Qwen 3.8 27B shares its architecture signature with Qwen 3.6 27B. Its
-native manifest must also declare MXFP4 feed-forward weights, and its AXQuant
+native manifest must also declare MXFP4 feed-forward weights, and its AX Quant
 metadata must identify Qwen 3.8 27B with an MTP sidecar present.
 Post-load warmup runs on idle workers so already-admitted generation stays
 with its streaming or stepwise request owner.

@@ -124,6 +124,7 @@ const NUMERICS_SWITCH_TABLE: &[SwitchRow] = &[
     SwitchRow { env: "AX_MLX_DFLASH2_FUSED_GDN_VERIFY", shipped: "on", class: SwitchClass::ProvenExact("fused_gated_delta_verify_bf16_128d_matches_portable_prework") },
     SwitchRow { env: "AX_MLX_TREE_VERIFY", shipped: "off", class: SwitchClass::NonNumeric("draft") },
     SwitchRow { env: "AX_MLX_DFLASH2_TREE_ROWS", shipped: "unset", class: SwitchClass::NonNumeric("draft") },
+    SwitchRow { env: "AX_MLX_DFLASH2_TREE_CALIBRATION", shipped: "unset", class: SwitchClass::NonNumeric("draft") },
     SwitchRow { env: "AX_MLX_EXPERT_STREAM_DISCOUNT_NGRAM", shipped: "on", class: SwitchClass::NonNumeric("cache") },
     SwitchRow { env: "AX_MLX_MTP_QUANTIZED_HEAD_DRAFT", shipped: "on", class: SwitchClass::NonNumeric("draft") },
     SwitchRow { env: "AX_MLX_MTP_PENALIZED_VERIFY", shipped: "on", class: SwitchClass::NonNumeric("sampling") },

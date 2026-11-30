@@ -693,6 +693,7 @@ const FLASH_NEXT_MTP_FALLBACK_REASON_COUNT: usize = FLASH_NEXT_MTP_FALLBACK_ROUT
 /// for its gates and reports the DFlash2 share separately.
 pub(crate) const SPECULATIVE_DRAFT_SOURCES: [&str; 4] = ["mtp", "dflash2", "ngram", "hybrid_mtp"];
 const SPECULATIVE_DRAFT_SOURCE_COUNT: usize = SPECULATIVE_DRAFT_SOURCES.len();
+const DFLASH2_SOURCE_INDEX: usize = 1;
 
 /// Per-source (drafted, accepted) running totals from one step's route
 /// decisions, or `None` when the step carried no MTP telemetry.
@@ -795,6 +796,7 @@ struct EngineStepStats {
     speculative_drafted_by_source_last: [u64; SPECULATIVE_DRAFT_SOURCE_COUNT],
     speculative_accepted_by_source_total: [u64; SPECULATIVE_DRAFT_SOURCE_COUNT],
     speculative_accepted_by_source_last: [u64; SPECULATIVE_DRAFT_SOURCE_COUNT],
+    dflash2_last_step_id: Option<u64>,
     /// Signature of the request set the last step served
     /// (`ax_mlx_step_request_set`). A change is a request boundary.
     step_request_set_last: Option<u32>,
@@ -1163,6 +1165,15 @@ impl ServerMetrics {
         entry.request_terminal_snapshots = report.request_terminal_snapshots;
         entry.request_terminal_snapshot_order = report.request_terminal_snapshot_order;
         entry.request_terminal_snapshot_bytes = report.request_terminal_snapshot_bytes;
+        if let (Some(delta), Some(step_id)) = (report.dflash2_token_delta, report.step_id)
+            && entry.dflash2_last_step_id.is_none_or(|last| step_id > last)
+        {
+            entry.dflash2_last_step_id = Some(step_id);
+            let drafted = &mut entry.speculative_drafted_by_source_total[DFLASH2_SOURCE_INDEX];
+            let accepted = &mut entry.speculative_accepted_by_source_total[DFLASH2_SOURCE_INDEX];
+            *drafted = drafted.saturating_add(u64::from(delta.drafted));
+            *accepted = accepted.saturating_add(u64::from(delta.accepted));
+        }
         if let Some(route) = report.route.as_ref() {
             // The cumulative counters below are request running totals. A new
             // request is only visible as a drop unless the step says which
@@ -1278,6 +1289,12 @@ impl ServerMetrics {
                 ));
             if let Some(snapshot) = speculative_source_snapshot(route) {
                 for (index, (drafted, accepted)) in snapshot.into_iter().enumerate() {
+                    // The step-delta path owns the dflash2 source: every step
+                    // whose route carries dflash2 counters has an execution
+                    // batch, so the SDK always attaches a delta to it.
+                    if index == DFLASH2_SOURCE_INDEX && report.dflash2_token_delta.is_some() {
+                        continue;
+                    }
                     accumulate_cumulative_route_counter(
                         &mut entry.speculative_drafted_by_source_total[index],
                         &mut entry.speculative_drafted_by_source_last[index],

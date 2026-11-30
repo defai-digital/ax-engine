@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 
-use ax_engine_sdk::{EngineStepReport, GenerateRouteReport};
+use ax_engine_sdk::{Dflash2TokenDelta, EngineStepReport, GenerateRouteReport};
 use axum::body::Body;
 use axum::http::{Request, StatusCode};
 
@@ -612,6 +612,53 @@ async fn metrics_split_speculative_tokens_by_draft_source() {
         body.matches("# TYPE ax_engine_speculative_draft_tokens_total counter")
             .count(),
         1
+    );
+}
+
+#[tokio::test]
+async fn metrics_count_dflash2_step_deltas_once_despite_cohort_changes() {
+    let state = llama_cpp_state();
+    let metrics = state.metrics.clone();
+    let app = build_router(state);
+    let report = |step_id, request_set, drafted, accepted| EngineStepReport {
+        step_id: Some(step_id),
+        dflash2_token_delta: Some(Dflash2TokenDelta { drafted, accepted }),
+        route: Some(GenerateRouteReport {
+            crossover_decisions: BTreeMap::from([
+                ("ax_mlx_step_request_set".into(), request_set),
+                ("ax_mtp_draft_source_mtp_tokens".into(), 99),
+                ("ax_mtp_accepted_source_mtp_tokens".into(), 80),
+                ("ax_mtp_draft_source_dflash2_tokens".into(), 99),
+                ("ax_mtp_accepted_source_dflash2_tokens".into(), 80),
+            ]),
+            ..Default::default()
+        }),
+        ..Default::default()
+    };
+    for step in [
+        report(1, 10, 12, 8),
+        report(2, 20, 3, 1),
+        report(2, 20, 3, 1),
+        report(1, 10, 12, 8),
+        report(3, 20, 0, 0),
+    ] {
+        metrics.record_step_report("qwen3", &step);
+    }
+
+    let (status, _, body) = text_response(
+        &app,
+        Request::builder()
+            .uri("/metrics")
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(
+        body.contains("ax_engine_speculative_draft_tokens_total{draft_source=\"dflash2\"} 15\n")
+    );
+    assert!(
+        body.contains("ax_engine_speculative_accepted_tokens_total{draft_source=\"dflash2\"} 9\n")
     );
 }
 

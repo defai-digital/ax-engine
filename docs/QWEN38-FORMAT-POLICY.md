@@ -25,7 +25,7 @@ In particular, the pinned 27B config has a top-level affine default but
 its decoder projection overrides are MXFP4. Do not relabel tensor modes.
 
 The native loader admits MXFP4, MXFP8 (27B) and affine 6-bit/group64
-projections for Flash Next and for Qwen 3.8 27B AXQuant packs identified by
+projections for Flash Next and for Qwen 3.8 27B AX Quant packs identified by
 their source-model metadata, and rejects other standalone affine widths.
 Older Qwen models share the `qwen3_5` architecture, so architecture name
 alone cannot identify the 27B format scope. Unknown Flash Next exporter
@@ -39,7 +39,7 @@ control enabled `AX_MLX_FLASH_NEXT_SELECTED_EXPERTS=1` and used
 `--prefill-chunk 1 --max-concurrent-requests 1`. See the
 [Flash Next MXFP8 preview receipt](../benchmarks/results/qualification/2026-11-18-flash-next-mxfp8-preview/).
 
-A Flash Next pack from a newer AXQuant exporter loads only when it declares
+A Flash Next pack from a newer AX Quant exporter loads only when it declares
 its weight layout. `axquant_manifest.json` must use `schema_version`
 `axquant.artifact.v3` with `runtime.schema_version` `axquant.runtime.v2`, and
 set `runtime.ax_engine.weight_sanitize` to `hf_norm_only`,
@@ -74,4 +74,4 @@ The 27B MXFP8 Candidate has pack-bound native functional evidence on MacBook
 Pro M5 Max 128 GB. The paired raw greedy probe diverged between direct decode
 and required MTP. MXFP8 SKU qualification and MTP-S/P/D remain open. See the
 [27B MXFP8 receipt](../benchmarks/results/qualification/2026-11-18-qwen38-27b-mxfp8-catalog/).
-AXQuant owns conversion and pack publication.
+AX Quant owns conversion and pack publication.

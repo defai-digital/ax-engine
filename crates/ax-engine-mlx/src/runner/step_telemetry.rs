@@ -519,6 +519,13 @@ impl MtpTelemetry {
             .saturating_add(as_u32(committed));
     }
 
+    pub(super) fn dflash2_tokens(self) -> [u32; 2] {
+        [
+            self.draft_source_dflash2_tokens,
+            self.accepted_source_dflash2_tokens,
+        ]
+    }
+
     pub(super) fn record_dflash2_probe(&mut self) {
         self.dflash2_probes = self.dflash2_probes.saturating_add(1);
     }

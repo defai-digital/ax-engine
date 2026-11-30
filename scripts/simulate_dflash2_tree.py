@@ -46,6 +46,7 @@ Deterministic: no randomness, stable ordering, stdlib only.
 from __future__ import annotations
 
 import argparse
+import ctypes
 import heapq
 import json
 import math
@@ -308,6 +309,41 @@ class Calibration:
 
     slope: float = 1.0
     intercepts: tuple[float, ...] = ()
+
+    @classmethod
+    def load(cls, path: Path, positions: int) -> Calibration:
+        def f32(value: object, name: str) -> float:
+            # Mirror the serving-side serde/f32 parsing: JSON strings and
+            # booleans are not numbers, and values outside the finite f32
+            # range are rejected there.
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                raise ValueError(f"{name} must be a number")
+            narrowed = ctypes.c_float(float(value)).value
+            if not math.isfinite(narrowed):
+                raise ValueError(f"{name} must be finite as f32")
+            return narrowed
+
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(raw, dict):
+                raise ValueError("expected a JSON object")
+            version = raw["version"]
+            if type(version) is not int or version != 1:
+                raise ValueError("expected version 1")
+            slope = f32(raw["slope"], "slope")
+            if slope <= 0:
+                raise ValueError("slope must be positive")
+            raw_intercepts = raw["intercepts"]
+            if (
+                positions < 1
+                or not isinstance(raw_intercepts, list)
+                or len(raw_intercepts) != positions
+            ):
+                raise ValueError("intercepts must list one value per draft position")
+            intercepts = tuple(f32(value, "intercept") for value in raw_intercepts)
+        except (TypeError, KeyError, ValueError, OverflowError) as error:
+            raise TraceError(f"{path}: invalid calibration: {error}") from error
+        return cls(slope, intercepts)
 
     def intercept(self, depth: int) -> float:
         if not self.intercepts:
@@ -704,6 +740,7 @@ def build_report(
     mode: str,
     costs: dict[int, float] | None = None,
     per_request: bool = False,
+    calibration: Calibration | None = None,
 ) -> dict:
     """Evaluate `policies` in `mode` (`paired`, `exact` or `both`)."""
     if not requests or not any(request.rounds for request in requests):
@@ -712,7 +749,9 @@ def build_report(
     baseline = Policy("chain", positions + 1)
     if baseline not in policies:
         policies = [baseline, *policies]
-    if any(policy.est == "calibrated" for policy in policies):
+    if calibration is not None:
+        calibrations, pooled = [calibration] * len(requests), calibration
+    elif any(policy.est == "calibrated" for policy in policies):
         calibrations, pooled = cross_fit(requests, positions)
     else:
         calibrations, pooled = [Calibration()] * len(requests), None
@@ -730,8 +769,9 @@ def build_report(
         "cost_ms": {str(rows): ms for rows, ms in sorted(costs.items())} if costs else None,
     }
     if pooled is not None:
+        fit = "cross-fit by request" if len(requests) > 1 else "in-sample (one request)"
         report["calibration"] = {
-            "fit": "cross-fit by request" if len(requests) > 1 else "in-sample (one request)",
+            "fit": "loaded coefficients" if calibration is not None else fit,
             "pooled_slope": pooled.slope,
             "pooled_intercepts": list(pooled.intercepts),
         }
@@ -859,6 +899,20 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--rows", type=int, nargs="+", default=list(DEFAULT_TREE_ROWS))
     parser.add_argument("--children", type=int, nargs="+", default=list(DEFAULT_CHILDREN))
     parser.add_argument("--est", choices=ESTIMATORS, nargs="+", default=list(ESTIMATORS))
+    calibration_args = parser.add_mutually_exclusive_group()
+    calibration_args.add_argument(
+        "--export-calibration",
+        type=Path,
+        metavar="MODEL.json",
+        help="Write the pooled logistic model for AX_MLX_DFLASH2_TREE_CALIBRATION. "
+        "The report still scores on held-out requests when the trace contains more than one.",
+    )
+    calibration_args.add_argument(
+        "--eval-calibration",
+        type=Path,
+        metavar="MODEL.json",
+        help="Score an exported model on the supplied traces without fitting on them.",
+    )
     parser.add_argument("--per-request", action="store_true", help="Add per-request tables.")
     parser.add_argument("--json", action="store_true", help="Print the report as JSON.")
     args = parser.parse_args(argv)
@@ -868,6 +922,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             parser.error(f"trace not found: {path}")
     if any(rows < 1 for rows in args.rows) or any(fanout < 1 for fanout in args.children):
         parser.error("--rows and --children must be >= 1")
+    if (args.export_calibration or args.eval_calibration) and "calibrated" not in args.est:
+        parser.error("calibration import and export require the calibrated estimator")
     costs = dict(args.cost) or None
     try:
         requests = load_traces(args.traces)
@@ -875,8 +931,22 @@ def main(argv: Sequence[str] | None = None) -> int:
             raise TraceError("the trace holds no drafted round")
         positions = max(rnd.draft.positions for request in requests for rnd in request.rounds)
         policies = default_grid(positions, args.rows, args.children, args.est)
-        report = build_report(requests, policies, args.mode, costs, args.per_request)
-    except TraceError as error:
+        fitted = (
+            Calibration.load(args.eval_calibration, positions) if args.eval_calibration else None
+        )
+        report = build_report(requests, policies, args.mode, costs, args.per_request, fitted)
+        if args.export_calibration:
+            fit = report.get("calibration")
+            if fit is None:
+                raise TraceError("no calibrated tree policy was evaluated")
+            model = {
+                "version": 1,
+                "slope": fit["pooled_slope"],
+                "intercepts": fit["pooled_intercepts"],
+            }
+            with args.export_calibration.open("x", encoding="utf-8") as output:
+                output.write(json.dumps(model, indent=2, allow_nan=False) + "\n")
+    except (TraceError, OSError) as error:
         print(f"simulate_dflash2_tree: {error}", file=sys.stderr)
         return 2
     report = {"traces": [str(path) for path in args.traces], "mode": args.mode, **report}

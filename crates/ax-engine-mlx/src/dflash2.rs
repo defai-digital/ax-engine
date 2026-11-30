@@ -2321,13 +2321,14 @@ impl CandidateTraceCapture {
             &[1],
             MlxDtype::Uint32,
         );
-        crate::dflash2_tree::build_tree_layout(
+        crate::dflash2_tree::build_calibrated_tree_layout(
             &astype(&self.candidates, MlxDtype::Uint32, None),
             &self.unary,
             self.edge0.as_ref()?,
             self.edges.as_ref()?,
             &anchor,
             rows,
+            crate::dflash2_tree::configured_tree_calibration(),
         )
     }
 

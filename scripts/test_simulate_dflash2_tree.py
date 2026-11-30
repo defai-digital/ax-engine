@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import contextlib
+import ctypes
 import importlib.util
 import io
 import json
@@ -470,6 +471,69 @@ class CliTests(unittest.TestCase):
             self.assertIn("paired: every recorded round scored at its own anchor", out)
             self.assertIn("paired trace.jsonl#1", out)
             self.assertNotIn("exact:", out)
+
+    def test_export_calibration_matches_report(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            trace = write_trace(folder, dense_trace(ModeTests.TOKENS, ModeTests.CHAINS))
+            model = folder / "calibration.json"
+            args = [str(trace), "--export-calibration", str(model), "--json"]
+            status, output, err = self.run_main(args)
+            self.assertEqual(status, 0, err)
+            report = json.loads(output)["calibration"]
+            self.assertEqual(
+                json.loads(model.read_text()),
+                {
+                    "version": 1,
+                    "slope": report["pooled_slope"],
+                    "intercepts": report["pooled_intercepts"],
+                },
+            )
+            self.assertEqual(self.run_main(args)[0], 2)
+            status, output, err = self.run_main(
+                [str(trace), "--eval-calibration", str(model), "--json"]
+            )
+            self.assertEqual(status, 0, err)
+            loaded = json.loads(output)["calibration"]
+            self.assertEqual(loaded["fit"], "loaded coefficients")
+            # Loading narrows to f32, matching the serving-side parser.
+            self.assertEqual(
+                loaded["pooled_slope"], ctypes.c_float(report["pooled_slope"]).value
+            )
+
+    def test_calibration_load_matches_rust_acceptance(self):
+        # The serving side parses with serde into f32: strings, booleans,
+        # non-integer versions and values outside the finite f32 range are
+        # all rejected. The simulator must accept and reject the same files.
+        positions = 2
+        bad_models = [
+            {"version": True, "slope": 1.0, "intercepts": [0.0, 0.0]},
+            {"version": 1.0, "slope": 1.0, "intercepts": [0.0, 0.0]},
+            {"version": "1", "slope": 1.0, "intercepts": [0.0, 0.0]},
+            {"version": 2, "slope": 1.0, "intercepts": [0.0, 0.0]},
+            {"version": 1, "slope": "1.0", "intercepts": [0.0, 0.0]},
+            {"version": 1, "slope": True, "intercepts": [0.0, 0.0]},
+            {"version": 1, "slope": 0, "intercepts": [0.0, 0.0]},
+            {"version": 1, "slope": 1e40, "intercepts": [0.0, 0.0]},
+            {"version": 1, "slope": 1e-50, "intercepts": [0.0, 0.0]},
+            {"version": 1, "slope": 1.0, "intercepts": [0.0]},
+            {"version": 1, "slope": 1.0, "intercepts": [0.0, "0"]},
+            {"version": 1, "slope": 1.0, "intercepts": [0.0, True]},
+            {"version": 1, "slope": 1.0, "intercepts": "0,0"},
+            {"version": 1, "slope": 1.0, "intercepts": [0.0, 1e40]},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "model.json"
+            for model in bad_models:
+                with self.subTest(model=model):
+                    path.write_text(json.dumps(model), encoding="utf-8")
+                    with self.assertRaises(sim.TraceError):
+                        sim.Calibration.load(path, positions)
+            good = {"version": 1, "slope": 0.5, "intercepts": [0, -1.5]}
+            path.write_text(json.dumps(good), encoding="utf-8")
+            loaded = sim.Calibration.load(path, positions)
+            self.assertEqual(loaded.slope, 0.5)
+            self.assertEqual(loaded.intercepts, (0.0, -1.5))
 
     def test_sparse_exact_and_bad_anchor_exit_non_zero(self):
         with tempfile.TemporaryDirectory() as tmp:

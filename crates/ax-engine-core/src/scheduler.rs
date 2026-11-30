@@ -163,6 +163,15 @@ pub struct RouteMetadata {
     pub crossover_decisions: Vec<(String, u32)>,
 }
 
+/// Internal request-scoped DFlash2 deltas in the runner's batch route.
+pub const DFLASH2_DRAFTED_REQUEST_PREFIX: &str = "ax_mtp_internal_dflash2_drafted:";
+pub const DFLASH2_ACCEPTED_REQUEST_PREFIX: &str = "ax_mtp_internal_dflash2_accepted:";
+
+pub fn is_request_dflash2_decision(key: &str) -> bool {
+    key.starts_with(DFLASH2_DRAFTED_REQUEST_PREFIX)
+        || key.starts_with(DFLASH2_ACCEPTED_REQUEST_PREFIX)
+}
+
 pub fn upsert_route_decision(decisions: &mut Vec<(String, u32)>, key: &str, value: u32) {
     let mut updated = false;
     decisions.retain_mut(|(existing_key, existing_value)| {

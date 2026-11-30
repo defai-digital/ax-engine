@@ -83,10 +83,19 @@ impl From<RequestSnapshot> for SessionRequestReport {
     }
 }
 
+/// DFlash2 tokens proposed and committed in a single native engine step.
+#[derive(Clone, Copy, Debug, Default, Deserialize, Eq, PartialEq, Serialize)]
+pub struct Dflash2TokenDelta {
+    pub drafted: u32,
+    pub accepted: u32,
+}
+
 #[derive(Clone, Debug, Default, Deserialize, Eq, PartialEq, Serialize)]
 pub struct EngineStepReport {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub step_id: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dflash2_token_delta: Option<Dflash2TokenDelta>,
     pub scheduled_requests: u32,
     pub scheduled_tokens: u32,
     pub ttft_events: u32,
@@ -240,6 +249,7 @@ impl EngineStepReport {
     ) -> Self {
         Self {
             step_id: metrics.step_id.map(|step_id| step_id.0),
+            dflash2_token_delta: None,
             scheduled_requests: metrics.scheduled_requests,
             scheduled_tokens: metrics.scheduled_tokens,
             ttft_events: metrics.ttft_events,

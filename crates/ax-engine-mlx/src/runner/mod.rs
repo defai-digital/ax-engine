@@ -4055,6 +4055,7 @@ impl MlxRunner {
                 },
                 ngram_acceleration: row.state.ngram_acceleration,
                 mtp_telemetry: row.state.mtp_telemetry,
+                dflash2_token_delta: [0; 2],
                 flash_next_mtp_telemetry: row.state.flash_next_mtp.telemetry,
                 gemma4_assistant_mtp_telemetry: row.state.gemma4_assistant_mtp_telemetry,
                 gemma4_unified_multimodal_telemetry: Gemma4UnifiedMultimodalTelemetry::default(),
@@ -4611,6 +4612,7 @@ impl MlxRunner {
                 },
                 ngram_acceleration: row.state.ngram_acceleration,
                 mtp_telemetry: row.state.mtp_telemetry,
+                dflash2_token_delta: [0; 2],
                 flash_next_mtp_telemetry: row.state.flash_next_mtp.telemetry,
                 gemma4_assistant_mtp_telemetry: row.state.gemma4_assistant_mtp_telemetry,
                 gemma4_unified_multimodal_telemetry: Gemma4UnifiedMultimodalTelemetry::default(),
@@ -5961,6 +5963,25 @@ impl ExecutionRunner for MlxRunner {
             gemma4_assistant_mtp_telemetry.merge_from(result.gemma4_assistant_mtp_telemetry);
             gemma4_unified_multimodal_telemetry
                 .merge_from(result.gemma4_unified_multimodal_telemetry);
+            let [drafted, accepted] = result.dflash2_token_delta;
+            // A round that only verifies an earlier pre-draft accepts without
+            // drafting, so the accepted delta must not be gated on drafted.
+            if drafted != 0 || accepted != 0 {
+                use ax_engine_core::scheduler::{
+                    DFLASH2_ACCEPTED_REQUEST_PREFIX, DFLASH2_DRAFTED_REQUEST_PREFIX,
+                };
+                let request_id = item.request_id.0;
+                route_metadata.crossover_decisions.extend([
+                    (
+                        format!("{DFLASH2_DRAFTED_REQUEST_PREFIX}{request_id}"),
+                        drafted,
+                    ),
+                    (
+                        format!("{DFLASH2_ACCEPTED_REQUEST_PREFIX}{request_id}"),
+                        accepted,
+                    ),
+                ]);
+            }
             decode_telemetry.merge_from(result.decode_telemetry);
             gemma4_moe_profile.merge_from(result.gemma4_moe_profile);
             moe_profile.merge_from(result.moe_profile);
@@ -6164,6 +6185,9 @@ impl ExecutionRunner for MlxRunner {
                 %message,
                 "expert paging failed during the step; failing its requests"
             );
+            route_metadata
+                .crossover_decisions
+                .retain(|(key, _)| !ax_engine_core::scheduler::is_request_dflash2_decision(key));
             for update in &mut request_updates {
                 update.error = Some(message.clone());
                 update.output_token = None;
@@ -7565,6 +7589,7 @@ impl MlxRunner {
                 },
                 ngram_acceleration: NgramAccelerationTelemetry::default(),
                 mtp_telemetry: MtpTelemetry::default(),
+                dflash2_token_delta: [0; 2],
                 flash_next_mtp_telemetry: FlashNextMtpTelemetry::default(),
                 gemma4_assistant_mtp_telemetry: Gemma4AssistantMtpTelemetry::default(),
                 gemma4_unified_multimodal_telemetry: Gemma4UnifiedMultimodalTelemetry::default(),
@@ -7673,6 +7698,7 @@ impl MlxRunner {
                 )
             })
         };
+        let dflash2_before = state.mtp_telemetry.dflash2_tokens();
         // Grammar-constrained requests sample every row through the host
         // sampler with the mask of the current grammar position.
         let grammar_vocab = sampling
@@ -9230,6 +9256,13 @@ impl MlxRunner {
             },
             ngram_acceleration,
             mtp_telemetry,
+            dflash2_token_delta: {
+                let [drafted, accepted] = mtp_telemetry.dflash2_tokens();
+                [
+                    drafted.saturating_sub(dflash2_before[0]),
+                    accepted.saturating_sub(dflash2_before[1]),
+                ]
+            },
             flash_next_mtp_telemetry,
             gemma4_assistant_mtp_telemetry,
             gemma4_unified_multimodal_telemetry,
@@ -20083,6 +20116,7 @@ struct MlxItemRun {
     update: RequestExecutionUpdate,
     ngram_acceleration: NgramAccelerationTelemetry,
     mtp_telemetry: MtpTelemetry,
+    dflash2_token_delta: [u32; 2],
     flash_next_mtp_telemetry: FlashNextMtpTelemetry,
     gemma4_assistant_mtp_telemetry: Gemma4AssistantMtpTelemetry,
     gemma4_unified_multimodal_telemetry: Gemma4UnifiedMultimodalTelemetry,
@@ -20110,6 +20144,7 @@ fn errored_item_run(request_id: RequestId, error: impl Into<String>) -> MlxItemR
         },
         ngram_acceleration: NgramAccelerationTelemetry::default(),
         mtp_telemetry: MtpTelemetry::default(),
+        dflash2_token_delta: [0; 2],
         flash_next_mtp_telemetry: FlashNextMtpTelemetry::default(),
         gemma4_assistant_mtp_telemetry: Gemma4AssistantMtpTelemetry::default(),
         gemma4_unified_multimodal_telemetry: Gemma4UnifiedMultimodalTelemetry::default(),
