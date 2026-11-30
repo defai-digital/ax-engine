@@ -45,11 +45,33 @@ short and a long input, so it moves when either probe moves; the two
 latencies are listed beside it. A zero means the tested configuration did
 not complete the workload.
 
-On Flash Next, decode is level with oMLX, first text is ahead at 127 to
-128 input tokens and behind at 1,492. On the 27B, AX Engine's DFlash2
-decode is ahead of Splash on this 64-token harness and behind it on
-prefill and on 256-token outputs.
-[What changed and what is left](docs/performance/qwen38-m5-tree-verify-and-flash-next-2026-11-25.md).
+On Flash Next, decode is level with oMLX; first text is ahead at every
+input length from 127 to 13,023 tokens (by 1 to 7%, and by 21 and 46% at
+2,233 and 127) and 3 ms behind at 36 tokens, in a scan that runs the
+lengths back to back; with rest before each length it is 3 to 8% ahead from
+2,961 to 13,023 tokens. On
+the 27B, direct greedy is ahead of oMLX on decode (35.5 against 34.7 tok/s)
+and on first text: 0.16 against 0.22 s at 127 to 128 input tokens, and 1.49
+against 1.51 s at 1,492, where each of the six AX Engine probes is below
+each of oMLX's. AX Engine's DFlash2 decode is ahead of Splash on this
+three-prompt, 64-token harness (113.4 against 108.9 tok/s) and behind it on
+prefill (first text 1.49 against 1.20 s at 1,492 input tokens) and on
+256-token outputs.
+These probes follow warmup requests without a pause. A request that
+arrives after the server sat idle for 3 to 60 seconds takes 0.73 to 0.74 s
+to first text for the 1,492-token Flash Next prompt (oMLX: 0.74 to 0.75 s)
+and 1.54 to 1.55 s on the 27B (oMLX: 1.54 to 1.56 s); before AX Engine kept
+the wired weights GPU-resident while idle it took 1.2 to 1.5 s and 1.66 to
+1.73 s.
+[What changed and what is left](docs/performance/qwen38-m5-tree-verify-and-flash-next-2026-11-25.md) ·
+[27B first text without the block-boundary split](docs/performance/qwen38-27b-prefill-schedule-2026-11-25.md) ·
+[First request after idle](docs/performance/idle-residency-refresh-2026-11-26.md) ·
+[Text requests without a tokenizer copy](docs/performance/server-tokenizer-shared-2026-11-26.md) ·
+[Flash Next first text by prompt length](docs/performance/flash-next-qsa-masked-dense-2026-11-25.md) ·
+[Flash Next long prompts on the tensor units](docs/performance/flash-next-qsa-tensor-unit-2026-11-26.md) ·
+[Flash Next routed experts in 64-row tiles](docs/performance/flash-next-moe-gather-tiles-2026-11-26.md) ·
+[27B DFlash2 tree rows by output length](docs/performance/qwen38-27b-dflash2-tree-rows-2026-11-26.md) ·
+[Flash Next sparse-attention row flags in parallel](docs/performance/flash-next-qsa-row-flags-2026-11-27.md).
 
 <!-- qwen38-m5-modes:begin -->
 
@@ -59,15 +81,34 @@ prefill and on 256-token outputs.
 
 | Engine and mode | Decode (output tok/s) | Effective prefill (input tok/s) | First text, 127–128 input tokens (s) | First text, 1,492 input tokens (s) |
 | --- | ---: | ---: | ---: | ---: |
-| AX Engine 8.1.0+b04a5f2e (Direct greedy) † | 59.58 | 2217.08 | 0.29 | 0.91 |
-| oMLX 0.8.2 (Direct greedy) † | 59.31 | 3984.03 | 0.37 | 0.71 |
+| AX Engine 8.1.0+02ab4a08 (Direct greedy) † | 59.74 | 2841.18 | 0.21 | 0.69 |
+| oMLX 0.8.2 (Direct greedy) † | 59.60 | 4061.45 | 0.36 | 0.70 |
 | mlx-lm 0.32.0 (Direct greedy) | 0 | 0 | — | — |
 | MTPLX 2.12.3 (Direct greedy) | 0 | 0 | — | — |
 | TensorFold 1.3.4 (Direct greedy) | 0 | 0 | — | — |
 | ds4 19b3f501 (Direct greedy) | 0 | 0 | — | — |
 | Splash 1.7.0 (DFlash2) | 0 | 0 | — | — |
 
-† Median of three runs interleaved with the neighbouring † rows in one later session on the same day; the other rows are single runs from the original session. See the [campaign notes](benchmarks/results/qwen38-m5-modes-20261125/README.md#paired-rerun).
+† Median of three runs interleaved with the neighbouring † rows, with 150 seconds of rest before each run, in one later session on the same day; the other rows are single runs from the original session. See the [campaign notes](benchmarks/results/qwen38-m5-modes-20261125/README.md#paired-rerun).
+
+**First text by input length**, one cold direct greedy request. The servers ran one after another in the order AX Engine, oMLX, AX Engine, with 150 seconds of rest before each; the AX Engine column is the mean of its two runs. Lower is better. [Measurements and method](docs/performance/flash-next-moe-gather-tiles-2026-11-26.md).
+
+![Qwen 3.8 Flash Next cold first text by input length on M5 Max.](docs/assets/perf-qwen38-flash-next-m5-first-text-by-length.svg)
+
+| Input tokens | AX Engine 8.1.0+8108ac93 (s) | oMLX 0.8.2 (s) | AX Engine against oMLX |
+| ---: | ---: | ---: | ---: |
+| 36 | 0.168 | 0.165 | +2% |
+| 127 | 0.189 | 0.350 | −46% |
+| 231 | 0.219 | 0.232 | −6% |
+| 413 | 0.285 | 0.291 | −2% |
+| 803 | 0.416 | 0.432 | −4% |
+| 1,492 | 0.642 | 0.692 | −7% |
+| 2,233 | 1.046 | 1.327 | −21% |
+| 2,961 | 1.350 | 1.421 | −5% |
+| 4,443 | 2.102 | 2.170 | −3% |
+| 6,523 | 3.087 | 3.191 | −3% |
+| 9,123 | 4.405 | 4.522 | −3% |
+| 13,023 | 6.352 | 6.441 | −1% |
 
 #### Qwen 3.8 27B MXFP4
 
@@ -75,10 +116,10 @@ prefill and on 256-token outputs.
 
 | Engine and mode | Decode (output tok/s) | Effective prefill (input tok/s) | First text, 127–128 input tokens (s) | First text, 1,492 input tokens (s) |
 | --- | ---: | ---: | ---: | ---: |
-| AX Engine 8.1.0+b04a5f2e (Direct greedy) † | 35.35 | 972.50 | 0.23 | 1.63 |
-| AX Engine 8.1.0+b04a5f2e (DFlash2) † | 111.02 | 951.60 | 0.23 | 1.64 |
-| Splash 1.7.0 (DFlash2) † | 108.88 | 1321.38 | 0.17 | 1.19 |
-| oMLX 0.8.2 (Direct greedy) † | 34.55 | 1056.15 | 0.22 | 1.52 |
+| AX Engine 8.1.0+02ab4a08 (Direct greedy) † | 35.46 | 1028.41 | 0.16 | 1.49 |
+| AX Engine 8.1.0+02ab4a08 (DFlash2) † | 113.40 | 1023.89 | 0.16 | 1.49 |
+| Splash 1.7.0 (DFlash2) † | 108.93 | 1323.63 | 0.17 | 1.20 |
+| oMLX 0.8.2 (Direct greedy) † | 34.68 | 1060.18 | 0.22 | 1.51 |
 | oMLX 0.8.2 (DFlash2) | 40.02 | 1027.14 | 0.30 | 1.65 |
 | mlx-lm 0.32.0 (Direct greedy) | 31.92 | 857.92 | 0.24 | 1.83 |
 | MTPLX 2.12.3 (Direct greedy) | 31.18 | 800.05 | 0.24 | 1.94 |
@@ -86,7 +127,7 @@ prefill and on 256-token outputs.
 | TensorFold 1.3.4 (DFlash2) | 0 | 0 | — | — |
 | ds4 19b3f501 (Direct greedy) | 0 | 0 | — | — |
 
-† Median of three runs interleaved with the neighbouring † rows in one later session on the same day; the other rows are single runs from the original session. See the [campaign notes](benchmarks/results/qwen38-m5-modes-20261125/README.md#paired-rerun).
+† Median of three runs interleaved with the neighbouring † rows, with 150 seconds of rest before each run, in one later session on the same day; the other rows are single runs from the original session. See the [campaign notes](benchmarks/results/qwen38-m5-modes-20261125/README.md#paired-rerun).
 
 <!-- qwen38-m5-modes:end -->
 

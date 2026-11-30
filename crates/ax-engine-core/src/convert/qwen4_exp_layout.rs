@@ -150,10 +150,19 @@ fn protected_projections_match(
                     }
             }
             ExpertLayout::Mxfp4 => {
-                let affine8 = quant.mode == "affine" && (quant.bits, quant.group_size) == (8, 32);
+                // AXQuant 3.x (AXQ-070) stores 8-bit protection floors as
+                // MXFP8/group32 instead of affine 8-bit; both are admitted.
+                let mxfp8 = quant.mode == "mxfp8"
+                    && (quant.bits, quant.group_size) == (8, 32)
+                    && tensor.dtype == NativeTensorDataType::U32;
+                let protected8 =
+                    mxfp8 || quant.mode == "affine" && (quant.bits, quant.group_size) == (8, 32);
                 if tensor.role == NativeTensorRole::LmHead {
                     // The pinned MXFP4 export protects its output head at 8/64.
-                    quant.mode == "affine" && quant.bits == 8 && matches!(quant.group_size, 32 | 64)
+                    mxfp8
+                        || quant.mode == "affine"
+                            && quant.bits == 8
+                            && matches!(quant.group_size, 32 | 64)
                 } else if matches!(
                     tensor.role,
                     NativeTensorRole::TokenEmbedding
@@ -161,9 +170,10 @@ fn protected_projections_match(
                         | NativeTensorRole::FfnGateInp
                         | NativeTensorRole::FfnSharedExpertGateInp
                 ) {
-                    affine8
+                    protected8
                 } else {
-                    affine8 || (quant.mode == "mxfp4" && (quant.bits, quant.group_size) == (4, 32))
+                    protected8
+                        || (quant.mode == "mxfp4" && (quant.bits, quant.group_size) == (4, 32))
                 }
             }
             ExpertLayout::Mxfp8 => {
@@ -1317,6 +1327,66 @@ mod tests {
             );
             write_axquant_manifest(&dir, &audited_legacy_json());
         }
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn mxfp4_experts_admit_mxfp8_protection_floors() {
+        let dir = temp_model_dir("mxfp4-mxfp8-floors");
+        write_axquant_manifest(&dir, &audited_legacy_json());
+        let mut manifest = base_manifest();
+        apply(&dir, &mut manifest).unwrap();
+        let mx = |mode: &str, bits: u32| {
+            Some(NativeTensorQuantization {
+                mode: mode.into(),
+                bits,
+                group_size: 32,
+            })
+        };
+        let mut expert = conv_tensor(
+            "expert",
+            NativeTensorRole::FfnGateExps,
+            vec![4, 64, 8],
+            NativeTensorDataType::U32,
+            true,
+        );
+        expert.quantization = mx("mxfp4", 4);
+        manifest.tensors.push(expert);
+        for (name, role) in [
+            ("embed", NativeTensorRole::TokenEmbedding),
+            ("ngram", NativeTensorRole::NgramEmbedding),
+            ("router", NativeTensorRole::FfnGateInp),
+            ("shared_router", NativeTensorRole::FfnSharedExpertGateInp),
+            ("head", NativeTensorRole::LmHead),
+            ("ple_key", NativeTensorRole::Qwen4ExpPleKeyProj),
+        ] {
+            let mut floor = conv_tensor(name, role, vec![64, 16], NativeTensorDataType::U32, true);
+            floor.quantization = mx("mxfp8", 8);
+            manifest.tensors.push(floor);
+        }
+        assert!(audited_mxfp4_runtime_format(&dir, &manifest));
+        validate_qwen4_exp_runtime_formats(&dir, &manifest, false).unwrap();
+
+        // Unpacked storage, another width, and MXFP8 experts stay rejected.
+        let mut changed = manifest.clone();
+        changed.tensors.last_mut().unwrap().dtype = NativeTensorDataType::Bf16;
+        assert!(validate_qwen4_exp_runtime_formats(&dir, &changed, false).is_err());
+        let mut changed = manifest.clone();
+        changed
+            .tensors
+            .last_mut()
+            .unwrap()
+            .quantization
+            .as_mut()
+            .unwrap()
+            .group_size = 64;
+        assert!(validate_qwen4_exp_runtime_formats(&dir, &changed, false).is_err());
+        let mut changed = manifest.clone();
+        let mut second = changed.tensors[changed.tensors.len() - 7].clone();
+        second.name = "expert_mxfp8".into();
+        second.quantization = mx("mxfp8", 8);
+        changed.tensors.push(second);
+        assert!(validate_qwen4_exp_runtime_formats(&dir, &changed, true).is_err());
         std::fs::remove_dir_all(dir).unwrap();
     }
 

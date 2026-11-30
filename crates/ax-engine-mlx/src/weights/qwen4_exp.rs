@@ -189,6 +189,26 @@ pub(crate) enum Qwen4ExpAttentionBranch {
     Qsa(Qwen4ExpAttention),
 }
 
+impl Qwen4ExpWeights {
+    /// Longest context at which a prefill chunk of `rows` tokens fits the
+    /// index-score workspace of every sparse-attention layer.
+    pub(crate) fn monolithic_score_context_limit(&self, rows: usize) -> usize {
+        self.layers
+            .iter()
+            .filter_map(|layer| match &layer.attention {
+                Qwen4ExpAttentionBranch::Qsa(attention) => Some(
+                    attention
+                        .indexer()
+                        .config()
+                        .monolithic_score_context_limit(rows),
+                ),
+                Qwen4ExpAttentionBranch::Gdn(_) => None,
+            })
+            .min()
+            .unwrap_or(usize::MAX)
+    }
+}
+
 /// One PLE layer's injection operator plus its bounded n-gram row source.
 pub(crate) struct Qwen4ExpPleBundle {
     pub(crate) operator: Qwen4ExpPle,
@@ -860,6 +880,14 @@ fn classify_target_schedule(
         let mut has_mx = false;
         let matches_audited =
             |mode: &str| audited_mx.is_some_and(|expected| expected.as_str() == mode);
+        // AXQuant 3.x stores 8-bit protection floors beside MXFP4 experts as
+        // MXFP8/group32 (AXQ-070); expert tensors must still match the pack.
+        let admits = |role: NativeTensorRole, mode: &str| {
+            matches_audited(mode)
+                || (audited_mx == Some(ExpertQuantizationMode::Mxfp4)
+                    && mode == "mxfp8"
+                    && !is_expert_role(role))
+        };
         let indexed = |name: &str| {
             index.is_some_and(|map| map.contains_key(name))
                 || specs.iter().any(|spec| spec.name == name)
@@ -870,7 +898,7 @@ fn classify_target_schedule(
             if let Some(quant) = &spec.quantization
                 && quant.mode != "affine"
             {
-                if !matches_audited(&quant.mode) {
+                if !admits(spec.role, &quant.mode) {
                     return Err(format!(
                         "{} has an unsupported target quantization mode",
                         spec.name
@@ -884,13 +912,7 @@ fn classify_target_schedule(
                 continue;
             }
             let base = spec.name.strip_suffix(".weight").unwrap_or(&spec.name);
-            let expert = matches!(
-                spec.role,
-                NativeTensorRole::FfnGateExps
-                    | NativeTensorRole::FfnUpExps
-                    | NativeTensorRole::FfnDownExps
-                    | NativeTensorRole::FfnGateUpExpsPacked
-            );
+            let expert = is_expert_role(spec.role);
             if expert
                 && spec
                     .layer_index
@@ -964,7 +986,7 @@ fn classify_target_schedule(
                     .ok_or_else(|| format!("{} has no quantized columns", spec.name))?;
                 let aligned = *packed_cols > 0 && *packed_cols % bits == 0;
                 *packed_cols /= bits;
-                if !matches_audited(mode)
+                if !admits(spec.role, mode)
                     || resolved.mode != mode
                     || resolved.bits != bits
                     || resolved.group_size != 32
@@ -1534,6 +1556,16 @@ fn load_resident_tensors(
         }
     }
     Ok(result)
+}
+
+fn is_expert_role(role: NativeTensorRole) -> bool {
+    matches!(
+        role,
+        NativeTensorRole::FfnGateExps
+            | NativeTensorRole::FfnUpExps
+            | NativeTensorRole::FfnDownExps
+            | NativeTensorRole::FfnGateUpExpsPacked
+    )
 }
 
 fn is_trunk_resident_role(role: NativeTensorRole) -> bool {
@@ -2870,6 +2902,39 @@ mod tests {
                 ));
             }
         }
+    }
+
+    #[test]
+    fn mxfp4_target_schedule_admits_mxfp8_protection_floors() {
+        let (expert, mut arrays) = schedule_projection("mxfp4", false);
+        let (mut router, router_arrays) = schedule_projection("mxfp8", false);
+        router.name = "layers.0.router.weight".into();
+        router.role = NativeTensorRole::FfnGateInp;
+        arrays.extend(
+            router_arrays
+                .into_iter()
+                .map(|(name, array)| (name.replace("layers.0.gate.", "layers.0.router."), array)),
+        );
+        let specs = [expert, router];
+        let classify = |mode| {
+            classify_target_schedule(
+                mode,
+                &specs,
+                &arrays,
+                &HashSet::new(),
+                &ExpertQuantizationModes::new(),
+                None,
+            )
+        };
+        assert_eq!(
+            classify(Some(ExpertQuantizationMode::Mxfp4)),
+            Qwen4ExpTargetSchedule::CanonicalSingleton
+        );
+        // MXFP8 experts inside an MXFP4 pack stay rejected (see the test above).
+        assert!(matches!(
+            classify(None),
+            Qwen4ExpTargetSchedule::Unavailable(_)
+        ));
     }
 
     #[test]
