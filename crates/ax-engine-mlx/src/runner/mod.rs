@@ -10399,6 +10399,7 @@ impl MlxRunner {
         };
         let stats = store.stats();
         drop(store);
+        let restore_started = Instant::now();
         let Ok(mut restored) = snapshot.rehydrate_cache() else {
             telemetry.record_blocked_restore_error();
             return false;
@@ -10418,6 +10419,7 @@ impl MlxRunner {
             .reused_tokens
             .saturating_add(saturating_u32(tokens.len()));
         telemetry.record_stats(stats);
+        telemetry.flash_next_restore_wall_us = elapsed_us(restore_started);
         telemetry.record_restore_source(RESTORE_SOURCE_MEMORY_L1);
         true
     }
@@ -10448,6 +10450,7 @@ impl MlxRunner {
         {
             return Err("Flash Next admitted prefix does not match the request".into());
         }
+        let restore_started = Instant::now();
         let mut cache = snapshot.rehydrate_cache().map_err(|e| e.to_string())?;
         self.verify_restored_prefix_snapshot(&mut cache, snapshot.token_count)
             .map_err(|e| e.to_string())?;
@@ -10461,6 +10464,7 @@ impl MlxRunner {
             .map_err(|e| e.to_string())?;
         state.prompt_prefix_tokens = snapshot.tokens.clone();
         state.cached_prefill_output_token = snapshot.greedy_prefill_output_token;
+        telemetry.flash_next_restore_wall_us = elapsed_us(restore_started);
         telemetry.record_restore_source(RESTORE_SOURCE_MEMORY_L1);
         Ok(telemetry)
     }
@@ -11759,6 +11763,12 @@ impl MlxRunner {
                 continue;
             }
 
+            // Flash Next recurrent state cannot be trimmed to an earlier
+            // nonempty position. Avoid cloning every layer just to reject it.
+            if state.cache.qwen4_exp.is_some() && prefix_len < state.cache.seq_len() {
+                telemetry.record_blocked_trim_failure();
+                continue;
+            }
             let mut snapshot_cache = state.cache.clone();
             if !snapshot_cache.trim_to(prefix_len) {
                 telemetry.record_blocked_trim_failure();

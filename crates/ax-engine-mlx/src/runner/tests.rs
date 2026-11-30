@@ -4586,6 +4586,27 @@ fn prefix_cache_telemetry_merges_blocked_reason_counters() {
 }
 
 #[test]
+fn flash_next_restore_wall_time_is_reported_only_when_measured() {
+    let mut telemetry = MlxPrefixCacheTelemetry {
+        hits: 1,
+        ..Default::default()
+    };
+    let key = "ax_mlx_prefix_cache_flash_next_restore_wall_us";
+    let mut decisions = Vec::new();
+    telemetry.append_route_decisions(&mut decisions);
+    assert!(!decisions.iter().any(|(name, _)| name == key));
+    for duration in [7, 12] {
+        telemetry.merge_from(MlxPrefixCacheTelemetry {
+            flash_next_restore_wall_us: duration,
+            ..Default::default()
+        });
+    }
+    decisions.clear();
+    telemetry.append_route_decisions(&mut decisions);
+    assert!(decisions.contains(&(key.into(), 19)));
+}
+
+#[test]
 fn prefix_cache_telemetry_merges_per_reason_admission_counts() {
     use crate::disk_prefix_cache::DiskAdmissionReason;
 

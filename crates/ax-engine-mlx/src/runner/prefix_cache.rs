@@ -1506,6 +1506,8 @@ pub(crate) struct MlxPrefixCacheTelemetry {
     pub(crate) stores: u32,
     pub(crate) evictions: u32,
     pub(crate) reused_tokens: u32,
+    /// Host wall from L1 rehydration through adoption on successful Flash Next direct restores.
+    pub(crate) flash_next_restore_wall_us: u32,
     pub(crate) warmup_tokens: u32,
     pub(crate) entries: u32,
     pub(crate) bytes: u64,
@@ -1653,6 +1655,9 @@ impl MlxPrefixCacheTelemetry {
             .saturating_add(other.blocked_entry_too_large);
         self.stores = self.stores.saturating_add(other.stores);
         self.evictions = self.evictions.saturating_add(other.evictions);
+        self.flash_next_restore_wall_us = self
+            .flash_next_restore_wall_us
+            .saturating_add(other.flash_next_restore_wall_us);
         self.reused_tokens = self.reused_tokens.saturating_add(other.reused_tokens);
         self.warmup_tokens = self.warmup_tokens.saturating_add(other.warmup_tokens);
         self.entries = self.entries.max(other.entries);
@@ -1895,6 +1900,13 @@ impl MlxPrefixCacheTelemetry {
 
         for (key, value) in entries {
             decisions.upsert_route_decision(key, value);
+        }
+
+        if self.flash_next_restore_wall_us > 0 {
+            decisions.upsert_route_decision(
+                "ax_mlx_prefix_cache_flash_next_restore_wall_us",
+                self.flash_next_restore_wall_us,
+            );
         }
 
         // Per-reason admission counters (emitted only when non-zero so the
