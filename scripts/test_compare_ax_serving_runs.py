@@ -62,8 +62,36 @@ class CompareServingRunsTests(unittest.TestCase):
             self.assertEqual(rounds["output_tokens_outside_traced_rounds"], 1)
             self.assertEqual(rounds["logit_probes"][0]["left_minus_right"], -1.0)
 
+            self.assertEqual(rounds["verify_shapes"], [{"lanes": 2, "tree_rows": None, "rounds": 1}])
+            gate = ["--trace", f"{packed}={trace}", "--require-cohort-tree", "packed"]
+            self.assertIn("no measured multi-lane", compare(solo, packed, *gate).stderr)
+
+            # A solo tree and a packed chain in the same measured request cannot
+            # satisfy a packed-tree check. An unrelated request cannot satisfy it either.
+            solo_tree = ("dflash2_round request_id=9 generated=0 emitted=1 cohort_lanes=1 "
+                         "keep=1 window=2 proposed=1 accepted=0 recomputed=0 tree_rows=8\n")
+            packed_chain = solo_tree.replace("generated=0", "generated=1").replace(
+                "cohort_lanes=1", "cohort_lanes=2").replace("tree_rows=8", "tree_rows=0")
+            packed_tree = packed_chain.replace("tree_rows=0", "tree_rows=8")
+            trace.write_text(solo_tree + packed_chain + packed_tree.replace("request_id=9", "request_id=8"))
+            self.assertIn("no measured multi-lane", compare(solo, packed, *gate).stderr)
+            trace.write_text(solo_tree + packed_tree)
+            positive = compare(solo, packed, *gate)
+            self.assertEqual(positive.returncode, 0, positive.stderr)
+            shapes = json.loads(positive.stdout)["diagnostic_traces"][str(packed)]["code"]["verify_shapes"]
+            self.assertEqual(shapes, [{"lanes": 1, "tree_rows": 8, "rounds": 1},
+                                      {"lanes": 2, "tree_rows": 8, "rounds": 1}])
+            self.assertIn("unknown arm", compare(solo, packed, "--require-cohort-tree", "other").stderr)
+
+            for invalid in (-1, 1, 3, 17):
+                with self.subTest(tree_rows=invalid):
+                    trace.write_text(packed_tree.replace("tree_rows=8", f"tree_rows={invalid}"))
+                    self.assertIn("invalid DFlash2 tree_rows", compare(solo, packed, *gate).stderr)
+            trace.write_text(solo_tree + packed_tree)
+
             repeat = artifact("repeat", 12, [4, 5])
             report = json.loads(compare(solo, packed, "--arm", f"packed={repeat}").stdout)
+            self.assertIn("needs a server trace", compare(solo, packed, *gate, "--arm", f"packed={repeat}").stderr)
             self.assertFalse(report["comparisons"]["packed"]["pairs"][0]["candidate_repeatable"])
 
             short = artifact("short", 10, [4])

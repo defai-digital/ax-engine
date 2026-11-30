@@ -22,6 +22,14 @@ anchor, and `lane_rows_min` and `lane_rows_max` show the range of
 widths that actually ran. These counts describe logical verifier rows.
 Individual Metal projections may pad their inputs internally.
 
+For native benchmark artifacts collected with `--record-token-ids`, pass each
+server log to `scripts/compare_ax_serving_runs.py --trace ARTIFACT=SERVER_LOG`.
+Its per-request `verify_shapes` counts group rounds by verified lane count
+and tree rows. A zero row count identifies a chain. A missing row count in
+older logs appears as `null`. Use `--require-cohort-tree ARM` to require a
+measured request in a multi-lane tree round in every pass of that arm.
+See the [M2 Ultra and M4 Pro controls](../benchmarks/results/dflash2-cohort-tree-controls-20261130/).
+
 `AX_MLX_DFLASH2_PROFILE_REPLAY=1` with `AX_MLX_DFLASH2_ROUND_TRACE=1`
 materializes the convolution and recurrent state after partial-prefix
 replay and reports graph build and evaluation time separately. Use a
