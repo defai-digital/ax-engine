@@ -886,7 +886,7 @@ fn classify_target_schedule(
             matches_audited(mode)
                 || (audited_mx == Some(ExpertQuantizationMode::Mxfp4)
                     && mode == "mxfp8"
-                    && !is_expert_role(role))
+                    && !role.is_routed_expert_projection())
         };
         let indexed = |name: &str| {
             index.is_some_and(|map| map.contains_key(name))
@@ -912,7 +912,7 @@ fn classify_target_schedule(
                 continue;
             }
             let base = spec.name.strip_suffix(".weight").unwrap_or(&spec.name);
-            let expert = is_expert_role(spec.role);
+            let expert = spec.role.is_routed_expert_projection();
             if expert
                 && spec
                     .layer_index
@@ -1556,16 +1556,6 @@ fn load_resident_tensors(
         }
     }
     Ok(result)
-}
-
-fn is_expert_role(role: NativeTensorRole) -> bool {
-    matches!(
-        role,
-        NativeTensorRole::FfnGateExps
-            | NativeTensorRole::FfnUpExps
-            | NativeTensorRole::FfnDownExps
-            | NativeTensorRole::FfnGateUpExpsPacked
-    )
 }
 
 fn is_trunk_resident_role(role: NativeTensorRole) -> bool {
@@ -2915,24 +2905,31 @@ mod tests {
                 .into_iter()
                 .map(|(name, array)| (name.replace("layers.0.gate.", "layers.0.router."), array)),
         );
-        let specs = [expert, router];
-        let classify = |mode| {
+        let mut mxfp8_expert = router.clone();
+        mxfp8_expert.role = NativeTensorRole::FfnUpExps;
+        let classify = |mode, specs: &[NativeTensorSpec]| {
             classify_target_schedule(
                 mode,
-                &specs,
+                specs,
                 &arrays,
                 &HashSet::new(),
                 &ExpertQuantizationModes::new(),
                 None,
             )
         };
+        let floors = [expert.clone(), router];
         assert_eq!(
-            classify(Some(ExpertQuantizationMode::Mxfp4)),
+            classify(Some(ExpertQuantizationMode::Mxfp4), &floors),
             Qwen4ExpTargetSchedule::CanonicalSingleton
         );
-        // MXFP8 experts inside an MXFP4 pack stay rejected (see the test above).
+        // Without an audited MX envelope the floors do not schedule.
         assert!(matches!(
-            classify(None),
+            classify(None, &floors),
+            Qwen4ExpTargetSchedule::Unavailable(_)
+        ));
+        // An MXFP8 expert inside an audited MXFP4 pack is not a floor.
+        assert!(matches!(
+            classify(Some(ExpertQuantizationMode::Mxfp4), &[expert, mxfp8_expert]),
             Qwen4ExpTargetSchedule::Unavailable(_)
         ));
     }
