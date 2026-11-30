@@ -1948,6 +1948,23 @@ env_flag_default_on!(
 );
 
 env_flag_default_on!(
+    /// `AX_MLX_PREFIX_END_STATE_ONLY` — on linear-attention models whose
+    /// in-memory snapshots stay live, a text-only greedy request keeps the
+    /// end of an unaligned prompt as its end-of-prompt state alone. Its cold
+    /// prefill runs the schedule of an uncached prefill instead of stopping
+    /// at the last block boundary to capture a snapshot there (a single-row
+    /// step and a forward of 1 to 15 rows, 55 to 106 ms on the M5 Max with
+    /// Qwen 3.8 27B), and its replay restores the end-of-prompt state or a
+    /// grid rung, never that boundary. A replay that misses the end-of-prompt
+    /// state recomputes from the rung below instead of from the boundary.
+    /// Requests that sample or use logits processors keep the boundary
+    /// snapshot. **Default: ON**; `0` restores the boundary split for every
+    /// request.
+    prefix_end_state_only_enabled,
+    "AX_MLX_PREFIX_END_STATE_ONLY"
+);
+
+env_flag_default_on!(
     /// `AX_MLX_PREFIX_LIVE_SNAPSHOT` — on linear-attention models whose
     /// full-attention layers are not in the shared paged pool, the in-memory
     /// prefix store keeps a clone of the live cache (shared, immutable MLX
@@ -6174,13 +6191,50 @@ env_flag_default_on!(
     "AX_MLX_QWEN_GATED_DELTA_DECODE_METAL"
 );
 
-env_flag!(
-    /// `AX_MLX_QWEN_GATED_DELTA_PREFILL_MLX` — experimental MLX 0.32.3 GDN
-    /// prefill on supported 128-dimensional heads, T=128..2048. Default OFF.
-    /// Decode, short verifier windows, and dedicated Flash Next GDN are unchanged.
-    pub qwen_gated_delta_prefill_mlx_enabled,
-    "AX_MLX_QWEN_GATED_DELTA_PREFILL_MLX"
-);
+/// `AX_MLX_QWEN_GATED_DELTA_PREFILL_MLX` — run the Qwen GatedDelta prefill
+/// recurrence through MLX's `gated_delta_update` on supported
+/// 128-dimensional heads, T=128..2048. Unset, the host decides
+/// ([`qwen_gated_delta_prefill_mlx_default`]); `1` turns it on anywhere and
+/// `0` restores the AX recurrence. Decode, short verifier windows and the
+/// dedicated Flash Next GDN are unchanged.
+pub fn qwen_gated_delta_prefill_mlx_enabled() -> bool {
+    qwen_gated_delta_prefill_mlx_override().unwrap_or_else(|| {
+        qwen_gated_delta_prefill_mlx_default(crate::hardware::neural_accelerator_active())
+    })
+}
+
+/// Explicit `AX_MLX_QWEN_GATED_DELTA_PREFILL_MLX`, if any.
+pub(crate) fn qwen_gated_delta_prefill_mlx_override() -> Option<bool> {
+    static CACHED: OnceLock<Option<bool>> = OnceLock::new();
+    *CACHED.get_or_init(|| {
+        std::env::var("AX_MLX_QWEN_GATED_DELTA_PREFILL_MLX")
+            .ok()
+            .map(|raw| parse_bool_value(&raw))
+    })
+}
+
+/// Pure default behind [`qwen_gated_delta_prefill_mlx_enabled`].
+///
+/// On for Neural Accelerator hosts: on the MacBook Pro M5 Max 128 GB the
+/// MLX recurrence takes a 1,496-row Qwen 3.8 27B prefill from 1,534 to
+/// 1,473 ms. It rounds differently from the AX recurrence. Over 46
+/// natural-text prompts the next-token logits keep their top token in every
+/// case and move by a median of 0.24 at most (KL 1.6e-4), where the prefill
+/// schedule change alone moves them by 0.16 (KL 8.9e-5); see
+/// `docs/performance/qwen38-27b-prefill-schedule-2026-11-25.md`. Other
+/// hosts keep the AX recurrence until they are measured.
+pub(crate) fn qwen_gated_delta_prefill_mlx_default(neural_accelerator: bool) -> bool {
+    neural_accelerator
+}
+
+/// What `AX_MLX_QWEN_GATED_DELTA_PREFILL_MLX` changes against this host's
+/// default: `None` when the route is the default one.
+pub(crate) fn qwen_gated_delta_prefill_mlx_deviation(
+    enabled: bool,
+    neural_accelerator: bool,
+) -> Option<bool> {
+    (enabled != qwen_gated_delta_prefill_mlx_default(neural_accelerator)).then_some(enabled)
+}
 
 /// Keep short calls on AX: the M2 Ultra T=32 probe regressed with MLX.
 pub(crate) fn qwen_gated_delta_prefill_mlx_seq_eligible(seq: i32) -> bool {
@@ -6327,6 +6381,71 @@ env_flag_default_on!(
 );
 
 env_flag_default_on!(
+    /// `AX_MLX_FLASH_NEXT_QSA_MASKED_DENSE_PREFILL` — attend a Flash Next
+    /// prefill chunk whose queries select their tokens as one dense attention
+    /// call over the whole K/V history, with a `[queries, tokens]` boolean
+    /// mask that keeps each query's own selection, instead of copying every
+    /// query's selected K/V rows into padded sub-batches
+    /// (`AX_MLX_FLASH_NEXT_QSA_BATCHED_ATTENTION`) and attending one query per
+    /// batch entry.
+    ///
+    /// Each query still attends to exactly its own selected tokens. Nothing
+    /// is copied per query, and MLX runs its multi-query attention kernel,
+    /// the one the dense short-context path uses. On the MacBook Pro M5 Max
+    /// 128 GB one layer of a 2,048-query chunk over 4,096 tokens fell from
+    /// 61 ms to 6 ms. The cost grows with the history, so the call is used
+    /// for chunks of 64 or more queries up to 8,192 tokens of history and
+    /// for chunks of 512 or more up to 32,768; other chunks, verifier
+    /// windows and decode keep their paths.
+    ///
+    /// The kernel sums in cache order and in different groups, so the result
+    /// differs from the padded call in rounding: the kill is a numerics-tier
+    /// token. Kill switch only: the call applies on Neural Accelerator hosts
+    /// (M5 and later), where it was measured end to end (see
+    /// [`flash_next_qsa_masked_dense_prefill_enabled`]).
+    /// **Default: ON**; `0` restores the padded sub-batches.
+    flash_next_qsa_masked_dense_prefill_allowed,
+    "AX_MLX_FLASH_NEXT_QSA_MASKED_DENSE_PREFILL"
+);
+
+/// Hardware and kill-switch predicate for masked dense Flash Next QSA
+/// prefill attention.
+pub(crate) fn flash_next_qsa_masked_dense_prefill_enabled() -> bool {
+    flash_next_qsa_masked_dense_prefill_allowed() && crate::hardware::neural_accelerator_active()
+}
+
+env_flag_default_on!(
+    /// `AX_MLX_FLASH_NEXT_QSA_INDEXED_NAX_PREFILL` — attend a long-history
+    /// Flash Next QSA prefill chunk with the indexed kernel on the GPU tensor
+    /// units instead of the masked dense call or the padded sub-batches.
+    ///
+    /// The kernel reads each query's selected K/V rows in place, so its cost
+    /// follows the selection (about 2,051 rows) and not the history. On the
+    /// MacBook Pro M5 Max 128 GB one layer of a 2,048-query chunk takes 5.7
+    /// to 5.9 ms at any history, where the masked dense call takes 5.6 ms at
+    /// 4,096 tokens, 11.0 at 8,192 and 16.7 at 12,288. It serves chunks of 64
+    /// or more queries from 4,096 tokens of history up; shorter histories,
+    /// verifier windows and decode keep their paths.
+    ///
+    /// Softmax runs over the same selected rows with float32 scores and
+    /// accumulation and the output is rounded once. Against float64 attention
+    /// on the same bfloat16 inputs its output is the correctly rounded value
+    /// in 99.9% of elements (masked dense 23%, padded 58%), so it differs
+    /// from both in rounding; `0` restores them and is a numerics-tier token.
+    /// It applies on Neural Accelerator hosts only (see
+    /// [`flash_next_qsa_indexed_nax_prefill_enabled`]): the kernel is laid
+    /// out for the tensor units and must not run on another GPU.
+    flash_next_qsa_indexed_nax_prefill_allowed,
+    "AX_MLX_FLASH_NEXT_QSA_INDEXED_NAX_PREFILL"
+);
+
+/// Hardware and switch predicate for the tensor-unit indexed QSA prefill
+/// kernel.
+pub(crate) fn flash_next_qsa_indexed_nax_prefill_enabled() -> bool {
+    flash_next_qsa_indexed_nax_prefill_allowed() && crate::hardware::neural_accelerator_active()
+}
+
+env_flag_default_on!(
     /// `AX_MLX_FLASH_NEXT_QSA_FUSED_GATHER` — gather one Flash Next QSA
     /// prefill sub-batch's selected K/V rows straight into the
     /// `[queries, kv_heads, selected, head_dim]` layout the masked SDPA call
@@ -6371,6 +6490,11 @@ env_flag!(
 /// softmax rescaling differ: it is not bit-identical to MLX's fused SDPA.
 /// Decode, verifier windows, multi-batch calls and unsupported geometries
 /// keep the gathered path. Set `=1` to opt in; `=0` restores today's path.
+///
+/// A chunk that masked dense attention covers
+/// (`AX_MLX_FLASH_NEXT_QSA_MASKED_DENSE_PREFILL`, on by default on M5 and
+/// later) takes that call instead, which is the faster of the two; the
+/// indexed kernel then serves the chunks it does not cover.
 ///
 /// An explicit environment value wins, including `0`, empty, and junk.
 /// When the variable is unset, the process numerics preset `fast` opts in
@@ -6493,6 +6617,25 @@ env_flag_default_on!(
 );
 
 env_flag_default_on!(
+    /// `AX_MLX_FLASH_NEXT_LONG_PROMPT_WIDE_CHUNK` — a Flash Next prompt of
+    /// 2,048 tokens or more keeps the runner's prefill chunk (2,048) instead
+    /// of the 512-token long-prompt clamp, while the whole prompt fits the
+    /// index-score workspace at that chunk
+    /// (`QsaConfig::monolithic_score_context_limit`, 32,768 tokens for the
+    /// production indexer). Every forward streams each routed expert stack
+    /// once, about 0.2 s whatever the row count, so four 512-row forwards
+    /// pay it four times: on the MacBook Pro M5 Max 128 GB first text of a
+    /// 2,233-token prompt fell from 1.60 s to 1.35 s and of a 31,223-token
+    /// prompt from 36.9 s to 33.3 s. Longer
+    /// prompts, expert streaming, the two-sequence prefill split and hosts
+    /// without a Neural Accelerator keep the clamp. The chunk changes how
+    /// rows are batched, so the kill is a numerics-tier token.
+    /// **Default: ON**; `0` restores the clamp.
+    flash_next_long_prompt_wide_chunk_enabled,
+    "AX_MLX_FLASH_NEXT_LONG_PROMPT_WIDE_CHUNK"
+);
+
+env_flag_default_on!(
     /// `AX_MLX_FLASH_NEXT_MOE_PREFILL_PAD` — pad a sorted Flash Next prefill
     /// gather that holds fewer than four pairs per expert with zero rows, so
     /// MLX runs its batched expert kernel instead of one matvec per pair.
@@ -6537,6 +6680,24 @@ env_flag_default_on!(
 /// kernel.
 pub(crate) fn flash_next_moe_prefill_sum_enabled() -> bool {
     flash_next_moe_prefill_sum_allowed() && crate::hardware::neural_accelerator_active()
+}
+
+env_flag_default_on!(
+    /// `AX_MLX_FLASH_NEXT_MOE_GATHER_NAX_PREFILL` — run the routed expert
+    /// projections of a sorted Flash Next prefill gather through AX's port of
+    /// MLX's tensor-unit gather kernel with 64-row tiles, where MLX takes
+    /// 32-row tiles. The port accumulates in MLX's order, reproduces it bit
+    /// for bit and is self-checked against it before first use. Kill switch
+    /// only: the kernel applies on Neural Accelerator hosts (see
+    /// [`flash_next_moe_gather_nax_prefill_enabled`]).
+    flash_next_moe_gather_nax_prefill_allowed,
+    "AX_MLX_FLASH_NEXT_MOE_GATHER_NAX_PREFILL"
+);
+
+/// Hardware and kill-switch predicate for the Flash Next sorted expert
+/// gather port.
+pub(crate) fn flash_next_moe_gather_nax_prefill_enabled() -> bool {
+    flash_next_moe_gather_nax_prefill_allowed() && crate::hardware::neural_accelerator_active()
 }
 
 /// Hardware and kill-switch predicate for the Flash Next prefill gather
@@ -6804,6 +6965,31 @@ pub(crate) fn should_gemma4_packed_ffn_compile_p128_for(
             "gemma4" | "gemma4_unified"
         )
 }
+
+env_flag_default_on!(
+    /// `AX_MLX_RESIDENCY_REFRESH` — keep the wired weights GPU-resident
+    /// while the server is idle.
+    ///
+    /// **Default: ON** (kill-switch via `AX_MLX_RESIDENCY_REFRESH=0`).
+    ///
+    /// macOS drops the residency of wired Metal allocations after a few
+    /// seconds without GPU work, although MLX's request stands. The next
+    /// request then waits for the weights to become resident again: on the
+    /// MacBook Pro M5 Max 128 GB a 1,492-token Flash Next request takes
+    /// 0.69 s back to back and 1.2 to 1.5 s after 3 to 40 s of idle. With
+    /// the switch on, the loader sets MLX's
+    /// `MLX_METAL_RESIDENCY_REFRESH_INTERVAL_MS` to
+    /// [`crate::weights::RESIDENCY_REFRESH_INTERVAL_MS`] before the first GPU
+    /// op, and the same request takes 0.73 to 0.74 s after 3 to 60 s of
+    /// idle. A value of the MLX variable already in the environment wins
+    /// over this switch in both directions: `0` there leaves the refresh
+    /// off, and a positive value keeps it on under
+    /// `AX_MLX_RESIDENCY_REFRESH=0`. MLX refreshes every residency set of
+    /// the process, so on a host short of memory this works against the
+    /// system's reclaim. Arithmetic is unaffected.
+    residency_refresh_enabled,
+    "AX_MLX_RESIDENCY_REFRESH"
+);
 
 env_flag_default_on!(
     /// `AX_MLX_AUTO_BUFFER_CAPS` — auto-raise MLX Metal command-buffer caps
@@ -7930,7 +8116,10 @@ pub(crate) fn memory_ceiling_override_env() -> Option<String> {
 /// - `narrow_softmax=0` — full-width MoE softmax instead of the top-k subset
 /// - `expert_sort=0` — unsorted Flash Next prefill expert gather
 /// - `moe_prefill_pad=0` — short sorted Flash Next prefill gathers stay on the per-pair kernel
+/// - `flash_next_wide_chunk=0` — long Flash Next prompts prefill in 512-token chunks
 /// - `qsa_batched=0` — padded max-length QSA SDPA off (different reduction)
+/// - `qsa_masked_dense=0` — selected QSA prefill chunks attend in padded sub-batches
+/// - `qsa_indexed_nax=0` — long-history QSA prefill chunks leave the tensor-unit kernel
 /// - `gd_streaming` / `gd_tile_512` / `gd_chunkwise` — GatedDelta prefill route
 /// - `gd_decode_metal=0` — singleton GatedDelta decode leaves the Metal kernel
 /// - `single_2048` / `prefill_chunk=1536` / `prefill_chunk=1280` —
@@ -7940,7 +8129,8 @@ pub(crate) fn memory_ceiling_override_env() -> Option<String> {
 /// - `mla_prefix_restore=0` — MLA warm-snapshot restore killed; the warm path can drift
 /// - `gdn_prefill_mlx=0` — Flash Next GDN prefill leaves the MLX recurrence
 /// - `gdn_prefill_mlx_min=N` — that route's shortest chunk differs from auto
-/// - `qwen_gdn_mlx` — Qwen GatedDelta prefill uses the MLX recurrence
+/// - `qwen_gdn_mlx` / `qwen_gdn_mlx=0` — Qwen GatedDelta prefill uses, or leaves, the MLX
+///   recurrence against this host's default
 /// - `dequant_dense=off|cached|transient` — dense-GEMM prefill differs from auto
 /// - `dequant_min=N` — that route's minimum sequence differs from auto
 /// - `ffn_gs64` / `ffn_q3` / `la_q2` / `down_q2` — prefill bit-width overlays
@@ -8037,6 +8227,11 @@ pub(crate) struct NumericsTierSwitches {
     pub(crate) invariant_qmv_bf16_q4: bool,
     pub(crate) prefill_expert_sort: bool,
     pub(crate) moe_prefill_pad: bool,
+    pub(crate) flash_next_wide_chunk: bool,
+    pub(crate) qsa_masked_dense: bool,
+    /// Long-history QSA prefill chunks may attend with the tensor-unit
+    /// indexed kernel (`AX_MLX_FLASH_NEXT_QSA_INDEXED_NAX_PREFILL`).
+    pub(crate) qsa_indexed_nax: bool,
     pub(crate) gd_streaming: bool,
     pub(crate) gd_tile_512: bool,
     pub(crate) gd_chunkwise: bool,
@@ -8050,7 +8245,7 @@ pub(crate) struct NumericsTierSwitches {
     pub(crate) mla_prefix_restore_disabled: bool,
     pub(crate) flash_gdn_prefill_mlx: bool,
     pub(crate) flash_gdn_prefill_mlx_min_seq: Option<i32>,
-    pub(crate) qwen_gdn_prefill_mlx: bool,
+    pub(crate) qwen_gdn_prefill_mlx: Option<bool>,
     pub(crate) dequant_dense: Option<&'static str>,
     pub(crate) dequant_dense_min_seq: Option<i32>,
     pub(crate) ffn_gs64: bool,
@@ -8193,6 +8388,9 @@ impl Default for NumericsTierSwitches {
             invariant_qmv_bf16_q4: true,
             prefill_expert_sort: true,
             moe_prefill_pad: true,
+            flash_next_wide_chunk: true,
+            qsa_masked_dense: true,
+            qsa_indexed_nax: true,
             gd_streaming: false,
             gd_tile_512: false,
             gd_chunkwise: false,
@@ -8206,7 +8404,7 @@ impl Default for NumericsTierSwitches {
             mla_prefix_restore_disabled: false,
             flash_gdn_prefill_mlx: true,
             flash_gdn_prefill_mlx_min_seq: None,
-            qwen_gdn_prefill_mlx: false,
+            qwen_gdn_prefill_mlx: None,
             dequant_dense: None,
             dequant_dense_min_seq: None,
             ffn_gs64: false,
@@ -8353,12 +8551,22 @@ impl NumericsTierSwitches {
             exact_lm_head_window: exact_lm_head_window_invariant_enabled(),
             dual_qmm_swiglu_metal: qwen_prefill_dual_qmm_swiglu_metal_enabled(),
             qsa_batched_attention: flash_next_qsa_batched_attention_enabled(),
+            // The kill only changes numerics where the masked call would run.
+            qsa_masked_dense: flash_next_qsa_masked_dense_prefill_allowed()
+                || !crate::hardware::neural_accelerator_active(),
+            // The kill only changes numerics where the kernel would run. A
+            // failed kernel self-test also keeps the other paths, without a
+            // token: it is a property of the host, not a setting.
+            qsa_indexed_nax: flash_next_qsa_indexed_nax_prefill_allowed()
+                || !crate::hardware::neural_accelerator_active(),
             qsa_grouped_eval: model_family == "qwen4_exp" && flash_next_qsa_grouped_eval_enabled(),
             qsa_fused_gather: flash_next_qsa_fused_gather_enabled(),
             invariant_qmv_bf16_q4: invariant_qmv_bf16_q4_enabled(),
             prefill_expert_sort: flash_next_prefill_expert_sort_enabled(),
             // The kill only changes numerics where the padding would run.
             moe_prefill_pad: flash_next_moe_prefill_pad_allowed()
+                || !crate::hardware::neural_accelerator_active(),
+            flash_next_wide_chunk: flash_next_long_prompt_wide_chunk_enabled()
                 || !crate::hardware::neural_accelerator_active(),
             gd_streaming: qwen_gated_delta_prefill_streaming_enabled(),
             gd_tile_512: qwen_gated_delta_prefill_tile_512_enabled(),
@@ -8379,7 +8587,10 @@ impl NumericsTierSwitches {
                 let actual = flash_next_gdn_prefill_mlx_min_seq();
                 (actual != auto).then_some(actual)
             },
-            qwen_gdn_prefill_mlx: qwen_gated_delta_prefill_mlx_enabled(),
+            qwen_gdn_prefill_mlx: qwen_gated_delta_prefill_mlx_deviation(
+                qwen_gated_delta_prefill_mlx_enabled(),
+                crate::hardware::neural_accelerator_active(),
+            ),
             dequant_dense: dequant_dense_tier_token(
                 qwen_prefill_dequant_dense_mode(),
                 prefill_dequant_dense_mode_for(None, || mlx_sys::gpu_device_architecture().ok()),
@@ -8688,11 +8899,20 @@ pub(crate) fn numerics_tier_suffix(switches: &NumericsTierSwitches) -> String {
     if !switches.moe_prefill_pad {
         tokens.push("moe_prefill_pad=0".to_string());
     }
+    if !switches.flash_next_wide_chunk {
+        tokens.push("flash_next_wide_chunk=0".to_string());
+    }
     if !switches.prefill_expert_sort {
         tokens.push("expert_sort=0".to_string());
     }
     if !switches.qsa_batched_attention {
         tokens.push("qsa_batched=0".to_string());
+    }
+    if !switches.qsa_masked_dense {
+        tokens.push("qsa_masked_dense=0".to_string());
+    }
+    if !switches.qsa_indexed_nax {
+        tokens.push("qsa_indexed_nax=0".to_string());
     }
     if switches.qsa_grouped_eval {
         tokens.push("qsa_grouped_eval".to_string());
@@ -8736,8 +8956,10 @@ pub(crate) fn numerics_tier_suffix(switches: &NumericsTierSwitches) -> String {
     if let Some(min_seq) = switches.flash_gdn_prefill_mlx_min_seq {
         tokens.push(format!("gdn_prefill_mlx_min={min_seq}"));
     }
-    if switches.qwen_gdn_prefill_mlx {
-        tokens.push("qwen_gdn_mlx".to_string());
+    match switches.qwen_gdn_prefill_mlx {
+        Some(true) => tokens.push("qwen_gdn_mlx".to_string()),
+        Some(false) => tokens.push("qwen_gdn_mlx=0".to_string()),
+        None => {}
     }
     if let Some(dequant) = switches.dequant_dense {
         tokens.push(dequant.to_string());

@@ -101,6 +101,7 @@ const NUMERICS_SWITCH_TABLE: &[SwitchRow] = &[
     SwitchRow { env: "AX_MLX_FUSED_GDN_VERIFY_MAX_SEQ", shipped: "unset", class: SwitchClass::NonNumeric("draft") },
     SwitchRow { env: "AX_MLX_PREFIX_BOUNDARY_REPLAY", shipped: "on", class: SwitchClass::NonNumeric("cache") },
     SwitchRow { env: "AX_MLX_PREFIX_LIVE_SNAPSHOT", shipped: "on", class: SwitchClass::NonNumeric("cache") },
+    SwitchRow { env: "AX_MLX_PREFIX_END_STATE_ONLY", shipped: "on", class: SwitchClass::NonNumeric("cache") },
     SwitchRow { env: "AX_MLX_DFLASH2_COHORT_WINDOW", shipped: "on", class: SwitchClass::NonNumeric("draft") },
     SwitchRow { env: "AX_MLX_DFLASH2_COHORT_MAX_ROWS", shipped: "unset", class: SwitchClass::NonNumeric("draft") },
     SwitchRow { env: "AX_MLX_DFLASH2_COHORT_LANE_HEAD", shipped: "off", class: SwitchClass::Token("packed_verify_lm_head") },
@@ -261,7 +262,7 @@ const NUMERICS_SWITCH_TABLE: &[SwitchRow] = &[
     SwitchRow { env: "AX_MLX_QWEN_LINEAR_ATTENTION_DECODE_POST_INPUT_METAL", shipped: "on", class: SwitchClass::Token("la_decode_post=0") },
     SwitchRow { env: "AX_MLX_QWEN_LINEAR_ATTENTION_PREFILL_POST_INPUT_METAL", shipped: "off", class: SwitchClass::Token("la_prefill_post") },
     SwitchRow { env: "AX_MLX_QWEN_GATED_DELTA_DECODE_METAL", shipped: "on", class: SwitchClass::Token("gd_decode_metal=0") },
-    SwitchRow { env: "AX_MLX_QWEN_GATED_DELTA_PREFILL_MLX", shipped: "off", class: SwitchClass::Token("qwen_gdn_mlx") },
+    SwitchRow { env: "AX_MLX_QWEN_GATED_DELTA_PREFILL_MLX", shipped: "on (M5+)", class: SwitchClass::Token("qwen_gdn_mlx") },
     SwitchRow { env: "AX_MLX_FLASH_NEXT_GDN_PREFILL_MLX", shipped: "on", class: SwitchClass::Token("gdn_prefill_mlx=0") },
     SwitchRow { env: "AX_MLX_FLASH_NEXT_GDN_PREFILL_MLX_MIN_SEQ", shipped: "auto", class: SwitchClass::Token("gdn_prefill_mlx_min=64") },
     SwitchRow { env: "AX_MLX_FLASH_NEXT_QSA_DEVICE_SELECT", shipped: "on", class: SwitchClass::Token("qsa_decode_select=0") },
@@ -274,16 +275,20 @@ const NUMERICS_SWITCH_TABLE: &[SwitchRow] = &[
     SwitchRow { env: "AX_MLX_FLASH_NEXT_QSA_PREFILL_DEVICE_SELECT", shipped: "on", class: SwitchClass::ProvenExact("prefill_device_selection_matches_host_on_subnormal_scores_zeros_ties_and_normals") },
     SwitchRow { env: "AX_MLX_FLASH_NEXT_QSA_DENSE_SHORT_CONTEXT", shipped: "on", class: SwitchClass::Token("qsa_dense=0") },
     SwitchRow { env: "AX_MLX_FLASH_NEXT_QSA_BATCHED_ATTENTION", shipped: "on", class: SwitchClass::Token("qsa_batched=0") },
+    SwitchRow { env: "AX_MLX_FLASH_NEXT_QSA_MASKED_DENSE_PREFILL", shipped: "on (M5+)", class: SwitchClass::Token("qsa_masked_dense=0") },
     SwitchRow { env: "AX_MLX_FLASH_NEXT_QSA_FUSED_GATHER", shipped: "on", class: SwitchClass::ProvenExact("fused_gather_batched_attention_matches_bit_for_bit") },
     SwitchRow { env: "AX_MLX_FLASH_NEXT_QSA_PAIRED_GATHER", shipped: "off", class: SwitchClass::ProvenExact("paired_gather_keeps_padding_order_and_segment_boundaries") },
     SwitchRow { env: "AX_MLX_FLASH_NEXT_QSA_GROUPED_EVAL", shipped: "off", class: SwitchClass::Token("qsa_grouped_eval") },
     SwitchRow { env: "AX_MLX_FLASH_NEXT_QSA_INDEXED_PREFILL", shipped: "off", class: SwitchClass::Token("indexed") },
+    SwitchRow { env: "AX_MLX_FLASH_NEXT_QSA_INDEXED_NAX_PREFILL", shipped: "on (M5+)", class: SwitchClass::Token("qsa_indexed_nax=0") },
     SwitchRow { env: "AX_MLX_FLASH_NEXT_QSA_TILED_SCORES", shipped: "off", class: SwitchClass::ProvenExact("qsa_tiled_score_bits_match_monolithic") },
     SwitchRow { env: "AX_MLX_FLASH_NEXT_QSA_TILED_PREFILL_CHUNK", shipped: "unset", class: SwitchClass::Token("chunk=8192") },
     SwitchRow { env: "AX_MLX_FLASH_NEXT_PREFILL_EXPERT_SORT", shipped: "on", class: SwitchClass::Token("expert_sort=0") },
     SwitchRow { env: "AX_MLX_FLASH_NEXT_HC_PREFILL_KERNELS", shipped: "on", class: SwitchClass::ProvenExact("kernels_match_the_mlx_ops_bit_for_bit_at_prefill_rows") },
     SwitchRow { env: "AX_MLX_FLASH_NEXT_MOE_PREFILL_SUM", shipped: "on", class: SwitchClass::ProvenExact("routed_sum_matches_the_mlx_ops_bit_for_bit_at_prefill_rows") },
     SwitchRow { env: "AX_MLX_FLASH_NEXT_MOE_PREFILL_PAD", shipped: "on", class: SwitchClass::Token("moe_prefill_pad=0") },
+    SwitchRow { env: "AX_MLX_FLASH_NEXT_MOE_GATHER_NAX_PREFILL", shipped: "on", class: SwitchClass::ProvenExact("sorted_gather_port_matches_mlx_bit_for_bit") },
+    SwitchRow { env: "AX_MLX_FLASH_NEXT_LONG_PROMPT_WIDE_CHUNK", shipped: "on", class: SwitchClass::Token("flash_next_wide_chunk=0") },
     SwitchRow { env: "AX_MLX_QWEN_GATED_DELTA_PREFILL_STREAMING", shipped: "off", class: SwitchClass::Token("gd_streaming") },
     SwitchRow { env: "AX_MLX_QWEN_GATED_DELTA_PREFILL_TILE_512", shipped: "off", class: SwitchClass::Token("gd_tile_512") },
     SwitchRow { env: "AX_MLX_QWEN_PREFILL_SINGLE_2048", shipped: "off", class: SwitchClass::Token("single_2048") },
@@ -298,6 +303,7 @@ const NUMERICS_SWITCH_TABLE: &[SwitchRow] = &[
     SwitchRow { env: "AX_MLX_QWEN_SPLIT_FFN_PREFILL_COMPILE", shipped: "off", class: SwitchClass::NonNumeric("scheduling") },
     SwitchRow { env: "AX_MLX_GEMMA4_PACKED_FFN_COMPILE_P128", shipped: "off", class: SwitchClass::Token("gemma4_p128_packed") },
     SwitchRow { env: "AX_MLX_AUTO_BUFFER_CAPS", shipped: "on", class: SwitchClass::NonNumeric("cache") },
+    SwitchRow { env: "AX_MLX_RESIDENCY_REFRESH", shipped: "on", class: SwitchClass::NonNumeric("placement") },
     SwitchRow { env: "AX_MLX_MOE_ROUTER_FUSED_METAL", shipped: "off", class: SwitchClass::Token("moe_router") },
     SwitchRow { env: "AX_MLX_LINEAR_ATTENTION_WHOLE_LAYER_METAL", shipped: "off", class: SwitchClass::Token("la_whole_layer") },
     SwitchRow { env: "AX_MLX_MOE_DEEP_EXPERT_BLOCK_METAL", shipped: "off", class: SwitchClass::Token("moe_deep_expert") },
@@ -779,7 +785,7 @@ fn apply_numerics_deviation(env: &str, switches: &mut NumericsTierSwitches) -> b
             true
         }
         "AX_MLX_QWEN_GATED_DELTA_PREFILL_MLX" => {
-            switches.qwen_gdn_prefill_mlx = true;
+            switches.qwen_gdn_prefill_mlx = Some(true);
             true
         }
         "AX_MLX_FLASH_NEXT_GDN_PREFILL_MLX" => {
@@ -814,6 +820,10 @@ fn apply_numerics_deviation(env: &str, switches: &mut NumericsTierSwitches) -> b
             switches.qsa_batched_attention = false;
             true
         }
+        "AX_MLX_FLASH_NEXT_QSA_MASKED_DENSE_PREFILL" => {
+            switches.qsa_masked_dense = false;
+            true
+        }
         "AX_MLX_FLASH_NEXT_QSA_GROUPED_EVAL" => {
             switches.qsa_grouped_eval = true;
             true
@@ -826,6 +836,10 @@ fn apply_numerics_deviation(env: &str, switches: &mut NumericsTierSwitches) -> b
             switches.indexed_prefill = true;
             true
         }
+        "AX_MLX_FLASH_NEXT_QSA_INDEXED_NAX_PREFILL" => {
+            switches.qsa_indexed_nax = false;
+            true
+        }
         "AX_MLX_FLASH_NEXT_QSA_TILED_SCORES" => {
             switches.tiled_scores = true;
             true
@@ -836,6 +850,10 @@ fn apply_numerics_deviation(env: &str, switches: &mut NumericsTierSwitches) -> b
         }
         "AX_MLX_FLASH_NEXT_MOE_PREFILL_PAD" => {
             switches.moe_prefill_pad = false;
+            true
+        }
+        "AX_MLX_FLASH_NEXT_LONG_PROMPT_WIDE_CHUNK" => {
+            switches.flash_next_wide_chunk = false;
             true
         }
         "AX_MLX_FLASH_NEXT_PREFILL_EXPERT_SORT" => {
