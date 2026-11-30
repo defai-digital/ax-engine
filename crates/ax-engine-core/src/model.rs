@@ -330,6 +330,15 @@ pub enum NativeTensorRole {
 }
 
 impl NativeTensorRole {
+    /// Routed-expert projection roles. Quantization admission treats these as
+    /// the pack's expert format; every other quantized role is a companion.
+    pub const fn is_routed_expert_projection(self) -> bool {
+        matches!(
+            self,
+            Self::FfnGateExps | Self::FfnUpExps | Self::FfnDownExps | Self::FfnGateUpExpsPacked
+        )
+    }
+
     const fn requires_layer_index(self) -> bool {
         matches!(
             self,

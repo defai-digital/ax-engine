@@ -98,16 +98,6 @@ pub(super) fn is_implicit_quantization_sidecar(
         && groups.checked_mul(bits_per_group) == Some(packed_bits)
 }
 
-fn is_expert_role(role: NativeTensorRole) -> bool {
-    matches!(
-        role,
-        NativeTensorRole::FfnGateExps
-            | NativeTensorRole::FfnUpExps
-            | NativeTensorRole::FfnDownExps
-            | NativeTensorRole::FfnGateUpExpsPacked
-    )
-}
-
 fn has_unknown_layout_blocker(manifest: &NativeModelManifest) -> bool {
     manifest
         .runtime_status
@@ -197,7 +187,7 @@ fn inspect_expert_layout(manifest: &NativeModelManifest) -> Result<Option<Expert
                     quantization.mode, tensor.name
                 ));
             }
-            if is_expert_role(tensor.role) {
+            if tensor.role.is_routed_expert_projection() {
                 let layout = match (
                     quantization.mode.as_str(),
                     quantization.bits,
@@ -222,7 +212,7 @@ fn inspect_expert_layout(manifest: &NativeModelManifest) -> Result<Option<Expert
                 }
                 expert_layout = Some(layout);
             }
-        } else if is_expert_role(tensor.role) {
+        } else if tensor.role.is_routed_expert_projection() {
             return Err(format!(
                 "qwen4_exp expert tensor {} must be quantized",
                 tensor.name
@@ -1366,6 +1356,14 @@ mod tests {
         }
         assert!(audited_mxfp4_runtime_format(&dir, &manifest));
         validate_qwen4_exp_runtime_formats(&dir, &manifest, false).unwrap();
+        // The Qwen 3.8 product policy admits MXFP8 floors only inside this
+        // audited MXFP4 envelope; the same manifest without the audit fails.
+        crate::qwen38_quantization::validate(&dir, &manifest).unwrap();
+        let unaudited = temp_model_dir("mxfp4-mxfp8-floors-unaudited");
+        assert!(!audited_mxfp4_runtime_format(&unaudited, &manifest));
+        let error = crate::qwen38_quantization::validate(&unaudited, &manifest).unwrap_err();
+        assert!(error.contains("audited AXQ MTP pack"), "{error}");
+        std::fs::remove_dir_all(unaudited).unwrap();
 
         // Unpacked storage, another width, and MXFP8 experts stay rejected.
         let mut changed = manifest.clone();
