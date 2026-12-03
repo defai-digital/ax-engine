@@ -1,0 +1,5 @@
+warning: mlx-sys@8.1.0: mlx-sys: linking MLX 0.32.5 from <repo>/crates/mlx-sys/../../.venv/lib/python3.12/site-packages/mlx/lib (PipWheel)
+   Compiling pyo3-ffi v0.29.3
+   Compiling pyo3 v0.29.3
+   Compiling ax-engine-py v8.1.0 (<repo>/crates/ax-engine-py)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.65s

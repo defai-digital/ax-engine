@@ -46,7 +46,9 @@ class StandaloneReleaseTests(unittest.TestCase):
         linked = tuple(line.strip().split()[0] for line in linked_lines[1:] if line.strip())
         return install_name, linked
 
-    def build_fixture(self, root: Path) -> tuple[Path, Path, Path]:
+    def build_fixture(
+        self, root: Path, runtime_minos: str = "15.0"
+    ) -> tuple[Path, Path, Path]:
         for tool in ("clang", "codesign", "install_name_tool", "lipo", "otool", "vtool"):
             if shutil.which(tool) is None:
                 self.skipTest(f"{tool} is unavailable")
@@ -77,7 +79,7 @@ class StandaloneReleaseTests(unittest.TestCase):
         self.run_command(
             "clang",
             "-dynamiclib",
-            "-mmacosx-version-min=15.0",
+            f"-mmacosx-version-min={runtime_minos}",
             source / "jaccl.c",
             "-Wl,-install_name,@rpath/libjaccl.dylib",
             "-o",
@@ -86,7 +88,7 @@ class StandaloneReleaseTests(unittest.TestCase):
         self.run_command(
             "clang",
             "-dynamiclib",
-            "-mmacosx-version-min=15.0",
+            f"-mmacosx-version-min={runtime_minos}",
             source / "mlx.c",
             f"-L{mlx_lib}",
             "-ljaccl",
@@ -113,8 +115,9 @@ class StandaloneReleaseTests(unittest.TestCase):
             f"#define MLX_VERSION_MINOR {minor}\n"
             f"#define MLX_VERSION_PATCH {patch}\n"
         )
-        (mlx_dist_info / "WHEEL").write_text("Tag: cp312-cp312-macosx_15_0_arm64\n")
-        (metal_dist_info / "WHEEL").write_text("Tag: py3-none-macosx_15_0_arm64\n")
+        tag = "macosx_" + runtime_minos.replace(".", "_") + "_arm64"
+        (mlx_dist_info / "WHEEL").write_text(f"Tag: cp312-cp312-{tag}\n")
+        (metal_dist_info / "WHEEL").write_text(f"Tag: py3-none-{tag}\n")
         (mlx_license / "LICENSE").write_text("MIT test fixture\n")
         return binaries, mlx_lib, site_packages
 
@@ -248,6 +251,39 @@ class StandaloneReleaseTests(unittest.TestCase):
             )
             self.assertNotEqual(0, result.returncode)
             self.assertIn("targets macOS 15.0; wheel requires 16.0", result.stderr)
+
+    def test_runtime_staging_rejects_runtime_above_release_floor(self) -> None:
+        # MLX 0.32.5 ships a macosx_27_0 wheel; a macOS 27 staging host must
+        # not put a runtime that needs macOS 27 into a macOS 26.2 release.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _, mlx_lib, _ = self.build_fixture(root, runtime_minos="27.0")
+            result = self.run_command(
+                "bash",
+                STAGE_RUNTIME,
+                mlx_lib,
+                root / "runtime",
+                check=False,
+            )
+            self.assertNotEqual(0, result.returncode)
+            self.assertIn("above the release macOS floor 26.2", result.stderr)
+
+    def test_runtime_staging_accepts_runtime_at_release_floor(self) -> None:
+        # The macosx_26_0 MLX 0.32.5 wheel's dylibs report minos 26.2.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _, mlx_lib, site_packages = self.build_fixture(root, runtime_minos="26.2")
+            for distribution in (f"mlx-{MLX_PIN}", f"mlx_metal-{MLX_PIN}"):
+                wheel = site_packages / f"{distribution}.dist-info" / "WHEEL"
+                wheel.write_text(wheel.read_text().replace("macosx_26_2", "macosx_26_0"))
+            result = self.run_command(
+                "bash",
+                STAGE_RUNTIME,
+                mlx_lib,
+                root / "runtime",
+                check=False,
+            )
+            self.assertEqual(0, result.returncode, result.stderr)
 
 
 if __name__ == "__main__":

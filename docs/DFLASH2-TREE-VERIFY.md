@@ -60,8 +60,8 @@ costs no extra drafter work.
 
 `AX_MLX_DFLASH2_TREE_ROWS` sets the row count, anchor included (4 to 16;
 `0` keeps the chain). Unset, it is 8 rows where a NAX kernel serves the
-verify projections (M5 or later, including the pinned MLX 0.32.4 wheel
-through AX's `qmv_nax` port) and the chain elsewhere. The tree covers solo
+verify projections (M5 or later: stock `qmv_nax` on the pinned MLX 0.32.5 wheel,
+or AX's `qmv_nax` port on 0.32.4) and the chain elsewhere. The tree covers solo
 greedy rounds that verify the whole drafter block on the dense Qwen
 gated-delta stack. A cut window, a routed-expert model and a cohort keep
 the chain. `tree_rows` in each `dflash2_round` trace line is the row count
@@ -71,7 +71,7 @@ The emitted tokens are the target's own greedy choices in both forms.
 Off-chain rows put their keys in another order, so sums can differ in the
 last bits and a near-tie can resolve differently than under the chain.
 
-MacBook Pro M5 Max 128 GB, Qwen 3.8 27B MXFP4, pinned MLX 0.32.4, greedy,
+MacBook Pro M5 Max 128 GB, Qwen 3.8 27B MXFP4, MLX 0.32.4 (the pin then), greedy,
 interleaved arms of one binary:
 
 | Verify | 3 prompts x 2, 64 tokens (tok/s) | 7 prompts, 256 tokens (tok/s) | Eval per round (ms) |
@@ -151,7 +151,7 @@ This note measures (1) and (2) on the M5 Max and checks block size against accep
 - Apple M5 Max, 128 GB, macOS 27.2.1 (shared machine; every run below at load average under 2).
 - Target `AutomatosX/AX-Qwen3.8-27B-MLX-AXQ-MXFP4`; drafter `z-lab/Qwen3.8-27B-DFlash2` (block 8).
 - Prompt context 512 tokens, 20 timed repetitions, medians.
-- Two MLX builds: the admitted pin 0.32.4, and 0.32.5 from source (`scripts/build-mlx-source.sh`,
+- Two MLX builds: 0.32.4 (the pin then), and 0.32.5 from source (`scripts/build-mlx-source.sh`,
   `AX_MLX_VERSION_OVERRIDE=1`), which has the M5 neural-accelerator matmul kernels
   (`doctor`: `neural_accelerator: true`, `metallib_has_qmv_nax: true`).
 
@@ -210,7 +210,7 @@ The decision below predates the one-forward tree above and AX's own
 
 - A Metal 16-node tree verify is worth building, **on MLX 0.32.5 or later only**: there it costs the
   same as today's 8-row chain verify, so the B200 gain (1.14-1.42x in accepted tokens per verify)
-  should carry over nearly whole. On the admitted pin 0.32.4 it would lose.
+  should carry over nearly whole. On 0.32.4, the pin then, it would lose.
 - Needed pieces: tree attention mask in the verify forward; a gated-delta tree recurrence (each node
   starts from its parent's state, the fused verify kernel with a parent index instead of `row - 1`);
   commit of the accepted path's states; and the lattice tree builder (DFlash2 16x16 transition

@@ -1,0 +1,221 @@
+# M4 Pro 64 GB, macOS 27.0, Homebrew Rust 1.98.1, cargo test --workspace --no-fail-fast, merged tree d4b649b9e9e67662a97ae45f8d93493db4fc97bb
+warning: mlx-sys@8.2.0: mlx-sys: linking MLX 0.32.5 from <scratch>/venv-0.32.5/lib/python3.12/site-packages/mlx/lib (Explicit)
+     Running unittests src/bin/ax-engine.rs (<target>/debug/deps/ax_engine-1e881121ded26055)
+running 38 tests
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+     Running unittests src/main.rs (<target>/debug/deps/ax_engine_bench-dac5a6dec8f0dc50)
+running 222 tests
+test result: ok. 222 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+     Running unittests src/lib.rs (<target>/debug/deps/ax_engine_core-06060335101719b6)
+running 823 tests
+test result: ok. 820 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 1.07s
+     Running unittests src/bin/generate_manifest.rs (<target>/debug/deps/generate_manifest-e2be0b6f3164b38a)
+running 3 tests
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/engine_step_err_after_shared_prefix_eviction.rs (<target>/debug/deps/engine_step_err_after_shared_prefix_eviction-3f6a663fced3341d)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/kv_rollback_after_eviction_repro.rs (<target>/debug/deps/kv_rollback_after_eviction_repro-5929e1a2b50dd76d)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/media_prefix_identity.rs (<target>/debug/deps/media_prefix_identity-18486e65974f2f55)
+running 9 tests
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+     Running tests/ncm_lifecycle.rs (<target>/debug/deps/ncm_lifecycle-5dd5fa8855ede1d1)
+running 5 tests
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/speculation_contract.rs (<target>/debug/deps/speculation_contract-5503aed3975ee293)
+running 3 tests
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (<target>/debug/deps/ax_engine_download-a6c2290064bab43d)
+running 17 tests
+test result: ok. 16 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.51s
+     Running unittests src/bin/async_eval_overlap_probe.rs (<target>/debug/deps/async_eval_overlap_probe-2d672c6aa62f86d8)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/axquant_kernel_latency_probe.rs (<target>/debug/deps/axquant_kernel_latency_probe-fac26726ee7d60ca)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/batched_decode_ceiling_probe.rs (<target>/debug/deps/batched_decode_ceiling_probe-4591acbea5017c67)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/dequant_dtype_probe.rs (<target>/debug/deps/dequant_dtype_probe-4f35f7a2b1194cd3)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/dflash2_cohort_probe.rs (<target>/debug/deps/dflash2_cohort_probe-aea94bde9b443807)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/diffusion_microbench.rs (<target>/debug/deps/diffusion_microbench-0e6081ae5a694a78)
+running 2 tests
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/disk_prefix_cache_stress.rs (<target>/debug/deps/disk_prefix_cache_stress-5b6aa9c11898434f)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/kernel_chain_batching_probe.rs (<target>/debug/deps/kernel_chain_batching_probe-8daaade4bbf82a54)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/mla_warm_extend_drift_probe.rs (<target>/debug/deps/mla_warm_extend_drift_probe-f1b6534795964ab2)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/mlx_gated_delta_prefill_probe.rs (<target>/debug/deps/mlx_gated_delta_prefill_probe-7c49bc37ca9e6709)
+running 4 tests
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+     Running unittests src/bin/moe_downproj_fusion_probe.rs (<target>/debug/deps/moe_downproj_fusion_probe-bcc2eb78074ca63b)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/moe_fused_gather_qmm_probe.rs (<target>/debug/deps/moe_fused_gather_qmm_probe-438e7a4692ca2e01)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/residual_rmsnorm_fused_probe.rs (<target>/debug/deps/residual_rmsnorm_fused_probe-bb5fca55a3b5b379)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/rmsnorm_fused_probe.rs (<target>/debug/deps/rmsnorm_fused_probe-894e6cde086ce279)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (<target>/debug/deps/ax_engine_mlx-6d89d27d6e75b691)
+running 2475 tests
+test result: ok. 2369 passed; 0 failed; 106 ignored; 0 measured; 0 filtered out; finished in 46.12s
+     Running unittests src/bin/batched_decode_2a_probe.rs (<target>/debug/deps/batched_decode_2a_probe-bf57f3ca6ab6867c)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/batched_decode_e2e_probe.rs (<target>/debug/deps/batched_decode_e2e_probe-edbe081290e2a274)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/batched_prefill_bench_probe.rs (<target>/debug/deps/batched_prefill_bench_probe-a23f9a68e46f417d)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/decode_trace_main.rs (<target>/debug/deps/decode_trace-c1a569bdbb3a948f)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/decode_batch_amortization_probe.rs (<target>/debug/deps/decode_batch_amortization_probe-62777e8d93733d0e)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/embed_ab_probe.rs (<target>/debug/deps/embed_ab_probe-f113ab747f7db733)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/embed_gemma_depth_probe.rs (<target>/debug/deps/embed_gemma_depth_probe-d435ee9f8a577567)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/embed_gemma_verify.rs (<target>/debug/deps/embed_gemma_verify-a9d4433b0e8af42d)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/embed_profile_probe.rs (<target>/debug/deps/embed_profile_probe-947558a638bf088e)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/fair_prefill_bench_probe.rs (<target>/debug/deps/fair_prefill_bench_probe-e7351481c54a8a52)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gated_delta_batch_oracle_probe.rs (<target>/debug/deps/gated_delta_batch_oracle_probe-db125fbfed85cf28)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gemma_depth_probe.rs (<target>/debug/deps/gemma_depth_probe-3258db0d47cba6dc)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gemma_mt_identity_probe.rs (<target>/debug/deps/gemma_mt_identity_probe-31f377742da2620c)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gemma_topk_rescue_probe.rs (<target>/debug/deps/gemma_topk_rescue_probe-6ff87e70607af02d)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/greedy_token_dump_probe.rs (<target>/debug/deps/greedy_token_dump_probe-f75e16506b4dc572)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/linear_mtp_state_oracle_probe.rs (<target>/debug/deps/linear_mtp_state_oracle_probe-9bb747deb27fc0e2)
+running 7 tests
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+     Running unittests src/bin/load_warmup_ttft_probe.rs (<target>/debug/deps/load_warmup_ttft_probe-1985ce9885dcb29d)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/logit_dump_probe.rs (<target>/debug/deps/logit_dump_probe-a553cc5564f057bd)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bench_main.rs (<target>/debug/deps/mlx_bench-30a28e599fa3f498)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/mlx_main_qmv_probe.rs (<target>/debug/deps/mlx_main_qmv_probe-703df79fec3b71cc)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/moe_gather_amortization_probe.rs (<target>/debug/deps/moe_gather_amortization_probe-b47da8680a0581b6)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/ncm_codec_probe.rs (<target>/debug/deps/ncm_codec_probe-f8779a8e1c005836)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/ncm_generator_probe.rs (<target>/debug/deps/ncm_generator_probe-f0078ebdea580100)
+running 8 tests
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+     Running unittests src/pack_audit_main.rs (<target>/debug/deps/pack_audit-4eeb4a0d707d1dc5)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/sampling_cost_probe.rs (<target>/debug/deps/sampling_cost_probe-8197772e75aefcd5)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/tree_draft_probe.rs (<target>/debug/deps/tree_draft_probe-807c6e39a7a89a77)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/unlimited_ocr_smoke.rs (<target>/debug/deps/unlimited_ocr_smoke-9b9953290d538edb)
+running 2 tests
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/verify_rows_cost_probe.rs (<target>/debug/deps/verify_rows_cost_probe-e485893eaa82e3e0)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/flash_next_gdn_extreme.rs (<target>/debug/deps/flash_next_gdn_extreme-604e3f2108f5ff23)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+     Running unittests src/lib.rs (<target>/debug/deps/ax_engine_pipeline-16bc6e2dbd284bdd)
+running 29 tests
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+     Running unittests src/gateway_main.rs (<target>/debug/deps/ax_engine_pipeline_gateway-1b293a657110ddca)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/generate_main.rs (<target>/debug/deps/ax_engine_pipeline_generate-c38a0fc986ff7773)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/main.rs (<target>/debug/deps/ax_engine_pipeline_rank-a1892f2a918821f0)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (<target>/debug/deps/_ax_engine-8757893a5b4f77d7)
+running 32 tests
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+     Running unittests src/lib.rs (<target>/debug/deps/ax_engine_sdk-63fac323a25aed37)
+running 197 tests
+test result: ok. 196 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 4.04s
+     Running unittests src/bin/ncm-infer.rs (<target>/debug/deps/ncm_infer-8fe869a04ccc7f8f)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/ncm_native.rs (<target>/debug/deps/ncm_native-ab8a587a6e0e5fde)
+running 2 tests
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/qwen38_mtp_replay.rs (<target>/debug/deps/qwen38_mtp_replay-90beb0580d3f156b)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/main.rs (<target>/debug/deps/ax_engine_server-7c0a27fd3350330b)
+running 965 tests
+test result: ok. 964 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 6.07s
+     Running tests/metrics.rs (<target>/debug/deps/metrics-608f4e288b2eaab7)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (<target>/debug/deps/mlx_sys-91def458d9bd25ce)
+running 176 tests
+test result: ok. 176 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
+     Running unittests src/bin/direct-mlx-hotpath-probe.rs (<target>/debug/deps/direct_mlx_hotpath_probe-09633944e93306f3)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/build_pin.rs (<target>/debug/deps/build_pin-ef1b2c23d1422c7b)
+running 5 tests
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/build_provenance.rs (<target>/debug/deps/build_provenance-06afb80f7ad2fc16)
+running 4 tests
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/data_contiguity.rs (<target>/debug/deps/data_contiguity-490d746e7f4f387c)
+running 2 tests
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+     Running tests/dual_stream_threads.rs (<target>/debug/deps/dual_stream_threads-e2172fabddbdf8ec)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+running 3 tests
+test result: ok. 0 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s

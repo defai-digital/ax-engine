@@ -1,0 +1,489 @@
+
+running 38 tests
+......................................
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+
+running 222 tests
+....................................................................................... 87/222
+....................................................................................... 174/222
+................................................
+test result: ok. 222 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+
+
+running 821 tests
+....................................................................................... 87/821
+....................................................................................... 174/821
+.....i.....i........................................................................... 261/821
+....................................................................................... 348/821
+......i................................................................................ 435/821
+....................................................................................... 522/821
+....................................................................................... 609/821
+....................................................................................... 696/821
+....................................................................................... 783/821
+......................................
+test result: ok. 818 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 1.36s
+
+
+running 3 tests
+...
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 9 tests
+.........
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+
+running 5 tests
+.....
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+...
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 17 tests
+.............i...
+test result: ok. 16 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.45s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2419 tests
+.............................................................i.....i...i............... 87/2419
+....................................................................................... 174/2419
+....................................................................................... 261/2419
+....................................................................................... 348/2419
+....................................................................................... 435/2419
+....................................................................................... 522/2419
+.....................mlx error: [broadcast_shapes] Shapes (1,1,2,2) and (1,1,4,2) cannot be broadcast.
+.................................................................. 609/2419
+....................................................................................... 696/2419
+..................................iiiiiiiiiiiiiiiiiiii......iii.....i.i...i..iiiiiiiii. 783/2419
+iiiiiiiii.....iiiii.iiiiii............................................................. 870/2419
+................................i...................................................... 957/2419
+......................................................................................i 1044/2419
+.i.............................................................ii.i.................... 1131/2419
+.................i...................ii................................................ 1218/2419
+...ii.................................................................................. 1305/2419
+....................................................................................... 1392/2419
+....................................................................................... 1479/2419
+....................................................................................... 1566/2419
+........................................................iiii....i....iii.iiiiiiiiiiiiii 1653/2419
+iiiiii................................................................................. 1740/2419
+....................................................................................... 1827/2419
+....................................................................................... 1914/2419
+....................................................................................... 2001/2419
+.........i...............................ii.............................iii............ 2088/2419
+....................................................................................... 2175/2419
+....................................................................................... 2262/2419
+......i................................................................................ 2349/2419
+......................................................................
+test result: ok. 2315 passed; 0 failed; 104 ignored; 0 measured; 0 filtered out; finished in 62.17s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+.......
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 8 tests
+........
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+
+running 29 tests
+.............................
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 32 tests
+................................
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+
+running 196 tests
+....................................................................................... 87/196
+...................i................................................................... 174/196
+......................
+test result: ok. 195 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 4.34s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+ii
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 965 tests
+....................................................................................... 87/965
+....................................................................................... 174/965
+....................................................................................... 261/965
+........................................................................i.............. 348/965
+....................................................................................... 435/965
+....................................................................................... 522/965
+....................................................................................... 609/965
+....................................................................................... 696/965
+....................................................................................... 783/965
+....................................................................................... 870/965
+....................................................................................... 957/965
+........
+test result: ok. 964 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 8.54s
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 175 tests
+..mlx error: mlx_array_data_float32: dtype mismatch
+.mlx error: mlx_array_data_int64: array not evaluated; call eval()/async_eval() before reading
+mlx error: mlx_array_data_int64: array is not row-contiguous; materialize a contiguous copy before reading raw data
+.mlx error: mlx_array_data_float32: array not evaluated; call eval()/async_eval() before reading
+.mlx error: mlx_array_data_float32: dtype mismatch
+..mlx error: invalid mlx_device_type
+...mlx error: mlx_array_new_data: dim must be non-negative
+.mlx error: mlx_array_new_data: data pointer is null for a non-empty array
+.mlx error: shape pointer is null for a non-empty shape
+.mlx error: shape pointer is null for a non-empty shape
+......mlx error: expected a non-empty mlx_array
+.mlx error: [reshape] Cannot reshape array of size 3 into shape (999).
+mlx error: expected a non-empty mlx_array
+mlx error: expected a non-empty mlx_array
+mlx error: expected a non-empty mlx_array
+mlx error: expected a non-empty mlx_array
+mlx error: closure callback failed
+.mlx error: [reshape] Cannot reshape array of size 3 into shape (999).
+mlx error: closure callback failed
+.......mlx error: [metal::Device] Unable to build metal library from source
+mlx/backend/metal/kernels/utils.h:542:1: error: invalid use of 'this' outside of a non-static member function
+this is not valid metal source;
+^
+
+
+............mlx error: [scaled_dot_product_attention] force_fused=True but no fused kernel is available: the vector attention kernel supports head dims {64, 96, 128, 192, 256, 512} with matching query/value head dims, or (query, value) head dims (96, 64) or (192, 128); got query head dim 8 and value head dim 8.
+..mlx error: aligned tensor payload made no page progress
+mlx error: aligned tensor payload made no page progress
+mlx error: aligned tensor range exceeds off_t
+mlx error: shape element count overflows
+..................................mlx error: [metal::Device] Unable to build metal library from source
+mlx/backend/metal/kernels/utils.h:542:1: error: invalid use of 'this' outside of a non-static member function
+this is not valid metal source;
+^
+
+
+..mlx error: [metal::Device] Unable to build metal library from source
+mlx/backend/metal/kernels/utils.h:542:1: error: invalid use of 'this' outside of a non-static member function
+this is not valid metal source;
+^
+
+
+......... 87/175
+....................................................................................... 174/175
+.
+test result: ok. 175 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.20s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+.....
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+.mlx error: mlx_array_data_float32: array is not row-contiguous; materialize a contiguous copy before reading raw data
+.
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+
+running 3 tests
+iii
+test result: ok. 0 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+all doctests ran in 0.24s; merged doctests compilation took 0.16s
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+i
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+all doctests ran in 0.25s; merged doctests compilation took 0.16s

@@ -1,0 +1,7 @@
+warning: libmlx.dylib targets macOS 26.2 while the wheel tag claims 26.0; the effective runtime floor is 26.2
+warning: libjaccl.dylib targets macOS 26.2 while the wheel tag claims 26.0; the effective runtime floor is 26.2
+Staged pinned MLX 0.32.5 (macosx_26_0_arm64) release runtime from <scratch>/wheel26/mlx/lib
+  <tmp>/tmp.zX6UyZKUqa/runtime/libmlx.dylib
+  <tmp>/tmp.zX6UyZKUqa/runtime/libjaccl.dylib
+  <tmp>/tmp.zX6UyZKUqa/runtime/mlx.metallib
+  <tmp>/tmp.zX6UyZKUqa/runtime/MLX-LICENSE.txt

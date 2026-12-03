@@ -98,6 +98,7 @@ METAL_WHEEL_PLATFORM="$(wheel_platform "$METAL_WHEEL_METADATA")"
 [[ "$METAL_WHEEL_PLATFORM" == "$MLX_WHEEL_PLATFORM" ]] || {
     die "MLX and mlx-metal wheel platforms do not match: $MLX_WHEEL_PLATFORM vs $METAL_WHEEL_PLATFORM"
 }
+RELEASE_MACOS_FLOOR="${AX_RELEASE_MACOS_FLOOR:-26.2}"
 EXPECTED_RUNTIME_MINOS="${MLX_WHEEL_PLATFORM#macosx_}"
 EXPECTED_RUNTIME_MINOS="${EXPECTED_RUNTIME_MINOS%_arm64}"
 EXPECTED_RUNTIME_MINOS="${EXPECTED_RUNTIME_MINOS/_/.}"
@@ -127,6 +128,13 @@ for name in libmlx.dylib libjaccl.dylib; do
         echo "warning: $name targets macOS $actual_minos while the wheel tag claims $EXPECTED_RUNTIME_MINOS; the effective runtime floor is $actual_minos" >&2
     else
         die "$name targets macOS $actual_minos; wheel requires $EXPECTED_RUNTIME_MINOS"
+    fi
+    # pip picks the MLX wheel for the staging host. MLX 0.32.5 added a
+    # macosx_27_0 wheel, so staging on a macOS 27 host would ship a runtime
+    # that does not load on the macOS 26 release floor.
+    if [[ "$actual_minos" != "$RELEASE_MACOS_FLOOR" \
+        && "$(printf '%s\n' "$RELEASE_MACOS_FLOOR" "$actual_minos" | sort -V | tail -1)" == "$actual_minos" ]]; then
+        die "$name targets macOS $actual_minos, above the release macOS floor $RELEASE_MACOS_FLOOR; stage the pinned macosx_${RELEASE_MACOS_FLOOR%%.*}_0 wheel instead (set AX_RELEASE_MACOS_FLOOR only to retarget the release)"
     fi
 done
 

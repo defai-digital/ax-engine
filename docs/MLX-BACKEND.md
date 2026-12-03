@@ -22,21 +22,21 @@ inference needs direct MLX tensor execution, explicit GPU queue control, and an
 AX-owned scheduler layer for batching and prefix reuse rather than a delegated
 subprocess wrapper.
 
-The admitted runtime is the exact PyPI MLX 0.32.4 wheel pinned by `mlx.version`.
+The admitted runtime is the exact PyPI MLX 0.32.5 wheel pinned by `mlx.version`.
 The build rejects a different header or dylib version. Admission evidence is in
-[the MLX 0.32.4 record](performance/mlx-0.32.4-admission-2026-10-16.md).
+[the MLX 0.32.5 record](performance/mlx-0.32.5-admission-2026-12-03.md).
+Release runtimes must come from the `macosx_26_0` wheel: the `macosx_27_0`
+wheel's libmlx needs macOS 27, and the release scripts refuse it.
 
 <a id="running-an-unreleased-mlx-locally"></a>
 
 ### Testing a newer MLX build locally
 
-Upstream publishes MLX 0.32.5 on PyPI. AX Engine releases still use the
-admitted 0.32.4 pin. The M5+ NAX verifier experiments used a source build of
-MLX 0.32.5 at commit `914732419`. On the pinned wheel, AX's port of the MX-format
-`qmv_nax` kernel (`AX_MLX_MTP_VERIFY_QMM_NAX_PORT`) covers MXFP4/MXFP8 verify
-projections. To reproduce the affine `qmv_nax` and native verify SDPA
-experiments on M5 or later with macOS 26.2+ and Xcode, build that MLX revision
-from source and link AX against it:
+The pinned 0.32.5 wheel carries the `qmv_nax` and `sdpa_split` kernels that
+the M5+ NAX verifier experiments first measured on a source build at commit
+`914732419`, so stock NAX verify needs no source build any more. To test an
+MLX revision that is not on PyPI, on M5 or later with macOS 26.2+ and Xcode,
+build it from source and link AX against it:
 
 ```sh
 scripts/build-mlx-source.sh            # default commit 914732419; --commit <sha> for another
@@ -434,7 +434,7 @@ what the kill switch restores.
 | `AX_MLX_PREFIX_END_STATE_ONLY` | on | On linear-attention models with live snapshots, a text-only greedy request keeps the end of an unaligned prompt as its end-of-prompt state alone: the cold prefill runs the uncached schedule instead of stopping at the last block boundary to capture a snapshot there (55 to 106 ms of first-token latency on the M5 Max with Qwen 3.8 27B), and a replay restores the end-of-prompt state or a grid rung, never that boundary. A replay that misses the end-of-prompt state recomputes from the rung below. Requests that sample or use logits processors keep the boundary snapshot, and so does a prompt that ends 1 to 7 tokens past a multiple of 32 on a host without the Neural Accelerator (M3, M4, M2), where the split is the cheaper schedule. `0` restores the boundary split for every request. See [KV cache](KV-CACHE.md#exact-replay-on-linear-attention-models). |
 | `AX_MLX_FLASH_NEXT_LONG_PROMPT_WIDE_CHUNK` | on (M5+) | A Flash Next prompt of 2,048 tokens or more keeps the 2,048-token prefill chunk instead of the 512-token long-prompt clamp while the whole prompt fits the index-score workspace at that chunk (32,768 tokens). Each forward streams every routed expert stack once, about 0.2 s whatever the row count, so fewer forwards are cheaper: on the M5 Max first text of a 2,233-token prompt went from 1.60 s to 1.35 s, of a 4,443-token prompt from 3.93 s to 3.56 s and of a 31,223-token prompt from 36.9 s to 33.3 s ([measurements](performance/flash-next-prefill-schedule-2026-11-25.md)). Longer prompts, expert streaming, the two-sequence prefill split and hosts without a Neural Accelerator keep the clamp. The chunk changes how rows are batched, so `0` is a numerics-tier token (`flash_next_wide_chunk=0`). |
 | `AX_MLX_MTP_VERIFY_QMM_NAX_STOCK_MIN_ROWS` | 6 | On M5 or later (macOS 26.2+) with MLX 0.32.5 or newer, verify projections of at least this many rows (up to 8) use stock NAX QMM instead of AX's verify kernels. MXFP4/MXFP8 heads 100K or wider and affine 8-bit keep AX's kernels. `0` keeps AX's kernels for every row count. Inert on other hosts and older MLX. See [the 914732419 record](performance/mlx-nax-914732419-2026-11-02.md). |
-| `AX_MLX_MTP_VERIFY_QMM_NAX_PORT` | on | On M5 or later (macOS 26.2+) when the linked MLX has no `qmv_nax` (the pinned 0.32.4 wheel), MXFP4/MXFP8 verify projections of 6-16 rows use AX's port of MLX 914732419's `fp_qmv_nax` ([ADR-053 notice](../THIRD_PARTY_NOTICES)) after a passing load-time probe against stock QMM, and the DFlash2 window uses the NAX round cost. Affine projections keep AX's kernels. `0` turns the port off. Inert on M4 and earlier and when stock `qmv_nax` is present. |
+| `AX_MLX_MTP_VERIFY_QMM_NAX_PORT` | on | On M5 or later (macOS 26.2+) when the linked MLX has no `qmv_nax` (0.32.4 and older; the pinned 0.32.5 wheel has it), MXFP4/MXFP8 verify projections of 6-16 rows use AX's port of MLX 914732419's `fp_qmv_nax` ([ADR-053 notice](../THIRD_PARTY_NOTICES)) after a passing load-time probe against stock QMM, and the DFlash2 window uses the NAX round cost. Affine projections keep AX's kernels. `0` turns the port off. Inert on M4 and earlier and when stock `qmv_nax` is present. |
 | `AX_MLX_MTP_VERIFY_QMM_NAX_PAD` | off | With the hand-off above active, pads 3 to 5 verify rows with zero rows to the cut-over and runs stock NAX QMM. `1` opts in; it ties on code and loses 3-6% on prose. |
 | `AX_MLX_NAX_VERIFY_NATIVE_SDPA` | on | On M5 or later with MLX 0.32.5 or newer, a relaxed target verify (DFlash2, relaxed MTP) runs the whole 2 to 8 row window through native SDPA (NAX `sdpa_split`) instead of per-row singleton SDPA and the f32 upcast. Exact profiles keep the fold. `0` restores the fold. |
 | `AX_MLX_DFLASH2_BF16` | off | Keeps the drafter in bf16. Unset quantizes its large matrices to MXFP4 at load. |

@@ -1,0 +1,5 @@
+ax-metal-build
+manifest=<repo>/metal/phase1-kernels.json
+output_dir=<tmp>//ax-metal-check.KzOtd4
+status=compiled
+reused_existing_artifacts=false

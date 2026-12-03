@@ -382,7 +382,7 @@ python -m pytest python/tests
   `Cargo.toml` records 1.88 as the minimum language version. Use the pin so
   another Rust install earlier on `PATH` does not replace it
 - `mlx` for source-built MLX runtime binaries, at the version in `mlx.version`
-  (currently 0.32.4)
+  (currently 0.32.5)
 - a running `mlx_lm.server` for `mlx_lm_delegated`
 - a llama.cpp server or CLI target for `llama_cpp`
 

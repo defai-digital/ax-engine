@@ -239,6 +239,44 @@ echo "product_ok=1"
             self.assertIn("ax-engine-server", result.stdout + result.stderr)
 
 
+class VendoredRuntimeCeilingTests(unittest.TestCase):
+    """The vendored MLX runtime must not need a newer macOS than the wheel."""
+
+    def _run_ceiling(self, mlx_minos: str, floor: str = "26.2") -> subprocess.CompletedProcess[str]:
+        text = WHEEL_SCRIPT.read_text(encoding="utf-8")
+        match = re.search(
+            r'\nif \[\[ -z "\$mlx_minos" \]\]; then\n.*?\nfi\n.*?\nfi\n',
+            text,
+            flags=re.DOTALL,
+        )
+        self.assertIsNotNone(match, "vendored runtime ceiling check not found")
+        script = (
+            "set -euo pipefail\n"
+            f'MACOSX_DEPLOYMENT_TARGET="{floor}"\n'
+            'DEPLOYMENT_MAJOR="${MACOSX_DEPLOYMENT_TARGET%%.*}"\n'
+            'MLX_LIB_DIR="/fixture/lib"\n'
+            f'mlx_minos="{mlx_minos}"\n'
+            f"{_extract_version_ge()}{match.group(0)}echo ceiling_ok\n"
+        )
+        return subprocess.run(["bash", "-c", script], check=False, capture_output=True, text=True)
+
+    def test_runtime_above_floor_is_refused(self) -> None:
+        # MLX 0.32.5's macosx_27_0 wheel ships libmlx with minos 27.0.
+        result = self._run_ceiling("27.0")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("above the", result.stdout)
+
+    def test_runtime_at_or_below_floor_is_accepted(self) -> None:
+        for minos in ("26.2", "26.0", "15.0"):
+            with self.subTest(minos=minos):
+                result = self._run_ceiling(minos)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn("ceiling_ok", result.stdout)
+
+    def test_unknown_runtime_minos_is_refused(self) -> None:
+        self.assertNotEqual(self._run_ceiling("").returncode, 0)
+
+
 class ScriptSourceContractTests(unittest.TestCase):
     def test_step5c_comments_exclude_vendored_mlx(self) -> None:
         text = WHEEL_SCRIPT.read_text(encoding="utf-8")
