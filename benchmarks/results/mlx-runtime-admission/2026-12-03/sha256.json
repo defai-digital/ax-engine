@@ -2,8 +2,10 @@
   "logs/clippy.log": "eccfb9eab252337accd6dfc74722e650f53c8804791e05246369a12a87c931c6",
   "logs/flash-next-dry-run.log": "51c5101dd46b5c2bfe5fd18c9b8b6eeb986e54f9fe8f57bfca396d9be7acb424",
   "logs/fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "logs/m4-pro-merged-rust-tests.log": "cf0aa8ed6264d66ea2ca6ff79a256c902c092d611217ab8b8624a64cb6aa7149",
   "logs/m4-pro-rust-tests.log": "8dcf4f39d28e701d3252af71ca6724415293f80c8cbade27b6dd5592e17a4b65",
   "logs/maturin.log": "418fb8d775349a0b6b2d9d4415c323d83d618ff7418ea956b5cd6b92530b6b5c",
+  "logs/merged-rust-tests.log": "c56c228a3fb7cb2461cf632d0e926ba95e93765da3e925fadbf0991296f9337e",
   "logs/metal-contract.log": "66ce384ded1230893e57120b05a1a33755c8c7d53fb773f6bd2826c05608fb2b",
   "logs/primary-claims.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "logs/probe-tests.log": "09024da2e1d6d39c67b3b286a9ed777ab73b5e31f79fb7b089e61b6e27f5174c",
@@ -48,5 +50,5 @@
   "tools/m4-aba.sh": "7e7615f824aaa4dd0bb4d9aecc65fca5b89ef3d85f2cd4a5b29145af54422cae",
   "tools/m4-spec-aba.sh": "2c54ff97c4f880e9656a5467ddfdb12262a580ccb3cb50e29f9888879e7d0cfe",
   "tools/qmm_shapes.py": "7818acb623ef81a0b1e194393cc45b698f52b52b708a2af1a156ab1771bc69ec",
-  "validation.json": "5caadba0806c147b83ed780db2f8bfd6d2512628d485a183ff993f1ee88580cb"
+  "validation.json": "10ba7795fadaf8286f364388a0d8cf78353a35e2b3428540f4e9888f2d67301f"
 }

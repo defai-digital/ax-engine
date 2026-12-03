@@ -163,6 +163,20 @@ On the M4 Pro 64 GB, macOS 27.0, the Rust workspace tests against the
 0.32.5 wheel gave the same 4,865 passed, 116 ignored and zero failures. That
 host has only Homebrew Rust 1.98.1, not the pinned 1.99.1.
 
+After merging `main` at the v8.2.0 release (merged tree `d4b649b9e`),
+formatting, Clippy and the Rust workspace tests pass again on the M2 Ultra
+(4,923 passed, 118 ignored, zero failures), and the workspace tests pass on
+the M4 Pro with the same counts. `main` adds bit-identity contracts tied to
+the runtime, among them Flash Next tiled sparse-attention scores
+(`QSA_TILED_MLX_VERSIONS` admits 0.32.4 and 0.32.5; the 0.32.5 M5 proof was
+taken on the `914732419` source build). The M2 Ultra runs those
+bit-identity tests and passes on the published wheel; the M4 Pro skips them;
+the M5 Max must run them before the pin ships.
+
+Batched-decode certification evidence binds both the engine version and the
+MLX version, so packs certified under 0.32.4 report `MlxMismatch` until they
+are re-certified under 0.32.5, as they would after any engine release.
+
 Real-weight qualification, MTP-S/P/D, Flash Next, long-context and endurance
 are not established by these tests. The M4 Pro MTP and DFlash2 runs are a
 supported-tier non-regression check, not an MTP certification. No M5 result

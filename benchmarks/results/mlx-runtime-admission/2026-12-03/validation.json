@@ -166,6 +166,68 @@
       ],
       "evidence": "m4-pro-27b-spec/",
       "exit_code": 0
+    },
+    {
+      "name": "merged-fmt",
+      "tree": "d4b649b9e9e67662a97ae45f8d93493db4fc97bb",
+      "command": [
+        "bash",
+        "scripts/cargo-pinned.sh",
+        "fmt",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "merged-clippy",
+      "tree": "d4b649b9e9e67662a97ae45f8d93493db4fc97bb",
+      "command": [
+        "bash",
+        "scripts/cargo-pinned.sh",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "merged-rust-tests",
+      "tree": "d4b649b9e9e67662a97ae45f8d93493db4fc97bb",
+      "command": [
+        "bash",
+        "scripts/cargo-pinned.sh",
+        "test",
+        "--quiet",
+        "--no-fail-fast"
+      ],
+      "result": {
+        "passed": 4923,
+        "failed": 0,
+        "ignored": 118
+      },
+      "exit_code": 0
+    },
+    {
+      "name": "m4-pro-merged-rust-tests",
+      "tree": "d4b649b9e9e67662a97ae45f8d93493db4fc97bb",
+      "host": "Mac mini M4 Pro 64 GB, macOS 27.0",
+      "toolchain": "Homebrew cargo/rustc 1.98.1",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--no-fail-fast"
+      ],
+      "result": {
+        "passed": 4923,
+        "failed": 0,
+        "ignored": 118
+      },
+      "exit_code": 0
     }
   ],
   "logs": [
@@ -239,6 +301,18 @@
       "raw_sha256": "f1c622c31f3041548e3296ebdb9e23e84a3c9fe935e9217dae44e812ca72a8fe",
       "sha256": "8dcf4f39d28e701d3252af71ca6724415293f80c8cbade27b6dd5592e17a4b65",
       "note": "filtered to Running/test result lines; home, scratch and target paths redacted"
+    },
+    {
+      "path": "logs/merged-rust-tests.log",
+      "raw_sha256": "4f5f001cef9e11f27653d07e47c86000f9ca832ca06177ca199418a1cf47c129",
+      "sha256": "c56c228a3fb7cb2461cf632d0e926ba95e93765da3e925fadbf0991296f9337e",
+      "note": "filtered to test result lines; paths redacted"
+    },
+    {
+      "path": "logs/m4-pro-merged-rust-tests.log",
+      "raw_sha256": "ac2c37ddc9e3811ad710a0a47ea36aac21b79b345ba7d43cd99f47b0cfc6d47e",
+      "sha256": "cf0aa8ed6264d66ea2ca6ff79a256c902c092d611217ab8b8624a64cb6aa7149",
+      "note": "filtered to test result lines; paths redacted"
     }
   ],
   "log_redactions": [
@@ -249,5 +323,6 @@
     "Greedy 27B text on M4 Pro changes across versions (direct 5 of 6 prompts, MTP 3 of 6, DFlash2 5 of 6) from rounding at 6-16 row quantized matmuls; recorded greedy baselines need re-recording under 0.32.5",
     "M4 Pro Rust tests used Homebrew 1.98.1, not the pinned 1.99.1",
     "No real-weight model qualification, MTP-S/P/D certification, Flash Next or endurance claim"
-  ]
+  ],
+  "merged_main_commit": "d4b649b9e9e67662a97ae45f8d93493db4fc97bb"
 }
