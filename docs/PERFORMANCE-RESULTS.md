@@ -9,7 +9,7 @@ workload recorded with it.
 > **Historical evidence, not a current ranking.** Most tables on this page
 > record 2026-08 through 2026-10 environments and may use retired pack
 > formats, superseded binaries, or older MLX releases. The current runtime pin
-> is MLX 0.32.4. The Qwen 3.8 certification records below track scope and
+> is MLX 0.32.5. The Qwen 3.8 certification records below track scope and
 > qualification for each pack and build.
 
 | Need | Read |

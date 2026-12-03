@@ -210,7 +210,7 @@ The decision below predates the one-forward tree above and AX's own
 
 - A Metal 16-node tree verify is worth building, **on MLX 0.32.5 or later only**: there it costs the
   same as today's 8-row chain verify, so the B200 gain (1.14-1.42x in accepted tokens per verify)
-  should carry over nearly whole. On the admitted pin 0.32.4 it would lose.
+  should carry over nearly whole. On 0.32.4, the pin then, it would lose.
 - Needed pieces: tree attention mask in the verify forward; a gated-delta tree recurrence (each node
   starts from its parent's state, the fused verify kernel with a parent index instead of `row - 1`);
   commit of the accepted path's states; and the lattice tree builder (DFlash2 16x16 transition
