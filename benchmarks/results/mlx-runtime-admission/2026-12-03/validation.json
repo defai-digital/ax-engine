@@ -1,0 +1,218 @@
+{
+  "schema": "ax.mlx.runtime_admission_validation.v1",
+  "date": "2026-12-03",
+  "repository_base_commit": "8ffb34e400bd5afb3c841eec766df83b72391098",
+  "runtime_pin": "0.32.5",
+  "upstream_tag_commit": "cfc675e9e59cb6ee29a647cf8fe87ef844eff879",
+  "rust": "1.99.1",
+  "python": "3.12.13",
+  "local_hardware": "Mac Studio M2 Ultra 192 GB",
+  "local_macos": "27.2.1",
+  "scope": "Published runtime dependency admission; no model or MTP certification",
+  "probe_sha256": "0f7b3498933f80409e07bc63dd947a2884cf91d8249871f491764e6b368a8bad",
+  "checks": [
+    {
+      "name": "fmt",
+      "command": [
+        "bash",
+        "scripts/cargo-pinned.sh",
+        "fmt",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "version",
+      "command": [
+        "bash",
+        "scripts/check-mlx-version.sh"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "qwen27-dry-run",
+      "command": [
+        ".venv/bin/python",
+        "scripts/qualify_qwen38_27b.py",
+        "--dry-run"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "flash-next-dry-run",
+      "command": [
+        ".venv/bin/python",
+        "scripts/qualify_qwen38_flash_next.py",
+        "--dry-run"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "primary-claims",
+      "command": [
+        ".venv/bin/python",
+        "scripts/check_qwen38_primary_claims.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "probe-tests",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "scripts.test_probe_mlx_runtime_upgrade",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "staging",
+      "command": [
+        "bash",
+        "scripts/prepare-mlx-release-runtime.sh",
+        "<macosx_26_0-wheel>/mlx/lib",
+        "<temporary-output>"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "staging-macos27-wheel-refused",
+      "command": [
+        "bash",
+        "scripts/prepare-mlx-release-runtime.sh",
+        "<macosx_27_0-wheel>/mlx/lib",
+        "<temporary-output>"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "name": "metal-contract",
+      "command": [
+        "bash",
+        "scripts/check-metal-kernel-contract.sh"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "clippy",
+      "command": [
+        "bash",
+        "scripts/cargo-pinned.sh",
+        "clippy",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "maturin",
+      "command": [
+        "maturin",
+        "develop"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "python-tests",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "python/tests",
+        "-q"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "rust-tests",
+      "command": [
+        "bash",
+        "scripts/cargo-pinned.sh",
+        "test",
+        "--quiet",
+        "--no-fail-fast"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "logs": [
+    {
+      "path": "logs/clippy.log",
+      "raw_sha256": "70bb4664f779cb737aa5d9017aaf66d5fb1de780854c7f7841771fdd1a28536c",
+      "sha256": "eccfb9eab252337accd6dfc74722e650f53c8804791e05246369a12a87c931c6"
+    },
+    {
+      "path": "logs/flash-next-dry-run.log",
+      "raw_sha256": "51c5101dd46b5c2bfe5fd18c9b8b6eeb986e54f9fe8f57bfca396d9be7acb424",
+      "sha256": "51c5101dd46b5c2bfe5fd18c9b8b6eeb986e54f9fe8f57bfca396d9be7acb424"
+    },
+    {
+      "path": "logs/fmt.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/maturin.log",
+      "raw_sha256": "ca2986f36438bce4f035a8dfb687634fac99eca62b8b88378d651334e305a076",
+      "sha256": "418fb8d775349a0b6b2d9d4415c323d83d618ff7418ea956b5cd6b92530b6b5c"
+    },
+    {
+      "path": "logs/metal-contract.log",
+      "raw_sha256": "051c27f6b4bac9b6efdd3ec3d9e48b1adeb6c10df6a036758a95e0523fa85b05",
+      "sha256": "66ce384ded1230893e57120b05a1a33755c8c7d53fb773f6bd2826c05608fb2b"
+    },
+    {
+      "path": "logs/primary-claims.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/probe-tests.log",
+      "raw_sha256": "09024da2e1d6d39c67b3b286a9ed777ab73b5e31f79fb7b089e61b6e27f5174c",
+      "sha256": "09024da2e1d6d39c67b3b286a9ed777ab73b5e31f79fb7b089e61b6e27f5174c"
+    },
+    {
+      "path": "logs/python-tests.log",
+      "raw_sha256": "b9bd2b2bb4bf8594aecefe8f036e89280b59be65f35db4678dfe1a81bdb4ea7a",
+      "sha256": "b9bd2b2bb4bf8594aecefe8f036e89280b59be65f35db4678dfe1a81bdb4ea7a"
+    },
+    {
+      "path": "logs/qwen27-dry-run.log",
+      "raw_sha256": "2580474f75573e939e1f454b822c85fcc7c078f36e18a51357485fb722115373",
+      "sha256": "2580474f75573e939e1f454b822c85fcc7c078f36e18a51357485fb722115373"
+    },
+    {
+      "path": "logs/rust-tests.log",
+      "raw_sha256": "6b56ff37cbf416f28eb20a70dc8fb62399065245f911228e388a26c9cb6b390a",
+      "sha256": "6b56ff37cbf416f28eb20a70dc8fb62399065245f911228e388a26c9cb6b390a"
+    },
+    {
+      "path": "logs/staging-macos27-wheel-refused.log",
+      "raw_sha256": "0f6f97169ea090e3624584544596c70b40de636f4a75dd2e4340c2429edb60c6",
+      "sha256": "0f6f97169ea090e3624584544596c70b40de636f4a75dd2e4340c2429edb60c6"
+    },
+    {
+      "path": "logs/staging.log",
+      "raw_sha256": "64f379f0ddc70719ae18ffbd3d337e2f920e3cb071410b783087d014524c0e6b",
+      "sha256": "7b9a01758deaa7606f20564ab5e5ffdeb813fe36320d933af11f8ecd33043768"
+    },
+    {
+      "path": "logs/version.log",
+      "raw_sha256": "28364dc5073ed9e7fef29a9f7d58967e7063071ba88d8efe607c690e58f59f6f",
+      "sha256": "0bb9bd6472782bfa1cad518923cc0e5a0ce7b197c78b749343d5fc5c99581c1d"
+    }
+  ],
+  "log_redactions": [
+    "Repository path, user home and temporary paths replaced by descriptive placeholders"
+  ],
+  "limitations": [
+    "M5 Max not reachable on 2026-12-03: no M5 probe, NAX verify or 27B/Flash Next run under 0.32.5; required before merge (ADR-052)",
+    "Greedy 27B text on M4 Pro changes for 5 of 6 prompts under 0.32.5 (rounding at 6-16 row quantized matmuls); recorded greedy baselines need re-recording under 0.32.5",
+    "No real-weight model qualification, MTP-S/P/D, Flash Next or endurance claim"
+  ]
+}

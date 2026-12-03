@@ -62,7 +62,7 @@ done
 export MLX_LIB_DIR="${MLX_LIB_DIR:-$MLX_PIP_DIR/lib}"
 export MLX_INCLUDE_DIR="${MLX_INCLUDE_DIR:-$MLX_PIP_DIR/include}"
 mlx_minos="$(otool -l "$MLX_LIB_DIR/libmlx.dylib" | awk '/LC_BUILD_VERSION/{f=1} f && /minos/{print $2; exit}')"
-echo "    using MLX_LIB_DIR=$MLX_LIB_DIR (minos ${mlx_minos:-unknown}, informational)"
+echo "    using MLX_LIB_DIR=$MLX_LIB_DIR (minos ${mlx_minos:-unknown})"
 case "$MLX_LIB_DIR" in
     */Cellar/mlx/*|*/opt/mlx/*|*/homebrew/opt/mlx/*|*/linuxbrew/opt/mlx/*)
         echo "error: MLX_LIB_DIR is under Homebrew ($MLX_LIB_DIR)."
@@ -100,6 +100,23 @@ export MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-26.2}"
 export _PYTHON_HOST_PLATFORM="${_PYTHON_HOST_PLATFORM:-macosx-${MACOSX_DEPLOYMENT_TARGET}-arm64}"
 DEPLOYMENT_MAJOR="${MACOSX_DEPLOYMENT_TARGET%%.*}"
 EXPECTED_PLAT_TAG="macosx_${DEPLOYMENT_MAJOR}_0_arm64"
+
+# The vendored MLX runtime must load wherever the wheel does. pip picks the
+# MLX wheel for the build host, and MLX 0.32.5 added a macosx_27_0 wheel whose
+# libmlx needs macOS 27, so a build on a macOS 27 host would ship a runtime
+# above the product floor. Refuse it here instead of after compiling.
+if [[ -z "$mlx_minos" ]]; then
+    echo "error: could not determine macOS minos for $MLX_LIB_DIR/libmlx.dylib"
+    exit 1
+fi
+if [[ "$mlx_minos" != "$MACOSX_DEPLOYMENT_TARGET" ]] \
+    && version_ge "$mlx_minos" "$MACOSX_DEPLOYMENT_TARGET"; then
+    echo "error: $MLX_LIB_DIR/libmlx.dylib needs macOS $mlx_minos, above the"
+    echo "       wheel's macOS floor $MACOSX_DEPLOYMENT_TARGET. Build on a macOS"
+    echo "       ${DEPLOYMENT_MAJOR} host, or point MLX_LIB_DIR at the pinned"
+    echo "       macosx_${DEPLOYMENT_MAJOR}_0 mlx-metal wheel's lib directory."
+    exit 1
+fi
 
 verify_wheel_member() {
     local wheel="$1"

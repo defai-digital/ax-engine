@@ -2919,19 +2919,14 @@ fn mini_transformer_forward_pass_chains_many_ops() {
     }
 }
 
-/// MLX 0.32.4's Metal affine quantizer starts each group's running max at 0
-/// (`kernels/quantized.h`, `w_max = 0`), so an all-negative group quantizes
-/// over `[min, 0]` instead of `[min, max]` and loses resolution; the CPU path
-/// is correct. Fixed upstream after 0.32.4 (ml-explore/mlx 32a183e12, #4775).
-///
-/// AX ships no workaround. On 2026-10-31 the pinned Qwen 3.8 27B pack had no
-/// all-negative group in its lm_head (the gs64 MTP draft-head requant) or in
-/// 24 sampled FFN / linear-attention weights (gs32 and gs64), and neither
-/// primary pin enables KV-cache quantization. This tripwire pins the defect:
-/// an MLX bump that fixes it fails here, and the GPU assertion should then
-/// match the CPU one and this note go.
+/// MLX 0.32.4's Metal affine quantizer started each group's running max at 0
+/// (`kernels/quantized.h`, `w_max = 0`), so an all-negative group quantized
+/// over `[min, 0]` instead of `[min, max]` and lost resolution; the CPU path
+/// was correct. MLX 0.32.5 carries the upstream fix (ml-explore/mlx 32a183e12,
+/// #4775). This regression test keeps the GPU quantizer at CPU parity for
+/// all-negative, mixed and all-positive groups.
 #[test]
-fn affine_quantize_all_negative_group_tracks_mlx_0_32_4_metal_defect() {
+fn affine_quantize_all_negative_group_matches_cpu_on_gpu() {
     let _guard = lock_process_global();
     let cpu = MlxStream::default_cpu();
     let group = 32_usize;
@@ -2982,16 +2977,7 @@ fn affine_quantize_all_negative_group_tracks_mlx_0_32_4_metal_defect() {
                 max_error(values, Some(&cpu)) < 1e-5,
                 "cpu {name} bits={bits}"
             );
+            assert!(max_error(values, None) < 1e-5, "gpu {name} bits={bits}");
         }
-        assert!(max_error(&mixed, None) < 1e-5, "gpu mixed bits={bits}");
-        assert!(
-            max_error(&all_positive, None) < 1e-5,
-            "gpu all-positive bits={bits}"
-        );
-        assert!(
-            max_error(&all_negative, None) >= 0.5,
-            "gpu all-negative bits={bits}: the MLX 0.32.4 defect is gone; \
-             assert CPU parity instead and drop this tripwire's note"
-        );
     }
 }
