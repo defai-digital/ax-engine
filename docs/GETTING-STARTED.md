@@ -1,157 +1,86 @@
 # Getting Started
 
-AX Engine runs AI models locally on Apple Silicon with MLX. It includes a
-native macOS app, an OpenAI-compatible server, SDKs, and benchmark tools.
-M5 and later are the primary hardware tier. Mac mini M4 Pro 64 GB remains a
-supported check host.
-
-Qwen 3.8 27B and Flash Next target **MLX AXQ MXFP4 / MXFP8 with MTP**, and
-Flash Next also supports **affine 6-bit MTP** as the quality/size balance point
-(ADR-050). The 27B MXFP8 pack is a catalog Candidate. Flash Next MXFP8
-admission is pending. Historical receipts apply to their recorded format.
-See [format policy](QWEN38-FORMAT-POLICY.md).
-
-The first-run CLI example uses `qwen3.8-27b:axq`, the pinned Qwen 3.8 27B
-MXFP4 MTP pack. The historical MTP figures of **31.05 tok/s** and **76.90 tok/s**
-apply to the retired affine 6-bit campaign from September 2026. MTP requires
-explicit opt-in.
-
-**Qwen 3.8 27B AXQ status:** Primary optimization target. Checkpoint Tier 1. MTP Tier 2 pending. AX certification record: Candidate (gates open).
-
-Fleet orchestration and NVIDIA/CUDA worker integration are provided by the
-separate [AX Serving](AX-SERVING.md) product.
-
-**Related:** [Supported Models](SUPPORTED-MODELS.md) · [CLI](CLI.md) ·
-[Server](SERVER.md) · [AX Serving](AX-SERVING.md) · [FAQ](FAQ.md) ·
-[Docs hub](README.md)
-
-## What You Get
-
-- `ax-engine-server`: local HTTP server over the SDK runtime
-- `ax-engine-bench`: workload-contract, readiness, direct-generate, and
-  benchmark-support CLI
-- `ax-engine-sdk`: backend resolution and session contract
-- Python bindings, and JavaScript, Go, Ruby, Swift, and Mojo clients
-- repo-owned MLX inference for supported Qwen, Gemma, GLM, and embedding model artifacts
-- explicit delegated compatibility for `mlx_lm.server` and `llama.cpp`
-
-## Choose A Runtime Path
-
-| Path | Select it when | Notes |
-|---|---|---|
-| Repo-owned MLX runtime | You have a supported Qwen/Gemma MLX model artifact and want repo-owned runtime behavior or performance evidence | Use `--mlx` plus `--mlx-model-artifacts-dir`; benchmark claims must use the MLX inference-stack harness |
-| `mlx_lm_delegated` | Upstream `mlx-lm` supports the MLX text model but AX does not yet have a repo-owned graph | Requires a running `mlx_lm.server`; supports blocking and SSE text generation plus OpenAI-compatible text completion/chat shapes; route-contract evidence only |
-| `llama_cpp` | You have GGUF/non-MLX local inference needs | Use a llama.cpp server or CLI target; these are delegated route-contract claims |
-
-```mermaid
-flowchart TD
-    request["User request"] --> explicitMlx{"Explicit repo-owned MLX?\n--mlx or --preset"}
-    explicitMlx -->|yes| supportedMlx{"Supported Qwen/Gemma\nAX-ready MLX artifacts?"}
-    supportedMlx -->|yes| mlx["Repo-owned MLX runtime\nselected_backend=mlx\nmodel-inference benchmark claims"]
-    supportedMlx -->|no| unsupported["Fail closed or choose\na delegated compatibility path"]
-    explicitMlx -->|no| delegatedMlx{"Explicit mlx_lm_delegated?"}
-    delegatedMlx -->|yes| mlxLm["Delegated mlx_lm.server\nselected_backend=mlx_lm_delegated\ntext compatibility claims"]
-    delegatedMlx -->|no| gguf{"GGUF or non-MLX target?"}
-    gguf -->|yes| llama["Delegated llama.cpp\nselected_backend=llama_cpp\nroute-contract claims"]
-    gguf -->|no| llamaDefault["Default non-MLX route\nselected_backend=llama_cpp"]
-```
-
-The diagram is a routing guide, not a benchmark shortcut. Repo-owned MLX
-performance claims still require the MLX inference-stack harness; delegated
-paths validate compatibility and route behavior. NVIDIA/CUDA workers are
-outside AX Engine; see [AX Serving](AX-SERVING.md).
+AX Engine runs models locally on Apple Silicon. Prebuilt packages require
+macOS 26.2 or later. M5 and later are the primary target, M3 and M4 are
+supported, and M2 is best-effort.
 
 ## Installation
 
+| What do you want to do? | Install |
+| --- | --- |
+| Chat or start a server from the desktop | [macOS app](#install-the-macos-app) |
+| Serve models from Terminal | [Homebrew](#homebrew) or [standalone archive](#standalone-download-no-homebrew) |
+| Run inference in a Python process | [Python wheel](#python-wheel-sdk-no-homebrew-needed) |
+| Build the runtime or extension | [Source](#source) |
+| Connect to a server that is already running | Use its [HTTP API](API-COMPATIBILITY.md) or a [client SDK](sdk/README.md). |
+
 ### Install the macOS app
 
-The recommended end-user path installs **AX Engine.app and its bundled native
-runtime** on Apple Silicon (M5 or later recommended; M3–M4 supported; M2 best-effort), macOS 26.2 or later. Quit AX Engine,
-then run:
+Quit AX Engine if it is running, then run the installer in Terminal.
 
 ```bash
 curl -fsSL https://download.automatosx.com/ax-engine-desktop/install | bash
 ```
 
-Open AX Engine from Applications, download a suitable model from Models → Catalog,
-and use the server controls or streaming chat. Homebrew, Python and Xcode are
-not required; public model downloads do not require a Hugging Face account.
-Models are downloaded separately and must fit the Mac's memory and disk.
+Open **AX Engine** from Applications. In **Models → Catalog**, download a model.
+For a 16 GB Mac, start with Qwen 3.5 9B 4-bit and a short context. Choose the
+model on **Home**, click **Start Server**, then open **Playground** to chat.
+You can also [send a request from Terminal](#send-a-chat-request).
 
-Run the same command again to upgrade after quitting the app. Models, settings
-and conversations are preserved. The installer verifies release signatures,
-Apple identity and Gatekeeper, stages replacement and restores the previous app
-on failure. In AX Engine 8.1.0 and later, use **AX Engine → Check for Updates…**
-or enable scheduled checks in **Settings → General → App updates**. See the
-[macOS update guide](MACOS-UPDATES.md).
-
-Use `bash -s -- --verify-only` in place of `bash` to verify without installing,
-or `bash -s -- --applications-dir "$HOME/Applications"` to use an existing
-user-writable Applications directory. The app installer does not add global CLI
-commands to PATH. See the [app guide](MACOS-APP.md) for usage.
-
-### Advanced CLI and Python channels
-
-Homebrew, the standalone download, and the Python wheel are available for
-Apple Silicon. **Homebrew is optional.**
-
-For Linux CUDA inference, use
-[AX Engine for SGLang](https://github.com/defai-digital/ax-engine-sglang#quick-start).
-For fleet deployments, see the commercial product [AX Serving](AX-SERVING.md).
-
-| Goal | Recommended channel |
-| --- | --- |
-| Download models, chat, and control a local server from the desktop | [macOS app via curl](../README.md#install-ax-engine-for-macos) |
-| Run the CLI, server, or benchmark tools, and you use Homebrew | Homebrew |
-| Run the CLI and server without Homebrew or the Python SDK | Standalone download |
-| Embed inference in Python with `import ax_engine` or use Python integrations | [Python wheel via pip](#python-wheel-sdk-no-homebrew-needed) |
-| Connect to a running AX Engine server from any language | [OpenAI-compatible HTTP client](API-COMPATIBILITY.md) |
-| Develop AX Engine or test unreleased changes | Source build |
-
-Prebuilt packages need **Apple Silicon** (M5 or later recommended, M3–M4
-supported, M2 best-effort) and **macOS 26.2 or later**:
+The app bundles its runtime. For a global `ax-engine` shell command, use
+Homebrew or the standalone archive. To verify the app download before
+installing, run the installer in verification mode.
 
 ```bash
-uname -m                 # must print: arm64
-sw_vers -productVersion  # must print 26.2 or higher
+curl -fsSL https://download.automatosx.com/ax-engine-desktop/install | bash -s -- --verify-only
 ```
 
-Homebrew is optional. Start from the [macOS app installation](../README.md#install-ax-engine-for-macos)
-for the GUI with a bundled runtime. The CLI channels below do not install the GUI.
-
-The repository can move ahead of its released packages. Refresh the selected
-channel and compare it with the
-[latest GitHub release](https://github.com/defai-digital/ax-engine/releases/latest)
-before following the examples:
-
-```bash
-brew update
-brew info defai-digital/tap/ax-engine
-python3 -m pip index versions ax-engine   # optional: Python SDK channel
-```
-
-If one channel has not caught up with the latest release, use the other channel
-or build that tagged release from source. Do not silently continue with an
-older package: it may not provide the command surface documented here.
+To install in an existing user-writable directory, pass
+`--applications-dir "$HOME/Applications"` after `bash -s --`. To update the
+app, quit it and rerun the installer, or choose **AX Engine → Check for
+Updates…** in version 8.1.0 or later. [App guide](MACOS-APP.md) · [Updates](MACOS-UPDATES.md)
 
 ### Homebrew
 
-Install the signed macOS arm64 CLI, server, and bench binaries:
+Install the CLI, server, and benchmark tools, then start the server in Terminal.
 
 ```bash
 brew install defai-digital/tap/ax-engine
 ax-engine doctor
+ax-engine serve qwen3.8-27b:axq
 ```
 
-That installs `ax-engine`, `ax-engine-server`, `ax-engine-bench`, and the model
-helper scripts onto your `PATH`.
+The first launch downloads the pinned Qwen 3.8 27B MXFP4 pack (about 17.4 GB)
+and reuses it on subsequent launches. Allow about 20 GB of free disk and
+prefer 32 GB or more of unified memory. On a 16 GB Mac, use
+`ax-engine serve qwen3.5-9b` for a smaller model. To serve an existing pack,
+pass its local directory to `ax-engine serve`.
 
-> [!NOTE]
-> The formula bundles the pinned, precompiled MLX runtime. AX Engine 8.1.0
-> and later download public Hugging Face models and resolve public aliases
-> natively, without Python, Xcode, or the Metal Toolchain.
+### Send a chat request
 
-#### Model download helpers
+Leave the app or CLI server running. From a second terminal, list the models
+on the local endpoint.
+
+```bash
+curl -fsS http://127.0.0.1:31418/v1/models
+```
+
+Use the returned `data[].id` in the request body. This example uses the 27B
+server started above.
+
+```bash
+curl -fsS http://127.0.0.1:31418/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"qwen3.8-27b","messages":[{"role":"user","content":"Say hello in one sentence."}],"max_tokens":64}'
+```
+
+Read the reply in `choices[0].message.content`. If the connection is refused,
+check that the server has finished loading the model and confirm the port
+shown by the app or CLI. [Server options](SERVER.md) · [Ports](PORTS.md)
+
+<a id="homebrew-model-helpers"></a>
+
+### Model download helpers
 
 Current Homebrew and standalone builds share the native downloader:
 
@@ -160,8 +89,8 @@ ax-engine download qwen3.8-27b:axq
 ax-engine serve qwen3.8-27b:axq --offline
 ```
 
-The native CLI accepts a public alias, public Hugging Face repository or
-local directory. For a gated or private model, acquire the artifacts with a
+To start the native CLI with an existing local directory, pass its path to
+`ax-engine serve`. For a public model, use its alias or Hugging Face repository ID. For a gated or private model, acquire the artifacts with a
 client authenticated to that repository and pass the local directory to
 `ax-engine serve`. See [CLI download behavior](CLI.md#ax-engine).
 
@@ -177,7 +106,7 @@ python3.13 -m venv "$HOME/.local/share/ax-engine/download-env"
 export AX_ENGINE_PYTHON="$HOME/.local/share/ax-engine/download-env/bin/python"
 ```
 
-#### Homebrew troubleshooting
+### Homebrew troubleshooting
 
 Artifacts produced by the self-contained release pipeline bundle the pinned
 MLX runtime and precompiled `mlx.metallib`. Homebrew users do not need Xcode,
@@ -218,33 +147,9 @@ brew test defai-digital/tap/ax-engine
 
 #### Gatekeeper warning on older releases
 
-AX Engine release binaries for `6.7.1` and newer are expected to be Developer ID
-signed and notarized. The canonical `scripts/publish-github-release.sh` now
-requires Developer ID signing and notarization before it can publish. Older
-release archives were ad-hoc signed and may still show a Gatekeeper dialog that
-says _"cannot be opened because Apple cannot verify it"_. That does **not** mean
-the binaries are malicious.
-
-For older ad-hoc signed archives, use one of these one-time workarounds.
-
-**Option A — System Settings (per binary):**
-
-1. Try to run the binary once (e.g. `ax-engine-server --help`). The dialog appears.
-2. Open **System Settings → Privacy & Security**.
-3. Scroll down to the Security section. You will see an _"ax-engine-server was
-   blocked"_ entry with an **Allow Anyway** button.
-4. Click **Allow Anyway**, then run the command again and click **Open** in the
-   confirmation dialog.
-5. Repeat for `ax-engine-bench` if needed.
-
-**Option B — Terminal (clears the quarantine flag):**
-
-```text
-sudo xattr -dr com.apple.quarantine "$(which ax-engine-server)"
-sudo xattr -dr com.apple.quarantine "$(which ax-engine-bench)"
-```
-
-Run this once after `brew install`. No Apple Developer account is required.
+Current standalone and Homebrew releases use signed and notarized binaries.
+If macOS blocks an older build, install the current release and verify the
+download. [Release signatures](MINISIGN.md)
 
 ### Standalone download (no Homebrew)
 
@@ -252,26 +157,37 @@ Each GitHub release ships a signed and notarized `arm64` tarball containing
 `ax-engine`, `ax-engine-server`, `ax-engine-bench`, the pinned MLX runtime
 (`libmlx.dylib`, `libjaccl.dylib`, `mlx.metallib`), and the model helper
 scripts. It needs no Python, Xcode, or Metal Toolchain to serve a ready local
-model directory. Downloading with `curl` avoids the browser quarantine prompt:
+model directory. Download the release and check the published SHA-256 digest before
+extracting it.
 
 ```bash
-TAG=$(curl -fsSLI -o /dev/null -w '%{url_effective}' \
-  https://github.com/defai-digital/ax-engine/releases/latest | sed 's|.*/||')
-ASSET="ax-engine-$TAG-macos-arm64.tar.gz"
-BASE="https://github.com/defai-digital/ax-engine/releases/download/$TAG"
-cd "$(mktemp -d)"
-curl -fsSLO "$BASE/$ASSET" && curl -fsSLO "$BASE/$ASSET.sha256"
-shasum -a 256 -c "$ASSET.sha256"          # must print: OK
-mkdir -p "$HOME/.local/ax-engine" && tar -xzf "$ASSET" -C "$HOME/.local/ax-engine"
-echo 'export PATH="$HOME/.local/ax-engine:$PATH"' >> ~/.zprofile
+(
+  set -e
+  cd "$(mktemp -d)"
+  TAG=$(curl -fsSLI -o /dev/null -w '%{url_effective}' \
+    https://github.com/defai-digital/ax-engine/releases/latest)
+  TAG=${TAG##*/}
+  ASSET="ax-engine-$TAG-macos-arm64.tar.gz"
+  BASE="https://github.com/defai-digital/ax-engine/releases/download/$TAG"
+  curl -fsSLO "$BASE/$ASSET"
+  curl -fsSLO "$BASE/$ASSET.sha256"
+  shasum -a 256 -c "$ASSET.sha256"
+  mkdir -p "$HOME/.local/ax-engine"
+  tar -xzf "$ASSET" -C "$HOME/.local/ax-engine"
+)
+```
+
+Once the archive is installed, add its directory to your shell path and
+verify that the CLI starts.
+
+```bash
 export PATH="$HOME/.local/ax-engine:$PATH"
 ax-engine doctor
 ```
 
-Keep the binaries and the three runtime files in the same directory. To
-upgrade, repeat the commands. The standalone archive includes the native
-public-model downloader. See [Minisign verification](MINISIGN.md) for the
-detached signatures.
+To keep the command available in new terminals, add the `export` line to
+`~/.zprofile`. Keep the binaries and runtime files together. To upgrade,
+repeat the download and verification steps. [Minisign verification](MINISIGN.md)
 
 ### Python wheel (SDK, no Homebrew needed)
 
@@ -449,26 +365,6 @@ python -m pip install pytest
 python -m pytest python/tests
 ```
 
-## Repository Areas
-
-- `crates/ax-engine-core`: core runtime contracts and bring-up execution loop
-- `crates/ax-engine-mlx`: MLX model graphs, KV cache, n-gram acceleration, DFlash2 block drafting, MTP, the M5 NAX attention policy, and runner dispatch
-- `crates/mlx-sys`: bindgen FFI over `ax_shim.h` to MLX C++; safe `MlxArray` RAII wrappers
-- `crates/ax-engine-bench`: workload-contract CLI and bring-up runtime harness
-- `crates/ax-engine-microbench`: isolated microbenchmarks and kernel dispatch probes
-- `crates/ax-engine-sdk`: SDK facade with backend resolution and session management
-- `crates/ax-engine-server`: local HTTP server adapter over the SDK
-- `sdk/javascript/`: repo-local JavaScript client package
-- `sdk/swift/`: native Swift async/await client package
-- `crates/ax-engine-py`: Python extension crate (PyO3)
-- `benchmarks/`: canonical benchmark manifests
-- `python/`: Python package wrapper, type stubs, tests, examples
-- `scripts/`: E2E smoke check scripts
-- `docs/`: public-facing documentation
-
-For the current crate layering and dependency-boundary guidance, see
-[Architecture](ARCHITECTURE.md).
-
 ## Requirements
 
 - macOS 26 (Tahoe) or later for runtime admission. Prebuilt app, Homebrew,
@@ -532,7 +428,8 @@ ax-engine serve qwen3.5-9b --port 31418
 ax-engine download mlx-community/embeddinggemma-300m-8bit
 ```
 
-`qwen3.8-27b:axq` is the unique general-purpose default. Record:
+**Qwen 3.8 27B AXQ.** Primary optimization target. Checkpoint Tier 1. MTP Tier 2 pending. AX certification record: Candidate (gates open).
+The default selector `qwen3.8-27b:axq` uses the pinned MXFP4 MTP pack. Model MTP requires explicit opt-in.
 [Qwen 3.8 27B AXQ certification](model-certifications/qwen3.8-27b-axq.md).
 `qwen3.6-27b:axq` remains an explicit secondary AXQ candidate;
 [its certification gates](model-certifications/qwen3.6-27b-axq.md) are still
@@ -565,7 +462,7 @@ snapshot, and auto-generates the manifest:
 ```python
 from ax_engine import download_model
 path = download_model("mlx-community/Qwen3-4B-4bit")
-# Session is ready once this returns
+print(path)  # Local directory containing the weights and model manifest.
 ```
 
 Install with
@@ -608,252 +505,13 @@ ax-engine-bench generate-manifest /path/to/model     # installed
 bash scripts/cargo-pinned.sh run -p ax-engine-core --bin generate-manifest -- /path/to/model  # from source
 ```
 
-## First Commands
+## Runtime paths
 
-Homebrew installs put `ax-engine-bench` on your `PATH`. If you are working from
-source, replace `ax-engine-bench` with
-`cargo run -p ax-engine-bench --bin ax-engine-bench --`.
+The CLI and app select the native MLX runtime for supported model packs. For
+other models, the server and benchmark tools can delegate text generation to
+a running `mlx_lm.server` or use a llama.cpp backend for GGUF models.
+[Supported models](SUPPORTED-MODELS.md) · [CLI backend options](CLI.md)
 
-To inspect the workload-contract CLI:
-
-```text
-ax-engine-bench help
-```
-
-To inspect whether the local machine is inside the supported M2-or-newer AX
-runtime contract:
-
-```text
-ax-engine-bench doctor
-```
-
-To run one thin direct inference request through the SDK-owned session surface:
-
-```text
-ax-engine-bench generate --tokens 1,2,3 --max-output-tokens 4
-```
-
-To run a llama.cpp-backed text request through a delegated server:
-
-```text
-ax-engine-bench generate \
-  --prompt "Hello from AX" \
-  --support-tier llama_cpp \
-  --llama-server-url http://127.0.0.1:8081
-```
-
-To run an MLX text model through upstream `mlx-lm` while keeping AX Engine
-server/SDK/CLI surfaces:
-
-```text
-mlx_lm.server --model /absolute/path/to/mlx-model --host 127.0.0.1 --port 8090
-
-ax-engine-bench generate \
-  --prompt "Hello from mlx-lm" \
-  --support-tier mlx_lm_delegated \
-  --mlx-lm-server-url http://127.0.0.1:8090
-```
-
-That route is explicit compatibility only. It is text-only, supports AX
-blocking and SSE text surfaces, and is not a repo-owned MLX performance claim.
-Streamed chunks are delegated text deltas, not AX-owned token/KV evidence.
-
-For NVIDIA/CUDA fleet deployments, see [AX Serving](AX-SERVING.md).
-The [migration notes](AX-SERVING.md#migration) cover the former AX Engine CUDA
-support tiers and provider-specific flags.
-
-To run a checked-in scenario manifest through the current workload-contract
-path:
-
-```text
-ax-engine-bench scenario --manifest benchmarks/manifests/scenario/chat_qwen_short.json --output-root benchmarks/results
-```
-
-The checked-in delegated llama.cpp manifests are route-contract examples, not
-repo-owned model-inference benchmarks. They validate the stepwise
-`llama.cpp /completion` delegation path and backend-reported prompt-cache
-evidence.
-
-To compare the repo-owned MLX runtime against the upstream MLX-family inference
-standard:
-
-```text
-python3 scripts/bench_mlx_inference_stack.py \
-  --model-dir /path/to/local/mlx-model \
-  --prompt-tokens 512,2048 \
-  --generation-tokens 128 \
-  --repetitions 5 \
-  --cooldown 15
-```
-
-That harness requires `mlx_lm.benchmark` as the primary reference and fails
-closed if the matching baseline cannot be produced. Add `--ax-compare-policies`
-when you need both direct and n-gram acceleration repo-owned MLX rows. The
-AX server/user default is n-gram acceleration, while the direct AX row is
-kept as the same-policy comparison baseline. N-gram rows are
-effective-throughput evidence. Each AX
-or optional `mlx-swift-lm` row is compared against the matching
-`mlx_lm.benchmark` random-token prompt/decode shape. Use
-`--mlx-swift-lm-command` only for an explicit `BenchmarkHelpers` /
-`MLXLMCommon` generation adapter that reads the harness-emitted prompt token
-JSON. Do not use the retired SwiftLM application-server benchmark as a current
-AX Engine baseline.
-
-To validate checked-in MLX dense Qwen and Gemma scenario manifests
-through one repo-owned smoke command:
-
-```text
-bash scripts/check-bench-mlx.sh
-```
-
-That smoke path now emits the repo-owned Metal build report into the default
-`build/metal` directory, or the explicit `AX_ENGINE_METAL_BUILD_DIR` override
-if set, and when that report reaches `status=compiled` it also requires
-benchmark-visible `metal_dispatch_completed` evidence instead of silently
-accepting a CPU-only fallback.
-
-To validate the checked-in readiness-report contract itself:
-
-```text
-bash scripts/check-bench-doctor.sh
-```
-
-To emit the checked-in Phase 1 Metal kernel build report and compile the
-compiled Metal preview artifacts (`.air`, `.metalar`, and `.metallib`) when the
-local toolchain is actually ready:
-
-```text
-cargo run -p ax-engine-bench --bin ax-engine-bench -- metal-build
-bash scripts/build-metal-kernels.sh
-```
-
-The repo-owned `ax-engine-bench metal-build` subcommand is now the canonical build
-entrypoint. `scripts/build-metal-kernels.sh` remains as a thin wrapper over
-that Rust-owned path for smoke checks and automation.
-When the same output directory already holds validated compiled assets for the
-current checked-in contract, that build command now reuses them instead of
-rerunning the full toolchain pipeline.
-That checked-in build graph uses `xcrun metal` and `xcrun metallib` as the
-required compiler tools. When `metal-ar` is available, AX keeps the archive
-stage in the generated artifact report; when only Command Line Tools are
-installed, the builder compiles the `.metallib` directly from the `.air` file.
-The current MLX Metal bring-up contract stays intentionally narrow by
-validating only `block_size_tokens=16`.
-
-To validate the checked-in Metal kernel inventory, manifest, and gated build
-contract in one repo-owned smoke check:
-
-```text
-bash scripts/check-metal-kernel-contract.sh
-```
-
-When a compiled Phase 1 `metallib` is later loaded through the core-owned
-macOS bring-up path, AX also treats a sibling
-`ax_phase1_dense_path.binary_archive.metallib` as a best-effort pipeline cache:
-valid archives are reused, stale ones are recreated, and required compute
-pipeline descriptors are serialized back out without turning cache misses into
-hard runtime failures.
-
-That bring-up path also now keeps one process-local Metal dispatch arena for
-KV cache buffers, so repeated dispatches can reuse previously materialized
-slot-backed cache storage while refreshing only the per-step metadata/input
-buffers that describe the current workload.
-
-To validate the checked-in MLX replay manifests for live-share, retained
-reuse, mixed-path, full-prefix decode, and memory-blocked recovery behavior:
-
-```text
-bash scripts/check-bench-replay.sh
-```
-
-To run the repo-owned llama.cpp delegated-contract smoke path for the
-checked-in scenario and replay example manifests:
-
-```text
-bash scripts/check-bench-preview.sh
-```
-
-To start the preview local server:
-
-```text
-cargo run -p ax-engine-server -- --model-id qwen3_dense --mlx --mlx-model-artifacts-dir /absolute/path/to/mlx-model-artifacts --port 31418
-```
-
-To install the checked-in JavaScript client from this repository:
-
-```text
-npm install ./sdk/javascript
-```
-
-That package is intentionally thin: it targets the preview server's
-`/v1/runtime`, `/v1/generate`, `/v1/generate/stream`, `/v1/completions`,
-`/v1/chat/completions`, and `/v1/embeddings` endpoints rather than bypassing
-the SDK/server contract. See [API Compatibility](API-COMPATIBILITY.md) before assuming full
-OpenAI API parity.
-
-To run a repo-owned end-to-end server smoke check instead of driving that path
-manually:
-
-```text
-bash scripts/check-server-preview.sh
-```
-
-To query runtime metadata from that server:
-
-```text
-curl http://127.0.0.1:31418/v1/runtime
-```
-
-That runtime payload now includes backend-resolution metadata plus host and
-Metal-toolchain diagnostics.
-
-To submit and inspect a request through the shared preview server session:
-
-```text
-curl http://127.0.0.1:31418/v1/requests -H 'content-type: application/json' -d '{"model":"qwen3_dense","input_tokens":[1,2,3],"max_output_tokens":2}'
-curl -X POST http://127.0.0.1:31418/v1/step
-curl http://127.0.0.1:31418/v1/requests/1
-```
-
-To stream preview lifecycle events from the local server:
-
-```text
-curl -N http://127.0.0.1:31418/v1/generate/stream -H 'content-type: application/json' -d '{"model":"qwen3_dense","input_tokens":[1,2,3],"max_output_tokens":2}'
-```
-
-To compile the current workspace:
-
-```text
-cargo check
-```
-
-To build and install the preview Python package into the active environment:
-
-```text
-maturin develop
-```
-
-If you want one repo-owned command that bootstraps a temporary virtualenv,
-installs `maturin`, builds the extension, runs the checked-in Python examples,
-and then runs both the installed-package preview tests and the wrapper tests,
-use:
-
-```text
-bash scripts/check-python-preview.sh
-```
-
-To run the checked-in Python preview examples after installation:
-
-```text
-python examples/python/basic.py
-python examples/python/stepwise.py
-python examples/python/streaming.py
-```
-
-See `docs/sdk/python.md` for the current Python preview scope.
-
-## Stability Note
-
-Public command surfaces and runtime behavior are still evolving.
-Expect interface changes while the v6 engine loop, KV manager, sampler
-boundary, and benchmark system continue to mature.
+To integrate a client, see the [SDK guides](sdk/README.md). To develop or
+benchmark the runtime, see [Architecture](ARCHITECTURE.md),
+[Testing](TESTING.md), and [Benchmarks](BENCHMARKS.md).

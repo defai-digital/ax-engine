@@ -31,6 +31,9 @@ pub(crate) fn validate(root: &Path, manifest: &NativeModelManifest) -> Result<()
             return Ok(());
         }
     }
+    // Any Flash Next MXFP8 tensor needs an audited envelope: MXFP8 experts
+    // need the audited MXFP8 pack, and MXFP8 protection floors beside MXFP4
+    // experts (AXQuant 3.x, AXQ-070) need the audited MXFP4 pack.
     let block_mxfp8 = flash_next
         && manifest.tensors.iter().any(|tensor| {
             tensor
@@ -38,7 +41,8 @@ pub(crate) fn validate(root: &Path, manifest: &NativeModelManifest) -> Result<()
                 .as_ref()
                 .is_some_and(|quant| quant.mode == "mxfp8")
         })
-        && !crate::convert::audited_mxfp8_runtime_format(root, manifest);
+        && !crate::convert::audited_mxfp8_runtime_format(root, manifest)
+        && !crate::convert::audited_mxfp4_runtime_format(root, manifest);
     let mut has_product_projection = false;
     for tensor in &manifest.tensors {
         if let Some(quant) = &tensor.quantization {
@@ -66,13 +70,7 @@ fn validate_projection(
     role: NativeTensorRole,
     block_mxfp8: bool,
 ) -> Result<(), String> {
-    let expert = matches!(
-        role,
-        NativeTensorRole::FfnGateExps
-            | NativeTensorRole::FfnUpExps
-            | NativeTensorRole::FfnDownExps
-            | NativeTensorRole::FfnGateUpExpsPacked
-    );
+    let expert = role.is_routed_expert_projection();
     if quant.mode == "mxfp4" && (quant.bits, quant.group_size) == (4, 32) {
         return Ok(());
     }
@@ -280,9 +278,43 @@ mod tests {
         value
     }
 
-    /// Admission reads the manifest only. The named weight file is absent on
-    /// purpose: a loader that opened it would not be able to return this
-    /// policy error.
+    /// AXQuant 3.x Flash Next MXFP4 packs store protection floors as MXFP8.
+    /// Without an audited envelope, neither MXFP8 floors (beside MXFP4 or
+    /// affine experts) nor MXFP8 experts load; the audited-MXFP4 acceptance case lives beside the layout audit
+    /// in `convert::qwen4_exp_layout`.
+    #[test]
+    fn flash_next_unaudited_mxfp8_floors_and_experts_stay_rejected() {
+        let root = empty_pack_dir("mxfp8-floors");
+        let floors = |expert_mode: &str, expert_bits: u32, expert_group: u32| {
+            manifest_from(
+                "qwen4_exp",
+                serde_json::json!([
+                    listed_tensor(
+                        "layers.0.mlp.experts.gate_proj.weight",
+                        "ffn_gate_exps",
+                        Some((expert_mode, expert_bits, expert_group)),
+                    ),
+                    listed_tensor("embed.weight", "token_embedding", Some(("mxfp8", 8, 32))),
+                    listed_tensor("lm_head.weight", "lm_head", Some(("mxfp8", 8, 32))),
+                    listed_tensor(
+                        "layers.0.mlp.gate.weight",
+                        "ffn_gate_inp",
+                        Some(("mxfp8", 8, 32))
+                    ),
+                ]),
+            )
+        };
+        for (mode, bits, group) in [("mxfp4", 4, 32), ("affine", 6, 64), ("mxfp8", 8, 32)] {
+            let error = validate(&root, &floors(mode, bits, group)).unwrap_err();
+            assert!(error.contains("audited AXQ MTP pack"), "{mode}: {error}");
+        }
+        std::fs::remove_dir_all(root).unwrap();
+    }
+
+    /// Admission reads manifests only (the native manifest and, for MXFP8,
+    /// the AXQuant audit sidecar), never weight files. The named weight file
+    /// is absent on purpose: a loader that opened it would not be able to
+    /// return this policy error.
     #[test]
     fn standalone_two_bit_rejected() {
         let root = empty_pack_dir("two-bit");

@@ -6,7 +6,12 @@ assistant package validation, MTP tuning, or the DFlash2 drafter.
 
 ## Read This First
 
-- Use the 6-bit `download-mtp` packages for practical AX Engine guidance.
+- For Qwen 3.8 27B and Flash Next, `ax-engine serve qwen3.8-27b:axq` and
+  `ax-engine serve qwen3.8-flash-next:axq` resolve pinned MXFP4 packs that
+  already contain their MTP sidecars. Model MTP requires explicit opt-in.
+  [Formats and selectors](../QWEN38-FORMAT-POLICY.md)
+- For Qwen 3.6 or Gemma assistant packs listed under `download-mtp`, use the
+  6-bit preparation workflow. [MTP downloads](../SUPPORTED-MODELS.md#mtp-downloads)
 - Keep 4-bit rows clearly labeled as comparison evidence for peer MTP engines
   that publish 4-bit results.
 - Publish MTP rows in MTP mode only. Do not promote `mtp-ngram` rows in the
