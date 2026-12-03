@@ -1,0 +1,8 @@
+== a1 mlx=0.32.4 Thu Dec  3 01:15:50 EST 2026 load={ 1.48 1.76 1.87 }
+[{"sha": "5f42d596d842", "tokens": 256, "ttft_ms": 627.7, "decode_tok_s": 15.98}, {"sha": "dd312ba9b77f", "tokens": 57, "ttft_ms": 641.6, "decode_tok_s": 15.93}, {"sha": "f30914746e64", "tokens": 256, "ttft_ms": 597.0, "decode_tok_s": 15.93}, {"sha": "d7d6cedd1367", "tokens": 256, "ttft_ms": 596.9, "decode_tok_s": 15.92}, {"sha": "2eb1153cf38a", "tokens": 256, "ttft_ms": 631.6, "decode_tok_s": 15.94}, {"sha": "4f55d4d88b92", "tokens": 156, "ttft_ms": 599.8, "decode_tok_s": 15.88}] 15.93 613.75
+== b1 mlx=0.32.5 Thu Dec  3 01:20:12 EST 2026 load={ 1.91 1.97 1.94 }
+[{"sha": "5f42d596d842", "tokens": 256, "ttft_ms": 401.1, "decode_tok_s": 15.86}, {"sha": "65cf78ee85c6", "tokens": 57, "ttft_ms": 401.7, "decode_tok_s": 15.84}, {"sha": "b54dbc56a08f", "tokens": 256, "ttft_ms": 415.2, "decode_tok_s": 15.86}, {"sha": "0dcd105c9477", "tokens": 256, "ttft_ms": 402.4, "decode_tok_s": 15.85}, {"sha": "a35d810f0b24", "tokens": 256, "ttft_ms": 411.0, "decode_tok_s": 15.71}, {"sha": "f325a64ec096", "tokens": 181, "ttft_ms": 431.1, "decode_tok_s": 15.51}] 15.844999999999999 406.7
+== a2 mlx=0.32.4 Thu Dec  3 01:24:34 EST 2026 load={ 2.22 2.24 2.09 }
+[{"sha": "5f42d596d842", "tokens": 256, "ttft_ms": 629.7, "decode_tok_s": 15.92}, {"sha": "dd312ba9b77f", "tokens": 57, "ttft_ms": 641.8, "decode_tok_s": 15.9}, {"sha": "f30914746e64", "tokens": 256, "ttft_ms": 597.5, "decode_tok_s": 15.94}, {"sha": "d7d6cedd1367", "tokens": 256, "ttft_ms": 601.2, "decode_tok_s": 15.89}, {"sha": "2eb1153cf38a", "tokens": 256, "ttft_ms": 683.0, "decode_tok_s": 15.65}, {"sha": "4f55d4d88b92", "tokens": 156, "ttft_ms": 663.5, "decode_tok_s": 15.53}] 15.895 635.75
+ABA_DONE Thu Dec 3 01:26:25 EST 2026
+

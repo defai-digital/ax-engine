@@ -1,0 +1,7 @@
+==> admitted MLX pin: 0.32.5
+==> resolved: 0.32.5 <repo>/.venv/lib/python3.12/site-packages/mlx dylib=yes
+==> libmlx.dylib: <repo>/.venv/lib/python3.12/site-packages/mlx/lib/libmlx.dylib
+==> libmlx.dylib LC_BUILD_VERSION minos: 27.0 (informational)
+warning: Homebrew mlx formula is installed (mlx 0.32.5);
+         AX builds refuse it, but other tools may still pick it up.
+==> MLX toolchain OK (0.32.5)
