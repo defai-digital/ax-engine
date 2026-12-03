@@ -1,0 +1,42 @@
+{
+ "rows": [
+  {
+   "sha": "6f748a1fed9f",
+   "tokens": 256,
+   "ttft_ms": 580.9,
+   "decode_tok_s": 27.86
+  },
+  {
+   "sha": "2ca2ca4b47de",
+   "tokens": 58,
+   "ttft_ms": 592.5,
+   "decode_tok_s": 16.75
+  },
+  {
+   "sha": "f30914746e64",
+   "tokens": 256,
+   "ttft_ms": 548.6,
+   "decode_tok_s": 31.73
+  },
+  {
+   "sha": "fd2bec878045",
+   "tokens": 256,
+   "ttft_ms": 551.1,
+   "decode_tok_s": 22.99
+  },
+  {
+   "sha": "2eb1153cf38a",
+   "tokens": 256,
+   "ttft_ms": 618.2,
+   "decode_tok_s": 33.08
+  },
+  {
+   "sha": "4f55d4d88b92",
+   "tokens": 156,
+   "ttft_ms": 588.8,
+   "decode_tok_s": 23.68
+  }
+ ],
+ "median_decode_tok_s": 25.77,
+ "median_ttft_ms": 584.8499999999999
+}

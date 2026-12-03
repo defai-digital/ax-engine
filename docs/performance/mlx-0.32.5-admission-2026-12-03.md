@@ -84,6 +84,32 @@ changes for five of six prompts across versions, consistent with the
 rounding change at 6-16 rows above. Greedy baselines recorded under 0.32.4 do
 not carry over; re-record them under 0.32.5 before comparing.
 
+### MTP and DFlash2 on M4 Pro
+
+The same builds, pack, prompts and harness with speculative decoding on
+(`--mlx-mtp-policy required`; n-gram acceleration at its default). The MTP
+arms set `AX_MLX_DFLASH2=0`. The DFlash2 arms load the
+`z-lab/Qwen3.8-27B-DFlash2` drafter (`50307d4c`, weights `67fc76d6`) through
+`AX_MLX_DFLASH2_DIR`; the server log confirms the load in every arm and
+`/metrics` attributes every accepted token to the expected draft source.
+Each mode ran A-B-A with 150 s rest; draft and accepted counts include the
+warm-up request.
+
+| Mode | Run | Median decode tok/s | Median TTFT ms | Accepted / drafted | Text equal to first 0.32.4 run |
+| --- | --- | ---: | ---: | ---: | ---: |
+| MTP | 0.32.4 | 25.77 | 585 | 834 / 1281 (65.1%) | 6 / 6 |
+| MTP | 0.32.5 | 26.11 | 353 | 838 / 1279 (65.5%) | 3 / 6 |
+| MTP | 0.32.4 (repeat) | 25.71 | 585 | 834 / 1281 (65.1%) | 6 / 6 |
+| DFlash2 | 0.32.4 | 29.01 | 580 | 920 / 1364 (67.4%) | 6 / 6 |
+| DFlash2 | 0.32.5 | 29.73 | 353 | 933 / 1369 (68.2%) | 1 / 6 |
+| DFlash2 | 0.32.4 (repeat) | 28.98 | 580 | 920 / 1364 (67.4%) | 6 / 6 |
+
+Speculative decode is 1.4% faster with MTP and 2.5% faster with DFlash2,
+acceptance is unchanged or slightly higher, and TTFT falls by about 40%.
+Both modes are reproducible within a version. As with direct decode, greedy
+text changes across versions. The M4 Pro has no neural accelerator, so none
+of the M5 NAX verify paths below ran here.
+
 ## M5 behavior change
 
 On M5 or later with macOS 26.2+, the 0.32.5 runtime switches AX from its own
@@ -111,8 +137,9 @@ carries later kernel changes. Before the pin ships, run on the M5 Max:
   /tmp/qmm-candidate.json
 ```
 
-Omit `--skip-timing` for the qmm measurement. The 27B run used
-`tools/m4-aba.sh` and `tools/greedy27.py`.
+Omit `--skip-timing` for the qmm measurement. The 27B runs used
+`tools/m4-aba.sh` (direct), `tools/m4-spec-aba.sh <mtp|dflash2>` and
+`tools/greedy27.py`.
 
 [Raw reports, arrays, logs and validation](../../benchmarks/results/mlx-runtime-admission/2026-12-03/)
 hold every checked output. `sha256.json` binds the files.
@@ -132,5 +159,11 @@ macOS 27.2.1:
   7 skipped, 613 subtests passed.
 - Metal contract gate: passed (assets compiled).
 
+On the M4 Pro 64 GB, macOS 27.0, the Rust workspace tests against the
+0.32.5 wheel gave the same 4,865 passed, 116 ignored and zero failures. That
+host has only Homebrew Rust 1.98.1, not the pinned 1.99.1.
+
 Real-weight qualification, MTP-S/P/D, Flash Next, long-context and endurance
-are not established by these tests. No M5 result is claimed.
+are not established by these tests. The M4 Pro MTP and DFlash2 runs are a
+supported-tier non-regression check, not an MTP certification. No M5 result
+is claimed.

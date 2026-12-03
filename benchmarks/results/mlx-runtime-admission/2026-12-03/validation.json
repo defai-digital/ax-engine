@@ -138,6 +138,34 @@
         "--no-fail-fast"
       ],
       "exit_code": 0
+    },
+    {
+      "name": "m4-pro-rust-tests",
+      "host": "Mac mini M4 Pro 64 GB, macOS 27.0",
+      "toolchain": "Homebrew cargo/rustc 1.98.1 (pinned 1.99.1 not installed on this host)",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--no-fail-fast"
+      ],
+      "result": {
+        "passed": 4865,
+        "failed": 0,
+        "ignored": 116
+      },
+      "exit_code": 0
+    },
+    {
+      "name": "m4-pro-27b-mtp-dflash2-aba",
+      "host": "Mac mini M4 Pro 64 GB, macOS 27.0",
+      "command": [
+        "zsh",
+        "tools/m4-spec-aba.sh",
+        "<mtp|dflash2>"
+      ],
+      "evidence": "m4-pro-27b-spec/",
+      "exit_code": 0
     }
   ],
   "logs": [
@@ -205,14 +233,21 @@
       "path": "logs/version.log",
       "raw_sha256": "28364dc5073ed9e7fef29a9f7d58967e7063071ba88d8efe607c690e58f59f6f",
       "sha256": "0bb9bd6472782bfa1cad518923cc0e5a0ce7b197c78b749343d5fc5c99581c1d"
+    },
+    {
+      "path": "logs/m4-pro-rust-tests.log",
+      "raw_sha256": "f1c622c31f3041548e3296ebdb9e23e84a3c9fe935e9217dae44e812ca72a8fe",
+      "sha256": "8dcf4f39d28e701d3252af71ca6724415293f80c8cbade27b6dd5592e17a4b65",
+      "note": "filtered to Running/test result lines; home, scratch and target paths redacted"
     }
   ],
   "log_redactions": [
     "Repository path, user home and temporary paths replaced by descriptive placeholders"
   ],
   "limitations": [
-    "M5 Max not reachable on 2026-12-03: no M5 probe, NAX verify or 27B/Flash Next run under 0.32.5; required before merge (ADR-052)",
-    "Greedy 27B text on M4 Pro changes for 5 of 6 prompts under 0.32.5 (rounding at 6-16 row quantized matmuls); recorded greedy baselines need re-recording under 0.32.5",
-    "No real-weight model qualification, MTP-S/P/D, Flash Next or endurance claim"
+    "M5 Max not reachable on 2026-12-03: no M5 probe, NAX verify or 27B/Flash Next run under 0.32.5; required before merge (ADR-052). The M4 Pro has no neural accelerator, so its runs do not exercise the M5 NAX verify paths",
+    "Greedy 27B text on M4 Pro changes across versions (direct 5 of 6 prompts, MTP 3 of 6, DFlash2 5 of 6) from rounding at 6-16 row quantized matmuls; recorded greedy baselines need re-recording under 0.32.5",
+    "M4 Pro Rust tests used Homebrew 1.98.1, not the pinned 1.99.1",
+    "No real-weight model qualification, MTP-S/P/D certification, Flash Next or endurance claim"
   ]
 }
