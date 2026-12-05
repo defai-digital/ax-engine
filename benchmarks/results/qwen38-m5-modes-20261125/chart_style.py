@@ -6,7 +6,6 @@ Text stays text in the SVG (DejaVu Sans), and the output is deterministic.
 """
 import math
 import os
-import re
 
 import matplotlib
 
@@ -134,6 +133,7 @@ def bar_chart(path, *, title, subtitle, series, panels, xlabel, note=None, descr
         fig.savefig(os.path.join(preview, os.path.basename(str(path)).replace(".svg", ".png")), dpi=90,
                     facecolor=BACKGROUND)
     plt.close(fig)
-    svg = open(path).read()   # browsers without DejaVu Sans fall back to a sans-serif face, not a serif one
-    open(path, "w").write(re.sub(r"font-family: 'DejaVu Sans'", "font-family: 'DejaVu Sans', 'Helvetica Neue', "
-                                 "Helvetica, Arial, sans-serif", svg))
+    svg = path.read_text()
+    svg = svg.replace("font-family: 'DejaVu Sans'",
+                      "font-family: 'DejaVu Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif")
+    path.write_text("\n".join(line.rstrip() for line in svg.splitlines()) + "\n")

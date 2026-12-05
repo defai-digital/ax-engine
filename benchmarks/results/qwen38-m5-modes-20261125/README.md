@@ -22,9 +22,10 @@ checkpoint. The separate Flash Next routes use its pinned MXFP4 pack.
   input-length-dependent scheduling, tokenization and HTTP effects.
 - The prefill probes run after each decode pass. They are outside the decode
   timer. Results use the same tokenizer and accounting across engines.
-- A zero indicates that the tested configuration could not complete the
-  workload or prove its selected route. Omitted engine/mode combinations
-  have no score. The [original matrix](../qwen38-m5-peer-20261125/README.md)
+- The raw receipt stores zero for configurations that could not complete
+  the workload or prove the selected route. The README uses dashes for
+  those missing rates and lists the recorded outcome. The charts show
+  measured rates. The [original matrix](../qwen38-m5-peer-20261125/README.md)
   records its original loader and first-text results.
 - AX Engine's explicit direct mode disables MTP and n-gram acceleration.
   Its DFlash2 arm attaches the local drafter and requires live round traces.
