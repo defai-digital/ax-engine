@@ -194,12 +194,14 @@ requests, see the [performance guide](docs/performance/README.md) and
 
 ## Components and workflow
 
-![AX Engine components and workflow](docs/images/ax-engine-components.svg)
+![HTTP and in-process callers enter the session layer. For a native generation step, AX admits runnable work, plans a decode-first batch, executes it with MLX, and emits output deltas.](docs/images/ax-engine-components.svg)
 
-The server routes requests to a model session. The engine schedules prefill
-and decode, manages the KV cache, and runs the model graph with MLX.
-Allowlisted models can share one server process and clients select them by
-model ID. [Architecture](docs/ARCHITECTURE.md) · [Multi-model serving](docs/SERVER.md#multi-model-serving) · [Scheduler](docs/SCHEDULER.md) · [KV cache](docs/KV-CACHE.md)
+HTTP clients connect to `ax-engine-server`; Rust and Python hosts can
+embed the session API. Each native model served over HTTP keeps its own
+session and scheduler. The core chooses a route-compatible batch, MLX
+executes the step, and the engine returns output deltas. HTTP streaming
+sends those deltas as SSE chunks, which can contain multiple tokens.
+[Architecture](docs/ARCHITECTURE.md) · [SDKs](docs/sdk/README.md) · [Multi-model serving](docs/SERVER.md#multi-model-serving) · [Scheduler](docs/SCHEDULER.md) · [KV cache](docs/KV-CACHE.md)
 
 ## Documentation
 
