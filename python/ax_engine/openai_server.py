@@ -593,7 +593,11 @@ def split_held_stop_prefix(text: str, stops: list[str]) -> tuple[str, str]:
     it. The held suffix is re-examined when the next delta arrives and must
     be flushed at end of stream when no stop ever completes.
     """
-    longest_stop = max((len(stop) for stop in stops), default=0)
+    # Most deltas end on a character no stop holds before its last position,
+    # so nothing can be held: answer that without scanning suffix lengths.
+    if not text or not any(stop.find(text[-1], 0, len(stop) - 1) >= 0 for stop in stops):
+        return text, ""
+    longest_stop = max(len(stop) for stop in stops)
     for hold_len in range(min(longest_stop - 1, len(text)), 0, -1):
         suffix = text[-hold_len:]
         if any(len(suffix) < len(stop) and stop.startswith(suffix) for stop in stops):
@@ -1475,7 +1479,6 @@ def stream_completion_chunks(
     prev_text_len = 0
     role_emitted = False
     stops = client_stop_sequences(payload)
-    emitted_text = ""
     held_text = ""
     stop_hit = False
     streamed_delta_text = False
@@ -1516,15 +1519,20 @@ def stream_completion_chunks(
                     # prefix, so the longest suffix of the pending text that
                     # could still complete a stop is held back until the next
                     # delta disambiguates it.
-                    candidate = emitted_text + held_text + new_text
-                    truncated, stop_hit = truncate_at_stop(candidate, stops)
-                    pending = truncated[len(emitted_text) :]
+                    #
+                    # Only the held suffix and the new delta are searched. Text
+                    # already emitted cannot start a match: every suffix of the
+                    # stream that is a proper prefix of a stop lies inside
+                    # ``held_text`` (see ``split_held_stop_prefix``), and a
+                    # match completed by an earlier delta ended the stream.
+                    # Searching the whole emitted text again on every delta
+                    # made a long stream quadratic in its length.
+                    pending, stop_hit = truncate_at_stop(held_text + new_text, stops)
                     if stop_hit:
                         new_text, held_text = pending, ""
                     else:
                         new_text, held_text = split_held_stop_prefix(pending, stops)
                 if new_text:
-                    emitted_text += new_text
                     emit_role = kind == "chat" and not role_emitted
                     role_emitted = role_emitted or emit_role
                     yield sse_chunk(
@@ -1561,12 +1569,11 @@ def stream_completion_chunks(
                 # No later delta can complete a stop. Release the held prefix and
                 # legacy decoder remainder together so a stop spanning both cannot
                 # leak, and report the same finish reason as the non-stream path.
+                # As above, a match cannot start in text already emitted.
                 pending = held_text + remaining
                 held_text = ""
                 if pending and stops:
-                    candidate = emitted_text + pending
-                    truncated, stop_hit = truncate_at_stop(candidate, stops)
-                    pending = truncated[len(emitted_text) :]
+                    pending, stop_hit = truncate_at_stop(pending, stops)
                 if pending:
                     emit_role = kind == "chat" and not role_emitted
                     role_emitted = role_emitted or emit_role
@@ -1579,7 +1586,6 @@ def stream_completion_chunks(
                         kind,
                         emit_role=emit_role,
                     )
-                    emitted_text += pending
                 # OpenAI spec: the role must appear in at least one chunk. If no
                 # content chunks were emitted (0-token completion), emit a role-only
                 # chunk before the finish_reason chunk so clients can read the role.
