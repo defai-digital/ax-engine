@@ -222,6 +222,20 @@ fn inspect_expert_layout(manifest: &NativeModelManifest) -> Result<Option<Expert
     Ok(expert_layout)
 }
 
+/// Reuse the expert/protected-projection format checks without granting
+/// Flash Next product admission or selecting its MTP verifier.
+pub(super) fn validate_qwen4_moe_projections(manifest: &NativeModelManifest) -> Result<(), String> {
+    let layout = inspect_expert_layout(manifest)?;
+    if !matches!(
+        layout,
+        Some(ExpertLayout::Mxfp4 | ExpertLayout::Mxfp8 | ExpertLayout::Affine(6, 64))
+    ) || !layout.is_some_and(|layout| protected_projections_match(manifest, layout))
+    {
+        return Err("Qwen4 requires uniform AXQ MXFP4, MXFP8 or affine6/group64 experts and matching protection floors".into());
+    }
+    validate_conv_tensors(manifest).map_err(|e| e.to_string())
+}
+
 fn layout_apply_matches(model_dir: &Path, manifest: &NativeModelManifest) -> bool {
     let mut checked = manifest.clone();
     apply(model_dir, &mut checked).is_ok()

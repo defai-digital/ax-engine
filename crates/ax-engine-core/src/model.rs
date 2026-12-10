@@ -80,7 +80,7 @@ pub enum NativeTensorDataType {
     Q8Zero,
 }
 
-#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum NativeTensorRole {
     TokenEmbedding,
@@ -1381,6 +1381,25 @@ impl NativeModelArtifacts {
         Ok(Self { root_dir, manifest })
     }
 
+    /// Open a freshly inspected target for the bounded Qwen4-35B session.
+    /// Cached manifests cannot supply the source identity, tensor map or readiness.
+    pub fn open_qwen4_35b(root: &Path) -> Result<Self, NativeModelError> {
+        let convert_error = |source| NativeModelError::AutoConvert {
+            path: root.to_owned(),
+            source,
+        };
+        let config = crate::convert::load_hf_config(root).map_err(convert_error)?;
+        crate::convert::qwen4_moe::validate_config(&config).map_err(convert_error)?;
+        let mut manifest = crate::convert::convert_hf_model_dir(root).map_err(convert_error)?;
+        manifest.weight_sanitize =
+            crate::convert::qwen4_moe::pack_layout(root, &manifest).map_err(convert_error)?;
+        validate_manifest_for_session(root, &manifest, true)?;
+        Ok(Self {
+            root_dir: root.to_owned(),
+            manifest,
+        })
+    }
+
     pub fn from_dir(path: impl AsRef<Path>) -> Result<Self, NativeModelError> {
         let root_dir = path.as_ref().to_path_buf();
         let manifest_path = root_dir.join(AX_NATIVE_MODEL_MANIFEST_FILE);
@@ -1586,6 +1605,28 @@ pub(crate) fn validate_native_model_manifest(
     root_dir: &Path,
     manifest: &NativeModelManifest,
 ) -> Result<(), NativeModelError> {
+    validate_manifest_for_session(root_dir, manifest, false)
+}
+
+fn validate_manifest_for_session(
+    root_dir: &Path,
+    manifest: &NativeModelManifest,
+    bounded_qwen4: bool,
+) -> Result<(), NativeModelError> {
+    if (manifest.model_family == "qwen4_moe") != bounded_qwen4 {
+        return Err(NativeModelError::InvalidManifest {
+            message: "qwen4_moe requires the dedicated Qwen4-35B experimental session".into(),
+        });
+    }
+    if manifest.model_family == "qwen4_exp"
+        && crate::convert::load_hf_config(root_dir).is_ok_and(|cfg| {
+            cfg["model_type"] == "qwen4_moe" || cfg["text_config"]["model_type"] == "qwen4_moe_text"
+        })
+    {
+        return Err(NativeModelError::InvalidManifest {
+            message: "Qwen4 MoE source cannot use a Flash Next manifest".into(),
+        });
+    }
     if manifest.model_family == "unlimited_ocr"
         && manifest.tensors.iter().any(|t| {
             t.name.contains(".self_attn.dash_router.") || t.name.contains(".self_attn.indexer.")
@@ -1634,7 +1675,10 @@ pub(crate) fn validate_native_model_manifest(
             message: "model_family must not be empty".to_string(),
         });
     }
-    if manifest.weight_sanitize == WeightSanitize::Folded && manifest.model_family != "qwen4_exp" {
+    if manifest.weight_sanitize == WeightSanitize::Folded
+        && manifest.model_family != "qwen4_exp"
+        && !bounded_qwen4
+    {
         return Err(NativeModelError::InvalidManifest {
             message: "weight_sanitize \"folded\" is accepted only for model_family \
 \"qwen4_exp\""
@@ -1650,7 +1694,9 @@ pub(crate) fn validate_native_model_manifest(
     ) {
         return Err(NativeModelError::InvalidManifest { message });
     }
-    if (!manifest.runtime_status.ready || !manifest.runtime_status.blockers.is_empty())
+    if !(bounded_qwen4
+        && manifest.runtime_status.blockers == ["qwen4_moe_experimental_session_only"])
+        && (!manifest.runtime_status.ready || !manifest.runtime_status.blockers.is_empty())
         && !crate::convert::admit_experimental_flash_next(
             root_dir,
             manifest,
@@ -1693,7 +1739,7 @@ pub(crate) fn validate_native_model_manifest(
         &manifest.attention_v_norm_no_scale_layers,
         "attention_v_norm_no_scale_layers",
     )?;
-    if manifest.model_family != "qwen4_exp" {
+    if !bounded_qwen4 && manifest.model_family != "qwen4_exp" {
         validate_interleaved_attention_metadata(manifest)?;
     }
     if let Some(rope_theta) = manifest.rope_theta {
@@ -2010,7 +2056,7 @@ pub(crate) fn validate_native_model_manifest(
             message: "OCR-2 config requires unlimited_ocr2 family".into(),
         });
     }
-    if manifest.model_family == "qwen4_exp" {
+    if bounded_qwen4 || manifest.model_family == "qwen4_exp" {
         return qwen4_exp::validate(manifest);
     }
 

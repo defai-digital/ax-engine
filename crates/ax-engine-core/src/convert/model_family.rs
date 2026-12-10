@@ -283,8 +283,12 @@ pub(crate) fn model_family_for_type(
         // Qwen 3.8 Flash Next (`qwen4_exp`): convert maps tensors and n-gram
         // contract notes. Runtime stays not-ready until a dedicated trunk exists.
         // Never remap onto qwen3_5 / Super-class 2.4T.
-        "qwen4_exp" | "qwen4_exp_text" => Ok(ModelFamily {
-            family_name: "qwen4_exp",
+        "qwen4_exp" | "qwen4_exp_text" | "qwen4_moe" => Ok(ModelFamily {
+            family_name: if model_type == "qwen4_moe" {
+                "qwen4_moe"
+            } else {
+                "qwen4_exp"
+            },
             tensor_map: HF_STANDARD_TENSOR_MAP,
             extra_tensor_map: Some(QWEN3_MOE_EXTRA_TENSOR_MAP),
             uses_language_model_prefix: true,
