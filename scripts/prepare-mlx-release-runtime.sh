@@ -108,12 +108,16 @@ for name in libmlx.dylib libjaccl.dylib; do
     [[ " $archs " == *" arm64 "* ]] || {
         die "$MLX_LIB_DIR/$name does not contain the required arm64 architecture"
     }
-    actual_minos="$(
-        vtool -show-build "$MLX_LIB_DIR/$name" 2>/dev/null \
-            | awk '$1 == "platform" && $2 == "MACOS" { macos = 1; next }
-                macos && $1 == "minos" { print $2; exit }'
-    )"
-    [[ -n "$actual_minos" ]] || die "could not determine macOS minos for $MLX_LIB_DIR/$name"
+    # The standalone release is arm64. A universal dylib can report its
+    # x86_64 deployment target first when no architecture is selected.
+    if ! actual_minos="$(
+        vtool -arch arm64 -show-build "$MLX_LIB_DIR/$name" 2>/dev/null \
+            | awk '$1 == "Load" && $2 == "command" { macos = 0 }
+                $1 == "platform" && $2 == "MACOS" { macos = 1; next }
+                macos && $1 == "minos" && !found { print $2; found = 1 }'
+    )" || [[ -z "$actual_minos" ]]; then
+        die "could not determine arm64 macOS minos for $MLX_LIB_DIR/$name"
+    fi
     # The wheel platform tag is the floor upstream CLAIMS; the dylib's minos
     # is the floor that actually loads. Upstream has shipped wheels whose
     # dylib minos is NEWER than the tag (mlx 0.32.0: tag macosx_26_0, dylib

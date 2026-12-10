@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 import sys
@@ -284,6 +285,52 @@ class StandaloneReleaseTests(unittest.TestCase):
                 check=False,
             )
             self.assertEqual(0, result.returncode, result.stderr)
+
+    def test_runtime_staging_uses_the_arm64_slice_for_the_release_floor(self) -> None:
+        for arm64_minos, x86_minos, should_stage in (
+            ("26.3", "26.2", False),
+            ("26.2", "26.3", True),
+        ):
+            with self.subTest(arm64=arm64_minos, x86_64=x86_minos):
+                with tempfile.TemporaryDirectory() as tmp:
+                    root = Path(tmp)
+                    _, mlx_lib, _ = self.build_fixture(root, runtime_minos="26.2")
+                    slices = []
+                    for arch, minos in (("x86_64", x86_minos), ("arm64", arm64_minos)):
+                        dylib = root / f"libjaccl-{arch}.dylib"
+                        self.run_command(
+                            "clang",
+                            "-arch",
+                            arch,
+                            "-dynamiclib",
+                            f"-mmacosx-version-min={minos}",
+                            root / "source" / "jaccl.c",
+                            "-Wl,-install_name,@rpath/libjaccl.dylib",
+                            "-o",
+                            dylib,
+                        )
+                        slices.append(dylib)
+                    runtime = mlx_lib / "libjaccl.dylib"
+                    self.run_command("lipo", "-create", *slices, "-output", runtime)
+                    staged = root / "runtime"
+                    result = self.run_command(
+                        "bash",
+                        STAGE_RUNTIME,
+                        mlx_lib,
+                        staged,
+                        check=False,
+                        env=os.environ | {"AX_RELEASE_MACOS_FLOOR": "26.2"},
+                    )
+                    if should_stage:
+                        self.assertEqual(0, result.returncode, result.stderr)
+                        self.assertEqual(runtime.read_bytes(), (staged / runtime.name).read_bytes())
+                    else:
+                        self.assertNotEqual(0, result.returncode)
+                        self.assertIn(
+                            "libjaccl.dylib targets macOS 26.3, above the release macOS floor 26.2",
+                            result.stderr,
+                        )
+                        self.assertFalse(staged.exists())
 
 
 if __name__ == "__main__":
