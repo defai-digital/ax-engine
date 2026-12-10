@@ -9654,6 +9654,40 @@ fn mtp_telemetry_merge_from_combines_new_hurt_gate_fields() {
 }
 
 #[test]
+fn mtp_telemetry_merge_from_sums_dflash2_route_counters() {
+    let mut a = MtpTelemetry {
+        dflash2_rounds: 2,
+        dflash2_handoffs: [1, 0],
+        ..MtpTelemetry::default()
+    };
+    let b = MtpTelemetry {
+        dflash2_rounds: 3,
+        dflash2_handoffs: [0, 4],
+        dflash2_handoff_round: 9,
+        dflash2_handoff_target: 2,
+        ..MtpTelemetry::default()
+    };
+
+    a.merge_from(b);
+    assert_eq!(a.dflash2_rounds, 5);
+    assert_eq!(a.dflash2_handoffs, [1, 4]);
+    assert_eq!(a.dflash2_handoff_round, 9);
+    assert_eq!(a.dflash2_handoff_target, 2);
+}
+
+#[test]
+fn dflash2_handoff_counts_only_mtp_and_direct_codes() {
+    let mut telemetry = MtpTelemetry::default();
+    telemetry.record_dflash2_handoff(4, 1);
+    telemetry.record_dflash2_handoff(5, 2);
+    telemetry.record_dflash2_handoff(6, 0);
+    telemetry.record_dflash2_handoff(7, 3);
+    assert_eq!(telemetry.dflash2_handoffs, [1, 1]);
+    assert_eq!(telemetry.dflash2_handoff_round, 7);
+    assert_eq!(telemetry.dflash2_handoff_target, 3);
+}
+
+#[test]
 fn mtp_profitability_telemetry_merges_cost_totals_and_recomputes_speedup() {
     let mut a = MtpTelemetry::default();
     a.record_profitability_snapshot(MtpProfitabilitySnapshot {
@@ -10572,9 +10606,7 @@ fn direct_pipeline_emits_the_token_from_the_last_available_kv_slot() {
             assert!(failed.update.output_token.is_none());
             assert_eq!(
                 failed.update.error.as_deref(),
-                Some(
-                    "FA KV block pool exhausted under explicit AX_MLX_FA_KV_BLOCK_POOL_MAX_BLOCKS cap"
-                )
+                Some(FA_KV_BLOCK_POOL_EXHAUSTED)
             );
         } else {
             assert_eq!(
@@ -10705,9 +10737,7 @@ fn ngram_preserves_the_last_available_hard_capped_kv_slot() {
             assert_eq!(exhausted.update.output_token, None);
             assert_eq!(
                 exhausted.update.error.as_deref(),
-                Some(
-                    "FA KV block pool exhausted under explicit AX_MLX_FA_KV_BLOCK_POOL_MAX_BLOCKS cap"
-                )
+                Some(FA_KV_BLOCK_POOL_EXHAUSTED)
             );
         } else {
             assert_eq!(decoded.ngram_acceleration.draft_attempts, 1);
@@ -10821,9 +10851,7 @@ fn prefill_returns_its_first_token_when_prompt_fills_the_hard_kv_cap() {
             assert_eq!(failed.update.output_token, None);
             assert_eq!(
                 failed.update.error.as_deref(),
-                Some(
-                    "FA KV block pool exhausted under explicit AX_MLX_FA_KV_BLOCK_POOL_MAX_BLOCKS cap"
-                )
+                Some(FA_KV_BLOCK_POOL_EXHAUSTED)
             );
         } else {
             assert_eq!(
@@ -10855,7 +10883,7 @@ fn prefill_returns_its_first_token_when_prompt_fills_the_hard_kv_cap() {
     assert_eq!(result.update.output_token, None);
     assert_eq!(
         result.update.error.as_deref(),
-        Some("FA KV block pool exhausted under explicit AX_MLX_FA_KV_BLOCK_POOL_MAX_BLOCKS cap")
+        Some(FA_KV_BLOCK_POOL_EXHAUSTED)
     );
 
     // The same input without a cap still primes normally after emitting.
@@ -10991,9 +11019,7 @@ fn gemma_coalesced_oracle_does_not_charge_rejected_drafts_to_the_kv_cap() {
         } else {
             assert_eq!(
                 run.update.error.as_deref(),
-                Some(
-                    "FA KV block pool exhausted under explicit AX_MLX_FA_KV_BLOCK_POOL_MAX_BLOCKS cap"
-                )
+                Some(FA_KV_BLOCK_POOL_EXHAUSTED)
             );
             assert!(!runner.states.lock().contains_key(&run.update.request_id));
         }
@@ -12497,7 +12523,7 @@ fn dflash2_verifier_does_not_spend_the_last_capped_kv_slot() {
     assert_eq!(exhausted.update.output_token, None);
     assert_eq!(
         exhausted.update.error.as_deref(),
-        Some("FA KV block pool exhausted under explicit AX_MLX_FA_KV_BLOCK_POOL_MAX_BLOCKS cap"),
+        Some(FA_KV_BLOCK_POOL_EXHAUSTED),
     );
 }
 
@@ -12673,9 +12699,7 @@ fn qwen_mtp_releases_verify_pages_before_committed_decode() {
             assert_eq!(next.update.output_token, None);
             assert_eq!(
                 next.update.error.as_deref(),
-                Some(
-                    "FA KV block pool exhausted under explicit AX_MLX_FA_KV_BLOCK_POOL_MAX_BLOCKS cap"
-                )
+                Some(FA_KV_BLOCK_POOL_EXHAUSTED)
             );
         } else {
             assert!(next.update.error.is_none(), "{:?}", next.update.error);

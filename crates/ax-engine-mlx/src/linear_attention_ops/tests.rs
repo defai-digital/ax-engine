@@ -2669,6 +2669,21 @@ fn i32_array(data: &[i32], shape: &[i32]) -> MlxArray {
 /// over that row's root path, bit for bit, in f32 and bf16.
 #[test]
 fn fused_gated_delta_tree_rows_match_chain_over_each_path() {
+    // Pre-order: 0 -> 1 -> 2 -> {3, 4}; 1 -> 5 -> 6; 0 -> 7 -> {8, 9}; 9 -> 10 -> 11.
+    tree_rows_match_chain_over_each_path(&[-1, 0, 1, 2, 2, 1, 5, 0, 7, 7, 9, 10]);
+}
+
+/// The same over a block of sixteen: a path that reaches the deepest row the
+/// kernel holds, and a tree that leaves it at depths 9 and 11.
+#[test]
+fn fused_gated_delta_tree_rows_match_chain_down_to_the_deepest_row() {
+    assert_eq!(GATED_DELTA_TREE_MAX_DEPTH, 16);
+    tree_rows_match_chain_over_each_path(&[-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+    // 0 -> 1 -> ... -> 12; 10 -> 13 -> 14; 8 -> 15.
+    tree_rows_match_chain_over_each_path(&[-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 10, 13, 8]);
+}
+
+fn tree_rows_match_chain_over_each_path(parents: &[i32]) {
     let (q_scale, k_scale) = linear_attention_qk_scale(32);
     let cfg = LinearAttentionConfig {
         full_attention_interval: 4,
@@ -2681,10 +2696,8 @@ fn fused_gated_delta_tree_rows_match_chain_over_each_path() {
         k_scale,
     };
     let conv_dim = cfg.conv_dim();
-    // Pre-order: 0 -> 1 -> 2 -> {3, 4}; 1 -> 5 -> 6; 0 -> 7 -> {8, 9}; 9 -> 10 -> 11.
-    let parents = [-1, 0, 1, 2, 2, 1, 5, 0, 7, 7, 9, 10];
     let rows = parents.len();
-    let (depths, tails, paths) = tree_tables(&parents, cfg.conv_kernel_dim - 1);
+    let (depths, tails, paths) = tree_tables(parents, cfg.conv_kernel_dim - 1);
     for dtype in [MlxDtype::Float32, MlxDtype::Bfloat16] {
         let typed = |array: MlxArray| mlx_sys::astype(&array, dtype, None);
         let conv_state = typed(f32_array(
@@ -2748,34 +2761,59 @@ fn fused_gated_delta_tree_rows_match_chain_over_each_path() {
             } else {
                 (path.clone(), path.len() - 1)
             };
-            let gather = |data: &[f32], width: usize| -> Vec<f32> {
-                chain_rows
-                    .iter()
-                    .flat_map(|&row| data[row * width..(row + 1) * width].iter().copied())
-                    .collect()
+            // The chain kernel serves two to eight rows. A longer path is
+            // verified in segments, each from the state the one before left,
+            // as successive rounds are.
+            let mut segments: Vec<&[usize]> = Vec::new();
+            let mut rest = chain_rows.as_slice();
+            while rest.len() > 8 {
+                let take = if rest.len() - 8 >= 2 { 8 } else { 7 };
+                segments.push(&rest[..take]);
+                rest = &rest[take..];
+            }
+            segments.push(rest);
+            let read_row = if path.len() == 1 {
+                read_row
+            } else {
+                rest.len() - 1
             };
-            let seq = chain_rows.len() as i32;
-            let chain_qkv = typed(f32_array(
-                &gather(&qkv_data, conv_dim),
-                &[1, seq, conv_dim as i32],
-            ));
-            let chain_a = typed(f32_array(&gather(&a_data, 2), &[1, seq, 2]));
-            let chain_b = typed(f32_array(&gather(&b_data, 2), &[1, seq, 2]));
-            let (chain_y, _, _) = gated_delta_fused_verify_no_checkpoint_from_qkv(
-                &cfg,
-                &chain_qkv,
-                &weight,
-                Some(&conv_state),
-                &a_log,
-                &chain_a,
-                &dt_bias,
-                &chain_b,
-                &recurrent_state,
-                q_scale,
-                k_scale,
-                1e-6,
-            )
-            .expect("chain fused verifier");
+            let mut state = recurrent_state.clone();
+            let mut conv = conv_state.clone();
+            let mut chain_y = None;
+            for segment in segments {
+                let gather = |data: &[f32], width: usize| -> Vec<f32> {
+                    segment
+                        .iter()
+                        .flat_map(|&row| data[row * width..(row + 1) * width].iter().copied())
+                        .collect()
+                };
+                let seq = segment.len() as i32;
+                let chain_qkv = typed(f32_array(
+                    &gather(&qkv_data, conv_dim),
+                    &[1, seq, conv_dim as i32],
+                ));
+                let chain_a = typed(f32_array(&gather(&a_data, 2), &[1, seq, 2]));
+                let chain_b = typed(f32_array(&gather(&b_data, 2), &[1, seq, 2]));
+                let (y, state_out, conv_out) = gated_delta_fused_verify_no_checkpoint_from_qkv(
+                    &cfg,
+                    &chain_qkv,
+                    &weight,
+                    Some(&conv),
+                    &a_log,
+                    &chain_a,
+                    &dt_bias,
+                    &chain_b,
+                    &state,
+                    q_scale,
+                    k_scale,
+                    1e-6,
+                )
+                .expect("chain fused verifier");
+                state = state_out;
+                conv = conv_out;
+                chain_y = Some(y);
+            }
+            let chain_y = chain_y.expect("a path has a row");
             let chain_y = mlx_sys::astype(&chain_y, MlxDtype::Float32, None);
             mlx_sys::eval(&[&chain_y]);
             let chain = chain_y.data_f32();

@@ -5267,6 +5267,24 @@ fn patterned_qwen35_hybrid_four_layers() -> (ModelConfig, ModelWeights) {
 /// path must leave the cache a chain verify of that path leaves.
 #[test]
 fn draft_tree_verify_rows_and_commit_match_chain_verify_of_each_path() {
+    // Pre-order: 0 -> 1 -> 2 -> {3, 4}; 1 -> 5 -> 6; 0 -> 7 -> {8, 9}; 9 -> 10 -> 11.
+    draft_tree_matches_chain_verify_of_each_path(&[-1, 0, 1, 2, 2, 1, 5, 0, 7, 7, 9, 10]);
+}
+
+/// The same over a block of sixteen: a path of fifteen drafts, and a tree
+/// that leaves a path of twelve at depths 9 and 11.
+#[test]
+fn draft_tree_verify_matches_chain_verify_down_a_block_of_sixteen() {
+    draft_tree_matches_chain_verify_of_each_path(&[
+        -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    ]);
+    // 0 -> 1 -> ... -> 12; 10 -> 13 -> 14; 8 -> 15.
+    draft_tree_matches_chain_verify_of_each_path(&[
+        -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 10, 13, 8,
+    ]);
+}
+
+fn draft_tree_matches_chain_verify_of_each_path(parents: &[i32]) {
     use crate::dflash2_tree::TreeLayout;
     use crate::model::draft_tree::{commit_tree_path, forward_tree_verify};
 
@@ -5281,10 +5299,8 @@ fn draft_tree_verify_rows_and_commit_match_chain_verify_of_each_path() {
     eval(&refs);
     let offset = base.seq_len();
 
-    // Pre-order: 0 -> 1 -> 2 -> {3, 4}; 1 -> 5 -> 6; 0 -> 7 -> {8, 9}; 9 -> 10 -> 11.
-    let parents: [i32; 12] = [-1, 0, 1, 2, 2, 1, 5, 0, 7, 7, 9, 10];
-    let ids: [u32; 12] = [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
-    let tree = TreeLayout::from_parents(&ids, &parents);
+    let ids: Vec<u32> = (0..parents.len() as u32).map(|row| 6 + row).collect();
+    let tree = TreeLayout::from_parents(&ids, parents);
     let mut paths: Vec<Vec<usize>> = Vec::new();
     for (row, &parent) in parents.iter().enumerate() {
         let mut path = if parent < 0 {

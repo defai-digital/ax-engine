@@ -799,8 +799,9 @@ pub(crate) fn gated_delta_fused_verify_no_checkpoint_from_qkv(
 }
 
 /// Deepest row a tree verify window holds: the anchor is depth 0 and a block
-/// of eight drafts ends at depth 7.
-pub(crate) const GATED_DELTA_TREE_MAX_DEPTH: i32 = 8;
+/// of sixteen ends at depth 15 (its fifteen drafts). The kernel keeps one
+/// recurrent state per depth on each thread's stack.
+pub(crate) const GATED_DELTA_TREE_MAX_DEPTH: i32 = 16;
 /// Most rows one tree verify window holds.
 pub(crate) const GATED_DELTA_TREE_MAX_ROWS: i32 = 16;
 

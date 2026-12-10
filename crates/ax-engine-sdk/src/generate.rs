@@ -134,7 +134,7 @@ impl GenerateRouteReport {
         let crossover_decisions = route
             .crossover_decisions
             .iter()
-            .filter(|(key, _)| !ax_engine_core::scheduler::is_request_dflash2_decision(key))
+            .filter(|(key, _)| !ax_engine_core::scheduler::is_request_scoped_internal_decision(key))
             .cloned()
             .collect::<BTreeMap<_, _>>();
 
@@ -855,6 +855,29 @@ mod tests {
             mlx_model: None,
             delegated_runtime: None,
         }
+    }
+
+    #[test]
+    fn from_route_drops_request_scoped_internal_keys() {
+        use ax_engine_core::scheduler::{
+            DFLASH2_DRAFTED_REQUEST_PREFIX, ROUTE_EVIDENCE_REQUEST_PREFIX, RouteMetadata,
+        };
+
+        let route = RouteMetadata {
+            execution_plan: None,
+            attention_route: None,
+            kv_mode: None,
+            prefix_cache_path: None,
+            barrier_mode: None,
+            crossover_decisions: vec![
+                ("ax_mlx_generation_kind".to_string(), 1),
+                (format!("{DFLASH2_DRAFTED_REQUEST_PREFIX}7"), 3),
+                (format!("{ROUTE_EVIDENCE_REQUEST_PREFIX}7:decode_rounds"), 1),
+            ],
+        };
+        let report = GenerateRouteReport::from_route(&route);
+        assert_eq!(report.decision("ax_mlx_generation_kind"), Some(1));
+        assert_eq!(report.crossover_decisions.len(), 1);
     }
 
     #[test]

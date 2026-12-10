@@ -167,9 +167,18 @@ pub struct RouteMetadata {
 pub const DFLASH2_DRAFTED_REQUEST_PREFIX: &str = "ax_mtp_internal_dflash2_drafted:";
 pub const DFLASH2_ACCEPTED_REQUEST_PREFIX: &str = "ax_mtp_internal_dflash2_accepted:";
 
+/// Request-local development route evidence. Keys are unwrapped by the SDK.
+pub const ROUTE_EVIDENCE_REQUEST_PREFIX: &str = "axq_route_internal:";
+
 pub fn is_request_dflash2_decision(key: &str) -> bool {
     key.starts_with(DFLASH2_DRAFTED_REQUEST_PREFIX)
         || key.starts_with(DFLASH2_ACCEPTED_REQUEST_PREFIX)
+}
+
+/// Request-scoped internal keys that must not surface on a batch route.
+/// DFlash2 token deltas and opt-in route evidence are unwrapped per request.
+pub fn is_request_scoped_internal_decision(key: &str) -> bool {
+    is_request_dflash2_decision(key) || key.starts_with(ROUTE_EVIDENCE_REQUEST_PREFIX)
 }
 
 pub fn upsert_route_decision(decisions: &mut Vec<(String, u32)>, key: &str, value: u32) {
@@ -1317,6 +1326,21 @@ mod tests {
         planned_chunk_history, prefix_adoption_allowed,
     };
     use std::collections::BTreeSet;
+
+    #[test]
+    fn request_scoped_internal_keys_cover_dflash2_and_route_evidence_only() {
+        let drafted = format!("{DFLASH2_DRAFTED_REQUEST_PREFIX}7");
+        let accepted = format!("{DFLASH2_ACCEPTED_REQUEST_PREFIX}7");
+        let evidence = format!("{ROUTE_EVIDENCE_REQUEST_PREFIX}7:decode_rounds");
+        assert!(is_request_dflash2_decision(&drafted));
+        assert!(is_request_dflash2_decision(&accepted));
+        assert!(!is_request_dflash2_decision(&evidence));
+        assert!(is_request_scoped_internal_decision(&drafted));
+        assert!(is_request_scoped_internal_decision(&evidence));
+        assert!(!is_request_scoped_internal_decision(
+            "ax_mlx_generation_kind"
+        ));
+    }
 
     #[test]
     fn physical_prefill_split_defers_an_entire_forward_under_pressure() {

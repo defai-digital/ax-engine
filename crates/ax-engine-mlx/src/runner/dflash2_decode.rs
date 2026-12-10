@@ -971,7 +971,10 @@ fn clear_mtp_proposal_after_dflash2_round(state: &mut RequestState) {
 
 /// Logs why a step left the DFlash2 route and hands the step to the generic
 /// routes.
-fn decline(reason: &'static str) -> Option<Vec<u32>> {
+fn decline(state: &mut RequestState, reason: &'static str) -> Option<Vec<u32>> {
+    if super::route_evidence::enabled() {
+        state.dflash2_decline_reason = Some(reason);
+    }
     tracing::debug!(target: "ax_engine_mlx::dflash2", reason, "DFlash2 step declined");
     None
 }
@@ -1665,7 +1668,7 @@ impl MlxRunner {
                     Ok(drafted) => drafted,
                     Err(reason) => {
                         dflash.park_for_retry(handoff_target);
-                        return decline(reason);
+                        return decline(state, reason);
                     }
                 };
                 // Hand the drafter to the GPU now: the verify graph below
@@ -1693,7 +1696,7 @@ impl MlxRunner {
                     );
                     dflash.restore_drafter_cursor(cursor);
                     dflash.park_for_retry(handoff_target);
-                    return decline("draft submission failed");
+                    return decline(state, "draft submission failed");
                 }
                 (
                     draft_arr,
@@ -1740,7 +1743,7 @@ impl MlxRunner {
                         dflash.restore_drafter_cursor(cursor);
                         dflash.park_for_retry(handoff_target);
                     }
-                    return decline("tree verify evaluation failed");
+                    return decline(state, "tree verify evaluation failed");
                 }
             }
         }
@@ -1800,7 +1803,7 @@ impl MlxRunner {
                 dflash.restore_drafter_cursor(cursor);
                 dflash.park_for_retry(handoff_target);
             }
-            return decline("linear verify exceeds the KV block cap");
+            return decline(state, "linear verify exceeds the KV block cap");
         }
         let Some(captured) = captured else {
             // The layers ran outside `layer_forward`: nothing was captured, so
@@ -1839,7 +1842,7 @@ impl MlxRunner {
                 dflash.restore_drafter_cursor(cursor);
                 dflash.park_for_retry(handoff_target);
             }
-            return decline("linear verify evaluation failed");
+            return decline(state, "linear verify evaluation failed");
         }
         let eval_wall_us = elapsed_us(eval_started);
         let verify_wall_us = elapsed_us(verify_started);
@@ -1921,7 +1924,7 @@ impl MlxRunner {
         verify_cache.advance(rows);
         if verify_cache.hard_cap_exhausted() {
             park(state);
-            return TreeVerify::Done(decline("tree verify exceeds the KV block cap"));
+            return TreeVerify::Done(decline(state, "tree verify exceeds the KV block cap"));
         }
         let cache_rebound = crate::fastpath::mtp_rebind_verify_fa_enabled()
             && state
@@ -1950,7 +1953,7 @@ impl MlxRunner {
                 return TreeVerify::Done(fail_linear_verify_fence(state, error));
             }
             park(state);
-            return TreeVerify::Done(decline("tree verify evaluation failed"));
+            return TreeVerify::Done(decline(state, "tree verify evaluation failed"));
         }
         let eval_wall_us = elapsed_us(eval_started);
         let verify_wall_us = elapsed_us(verify_started);
@@ -1962,7 +1965,7 @@ impl MlxRunner {
                 return TreeVerify::Done(fail_linear_verify_fence(state, error));
             }
             park(state);
-            return TreeVerify::Done(decline("tree verify evaluation failed"));
+            return TreeVerify::Done(decline(state, "tree verify evaluation failed"));
         }
         let parent: Vec<i32> = parent_f32.data_f32().iter().map(|v| *v as i32).collect();
         let Some(walk) = crate::dflash2_tree::accepted_path(&ids, &parent, &predicted) else {
@@ -1973,7 +1976,7 @@ impl MlxRunner {
                 ));
             }
             park(state);
-            return TreeVerify::Done(decline("tree verify returned mismatched rows"));
+            return TreeVerify::Done(decline(state, "tree verify returned mismatched rows"));
         };
         let proposed = candidates.as_ref().map_or(
             plan.window.saturating_sub(1),
@@ -2027,34 +2030,34 @@ impl MlxRunner {
             return Err(None);
         };
         let Some(ctx) = options.request_context else {
-            return Err(decline("no request context"));
+            return Err(decline(state, "no request context"));
         };
         if !self.dflash2_request_eligible(sampling, is_greedy, false) {
-            return Err(decline("request not eligible"));
+            return Err(decline(state, "request not eligible"));
         }
         if state.think_soft_close_armed || state.pending_direct.is_some() {
-            return Err(decline("think close armed or direct token pending"));
+            return Err(decline(state, "think close armed or direct token pending"));
         }
         if !(crate::fastpath::mtp_relaxed_target_verify_enabled()
             && crate::fastpath::mtp_linear_projected_replay_enabled())
         {
-            return Err(decline("relaxed projected-replay verify is off"));
+            return Err(decline(state, "relaxed projected-replay verify is off"));
         }
         let cfg = weights.config();
         let block = cfg.block_size as usize;
         let remaining = ctx.max_output_tokens.saturating_sub(ctx.generated_len) as usize;
         // The last tokens of the budget decode directly: a round commits several.
         if remaining < 2 {
-            return Err(decline("output budget exhausted"));
+            return Err(decline(state, "output budget exhausted"));
         }
         if state.ngram_in_think && self.dflash2_budget_active(options) {
-            return Err(decline("think budget requires single-token decode"));
+            return Err(decline(state, "think budget requires single-token decode"));
         }
         let Some(primary) = state
             .next_model_last_token
             .or_else(|| input_tokens.last().copied())
         else {
-            return Err(decline("no anchor token"));
+            return Err(decline(state, "no anchor token"));
         };
         let token_offset = state.cache.seq_len();
         if state
@@ -2063,13 +2066,15 @@ impl MlxRunner {
             .is_some_and(|dflash| dflash.handed_off.is_some())
             && !self.resume_dflash2(state)
         {
-            return Err(decline("parked on the handoff route"));
+            return Err(decline(state, "parked on the handoff route"));
         }
         match state.dflash2.as_ref() {
-            None => return Err(decline("no captured prompt state")),
-            Some(dflash) if dflash.disabled => return Err(decline("disabled for this request")),
+            None => return Err(decline(state, "no captured prompt state")),
+            Some(dflash) if dflash.disabled => {
+                return Err(decline(state, "disabled for this request"));
+            }
             Some(dflash) if dflash.pending_hidden.is_none() => {
-                return Err(decline("no pending hidden rows"));
+                return Err(decline(state, "no pending hidden rows"));
             }
             Some(dflash) if dflash.captured_rows != token_offset => {
                 tracing::debug!(
@@ -2078,7 +2083,7 @@ impl MlxRunner {
                     cache = token_offset,
                     "DFlash2 captured rows disagree with the cache"
                 );
-                return Err(decline("captured rows disagree with the cache"));
+                return Err(decline(state, "captured rows disagree with the cache"));
             }
             Some(_) => {}
         }
@@ -2429,7 +2434,7 @@ impl MlxRunner {
                 dflash.restore_drafter_cursor(cursor);
                 dflash.park_for_retry(self.dflash2_handoff_target());
             }
-            return decline("linear verify evaluation failed");
+            return decline(state, "linear verify evaluation failed");
         }
         if adopted {
             verify_cache.clear_linear_prefix_checkpoint();
