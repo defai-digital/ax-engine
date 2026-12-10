@@ -22,7 +22,6 @@ END = "<!-- qwen38-m5-modes:end -->"
 MODEL_ORDER = ("flash", "dense")
 MODEL_NAMES = {"flash": "Qwen 3.8 Flash Next", "dense": "Qwen 3.8 27B"}
 MODES = ("direct", "dflash2")
-MODE_CATEGORIES = ["Direct greedy", "DFlash2"]
 ENGINE_NAMES = {
     "ax-engine": "AX Engine",
     "splash": "Splash",
@@ -33,6 +32,7 @@ ENGINE_NAMES = {
     "ds4": "ds4",
 }
 MODE_NAMES = {"direct": "Direct greedy", "dflash2": "DFlash2"}
+STATUS_NAMES = {"passed": "Measured", "unsupported_pack": "Pack unsupported", "startup_failed": "Startup failed"}
 RERUN_MARK = " †"
 RERUN_NOTE = (
     "† Median of three runs interleaved with the neighbouring † rows, with 150 seconds of "
@@ -59,8 +59,8 @@ def figure_name(model):
     return f"perf-qwen38-{'27b' if model == 'dense' else 'flash-next'}-m5-modes.svg"
 
 
-def rate(value):
-    return f"{value:.2f}" if value else "0"
+def rate(row, metric):
+    return f"{row[metric]:,.2f}" if row["status"] == "passed" else "—"
 
 
 def first_text(row, size):
@@ -72,15 +72,17 @@ def first_text(row, size):
 def render(model, rows, path):
     by_engine = {}
     for row in rows:
-        by_engine.setdefault(row["engine"], {})[row["mode"]] = row
+        if row["status"] == "passed":
+            by_engine.setdefault(row["engine"], {})[row["mode"]] = row
     engines = list(by_engine)
+    modes = [mode for mode in MODES if any(mode in by_engine[engine] for engine in engines)]
     series = [(ENGINE_NAMES[engine], M5_ENGINE_COLORS[engine]) for engine in engines]
 
     def panel(metric, title):
         values, suffix = [], []
         for engine in engines:
             mode_values, mode_suffix = [], []
-            for mode in MODES:
+            for mode in modes:
                 row = by_engine[engine].get(mode)
                 if row is None:
                     mode_values.append(None)
@@ -90,8 +92,8 @@ def render(model, rows, path):
                     mode_suffix.append("†" if row.get("session") == "paired-rerun" else None)
             values.append(mode_values)
             suffix.append(mode_suffix)
-        return {"title": title, "categories": MODE_CATEGORIES, "values": values, "suffix": suffix,
-                "missing": "not run"}
+        return {"title": title, "categories": [MODE_NAMES[mode] for mode in modes],
+                "values": values, "suffix": suffix, "missing": "—"}
 
     name = MODEL_NAMES[model]
     bar_chart(
@@ -99,11 +101,12 @@ def render(model, rows, path):
         title=f"{name} AXQ MXFP4",
         subtitle="MacBook Pro M5 Max 128 GB · one active streaming request · greedy",
         series=series,
-        panels=[panel("decode_tok_s", "Decode"), panel("prefill_tok_s", "Effective prefill")],
+        panels=[panel("decode_tok_s", "Decode (output tok/s)"),
+                panel("prefill_tok_s", "Effective prefill (input tok/s)")],
         xlabel="Tokens per second · each panel has its own scale",
-        note="† Median of three interleaved runs. Zero means that configuration did not finish.",
+        note="† Median of three interleaved runs. The table lists unsupported packs and failed starts.",
         share_scale=False,
-        fmt=lambda value: "0" if not value else f"{value:,.2f}",
+        fmt=lambda value: f"{value:,.2f}",
         legend_columns=4,
         description=f"{name} decode and effective prefill by engine and greedy mode on M5 Max. "
                     "Versions are in the README table.",
@@ -130,7 +133,7 @@ def length_engines(records):
 
 def render_length(records, path):
     lengths = by_length(records)
-    engines = [engine for engine, _ in length_engines(records)]
+    engines = sorted((engine for engine, _ in length_engines(records)), key=lambda engine: engine == "ax-engine")
 
     def panel(title, keep):
         tokens = [count for count in lengths if keep(count)]
@@ -199,19 +202,22 @@ def tables(versions, grouped, lengths):
             f"![{name} decode and effective prefill by engine version and mode on M5 Max.](docs/assets/{chart})",
             "",
             "| Engine and mode | Decode (output tok/s) | Effective prefill (input tok/s) "
-            "| First text, 127–128 input tokens (s) | First text, 1,492 input tokens (s) |",
-            "| --- | ---: | ---: | ---: | ---: |",
+            "| First text, 127–128 input tokens (s) | First text, 1,492 input tokens (s) | Result |",
+            "| --- | ---: | ---: | ---: | ---: | --- |",
         ]
         parts += [
-            f"| {label(row, versions)} | {rate(row['decode_tok_s'])} | {rate(row['prefill_tok_s'])} "
-            f"| {first_text(row, 'short')} | {first_text(row, 'long')} |"
+            f"| {label(row, versions)} | {rate(row, 'decode_tok_s')} | {rate(row, 'prefill_tok_s')} "
+            f"| {first_text(row, 'short')} | {first_text(row, 'long')} "
+            f"| {STATUS_NAMES.get(row['status'], row['status'].replace('_', ' ').capitalize())} |"
             for row in rows
         ]
         parts.append("")
         if any(row.get("session") == "paired-rerun" for row in rows):
             parts += [RERUN_NOTE, ""]
         if model == "flash":
+            parts += ["<details>", "<summary>Flash Next first-text latency by input length</summary>", ""]
             parts += length_table(lengths)
+            parts += ["</details>", ""]
     return "\n".join(parts + [END])
 
 
@@ -223,7 +229,10 @@ def main():
     versions = campaign["engine_versions"]
     records = [json.loads(line) for line in (CAMPAIGN / "results.jsonl").read_text().splitlines()]
     grouped = {
-        model: [row for row in records if row["model"] == model and row["engine"] in ENGINE_NAMES]
+        model: sorted(
+            (row for row in records if row["model"] == model and row["engine"] in ENGINE_NAMES),
+            key=lambda row: row["engine"] == "ax-engine",
+        )
         for model in MODEL_ORDER
     }
     lengths = [

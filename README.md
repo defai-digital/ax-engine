@@ -12,12 +12,16 @@
 
 </div>
 
-Run chat, embeddings, and supported vision and speech models locally on Apple
-Silicon. AX Engine runs inference with MLX. Chat in the macOS app, connect an
-OpenAI-compatible client to the local server, or run inference in-process with
-the Python or Rust SDK.
+Run language, embedding, and supported vision and speech models locally
+on Apple Silicon with MLX. Choose how you want to start.
 
-[Install for macOS](#install-ax-engine-for-macos) · [Use the CLI](#run-the-cli-server) · [Choose a model](#models) · [Performance](#performance) · [Documentation](docs/README.md)
+| If you want to | Start here |
+| --- | --- |
+| Chat or serve models from a desktop app | [Install the macOS app](#install-ax-engine-for-macos) |
+| Serve models from Terminal or connect an OpenAI-compatible client | [Run the CLI server](#run-the-cli-server) |
+| Run inference inside Python or Rust | [SDK setup and examples](docs/sdk/README.md) |
+
+[Choose a model](#models) · [Performance](#performance) · [Documentation](docs/README.md)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/ax-engine-macos-catalog.png">
@@ -103,16 +107,23 @@ The default alias selects [AutomatosX/AX-Qwen3.8-27B-MLX-AXQ-MXFP4-MTP at `b2c53
 
 ### MacBook Pro M5 Max 128 GB
 
-The tables compare pinned AXQ MXFP4 packs with one active request. On the
-three-prompt, 64-output-token workload, Qwen 3.8 27B delivered 35.46 output
-tokens/s with direct greedy decoding and 113.40 with DFlash2. DFlash2 needs
-a matching local drafter for eligible greedy text. The 27B comparison uses
-the same drafter weights across engines. [DFlash2 setup and eligibility](docs/mtp/README.md#dflash2) · [Optional draft-tree calibration](docs/DFLASH2-TREE-VERIFY.md#train-a-branch-probability-calibrator)
+The measurements below use pinned AXQ MXFP4 packs on one MacBook Pro
+with one active streaming request. The decode workload uses code, math
+and prose prompts with a 64-token output cap.
 
-**Decode** counts visible output tokens after the first streamed text chunk.
-**Effective prefill** divides the difference in input length by the difference
-in first-text latency across two prompts. A zero marks a configuration that
-did not complete the workload. [Workload, route checks and reproduction](benchmarks/results/qwen38-m5-modes-20261125/README.md)
+- **Qwen 3.8 27B.** AX Engine measured 35.46 output tok/s in direct
+  greedy mode and 113.40 with DFlash2. Splash measured 108.93 with the
+  same drafter on this workload. DFlash2 needs a matching local drafter
+  and eligible greedy text. [DFlash2 setup](docs/mtp/README.md#dflash2)
+- **Qwen 3.8 Flash Next.** Direct decode rates were close at 59.74 tok/s
+  for AX Engine and 59.60 for oMLX. First-text latency depends on the input
+  length and is reported separately.
+
+Decode measures output after the first streamed text chunk. Effective
+prefill estimates the input-token rate from the difference between two
+first-text probes, so it can move differently from absolute first-text
+latency. A dash means the configuration did not produce that metric.
+[Workload, route checks and reproduction](benchmarks/results/qwen38-m5-modes-20261125/README.md) · [Draft-tree calibration](docs/DFLASH2-TREE-VERIFY.md#train-a-branch-probability-calibrator)
 
 <!-- qwen38-m5-modes:begin -->
 
@@ -120,17 +131,20 @@ did not complete the workload. [Workload, route checks and reproduction](benchma
 
 ![Qwen 3.8 Flash Next decode and effective prefill by engine version and mode on M5 Max.](docs/assets/perf-qwen38-flash-next-m5-modes.svg)
 
-| Engine and mode | Decode (output tok/s) | Effective prefill (input tok/s) | First text, 127–128 input tokens (s) | First text, 1,492 input tokens (s) |
-| --- | ---: | ---: | ---: | ---: |
-| AX Engine 8.1.0+02ab4a08 (Direct greedy) † | 59.74 | 2841.18 | 0.21 | 0.69 |
-| oMLX 0.8.2 (Direct greedy) † | 59.60 | 4061.45 | 0.36 | 0.70 |
-| mlx-lm 0.32.0 (Direct greedy) | 0 | 0 | — | — |
-| MTPLX 2.12.3 (Direct greedy) | 0 | 0 | — | — |
-| TensorFold 1.3.4 (Direct greedy) | 0 | 0 | — | — |
-| ds4 19b3f501 (Direct greedy) | 0 | 0 | — | — |
-| Splash 1.7.0 (DFlash2) | 0 | 0 | — | — |
+| Engine and mode | Decode (output tok/s) | Effective prefill (input tok/s) | First text, 127–128 input tokens (s) | First text, 1,492 input tokens (s) | Result |
+| --- | ---: | ---: | ---: | ---: | --- |
+| oMLX 0.8.2 (Direct greedy) † | 59.60 | 4,061.45 | 0.36 | 0.70 | Measured |
+| mlx-lm 0.32.0 (Direct greedy) | — | — | — | — | Pack unsupported |
+| MTPLX 2.12.3 (Direct greedy) | — | — | — | — | Startup failed |
+| TensorFold 1.3.4 (Direct greedy) | — | — | — | — | Pack unsupported |
+| ds4 19b3f501 (Direct greedy) | — | — | — | — | Pack unsupported |
+| Splash 1.7.0 (DFlash2) | — | — | — | — | Pack unsupported |
+| AX Engine 8.1.0+02ab4a08 (Direct greedy) † | 59.74 | 2,841.18 | 0.21 | 0.69 | Measured |
 
 † Median of three runs interleaved with the neighbouring † rows, with 150 seconds of rest before each run, in one later session on the same day; the other rows are single runs from the original session. See the [campaign notes](benchmarks/results/qwen38-m5-modes-20261125/README.md#paired-rerun).
+
+<details>
+<summary>Flash Next first-text latency by input length</summary>
 
 **First text by input length**, one cold direct greedy request. The servers ran one after another in the order AX Engine, oMLX, AX Engine, with 150 seconds of rest before each; the AX Engine column is the mean of its two runs. Lower is better. [Measurements and method](docs/performance/flash-next-moe-gather-tiles-2026-11-26.md).
 
@@ -151,22 +165,24 @@ did not complete the workload. [Workload, route checks and reproduction](benchma
 | 9,123 | 4.405 | 4.522 | −3% |
 | 13,023 | 6.352 | 6.441 | −1% |
 
+</details>
+
 #### Qwen 3.8 27B MXFP4
 
 ![Qwen 3.8 27B decode and effective prefill by engine version and mode on M5 Max.](docs/assets/perf-qwen38-27b-m5-modes.svg)
 
-| Engine and mode | Decode (output tok/s) | Effective prefill (input tok/s) | First text, 127–128 input tokens (s) | First text, 1,492 input tokens (s) |
-| --- | ---: | ---: | ---: | ---: |
-| AX Engine 8.1.0+02ab4a08 (Direct greedy) † | 35.46 | 1028.41 | 0.16 | 1.49 |
-| AX Engine 8.1.0+02ab4a08 (DFlash2) † | 113.40 | 1023.89 | 0.16 | 1.49 |
-| Splash 1.7.0 (DFlash2) † | 108.93 | 1323.63 | 0.17 | 1.20 |
-| oMLX 0.8.2 (Direct greedy) † | 34.68 | 1060.18 | 0.22 | 1.51 |
-| oMLX 0.8.2 (DFlash2) | 40.02 | 1027.14 | 0.30 | 1.65 |
-| mlx-lm 0.32.0 (Direct greedy) | 31.92 | 857.92 | 0.24 | 1.83 |
-| MTPLX 2.12.3 (Direct greedy) | 31.18 | 800.05 | 0.24 | 1.94 |
-| TensorFold 1.3.4 (Direct greedy) | 0 | 0 | — | — |
-| TensorFold 1.3.4 (DFlash2) | 0 | 0 | — | — |
-| ds4 19b3f501 (Direct greedy) | 0 | 0 | — | — |
+| Engine and mode | Decode (output tok/s) | Effective prefill (input tok/s) | First text, 127–128 input tokens (s) | First text, 1,492 input tokens (s) | Result |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Splash 1.7.0 (DFlash2) † | 108.93 | 1,323.63 | 0.17 | 1.20 | Measured |
+| oMLX 0.8.2 (Direct greedy) † | 34.68 | 1,060.18 | 0.22 | 1.51 | Measured |
+| oMLX 0.8.2 (DFlash2) | 40.02 | 1,027.14 | 0.30 | 1.65 | Measured |
+| mlx-lm 0.32.0 (Direct greedy) | 31.92 | 857.92 | 0.24 | 1.83 | Measured |
+| MTPLX 2.12.3 (Direct greedy) | 31.18 | 800.05 | 0.24 | 1.94 | Measured |
+| TensorFold 1.3.4 (Direct greedy) | — | — | — | — | Pack unsupported |
+| TensorFold 1.3.4 (DFlash2) | — | — | — | — | Pack unsupported |
+| ds4 19b3f501 (Direct greedy) | — | — | — | — | Pack unsupported |
+| AX Engine 8.1.0+02ab4a08 (Direct greedy) † | 35.46 | 1,028.41 | 0.16 | 1.49 | Measured |
+| AX Engine 8.1.0+02ab4a08 (DFlash2) † | 113.40 | 1,023.89 | 0.16 | 1.49 | Measured |
 
 † Median of three runs interleaved with the neighbouring † rows, with 150 seconds of rest before each run, in one later session on the same day; the other rows are single runs from the original session. See the [campaign notes](benchmarks/results/qwen38-m5-modes-20261125/README.md#paired-rerun).
 
@@ -178,12 +194,14 @@ requests, see the [performance guide](docs/performance/README.md) and
 
 ## Components and workflow
 
-![AX Engine components and workflow](docs/images/ax-engine-components.svg)
+![HTTP and in-process callers enter the session layer. For a native generation step, AX admits runnable work, plans a decode-first batch, executes it with MLX, and emits output deltas.](docs/images/ax-engine-components.svg)
 
-The server routes requests to a model session. The engine schedules prefill
-and decode, manages the KV cache, and runs the model graph with MLX.
-Allowlisted models can share one server process and clients select them by
-model ID. [Architecture](docs/ARCHITECTURE.md) · [Multi-model serving](docs/SERVER.md#multi-model-serving) · [Scheduler](docs/SCHEDULER.md) · [KV cache](docs/KV-CACHE.md)
+HTTP clients connect to `ax-engine-server`; Rust and Python hosts can
+embed the session API. Each native model served over HTTP keeps its own
+session and scheduler. The core chooses a route-compatible batch, MLX
+executes the step, and the engine returns output deltas. HTTP streaming
+sends those deltas as SSE chunks, which can contain multiple tokens.
+[Architecture](docs/ARCHITECTURE.md) · [SDKs](docs/sdk/README.md) · [Multi-model serving](docs/SERVER.md#multi-model-serving) · [Scheduler](docs/SCHEDULER.md) · [KV cache](docs/KV-CACHE.md)
 
 ## Documentation
 

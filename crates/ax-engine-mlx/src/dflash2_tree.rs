@@ -719,11 +719,22 @@ mod tests {
     /// tables are the ones the rows' root paths imply.
     #[test]
     fn device_tree_matches_host_reference() {
-        const P: usize = 7;
+        device_tree_matches_host_reference_over::<7>();
+    }
+
+    /// The same over a block of sixteen: fifteen draft positions.
+    #[test]
+    fn device_tree_matches_host_reference_over_a_block_of_sixteen() {
+        device_tree_matches_host_reference_over::<15>();
+    }
+
+    fn device_tree_matches_host_reference_over<const P: usize>() {
         const K: usize = 16;
-        let calibration = TreeCalibration::parse(
-            r#"{"version":1,"slope":0.2,"intercepts":[10,-10,-10,-10,-10,-10,-10]}"#,
-        )
+        // One intercept per draft position: a model of another depth is ignored.
+        let intercepts = format!("10{}", ",-10".repeat(P - 1));
+        let calibration = TreeCalibration::parse(&format!(
+            r#"{{"version":1,"slope":0.2,"intercepts":[{intercepts}]}}"#
+        ))
         .expect("valid model");
         let mut ranking_changed = false;
         for (seed, rows, spread, model) in [

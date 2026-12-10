@@ -3,7 +3,7 @@ use std::collections::BTreeMap;
 use ax_engine_core::RequestId;
 use ax_engine_core::scheduler::{
     DFLASH2_ACCEPTED_REQUEST_PREFIX, DFLASH2_DRAFTED_REQUEST_PREFIX, ExecutionMode,
-    PREFILL_SPLIT_END_ROUTE_PREFIX, prefill_split_end_route_key,
+    PREFILL_SPLIT_END_ROUTE_PREFIX, ROUTE_EVIDENCE_REQUEST_PREFIX, prefill_split_end_route_key,
 };
 
 use crate::generate::GenerateRouteReport;
@@ -28,6 +28,19 @@ pub(super) fn apply_dflash2_step(
 ) -> Dflash2TokenDelta {
     let mut delta = Dflash2TokenDelta::default();
     for (key, count) in decisions {
+        if let Some(scoped) = key.strip_prefix(ROUTE_EVIDENCE_REQUEST_PREFIX) {
+            if let Some((id, label)) = scoped.split_once(':')
+                && let Ok(request_id) = id.parse::<u64>()
+                && let Some(route) = routes.get_mut(&request_id)
+            {
+                let value = route
+                    .crossover_decisions
+                    .entry(format!("axq_route_{label}"))
+                    .or_default();
+                *value = value.saturating_add(*count);
+            }
+            continue;
+        }
         let (request, route_key, total) =
             if let Some(id) = key.strip_prefix(DFLASH2_DRAFTED_REQUEST_PREFIX) {
                 (id, DFLASH2_DRAFTED, &mut delta.drafted)
@@ -421,6 +434,59 @@ mod tests {
         assert_eq!(report.route.decision(DFLASH2_ACCEPTED), Some(6));
         // Other batch telemetry still merges into the terminal report.
         assert_eq!(report.route.decision("ax_mlx_step_request_set"), Some(7));
+    }
+
+    #[test]
+    fn route_evidence_is_request_owned_and_kept_across_steps() {
+        let mut routes = BTreeMap::from([
+            (17, GenerateRouteReport::default()),
+            (21, GenerateRouteReport::default()),
+        ]);
+        let first = [
+            (
+                format!("{ROUTE_EVIDENCE_REQUEST_PREFIX}17:decode_rounds"),
+                1,
+            ),
+            (
+                format!("{ROUTE_EVIDENCE_REQUEST_PREFIX}21:decode_rounds"),
+                1,
+            ),
+            (
+                format!("{ROUTE_EVIDENCE_REQUEST_PREFIX}17:decline_output-budget-exhausted"),
+                1,
+            ),
+            (
+                format!("{ROUTE_EVIDENCE_REQUEST_PREFIX}21:dflash2_rounds"),
+                1,
+            ),
+        ];
+        assert_eq!(
+            apply_dflash2_step(&first, &mut routes),
+            Dflash2TokenDelta::default()
+        );
+        let next = [
+            (
+                format!("{ROUTE_EVIDENCE_REQUEST_PREFIX}21:decode_rounds"),
+                1,
+            ),
+            (
+                format!("{ROUTE_EVIDENCE_REQUEST_PREFIX}21:handoff_direct"),
+                1,
+            ),
+        ];
+        apply_dflash2_step(&next, &mut routes);
+        assert_eq!(routes[&17].decision("axq_route_decode_rounds"), Some(1));
+        assert_eq!(routes[&21].decision("axq_route_decode_rounds"), Some(2));
+        assert_eq!(
+            routes[&17].decision("axq_route_decline_output-budget-exhausted"),
+            Some(1)
+        );
+        assert_eq!(
+            routes[&21].decision("axq_route_decline_output-budget-exhausted"),
+            None
+        );
+        assert_eq!(routes[&21].decision("axq_route_dflash2_rounds"), Some(1));
+        assert_eq!(routes[&21].decision("axq_route_handoff_direct"), Some(1));
     }
 
     #[test]

@@ -126,6 +126,7 @@ mod pipeline;
 mod prefill_schedule;
 mod prefix_cache;
 mod restore_value;
+mod route_evidence;
 mod runner_telemetry;
 mod snapshot_cuts;
 mod step_telemetry;
@@ -678,6 +679,7 @@ struct RequestState {
     /// Set when the linear DFlash2 verify fence fails after rebind. The cache
     /// is not restored; `run_item` fails this request and drops the state.
     dflash2_verify_fence_error: Option<String>,
+    dflash2_decline_reason: Option<&'static str>,
     /// A DFlash2 round verified by this step's cohort pre-pass.
     dflash2_staged: Option<dflash2_decode::Dflash2StagedVerify>,
 }
@@ -1404,6 +1406,7 @@ impl RequestState {
             semantic_checkpoint_cut: None,
             dflash2_prefix_snapshots: Default::default(),
             dflash2_verify_fence_error: None,
+            dflash2_decline_reason: None,
             dflash2_staged: None,
         }
     }
@@ -3994,6 +3997,7 @@ impl MlxRunner {
         let mut runs = Vec::with_capacity(row_count);
         let mut continuing = Vec::with_capacity(row_count);
         let mut should_clear_cache = false;
+        let evidence_enabled = route_evidence::enabled();
         for (row_ordinal, mut row) in rows.into_iter().enumerate() {
             let mut timings = DirectPipelineTimings::default();
             if let Some(prepared) = row.prepared.take() {
@@ -4054,11 +4058,7 @@ impl MlxRunner {
                 should_clear_cache = true;
                 runs.push((
                     row.item_index,
-                    errored_item_run(
-                        row.request_id,
-                        "FA KV block pool exhausted under explicit \
-                         AX_MLX_FA_KV_BLOCK_POOL_MAX_BLOCKS cap",
-                    ),
+                    errored_item_run(row.request_id, FA_KV_BLOCK_POOL_EXHAUSTED),
                 ));
                 continue;
             }
@@ -4108,6 +4108,7 @@ impl MlxRunner {
                 ngram_acceleration: row.state.ngram_acceleration,
                 mtp_telemetry: row.state.mtp_telemetry,
                 dflash2_token_delta: [0; 2],
+                route_evidence: evidence_enabled.then(route_evidence::Counters::direct_round),
                 flash_next_mtp_telemetry: row.state.flash_next_mtp.telemetry,
                 gemma4_assistant_mtp_telemetry: row.state.gemma4_assistant_mtp_telemetry,
                 gemma4_unified_multimodal_telemetry: Gemma4UnifiedMultimodalTelemetry::default(),
@@ -4417,6 +4418,7 @@ impl MlxRunner {
         let mut continuing = Vec::with_capacity(row_count);
         let mut runs = Vec::with_capacity(row_count);
         for (row_ordinal, mut row) in rows.into_iter().enumerate() {
+            let evidence_before = route_evidence::Counters::begin(&mut row.state);
             let mut mtp_timings = MtpStepTimings::default();
             let (accept_count, draft_hidden, tail_token) = match row.target {
                 None => {
@@ -4629,11 +4631,7 @@ impl MlxRunner {
                 should_clear_cache = true;
                 runs.push((
                     row.item_index,
-                    errored_item_run(
-                        row.request_id,
-                        "FA KV block pool exhausted under explicit \
-                         AX_MLX_FA_KV_BLOCK_POOL_MAX_BLOCKS cap",
-                    ),
+                    errored_item_run(row.request_id, FA_KV_BLOCK_POOL_EXHAUSTED),
                 ));
                 continue;
             }
@@ -4665,6 +4663,7 @@ impl MlxRunner {
                 ngram_acceleration: row.state.ngram_acceleration,
                 mtp_telemetry: row.state.mtp_telemetry,
                 dflash2_token_delta: [0; 2],
+                route_evidence: evidence_before.map(|before| before.finish(&row.state)),
                 flash_next_mtp_telemetry: row.state.flash_next_mtp.telemetry,
                 gemma4_assistant_mtp_telemetry: row.state.gemma4_assistant_mtp_telemetry,
                 gemma4_unified_multimodal_telemetry: Gemma4UnifiedMultimodalTelemetry::default(),
@@ -5601,6 +5600,7 @@ impl ExecutionRunner for MlxRunner {
                 gemma4_assistant_mtp_coalesced_forward_rows = forward_rows;
                 for (item_index, result) in runs {
                     batched_idx.insert(item_index);
+                    result.append_route_evidence(&mut route_metadata.crossover_decisions);
                     ngram_acceleration.merge_from(result.ngram_acceleration);
                     mtp_telemetry.merge_from(result.mtp_telemetry);
                     flash_next_mtp_telemetry.merge_from(result.flash_next_mtp_telemetry);
@@ -5785,6 +5785,10 @@ impl ExecutionRunner for MlxRunner {
                     &group_items,
                     &input.request_contexts,
                 );
+                route_evidence::append_direct_updates(
+                    &updates,
+                    &mut route_metadata.crossover_decisions,
+                );
                 request_updates.extend(updates);
                 batched_idx.extend(bootstrap_joiners);
             } else {
@@ -5828,6 +5832,10 @@ impl ExecutionRunner for MlxRunner {
                     &group_items,
                     &input.request_contexts,
                     &mtp_transition_ids,
+                );
+                route_evidence::append_direct_updates(
+                    &updates,
+                    &mut route_metadata.crossover_decisions,
                 );
                 request_updates.extend(updates);
                 batched_forward_rows = group.len();
@@ -5899,6 +5907,7 @@ impl ExecutionRunner for MlxRunner {
                 row_exact_coalesced_forward_rows = forward_rows;
                 for (item_index, result) in runs {
                     batched_idx.insert(item_index);
+                    result.append_route_evidence(&mut route_metadata.crossover_decisions);
                     ngram_acceleration.merge_from(result.ngram_acceleration);
                     mtp_telemetry.merge_from(result.mtp_telemetry);
                     flash_next_mtp_telemetry.merge_from(result.flash_next_mtp_telemetry);
@@ -6047,6 +6056,7 @@ impl ExecutionRunner for MlxRunner {
                     ),
                 ]);
             }
+            result.append_route_evidence(&mut route_metadata.crossover_decisions);
             decode_telemetry.merge_from(result.decode_telemetry);
             gemma4_moe_profile.merge_from(result.gemma4_moe_profile);
             moe_profile.merge_from(result.moe_profile);
@@ -6250,9 +6260,9 @@ impl ExecutionRunner for MlxRunner {
                 %message,
                 "expert paging failed during the step; failing its requests"
             );
-            route_metadata
-                .crossover_decisions
-                .retain(|(key, _)| !ax_engine_core::scheduler::is_request_dflash2_decision(key));
+            route_metadata.crossover_decisions.retain(|(key, _)| {
+                !ax_engine_core::scheduler::is_request_scoped_internal_decision(key)
+            });
             for update in &mut request_updates {
                 update.error = Some(message.clone());
                 update.output_token = None;
@@ -7642,32 +7652,7 @@ impl MlxRunner {
         };
         let token_ids = &item.input_token_slice;
         if token_ids.is_empty() {
-            return MlxItemRun {
-                update: RequestExecutionUpdate {
-                    request_id: item.request_id,
-                    tokens_executed: 0,
-                    output_token: None,
-                    output_tokens: Vec::new(),
-                    stop_reason: None,
-                    error: Some("empty token slice".into()),
-                    diffusion_schedule: None,
-                },
-                ngram_acceleration: NgramAccelerationTelemetry::default(),
-                mtp_telemetry: MtpTelemetry::default(),
-                dflash2_token_delta: [0; 2],
-                flash_next_mtp_telemetry: FlashNextMtpTelemetry::default(),
-                gemma4_assistant_mtp_telemetry: Gemma4AssistantMtpTelemetry::default(),
-                gemma4_unified_multimodal_telemetry: Gemma4UnifiedMultimodalTelemetry::default(),
-                decode_telemetry: DecodeTelemetry::default(),
-                gemma4_moe_profile: Gemma4MoeProfileSnapshot::default(),
-                moe_profile: MoeProfileSnapshot::default(),
-                linear_attention_profile: LinearAttentionProfileSnapshot::default(),
-                dense_ffn_fastpath: DenseFfnFastpathSnapshot::default(),
-                prefill_profile: PrefillProfileSnapshot::default(),
-                decode_profile: DecodeProfileSnapshot::default(),
-                kv_usage: MlxKVCacheUsage::default(),
-                prefix_cache: MlxPrefixCacheTelemetry::default(),
-            };
+            return errored_item_run(item.request_id, "empty token slice");
         }
 
         let max_output = ctx.map(|c| c.max_output_tokens).unwrap_or(1);
@@ -7764,6 +7749,7 @@ impl MlxRunner {
             })
         };
         let dflash2_before = state.mtp_telemetry.dflash2_tokens();
+        let evidence_before = route_evidence::Counters::begin(&mut state);
         // Grammar-constrained requests sample every row through the host
         // sampler with the mask of the current grammar position.
         let grammar_vocab = sampling
@@ -9256,6 +9242,7 @@ impl MlxRunner {
         // Re-insert state only if the request continues — lock held briefly.
         let ngram_acceleration = state.ngram_acceleration;
         let mtp_telemetry = state.mtp_telemetry;
+        let route_evidence = evidence_before.map(|before| before.finish(&state));
         let flash_next_mtp_telemetry = state.flash_next_mtp.telemetry;
         let gemma4_assistant_mtp_telemetry = state.gemma4_assistant_mtp_telemetry;
         let decode_telemetry = state.decode_telemetry;
@@ -9289,10 +9276,7 @@ impl MlxRunner {
             // returning a token computed past the cap; do not re-insert
             // state (mirrors every other terminal path below).
             clear_cache();
-            return errored_item_run(
-                item.request_id,
-                "FA KV block pool exhausted under explicit AX_MLX_FA_KV_BLOCK_POOL_MAX_BLOCKS cap",
-            );
+            return errored_item_run(item.request_id, FA_KV_BLOCK_POOL_EXHAUSTED);
         }
 
         if stop_reason.is_none() {
@@ -9341,6 +9325,7 @@ impl MlxRunner {
             },
             ngram_acceleration,
             mtp_telemetry,
+            route_evidence,
             dflash2_token_delta: {
                 let [drafted, accepted] = mtp_telemetry.dflash2_tokens();
                 [
@@ -20416,6 +20401,7 @@ struct MlxItemRun {
     ngram_acceleration: NgramAccelerationTelemetry,
     mtp_telemetry: MtpTelemetry,
     dflash2_token_delta: [u32; 2],
+    route_evidence: Option<route_evidence::Counters>,
     flash_next_mtp_telemetry: FlashNextMtpTelemetry,
     gemma4_assistant_mtp_telemetry: Gemma4AssistantMtpTelemetry,
     gemma4_unified_multimodal_telemetry: Gemma4UnifiedMultimodalTelemetry,
@@ -20429,6 +20415,17 @@ struct MlxItemRun {
     kv_usage: MlxKVCacheUsage,
     prefix_cache: MlxPrefixCacheTelemetry,
 }
+
+impl MlxItemRun {
+    fn append_route_evidence(&self, decisions: &mut Vec<(String, u32)>) {
+        if let Some(counters) = &self.route_evidence {
+            counters.append(self.update.request_id, decisions);
+        }
+    }
+}
+
+const FA_KV_BLOCK_POOL_EXHAUSTED: &str =
+    "FA KV block pool exhausted under explicit AX_MLX_FA_KV_BLOCK_POOL_MAX_BLOCKS cap";
 
 fn errored_item_run(request_id: RequestId, error: impl Into<String>) -> MlxItemRun {
     MlxItemRun {
@@ -20444,6 +20441,7 @@ fn errored_item_run(request_id: RequestId, error: impl Into<String>) -> MlxItemR
         ngram_acceleration: NgramAccelerationTelemetry::default(),
         mtp_telemetry: MtpTelemetry::default(),
         dflash2_token_delta: [0; 2],
+        route_evidence: None,
         flash_next_mtp_telemetry: FlashNextMtpTelemetry::default(),
         gemma4_assistant_mtp_telemetry: Gemma4AssistantMtpTelemetry::default(),
         gemma4_unified_multimodal_telemetry: Gemma4UnifiedMultimodalTelemetry::default(),

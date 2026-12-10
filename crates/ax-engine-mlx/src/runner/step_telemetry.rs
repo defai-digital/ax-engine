@@ -61,6 +61,8 @@ pub(super) struct MtpTelemetry {
     /// the route it took (1 MTP, 2 direct).
     pub(super) dflash2_handoff_round: u32,
     pub(super) dflash2_handoff_target: u32,
+    pub(super) dflash2_handoffs: [u32; 2],
+    pub(super) dflash2_rounds: u32,
     /// Times a parked request probed DFlash2 again, and whether a parked
     /// step's rows could not be kept (the request then stays parked).
     pub(super) dflash2_probes: u32,
@@ -507,9 +509,16 @@ impl MtpTelemetry {
     pub(super) fn record_dflash2_handoff(&mut self, round: u32, target: u32) {
         self.dflash2_handoff_round = round;
         self.dflash2_handoff_target = target;
+        if let Some(count) = self
+            .dflash2_handoffs
+            .get_mut(target.wrapping_sub(1) as usize)
+        {
+            *count = count.saturating_add(1);
+        }
     }
 
     pub(super) fn record_dflash2_drafts(&mut self, drafted: usize, committed: usize) {
+        self.dflash2_rounds = self.dflash2_rounds.saturating_add(1);
         let as_u32 = |n: usize| u32::try_from(n).unwrap_or(u32::MAX);
         self.draft_source_dflash2_tokens = self
             .draft_source_dflash2_tokens
@@ -686,6 +695,11 @@ impl MtpTelemetry {
         self.dflash2_handoff_target = self
             .dflash2_handoff_target
             .max(other.dflash2_handoff_target);
+        for slot in 0..self.dflash2_handoffs.len() {
+            self.dflash2_handoffs[slot] =
+                self.dflash2_handoffs[slot].saturating_add(other.dflash2_handoffs[slot]);
+        }
+        self.dflash2_rounds = self.dflash2_rounds.saturating_add(other.dflash2_rounds);
         self.dflash2_probes = self.dflash2_probes.saturating_add(other.dflash2_probes);
         self.draft_source_dflash2_tokens = self
             .draft_source_dflash2_tokens

@@ -247,6 +247,13 @@ pub(crate) fn env_flag_default_on(name: &str) -> bool {
     std::env::var(name).map_or(true, |raw| parse_bool_value(&raw))
 }
 
+/// Opt-in per-request route evidence (`AX_MLX_ROUTE_EVIDENCE`).
+/// Counters stay off unless the flag uses a truthy spelling.
+pub(crate) fn route_evidence_enabled() -> bool {
+    static ENABLED: OnceLock<bool> = OnceLock::new();
+    *ENABLED.get_or_init(|| env_flag("AX_MLX_ROUTE_EVIDENCE"))
+}
+
 /// Opt-in value-priced prefix restore (`AX_MLX_PREFIX_RESTORE_VALUE`) and
 /// semantic snapshot cut points (`AX_MLX_PREFIX_SEMANTIC_CUTS`) are resolved
 /// in `ax-engine-core` so the request edge and the runner agree on them (the
