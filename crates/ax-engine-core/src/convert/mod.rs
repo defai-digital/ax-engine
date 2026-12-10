@@ -180,13 +180,26 @@ set {strict_env}=0 to allow, or map the tensors (sample: {sample})"
 pub fn convert_hf_model_dir(model_dir: &Path) -> Result<NativeModelManifest, ConvertError> {
     let mut config = load_hf_config(model_dir)?;
     let model_type = resolve_model_type(&config)?;
+    if model_type == "qwen4_moe" {
+        qwen4_moe::validate_config(&config)?;
+    }
     validate_unlimited_ocr_attention(&config, &model_type, std::iter::empty::<&str>())?;
     if model_type.starts_with("embedding_gemma2") {
         embedding_gemma2::prepare_config(&mut config, &model_type)?;
     }
     let family = model_family_for_type(&model_type, &config)?;
     let arch = resolve_architecture(&config, &model_type)?;
-    let safetensors_files = find_safetensors_files(model_dir)?;
+    let mut safetensors_files = find_safetensors_files(model_dir)?;
+    if model_type == "qwen4_moe" {
+        // mtp.safetensors and bundled dflash2/ are independent checkpoints.
+        safetensors_files.retain(|path| {
+            path.parent() == Some(model_dir)
+                && path
+                    .file_name()
+                    .and_then(|name| name.to_str())
+                    .is_some_and(|name| name.starts_with("model"))
+        });
+    }
     let all_tensors = parse_all_safetensors_headers(model_dir, &safetensors_files)?;
     validate_unlimited_ocr_attention(
         &config,
@@ -208,9 +221,12 @@ pub fn convert_hf_model_dir(model_dir: &Path) -> Result<NativeModelManifest, Con
     } else {
         None
     };
-    let flash_next_weight_index = (family.family_name == "qwen4_exp")
+    let flash_next_weight_index = matches!(family.family_name, "qwen4_exp" | "qwen4_moe")
         .then(|| qwen4_exp_layout::read_source_weight_map(model_dir))
         .flatten();
+    if model_type == "qwen4_moe" {
+        qwen4_moe::validate_index(model_dir, flash_next_weight_index.as_ref(), &all_tensors)?;
+    }
     let (mut mapped_tensors, dropped_ledger) = map_tensors(
         &config,
         &all_tensors,
@@ -218,6 +234,11 @@ pub fn convert_hf_model_dir(model_dir: &Path) -> Result<NativeModelManifest, Con
         converted_v4.as_ref().map(|converted| &converted.consumed),
         flash_next_weight_index.as_ref(),
     )?;
+    if model_type == "qwen4_moe"
+        && let Some(index) = &flash_next_weight_index
+    {
+        qwen4_moe::validate_sidecars(&mapped_tensors, index)?;
+    }
     if is_deepseek_v4(&model_type) {
         // Name match treats `switch_mlp.gate_proj` as fused. When the same
         // layer also has `switch_mlp.up_proj`, the pair is split experts.
@@ -243,7 +264,7 @@ pub fn convert_hf_model_dir(model_dir: &Path) -> Result<NativeModelManifest, Con
             "convert_dropped_unrecognised_tensors"
         );
     }
-    if !dropped_ledger.is_empty() && convert_strict_tensors() {
+    if !dropped_ledger.is_empty() && (convert_strict_tensors() || model_type == "qwen4_moe") {
         return Err(ConvertError::DroppedTensorsStrict {
             count: dropped_ledger.count,
             media_role_hits: dropped_ledger.media_role_hits,
@@ -852,6 +873,7 @@ mod embedding_gemma2;
 mod hf_config;
 mod model_family;
 pub mod qwen4_exp_layout;
+pub(crate) mod qwen4_moe;
 pub(crate) use qwen4_exp_layout::{
     audited_mxfp4_runtime_format, audited_mxfp8_runtime_format,
     experimental_runtime_admission as admit_experimental_flash_next,
@@ -1250,7 +1272,7 @@ fn match_tensor(name: &str, family: &ModelFamily) -> Option<(NativeTensorRole, O
         return (name != "alignment_heads").then_some((NativeTensorRole::Other, None));
     }
 
-    if family.family_name == "qwen4_exp" {
+    if matches!(family.family_name, "qwen4_exp" | "qwen4_moe") {
         if let Some(result) = match_qwen4_exp_ngram_tensor(name) {
             return Some(result);
         }
@@ -1276,7 +1298,7 @@ fn match_tensor(name: &str, family: &ModelFamily) -> Option<(NativeTensorRole, O
         {
             return Some(result);
         }
-        if name.contains(".self_attn.indexer.") {
+        if family.family_name == "qwen4_exp" && name.contains(".self_attn.indexer.") {
             return Some((NativeTensorRole::Other, None));
         }
         // Speculative MTP sidecar: preserve names, do not load as the primary trunk.
@@ -1342,7 +1364,7 @@ fn match_tensor(name: &str, family: &ModelFamily) -> Option<(NativeTensorRole, O
     // tensors are language layers.
     if matches!(
         family.family_name,
-        "qwen3_vl" | "qwen3_vl_moe" | "qwen3_5" | "qwen4_exp"
+        "qwen3_vl" | "qwen3_vl_moe" | "qwen3_5" | "qwen4_exp" | "qwen4_moe"
     ) && (name.starts_with("vision_tower.")
         || name.starts_with("visual.")
         || name.starts_with("model.visual."))
@@ -1758,7 +1780,7 @@ fn map_tensors(
         });
     }
 
-    let flash_next_weights = if family.family_name == "qwen4_exp" {
+    let flash_next_weights = if matches!(family.family_name, "qwen4_exp" | "qwen4_moe") {
         mapped
             .iter()
             .filter_map(|spec| Some((spec.name.strip_suffix(".weight")?, spec)))

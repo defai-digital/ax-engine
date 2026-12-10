@@ -91,7 +91,7 @@ fn ple_geometry(cfg: &NativeQwen4ExpConfig) -> Result<PleGeometry, NativeModelEr
 }
 
 pub(super) fn validate(manifest: &NativeModelManifest) -> Result<(), NativeModelError> {
-    if manifest.model_family != "qwen4_exp" {
+    if !matches!(manifest.model_family.as_str(), "qwen4_exp" | "qwen4_moe") {
         return Err(invalid(format!(
             "qwen4_exp validator requires model_family qwen4_exp, got {:?}",
             manifest.model_family
