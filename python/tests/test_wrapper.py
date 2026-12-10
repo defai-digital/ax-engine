@@ -873,6 +873,11 @@ class ReplacementSuffixDecoder:
         return "ok" + "\ufffd" if tokens else ""
 
 
+class HeldStopSuffixDecoder(ReplacementSuffixDecoder):
+    def decode(self, tokens: list[int]) -> str:
+        return "okO\ufffd" if tokens else ""
+
+
 class ScriptedTokenStepSession:
     """Session double yielding step events with token deltas but no
     delta_text — the native MLX stream shape — then a terminal response.
@@ -3592,6 +3597,69 @@ class WrapperContractTests(unittest.TestCase):
         self.assertIn('"finish_reason":"stop"', body)
         self.assertNotIn("tool_calls", body)
 
+    def test_openai_mlx_shim_stop_ignores_later_calls_and_leading_whitespace(self) -> None:
+        client, session = self._make_openai_shim_client()
+        session.finish_reason = "stop"
+        cases = (
+            (
+                'Example <tool_call>invalid</tool_call> STOP '
+                '<tool_call>{"name":"lookup","arguments":{}}</tool_call>',
+                "STOP",
+                "Example <tool_call>invalid</tool_call> ",
+            ),
+            (
+                "Example <tool_call>invalid</tool_call> STOP "
+                "<tool_call><function=lookup>{}</function></tool_call>",
+                "STOP",
+                "Example <tool_call>invalid</tool_call> ",
+            ),
+            (
+                '\n\n<tool_call>{"name":"lookup","arguments":{}}</tool_call>',
+                "\n\n",
+                "",
+            ),
+        )
+        for output_text, stop, expected_content in cases:
+            with self.subTest(stop=stop):
+                session.output_text = output_text
+                nonstream = self._shim_tool_chat(client, stop=[stop])
+                choice = nonstream.json()["choices"][0]
+                self.assertEqual(choice["finish_reason"], "stop")
+                self.assertEqual(choice["message"]["content"], expected_content)
+                self.assertNotIn("tool_calls", choice["message"])
+
+                stream = self._shim_tool_chat(client, stream=True, stop=[stop])
+                payloads = _sse_data_payloads(
+                    [line for line in stream.text.splitlines() if line.startswith("data: ")]
+                )
+                choices = [payload["choices"][0] for payload in payloads]
+                content = "".join(choice["delta"].get("content") or "" for choice in choices)
+                self.assertEqual(content, expected_content)
+                self.assertFalse(any("tool_calls" in choice["delta"] for choice in choices))
+                self.assertEqual(choices[-1]["finish_reason"], "stop")
+
+    def test_openai_mlx_shim_client_stop_does_not_create_streamed_tool_call(self) -> None:
+        client, session = self._make_openai_shim_client()
+        session.finish_reason = "stop"
+        session.output_text = (
+            '<tool_call>{"name":"lookup","arguments":{}}STOP</tool_call>'
+        )
+
+        nonstream = self._shim_tool_chat(client, stop=["STOP"])
+        nonstream_choice = nonstream.json()["choices"][0]
+        self.assertEqual(nonstream_choice["finish_reason"], "stop")
+        self.assertNotIn("tool_calls", nonstream_choice["message"])
+
+        stream = self._shim_tool_chat(client, stream=True, stop=["STOP"])
+        payloads = _sse_data_payloads(
+            [line for line in stream.text.splitlines() if line.startswith("data: ")]
+        )
+        streamed_choices = [payload["choices"][0] for payload in payloads]
+        content = "".join(choice["delta"].get("content") or "" for choice in streamed_choices)
+        self.assertEqual(content, nonstream_choice["message"]["content"])
+        self.assertFalse(any("tool_calls" in choice["delta"] for choice in streamed_choices))
+        self.assertEqual(streamed_choices[-1]["finish_reason"], "stop")
+
     def test_openai_mlx_shim_rejects_choice_options_it_cannot_honor(self) -> None:
         client, _session = self._make_openai_shim_client()
         base = {"model": "qwen3_dense", "max_tokens": 4}
@@ -4495,6 +4563,41 @@ hello
         for model_id in ("qwen3", "Qwen3-8B", "Qwen3-8B-4bit", "tiel-coder-35b-axq-mxfp4-extra"):
             self.assertEqual(openai_server.qwen_tool_contract_style(model_id), "json_tools")
 
+    def test_openai_mlx_shim_tiel_tool_prompt_matches_server(self) -> None:
+        openai_server = importlib.import_module("ax_engine.openai_server")
+        model_ids = (
+            "tiel-coder-35b-axq-mxfp4",
+            "tiel-coder-35b-axq-mxfp8",
+            "cyber-tiel-coder-35b-axq-mxfp4",
+            "cyber-tiel-coder-35b-axq-mxfp8",
+            "AutomatosX/AX-Tiel-Coder-35B-A3B-MLX-AXQ-MXFP4-MTP",
+            "AutomatosX/AX-Tiel-Coder-35B-A3B-MLX-AXQ-MXFP8-MTP",
+            "AutomatosX/AX-Cyber-Tiel-Coder-35B-A3B-MLX-AXQ-MXFP4-MTP",
+            "AutomatosX/AX-Cyber-Tiel-Coder-35B-A3B-MLX-AXQ-MXFP8-MTP",
+        )
+        tools = [
+            {
+                "type": "function",
+                "function": {"name": "read_file", "parameters": {"type": "object"}},
+            }
+        ]
+        for model_id in model_ids:
+            with self.subTest(model_id=model_id):
+                prompt = openai_server.render_chat_prompt(
+                    [{"role": "user", "content": "Read README.md"}],
+                    model_id,
+                    tools,
+                    "required",
+                )
+                self.assertTrue(prompt.startswith("<|im_start|>system\n# Tools"), prompt)
+                self.assertIn('"name":"read_file"', prompt)
+                self.assertIn("<function=example_function_name>", prompt)
+                self.assertIn("<|im_start|>user\nRead README.md<|im_end|>\n", prompt)
+                self.assertTrue(
+                    prompt.endswith(openai_server.QWEN_CHATML_ASSISTANT_GENERATION_PROMPT),
+                    prompt,
+                )
+
     def test_openai_mlx_shim_tool_choice_none_disables_tools(self) -> None:
         openai_server = importlib.import_module("ax_engine.openai_server")
         tools = [{"type": "function", "function": {"name": "lookup", "parameters": {}}}]
@@ -4548,6 +4651,35 @@ hello
         self.assertNotIn("\ufffd", "".join(texts))
         self.assertEqual(finishes[-1], "length")
 
+    def test_openai_mlx_shim_legacy_final_flush_applies_client_stop(self) -> None:
+        openai_server = importlib.import_module("ax_engine.openai_server")
+        cases = ((ReplacementSuffixDecoder(), "\ufffd"), (HeldStopSuffixDecoder(), "O\ufffd"))
+        for decoder, stop in cases:
+            for kind in ("completion", "chat"):
+                with self.subTest(decoder=type(decoder).__name__, kind=kind):
+                    session = ScriptedTokenStepSession(
+                        ([1],), finish_reason="max_output_tokens"
+                    )
+                    chunks = list(
+                        openai_server.stream_completion_chunks(
+                            session,
+                            decoder,
+                            "qwen3_dense",
+                            [1],
+                            {"max_tokens": 1, "stop": [stop]},
+                            kind,
+                        )
+                    )
+                    choices = [payload["choices"][0] for payload in _sse_data_payloads(chunks)]
+                    if kind == "chat":
+                        text = "".join(
+                            choice["delta"].get("content") or "" for choice in choices
+                        )
+                    else:
+                        text = "".join(choice["text"] for choice in choices)
+                    self.assertEqual(text, "ok")
+                    self.assertEqual(choices[-1]["finish_reason"], "stop")
+
     def test_openai_mlx_shim_streaming_stop_split_across_deltas(self) -> None:
         # A stop string split across two deltas must not leak its prefix,
         # matching what the non-streaming path returns for the same text.
@@ -4577,6 +4709,126 @@ hello
                 self.assertEqual("".join(texts), expected_text)
                 self.assertEqual(finishes[-1], expected_finish)
                 self.assertIn("stop_sequences", session.stream_kwargs[0])
+
+    def test_openai_mlx_shim_streaming_stop_emits_the_same_chunks_from_pending_text(self) -> None:
+        # The stream searches only the held suffix and the new delta. Each case
+        # lists the text of every content chunk, so a held prefix that leaks,
+        # is emitted late or is dropped shows up as a different chunk list.
+        openai_server = importlib.import_module("ax_engine.openai_server")
+        cases = [
+            # A stop split across deltas.
+            (("xxSTO", "Pyy"), ["STOP"], ["xx"], "stop"),
+            # The first stop to complete wins, ties by the earlier start:
+            # "bc" ends before "abcd" does.
+            (("xa", "bc", "dy"), ["abcd", "bc"], ["x", "a"], "stop"),
+            (("xabcdy",), ["abcd", "bc"], ["xa"], "stop"),
+            # Empty deltas between the halves of a stop.
+            (("ST", "", "OP!"), ["STOP"], [], "stop"),
+            (("a", "", "b"), ["STOP"], ["a", "b"], "length"),
+            # A held prefix that a later delta does not complete is released
+            # with that delta, and a new prefix inside it is held again.
+            (("xxSTO", "Qyy"), ["STOP"], ["xx", "STOQyy"], "length"),
+            (("xS", "TS", "TOP"), ["STOP"], ["x", "ST"], "stop"),
+            # One stop is a prefix of another.
+            (("xS", "TO"), ["ST", "STOP"], ["x"], "stop"),
+            # Non-ASCII stops.
+            (("a\u00e9", "\U0001f31fb"), ["\u00e9\U0001f31f"], ["a"], "stop"),
+            (("a\u00e9", "xb"), ["\u00e9\U0001f31f"], ["a", "\u00e9xb"], "length"),
+            # Nothing completes the stop: the terminal event releases it.
+            (("xxSTO",), ["STOP"], ["xx", "STO"], "length"),
+            # A stop that only text already emitted could start does not match.
+            (("xxST", "Qab", "OP"), ["STOP"], ["xx", "STQab", "OP"], "length"),
+        ]
+        for deltas, stops, expected_chunks, expected_finish in cases:
+            for kind in ("completion", "chat"):
+                with self.subTest(deltas=deltas, stops=stops, kind=kind):
+                    chunks = list(
+                        openai_server.stream_completion_chunks(
+                            ScriptedDeltaTextSession(deltas),
+                            FakeShimTokenizer(),
+                            "qwen3_dense",
+                            [1],
+                            {"max_tokens": 8, "stop": stops},
+                            kind,
+                        )
+                    )
+                    choices = [payload["choices"][0] for payload in _sse_data_payloads(chunks)]
+                    if kind == "chat":
+                        texts = [choice["delta"].get("content") or "" for choice in choices]
+                    else:
+                        texts = [choice["text"] for choice in choices]
+                    self.assertEqual([text for text in texts if text], expected_chunks)
+                    self.assertEqual(choices[-1]["finish_reason"], expected_finish)
+
+    def test_openai_mlx_shim_streaming_stop_search_does_not_grow_with_the_stream(self) -> None:
+        # Searching the text already emitted on every delta made a long
+        # stream quadratic. The search input stays bounded by the longest
+        # stop and the delta, whatever the stream has emitted so far.
+        openai_server = importlib.import_module("ax_engine.openai_server")
+        stops = ["STOP", "</end_of_turn>"]
+        deltas = tuple(" tok" if index % 5 else " ST" for index in range(600))
+        searched: list[int] = []
+        real_truncate = openai_server.truncate_at_stop
+
+        def recording_truncate(text: str, stop_list: list[str]) -> tuple[str, bool]:
+            searched.append(len(text))
+            return real_truncate(text, stop_list)
+
+        with patch.object(openai_server, "truncate_at_stop", recording_truncate):
+            chunks = list(
+                openai_server.stream_completion_chunks(
+                    ScriptedDeltaTextSession(deltas),
+                    FakeShimTokenizer(),
+                    "qwen3_dense",
+                    [1],
+                    {"max_tokens": 600, "stop": stops},
+                    "completion",
+                )
+            )
+
+        payloads = _sse_data_payloads(chunks)
+        text = "".join(payload["choices"][0]["text"] for payload in payloads)
+        self.assertEqual(text, "".join(deltas))
+        self.assertEqual(payloads[-1]["choices"][0]["finish_reason"], "length")
+        self.assertEqual(len(searched), len(deltas))
+        longest_delta = max(len(delta) for delta in deltas)
+        longest_stop = max(len(stop) for stop in stops)
+        self.assertLessEqual(max(searched), longest_stop - 1 + longest_delta)
+
+    def test_openai_mlx_shim_held_stop_prefix_matches_the_exhaustive_scan(self) -> None:
+        openai_server = importlib.import_module("ax_engine.openai_server")
+
+        def exhaustive(text: str, stops: list[str]) -> tuple[str, str]:
+            longest_stop = max((len(stop) for stop in stops), default=0)
+            for hold_len in range(min(longest_stop - 1, len(text)), 0, -1):
+                suffix = text[-hold_len:]
+                if any(len(suffix) < len(stop) and stop.startswith(suffix) for stop in stops):
+                    return text[:-hold_len], suffix
+            return text, ""
+
+        split = openai_server.split_held_stop_prefix
+        # The last character of a stop alone never holds anything.
+        self.assertEqual(split("xxP", ["STOP"]), ("xxP", ""))
+        self.assertEqual(split("xxS", ["S"]), ("xxS", ""))
+        self.assertEqual(split("", ["STOP"]), ("", ""))
+        self.assertEqual(split("xaba", ["abab", "ba"]), ("x", "aba"))
+        alphabet = "ab\u00e9"
+        texts = [""] + [
+            "".join(chars)
+            for size in (1, 2, 3, 4)
+            for chars in itertools.product(alphabet, repeat=size)
+        ]
+        stop_sets = [
+            [],
+            ["a"],
+            ["ab"],
+            ["aba", "b\u00e9"],
+            ["abab", "ba", "\u00e9"],
+            ["aab", "abb"],
+        ]
+        for stops in stop_sets:
+            for text in texts:
+                self.assertEqual(split(text, stops), exhaustive(text, stops), (text, stops))
 
     def test_openai_mlx_shim_token_stream_does_not_swallow_multibyte_glyphs(self) -> None:
         # Native MLX steps carry tokens with delta_text=None, so the shim

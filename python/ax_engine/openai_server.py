@@ -168,7 +168,7 @@ def render_chat_prompt(
 
 def chat_prompt_template(model_id: str) -> str:
     normalized = model_id.lower()
-    if "qwen" in normalized:
+    if "qwen" in normalized or is_qwen35_class_named_finetune(model_id):
         return "qwen_chatml"
     # Llama 4 Instruct uses `<|header_start|>` / `<|eot|>` framing, distinct
     # from the Llama 3.x `<|start_header_id|>` / `<|eot_id|>` markers
@@ -593,7 +593,11 @@ def split_held_stop_prefix(text: str, stops: list[str]) -> tuple[str, str]:
     it. The held suffix is re-examined when the next delta arrives and must
     be flushed at end of stream when no stop ever completes.
     """
-    longest_stop = max((len(stop) for stop in stops), default=0)
+    # Most deltas end on a character no stop holds before its last position,
+    # so nothing can be held: answer that without scanning suffix lengths.
+    if not text or not any(stop.find(text[-1], 0, len(stop) - 1) >= 0 for stop in stops):
+        return text, ""
+    longest_stop = max(len(stop) for stop in stops)
     for hold_len in range(min(longest_stop - 1, len(text)), 0, -1):
         suffix = text[-hold_len:]
         if any(len(suffix) < len(stop) and stop.startswith(suffix) for stop in stops):
@@ -646,10 +650,37 @@ def resolve_tool_chat_stop(
     an opener (inside or past a call) loses to a call that parses. Without a
     parsed call the stop applies as in plain chat.
     """
-    truncated, stop_hit = truncate_at_stop(text.strip(), stops)
-    if stop_hit and ("<tool_call>" not in truncated or not extract_tool_calls(text)[1]):
+    truncated, stop_hit = truncate_at_stop(text, stops)
+    if stop_hit and not tool_call_starts_before(text, len(truncated)):
         return truncated, "stop", True
     return text, native_finish, False
+
+
+def tool_call_starts_before(content: str, limit: int) -> bool:
+    """Whether a valid tool call opens before the given character offset."""
+    search_from = 0
+    while True:
+        start = content.find("<tool_call>", search_from)
+        if start < 0 or start >= limit:
+            return False
+        function, _suffix_start = parse_tool_call_at(content, start)
+        if function is not None:
+            return True
+        search_from = start + len("<tool_call>")
+
+
+def parse_tool_call_at(content: str, start: int) -> tuple[dict[str, str] | None, int]:
+    body_start = start + len("<tool_call>")
+    function = None
+    suffix_start = len(content)
+    end = content.find("</tool_call>", body_start)
+    if end < 0:
+        function = parse_tool_call_body(content[body_start:].strip())
+    while end >= 0 and function is None:
+        function = parse_tool_call_body(content[body_start:end].strip())
+        suffix_start = end + len("</tool_call>")
+        end = content.find("</tool_call>", end + 1)
+    return function, suffix_start
 
 
 def extract_tool_calls(content: str) -> tuple[str, list[dict[str, Any]] | None]:
@@ -669,15 +700,7 @@ def extract_tool_calls(content: str) -> tuple[str, list[dict[str, Any]] | None]:
         if start < 0:
             break
         body_start = start + len("<tool_call>")
-        function = None
-        suffix_start = len(remaining)
-        end = remaining.find("</tool_call>", body_start)
-        if end < 0:
-            function = parse_tool_call_body(remaining[body_start:].strip())
-        while end >= 0 and function is None:
-            function = parse_tool_call_body(remaining[body_start:end].strip())
-            suffix_start = end + len("</tool_call>")
-            end = remaining.find("</tool_call>", end + 1)
+        function, suffix_start = parse_tool_call_at(remaining, start)
         if function is None:
             search_from = body_start
             continue
@@ -725,7 +748,8 @@ def parse_tool_call_function(payload: Any) -> dict[str, str] | None:
 def parse_qwen_function_tool_call(body: str) -> dict[str, str] | None:
     function_marker = "<function="
     function_start = body.find(function_marker)
-    if function_start < 0:
+    nested_call_start = body.find("<tool_call>")
+    if function_start < 0 or 0 <= nested_call_start < function_start:
         return None
     name_start = function_start + len(function_marker)
     name_end = body.find(">", name_start)
@@ -1109,7 +1133,7 @@ def create_app(
                 text = result_text(result, tokenizer)
                 # Client stops apply to visible content only; a parsed tool
                 # call is never truncated (same contract as the Rust server).
-                text, buffered_finish, _stop_hit = resolve_tool_chat_stop(
+                text, buffered_finish, stop_hit = resolve_tool_chat_stop(
                     text,
                     client_stop_sequences(payload),
                     finish_reason(result.finish_reason),
@@ -1119,6 +1143,7 @@ def create_app(
                     result.request_id,
                     text,
                     buffered_finish,
+                    parse_tool_calls=not stop_hit,
                     include_usage=stream_include_usage(payload),
                     token_usage=result_usage(result, input_tokens),
                 )
@@ -1449,7 +1474,6 @@ def stream_completion_chunks(
     prev_text_len = 0
     role_emitted = False
     stops = client_stop_sequences(payload)
-    emitted_text = ""
     held_text = ""
     stop_hit = False
     streamed_delta_text = False
@@ -1490,15 +1514,20 @@ def stream_completion_chunks(
                     # prefix, so the longest suffix of the pending text that
                     # could still complete a stop is held back until the next
                     # delta disambiguates it.
-                    candidate = emitted_text + held_text + new_text
-                    truncated, stop_hit = truncate_at_stop(candidate, stops)
-                    pending = truncated[len(emitted_text) :]
+                    #
+                    # Only the held suffix and the new delta are searched. Text
+                    # already emitted cannot start a match: every suffix of the
+                    # stream that is a proper prefix of a stop lies inside
+                    # ``held_text`` (see ``split_held_stop_prefix``), and a
+                    # match completed by an earlier delta ended the stream.
+                    # Searching the whole emitted text again on every delta
+                    # made a long stream quadratic in its length.
+                    pending, stop_hit = truncate_at_stop(held_text + new_text, stops)
                     if stop_hit:
                         new_text, held_text = pending, ""
                     else:
                         new_text, held_text = split_held_stop_prefix(pending, stops)
                 if new_text:
-                    emitted_text += new_text
                     emit_role = kind == "chat" and not role_emitted
                     role_emitted = role_emitted or emit_role
                     yield sse_chunk(
@@ -1520,22 +1549,6 @@ def stream_completion_chunks(
             elif event.event == "response" and event.response is not None:
                 response_prompt_token_count = getattr(event.response, "prompt_token_count", None)
                 response_output_token_count = getattr(event.response, "output_token_count", None)
-                # No later delta can complete a stop: flush whatever prefix was
-                # held back against a stop split across deltas.
-                if held_text:
-                    emit_role = kind == "chat" and not role_emitted
-                    role_emitted = role_emitted or emit_role
-                    yield sse_chunk(
-                        stream_id,
-                        created,
-                        model_id,
-                        held_text,
-                        None,
-                        kind,
-                        emit_role=emit_role,
-                    )
-                    emitted_text += held_text
-                    held_text = ""
                 # Flush any remaining text from incomplete UTF-8 sequences when
                 # the stream path never supplied delta_text (legacy fallback).
                 # On a delta_text stream prev_text_len counts engine delta
@@ -1544,21 +1557,30 @@ def stream_completion_chunks(
                 # trailing U+FFFD the engine deliberately withheld), so the
                 # re-decode flush must be skipped there entirely; the
                 # delta_text-is-None check on this event cannot detect that.
+                remaining = ""
                 if accumulated_tokens and not streamed_delta_text and event.delta_text is None:
                     final_text = tokenizer.decode(accumulated_tokens)
                     remaining = final_text[prev_text_len:]
-                    if remaining:
-                        emit_role = kind == "chat" and not role_emitted
-                        role_emitted = role_emitted or emit_role
-                        yield sse_chunk(
-                            stream_id,
-                            created,
-                            model_id,
-                            remaining,
-                            None,
-                            kind,
-                            emit_role=emit_role,
-                        )
+                # No later delta can complete a stop. Release the held prefix and
+                # legacy decoder remainder together so a stop spanning both cannot
+                # leak, and report the same finish reason as the non-stream path.
+                # As above, a match cannot start in text already emitted.
+                pending = held_text + remaining
+                held_text = ""
+                if pending and stops:
+                    pending, stop_hit = truncate_at_stop(pending, stops)
+                if pending:
+                    emit_role = kind == "chat" and not role_emitted
+                    role_emitted = role_emitted or emit_role
+                    yield sse_chunk(
+                        stream_id,
+                        created,
+                        model_id,
+                        pending,
+                        None,
+                        kind,
+                        emit_role=emit_role,
+                    )
                 # OpenAI spec: the role must appear in at least one chunk. If no
                 # content chunks were emitted (0-token completion), emit a role-only
                 # chunk before the finish_reason chunk so clients can read the role.
@@ -1569,7 +1591,7 @@ def stream_completion_chunks(
                     created,
                     model_id,
                     "",
-                    finish_reason(event.response.finish_reason),
+                    "stop" if stop_hit else finish_reason(event.response.finish_reason),
                     kind,
                 )
     except Exception as error:
@@ -1672,12 +1694,13 @@ def stream_buffered_tool_chat_chunks(
     text: str,
     terminal_reason: str | None,
     *,
+    parse_tool_calls: bool = True,
     include_usage: bool = False,
     token_usage: dict[str, int] | None = None,
 ) -> Iterator[str]:
     stream_id = f"chatcmpl-{request_id}"
     created = int(time.time())
-    content, tool_calls = extract_tool_calls(text)
+    content, tool_calls = extract_tool_calls(text) if parse_tool_calls else (text, None)
     role_emitted = False
     if content:
         yield chat_sse_payload(
