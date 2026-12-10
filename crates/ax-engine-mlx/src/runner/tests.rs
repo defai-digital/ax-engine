@@ -10648,6 +10648,165 @@ fn direct_pipeline_emits_the_token_from_the_last_available_kv_slot() {
     }
 }
 
+fn unique_route_decision(output: &RunnerOutput, name: &str) -> Option<u32> {
+    let mut matches = output
+        .route_metadata
+        .crossover_decisions
+        .iter()
+        .filter_map(|(key, count)| (key == name).then_some(*count));
+    let result = matches.next();
+    assert!(matches.next().is_none(), "duplicate route decision: {name}");
+    result
+}
+
+#[test]
+fn grouped_direct_decode_emits_request_local_route_evidence() {
+    use ax_engine_core::{ExecutionBatch, RouteMetadata, StepId};
+
+    const CHILD: &str = "AX_MLX_GROUPED_DIRECT_EVIDENCE_TEST_CHILD";
+    let Ok(evidence) = std::env::var(CHILD) else {
+        for evidence in ["0", "1"] {
+            let output = std::process::Command::new(std::env::current_exe().unwrap())
+                .args([
+                    "--exact",
+                    "runner::tests::grouped_direct_decode_emits_request_local_route_evidence",
+                    "--nocapture",
+                ])
+                .env(CHILD, evidence)
+                .env("AX_MLX_ROUTE_EVIDENCE", evidence)
+                .env("AX_MLX_BATCHED_DECODE", "1")
+                .env("AX_MLX_SKIP_DECODE_ROUTE_TELEMETRY", "0")
+                .output()
+                .unwrap();
+            let stdout = String::from_utf8_lossy(&output.stdout);
+            assert!(
+                output.status.success(),
+                "{stdout}\n{}",
+                String::from_utf8_lossy(&output.stderr)
+            );
+            assert!(stdout.contains("test result: ok. 1 passed;"), "{stdout}");
+        }
+        return;
+    };
+
+    let mut manifest = dense_manifest();
+    manifest.model_family = "qwen3".into();
+    let artifacts = write_artifacts(manifest);
+    let shared_weights = MlxSharedWeightsCell::new();
+    let (_, weights) = forced_replay_test_model();
+    shared_weights.publish(Arc::new(weights));
+    let mut runner = MlxRunner::from_artifacts_with_runtime_shares(
+        &artifacts,
+        8,
+        true,
+        true,
+        None,
+        Some(&shared_weights),
+    )
+    .unwrap();
+    fs::remove_dir_all(artifacts.root_dir()).unwrap();
+    runner.disable_ngram_acceleration = true;
+    runner.mtp_requested = false;
+
+    for (tensor_batch, primed) in [(false, true), (true, true), (true, false)] {
+        runner.batched_decode_model_eligible = tensor_batch;
+        let items = [decode_claim(31, 2), decode_claim(32, 2)];
+        let contexts = items
+            .iter()
+            .map(|item| RunnerRequestContext {
+                request_id: item.request_id,
+                prompt_len: 2,
+                processed_prompt_tokens: 2,
+                generated_len: 1,
+                max_output_tokens: 2,
+                ignore_eos: true,
+                ..ctx_with_argmax(true)
+            })
+            .collect();
+        for item in &items {
+            let mut state = RequestState::new(1, 1, None);
+            let (logits, hidden) = forward_all_positions_with_post_norm(
+                &runner.cfg,
+                &runner.weights,
+                &[3, 4],
+                &mut state.cache,
+                0,
+            );
+            state.cache.advance(2);
+            eval(&[&logits, &hidden]);
+            state.decode_telemetry.decode_steps = 7;
+            state.dflash2_decline_reason = Some("old decline");
+            if primed {
+                state.pending_direct = Some(start_direct_pipeline(
+                    &runner.cfg,
+                    &runner.weights,
+                    2,
+                    &mut state.cache,
+                ));
+            }
+            runner.states.lock().insert(item.request_id, state);
+        }
+        let output = runner.run(RunnerInput {
+            block_size_tokens: 8,
+            memory_pressure: None,
+            block_tables: Vec::new(),
+            request_contexts: contexts,
+            request_multimodal_inputs: Vec::new(),
+            request_logit_biases: Vec::new(),
+            request_json_grammars: Vec::new(),
+            request_prefill_hints: Vec::new(),
+            execution_batch: ExecutionBatch {
+                step_id: StepId(1),
+                model_id: "qwen3".into(),
+                execution_plan_ref: None,
+                items: items.to_vec(),
+                total_scheduled_tokens: 2,
+                route_metadata: RouteMetadata {
+                    execution_plan: None,
+                    attention_route: None,
+                    kv_mode: None,
+                    prefix_cache_path: None,
+                    barrier_mode: None,
+                    crossover_decisions: Vec::new(),
+                },
+            },
+        });
+        let decision = |name: &str| unique_route_decision(&output, name);
+        let grouped_key = if tensor_batch {
+            "ax_mlx_batched_decode_rows"
+        } else {
+            "ax_mlx_row_exact_coalesced_decode_rows"
+        };
+        assert_eq!(
+            decision(grouped_key),
+            Some(2),
+            "tensor_batch={tensor_batch} primed={primed}"
+        );
+        assert_eq!(output.request_updates.len(), 2);
+        for update in &output.request_updates {
+            assert_eq!(update.stop_reason, Some(StopReason::MaxOutputTokens));
+            assert!(update.error.is_none());
+            let prefix = format!(
+                "{}{}:",
+                ax_engine_core::scheduler::ROUTE_EVIDENCE_REQUEST_PREFIX,
+                update.request_id.0,
+            );
+            let enabled = evidence == "1";
+            assert_eq!(
+                decision(&format!("{prefix}decode_rounds")),
+                enabled.then_some(1),
+                "{grouped_key} for request {}",
+                update.request_id.0,
+            );
+            assert_eq!(
+                decision(&format!("{prefix}mtp_drafted")),
+                enabled.then_some(0)
+            );
+            assert_eq!(decision(&format!("{prefix}decline_old-decline")), None);
+        }
+    }
+}
+
 #[test]
 fn ngram_preserves_the_last_available_hard_capped_kv_slot() {
     let mut manifest = dense_manifest();
@@ -11194,6 +11353,7 @@ fn gemma_coalesced_oracle_reuses_primed_direct_predictions() {
                 ])
                 .env(CHILD, "1")
                 .env("AX_MLX_BATCHED_DECODE", "1")
+                .env("AX_MLX_ROUTE_EVIDENCE", "1")
                 .env("AX_MLX_SKIP_DECODE_ROUTE_TELEMETRY", "0")
                 .env("AX_MLX_GEMMA4_ASSISTANT_MTP_COALESCED_VERIFY", "1")
                 .env("AX_MLX_GEMMA4_ASSISTANT_MTP_SEQUENTIAL_ORACLE", oracle)
@@ -11249,6 +11409,10 @@ fn gemma_coalesced_oracle_reuses_primed_direct_predictions() {
         state.direct_pipeline_emitted_tokens = 1;
         state.mtp_pending_draft = drafts.to_vec();
         state.mtp_pending_draft_sources = vec![MtpDraftSource::Gemma4Assistant; drafts.len()];
+        state.decode_telemetry.decode_steps = 7;
+        state.mtp_telemetry.draft_source_mtp_tokens = 5;
+        state.mtp_telemetry.accepted_source_mtp_tokens = 3;
+        state.dflash2_decline_reason = Some("old decline");
         assert_eq!(state.cache.seq_len(), 4);
         state
     };
@@ -11326,14 +11490,7 @@ fn gemma_coalesced_oracle_reuses_primed_direct_predictions() {
         },
     });
 
-    let decision = |name: &str| {
-        output
-            .route_metadata
-            .crossover_decisions
-            .iter()
-            .find(|(key, _)| key == name)
-            .map(|(_, count)| *count)
-    };
+    let decision = |name: &str| unique_route_decision(&output, name);
     assert_eq!(
         decision("ax_mlx_gemma4_assistant_mtp_coalesced_verify_rows"),
         Some(2)
@@ -11346,6 +11503,23 @@ fn gemma_coalesced_oracle_reuses_primed_direct_predictions() {
         decision("ax_mlx_gemma4_assistant_mtp_coalesced_verify_eval_barriers"),
         Some(0)
     );
+    let prefix = ax_engine_core::scheduler::ROUTE_EVIDENCE_REQUEST_PREFIX;
+    for request_id in [1, 2] {
+        assert_eq!(
+            decision(&format!("{prefix}{request_id}:decode_rounds")),
+            Some(1)
+        );
+        assert_eq!(
+            decision(&format!("{prefix}{request_id}:mtp_drafted")),
+            Some(2)
+        );
+        assert_eq!(
+            decision(&format!("{prefix}{request_id}:decline_old-decline")),
+            None
+        );
+    }
+    assert_eq!(decision(&format!("{prefix}1:mtp_accepted")), Some(1));
+    assert_eq!(decision(&format!("{prefix}2:mtp_accepted")), Some(0));
     assert_eq!(output.request_updates.len(), 2);
     let longer = &output.request_updates[0];
     let shorter = &output.request_updates[1];

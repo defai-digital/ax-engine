@@ -1,6 +1,6 @@
 //! Opt-in request-local counters for DFlash2 measurement clients.
 
-use ax_engine_core::{RequestId, scheduler::ROUTE_EVIDENCE_REQUEST_PREFIX};
+use ax_engine_core::{RequestExecutionUpdate, RequestId, scheduler::ROUTE_EVIDENCE_REQUEST_PREFIX};
 
 use super::RequestState;
 
@@ -8,6 +8,7 @@ pub(super) fn enabled() -> bool {
     crate::fastpath::route_evidence_enabled()
 }
 
+#[derive(Default)]
 pub(super) struct Counters {
     decode_rounds: u32,
     dflash2_rounds: u32,
@@ -18,7 +19,21 @@ pub(super) struct Counters {
 }
 
 impl Counters {
-    pub(super) fn from_state(state: &RequestState) -> Self {
+    pub(super) fn begin(state: &mut RequestState) -> Option<Self> {
+        enabled().then(|| {
+            state.dflash2_decline_reason = None;
+            Self::from_state(state)
+        })
+    }
+
+    pub(super) fn direct_round() -> Self {
+        Self {
+            decode_rounds: 1,
+            ..Self::default()
+        }
+    }
+
+    fn from_state(state: &RequestState) -> Self {
         let mtp = &state.mtp_telemetry;
         Self {
             decode_rounds: state.decode_telemetry.decode_steps,
@@ -34,7 +49,11 @@ impl Counters {
         }
     }
 
-    pub(super) fn since(self, before: Self) -> Self {
+    pub(super) fn finish(self, state: &RequestState) -> Self {
+        Self::from_state(state).since(self)
+    }
+
+    fn since(self, before: Self) -> Self {
         let dflash2_rounds = self.dflash2_rounds.saturating_sub(before.dflash2_rounds);
         Self {
             decode_rounds: self.decode_rounds.saturating_sub(before.decode_rounds),
@@ -50,7 +69,7 @@ impl Counters {
         }
     }
 
-    pub(super) fn append(self, request: RequestId, decisions: &mut Vec<(String, u32)>) {
+    pub(super) fn append(&self, request: RequestId, decisions: &mut Vec<(String, u32)>) {
         if self.decode_rounds == 0 {
             return;
         }
@@ -74,6 +93,22 @@ impl Counters {
                 format!("{ROUTE_EVIDENCE_REQUEST_PREFIX}{request}:decline_{label}"),
                 1,
             ));
+        }
+    }
+}
+
+/// Tensor batches (including the pipeline drain that seeds them) return one
+/// update per direct round and do not advance the private decode counters.
+pub(super) fn append_direct_updates(
+    updates: &[RequestExecutionUpdate],
+    decisions: &mut Vec<(String, u32)>,
+) {
+    if enabled() {
+        let round = Counters::direct_round();
+        for update in updates {
+            if update.error.is_none() && update.tokens_executed > 0 {
+                round.append(update.request_id, decisions);
+            }
         }
     }
 }

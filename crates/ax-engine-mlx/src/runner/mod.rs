@@ -3997,6 +3997,7 @@ impl MlxRunner {
         let mut runs = Vec::with_capacity(row_count);
         let mut continuing = Vec::with_capacity(row_count);
         let mut should_clear_cache = false;
+        let evidence_enabled = route_evidence::enabled();
         for (row_ordinal, mut row) in rows.into_iter().enumerate() {
             let mut timings = DirectPipelineTimings::default();
             if let Some(prepared) = row.prepared.take() {
@@ -4107,7 +4108,7 @@ impl MlxRunner {
                 ngram_acceleration: row.state.ngram_acceleration,
                 mtp_telemetry: row.state.mtp_telemetry,
                 dflash2_token_delta: [0; 2],
-                route_evidence: None,
+                route_evidence: evidence_enabled.then(route_evidence::Counters::direct_round),
                 flash_next_mtp_telemetry: row.state.flash_next_mtp.telemetry,
                 gemma4_assistant_mtp_telemetry: row.state.gemma4_assistant_mtp_telemetry,
                 gemma4_unified_multimodal_telemetry: Gemma4UnifiedMultimodalTelemetry::default(),
@@ -4417,6 +4418,7 @@ impl MlxRunner {
         let mut continuing = Vec::with_capacity(row_count);
         let mut runs = Vec::with_capacity(row_count);
         for (row_ordinal, mut row) in rows.into_iter().enumerate() {
+            let evidence_before = route_evidence::Counters::begin(&mut row.state);
             let mut mtp_timings = MtpStepTimings::default();
             let (accept_count, draft_hidden, tail_token) = match row.target {
                 None => {
@@ -4661,7 +4663,7 @@ impl MlxRunner {
                 ngram_acceleration: row.state.ngram_acceleration,
                 mtp_telemetry: row.state.mtp_telemetry,
                 dflash2_token_delta: [0; 2],
-                route_evidence: None,
+                route_evidence: evidence_before.map(|before| before.finish(&row.state)),
                 flash_next_mtp_telemetry: row.state.flash_next_mtp.telemetry,
                 gemma4_assistant_mtp_telemetry: row.state.gemma4_assistant_mtp_telemetry,
                 gemma4_unified_multimodal_telemetry: Gemma4UnifiedMultimodalTelemetry::default(),
@@ -5598,6 +5600,7 @@ impl ExecutionRunner for MlxRunner {
                 gemma4_assistant_mtp_coalesced_forward_rows = forward_rows;
                 for (item_index, result) in runs {
                     batched_idx.insert(item_index);
+                    result.append_route_evidence(&mut route_metadata.crossover_decisions);
                     ngram_acceleration.merge_from(result.ngram_acceleration);
                     mtp_telemetry.merge_from(result.mtp_telemetry);
                     flash_next_mtp_telemetry.merge_from(result.flash_next_mtp_telemetry);
@@ -5782,6 +5785,10 @@ impl ExecutionRunner for MlxRunner {
                     &group_items,
                     &input.request_contexts,
                 );
+                route_evidence::append_direct_updates(
+                    &updates,
+                    &mut route_metadata.crossover_decisions,
+                );
                 request_updates.extend(updates);
                 batched_idx.extend(bootstrap_joiners);
             } else {
@@ -5825,6 +5832,10 @@ impl ExecutionRunner for MlxRunner {
                     &group_items,
                     &input.request_contexts,
                     &mtp_transition_ids,
+                );
+                route_evidence::append_direct_updates(
+                    &updates,
+                    &mut route_metadata.crossover_decisions,
                 );
                 request_updates.extend(updates);
                 batched_forward_rows = group.len();
@@ -5896,6 +5907,7 @@ impl ExecutionRunner for MlxRunner {
                 row_exact_coalesced_forward_rows = forward_rows;
                 for (item_index, result) in runs {
                     batched_idx.insert(item_index);
+                    result.append_route_evidence(&mut route_metadata.crossover_decisions);
                     ngram_acceleration.merge_from(result.ngram_acceleration);
                     mtp_telemetry.merge_from(result.mtp_telemetry);
                     flash_next_mtp_telemetry.merge_from(result.flash_next_mtp_telemetry);
@@ -6044,9 +6056,7 @@ impl ExecutionRunner for MlxRunner {
                     ),
                 ]);
             }
-            if let Some(counters) = result.route_evidence {
-                counters.append(item.request_id, &mut route_metadata.crossover_decisions);
-            }
+            result.append_route_evidence(&mut route_metadata.crossover_decisions);
             decode_telemetry.merge_from(result.decode_telemetry);
             gemma4_moe_profile.merge_from(result.gemma4_moe_profile);
             moe_profile.merge_from(result.moe_profile);
@@ -7739,10 +7749,7 @@ impl MlxRunner {
             })
         };
         let dflash2_before = state.mtp_telemetry.dflash2_tokens();
-        let evidence_before = route_evidence::enabled().then(|| {
-            state.dflash2_decline_reason = None;
-            route_evidence::Counters::from_state(&state)
-        });
+        let evidence_before = route_evidence::Counters::begin(&mut state);
         // Grammar-constrained requests sample every row through the host
         // sampler with the mask of the current grammar position.
         let grammar_vocab = sampling
@@ -9235,8 +9242,7 @@ impl MlxRunner {
         // Re-insert state only if the request continues — lock held briefly.
         let ngram_acceleration = state.ngram_acceleration;
         let mtp_telemetry = state.mtp_telemetry;
-        let route_evidence = evidence_before
-            .map(|before| route_evidence::Counters::from_state(&state).since(before));
+        let route_evidence = evidence_before.map(|before| before.finish(&state));
         let flash_next_mtp_telemetry = state.flash_next_mtp.telemetry;
         let gemma4_assistant_mtp_telemetry = state.gemma4_assistant_mtp_telemetry;
         let decode_telemetry = state.decode_telemetry;
@@ -20408,6 +20414,14 @@ struct MlxItemRun {
     decode_profile: DecodeProfileSnapshot,
     kv_usage: MlxKVCacheUsage,
     prefix_cache: MlxPrefixCacheTelemetry,
+}
+
+impl MlxItemRun {
+    fn append_route_evidence(&self, decisions: &mut Vec<(String, u32)>) {
+        if let Some(counters) = &self.route_evidence {
+            counters.append(self.update.request_id, decisions);
+        }
+    }
 }
 
 const FA_KV_BLOCK_POOL_EXHAUSTED: &str =
