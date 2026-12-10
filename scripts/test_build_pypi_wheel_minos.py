@@ -35,15 +35,7 @@ def _extract_function(name: str) -> str:
 
 
 def _extract_version_ge() -> str:
-    text = WHEEL_SCRIPT.read_text(encoding="utf-8")
-    match = re.search(
-        r"\nversion_ge\(\) \{\n.*?\n\}\n",
-        text,
-        flags=re.DOTALL,
-    )
-    if match is None:
-        raise AssertionError("version_ge() not found in build-pypi-wheel.sh")
-    return match.group(0)
+    return _extract_function("version_ge")
 
 
 class ExtensionLoadPolicyTests(unittest.TestCase):
@@ -242,22 +234,35 @@ echo "product_ok=1"
 class VendoredRuntimeCeilingTests(unittest.TestCase):
     """The vendored MLX runtime must not need a newer macOS than the wheel."""
 
-    def _run_ceiling(self, mlx_minos: str, floor: str = "26.2") -> subprocess.CompletedProcess[str]:
+    def _run_ceiling(
+        self, mlx_minos: str, jaccl_minos: str = "26.2", floor: str = "26.2"
+    ) -> subprocess.CompletedProcess[str]:
         text = WHEEL_SCRIPT.read_text(encoding="utf-8")
         match = re.search(
-            r'\nif \[\[ -z "\$mlx_minos" \]\]; then\n.*?\nfi\n.*?\nfi\n',
+            r'\nfor runtime_name in libmlx\.dylib libjaccl\.dylib; do\n'
+            r'\s+verify_mlx_runtime_minos [^\n]+\ndone\n',
             text,
-            flags=re.DOTALL,
         )
         self.assertIsNotNone(match, "vendored runtime ceiling check not found")
-        script = (
-            "set -euo pipefail\n"
-            f'MACOSX_DEPLOYMENT_TARGET="{floor}"\n'
-            'DEPLOYMENT_MAJOR="${MACOSX_DEPLOYMENT_TARGET%%.*}"\n'
-            'MLX_LIB_DIR="/fixture/lib"\n'
-            f'mlx_minos="{mlx_minos}"\n'
-            f"{_extract_version_ge()}{match.group(0)}echo ceiling_ok\n"
-        )
+        script = f"""
+set -euo pipefail
+MACOSX_DEPLOYMENT_TARGET="{floor}"
+MLX_LIB_DIR="/fixture/lib"
+otool() {{
+    [[ "$1 $2 $3" == "-arch arm64 -l" ]] || return 2
+    local minos
+    case "${{4##*/}}" in
+        libmlx.dylib) minos="{mlx_minos}" ;;
+        libjaccl.dylib) minos="{jaccl_minos}" ;;
+        *) return 2 ;;
+    esac
+    printf '  cmd LC_BUILD_VERSION\\n  minos %s\\n' "$minos"
+}}
+{_extract_version_ge()}
+{_extract_function("verify_mlx_runtime_minos")}
+{match.group(0)}
+echo ceiling_ok
+"""
         return subprocess.run(["bash", "-c", script], check=False, capture_output=True, text=True)
 
     def test_runtime_above_floor_is_refused(self) -> None:
@@ -267,14 +272,28 @@ class VendoredRuntimeCeilingTests(unittest.TestCase):
         self.assertIn("above the", result.stdout)
 
     def test_runtime_at_or_below_floor_is_accepted(self) -> None:
-        for minos in ("26.2", "26.0", "15.0"):
+        for minos in ("26.2", "26.2.0", "26.0", "15.0"):
             with self.subTest(minos=minos):
-                result = self._run_ceiling(minos)
+                result = self._run_ceiling(minos, minos)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertIn("ceiling_ok", result.stdout)
 
+    def test_jaccl_above_floor_is_refused_even_when_mlx_matches(self) -> None:
+        for minos in ("26.10", "27.0"):
+            with self.subTest(minos=minos):
+                result = self._run_ceiling("26.2", minos)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(f"libjaccl.dylib needs macOS {minos}, above", result.stdout)
+
     def test_unknown_runtime_minos_is_refused(self) -> None:
-        self.assertNotEqual(self._run_ceiling("").returncode, 0)
+        for mlx, jaccl, name in [
+            ("", "26.2", "libmlx.dylib"),
+            ("26.2", "", "libjaccl.dylib"),
+        ]:
+            with self.subTest(name=name):
+                result = self._run_ceiling(mlx, jaccl)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(f"could not determine macOS minos for /fixture/lib/{name}", result.stdout)
 
 
 class ScriptSourceContractTests(unittest.TestCase):

@@ -12,10 +12,9 @@
 # formula has lagged the pip wheel's Metal backend quality on macOS 26.x
 # hosts (smaller dylib, slower prefill observed vs the admitted pin). Do not
 # switch this back to `brew --prefix mlx` without re-verifying parity.
-# Official PyPI wheels for the admitted pin currently ship LC_BUILD_VERSION
-# minos 15.0 while still embedding NAX kernels — minos is informational, not
-# a NAX proxy. mlx-sys/build.rs refuses Homebrew provenance; step 0 mirrors
-# that by rejecting Homebrew-resolved lib paths.
+# Official PyPI wheels can have different LC_BUILD_VERSION minimums by
+# platform. Dylib minos is not a NAX proxy. mlx-sys/build.rs refuses Homebrew
+# provenance; step 0 mirrors that by rejecting Homebrew-resolved lib paths.
 #
 # Environment variables (optional):
 #   MLX_LIB_DIR          — path to dir containing libmlx.dylib
@@ -33,7 +32,28 @@ set -euo pipefail
 # True if $1 >= $2, comparing dotted-numeric versions (e.g. macOS minos
 # strings) numerically rather than lexicographically.
 version_ge() {
-    [[ "$(printf '%s\n%s\n' "$2" "$1" | sort -V | tail -1)" == "$1" ]]
+    local left right
+    left="$(printf '%s\n' "$1" | sed -E 's/(\.0)+$//')"
+    right="$(printf '%s\n' "$2" | sed -E 's/(\.0)+$//')"
+    [[ "$(printf '%s\n%s\n' "$right" "$left" | sort -V | tail -1)" == "$left" ]]
+}
+
+verify_mlx_runtime_minos() {
+    local runtime_lib="$1" floor="$2" minos
+    if ! minos="$(otool -arch arm64 -l "$runtime_lib" | awk '
+        $1 == "Load" && $2 == "command" { build = 0 }
+        $1 == "cmd" && $2 == "LC_BUILD_VERSION" { build = 1; next }
+        build && $1 == "minos" && !found { print $2; found = 1 }
+    ')" || [[ -z "$minos" ]]; then
+        echo "error: could not determine macOS minos for $runtime_lib"
+        return 1
+    fi
+    if ! version_ge "$floor" "$minos"; then
+        echo "error: $runtime_lib needs macOS $minos, above the wheel's macOS floor $floor."
+        echo "       Build on a macOS ${floor%%.*} host or use the pinned macosx_${floor%%.*}_0 mlx and mlx-metal wheel pair."
+        return 1
+    fi
+    echo "    using $runtime_lib (minos $minos)"
 }
 
 WHEEL_OUT="target/wheels"
@@ -60,9 +80,7 @@ for runtime_name in libmlx.dylib libjaccl.dylib; do
     fi
 done
 export MLX_LIB_DIR="${MLX_LIB_DIR:-$MLX_PIP_DIR/lib}"
-export MLX_INCLUDE_DIR="${MLX_INCLUDE_DIR:-$MLX_PIP_DIR/include}"
-mlx_minos="$(otool -l "$MLX_LIB_DIR/libmlx.dylib" | awk '/LC_BUILD_VERSION/{f=1} f && /minos/{print $2; exit}')"
-echo "    using MLX_LIB_DIR=$MLX_LIB_DIR (minos ${mlx_minos:-unknown})"
+export MLX_INCLUDE_DIR="${MLX_INCLUDE_DIR:-$MLX_LIB_DIR/../include}"
 case "$MLX_LIB_DIR" in
     */Cellar/mlx/*|*/opt/mlx/*|*/homebrew/opt/mlx/*|*/linuxbrew/opt/mlx/*)
         echo "error: MLX_LIB_DIR is under Homebrew ($MLX_LIB_DIR)."
@@ -82,7 +100,7 @@ fi
 # ── macOS floor ────────────────────────────────────────────────────────────
 # Keep a high deployment target for shipped ax-engine binaries so release
 # wheels stay on the macOS 26.2+ product floor regardless of the pip MLX
-# dylib's own (currently lower) minos. Override only when deliberately
+# dylib's own minos. Override only when deliberately
 # retargeting the wheel.
 export MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-26.2}"
 # maturin's wheel platform tag comes from Python's own sysconfig.get_platform(),
@@ -101,22 +119,11 @@ export _PYTHON_HOST_PLATFORM="${_PYTHON_HOST_PLATFORM:-macosx-${MACOSX_DEPLOYMEN
 DEPLOYMENT_MAJOR="${MACOSX_DEPLOYMENT_TARGET%%.*}"
 EXPECTED_PLAT_TAG="macosx_${DEPLOYMENT_MAJOR}_0_arm64"
 
-# The vendored MLX runtime must load wherever the wheel does. pip picks the
-# MLX wheel for the build host, and MLX 0.32.5 added a macosx_27_0 wheel whose
-# libmlx needs macOS 27, so a build on a macOS 27 host would ship a runtime
-# above the product floor. Refuse it here instead of after compiling.
-if [[ -z "$mlx_minos" ]]; then
-    echo "error: could not determine macOS minos for $MLX_LIB_DIR/libmlx.dylib"
-    exit 1
-fi
-if [[ "$mlx_minos" != "$MACOSX_DEPLOYMENT_TARGET" ]] \
-    && version_ge "$mlx_minos" "$MACOSX_DEPLOYMENT_TARGET"; then
-    echo "error: $MLX_LIB_DIR/libmlx.dylib needs macOS $mlx_minos, above the"
-    echo "       wheel's macOS floor $MACOSX_DEPLOYMENT_TARGET. Build on a macOS"
-    echo "       ${DEPLOYMENT_MAJOR} host, or point MLX_LIB_DIR at the pinned"
-    echo "       macosx_${DEPLOYMENT_MAJOR}_0 mlx-metal wheel's lib directory."
-    exit 1
-fi
+# Both vendored dylibs must load at the product floor. MLX 0.32.5 added a
+# macosx_27_0 wheel, which pip selects on macOS 27 unless we use the 26 pair.
+for runtime_name in libmlx.dylib libjaccl.dylib; do
+    verify_mlx_runtime_minos "$MLX_LIB_DIR/$runtime_name" "$MACOSX_DEPLOYMENT_TARGET"
+done
 
 verify_wheel_member() {
     local wheel="$1"
@@ -314,8 +321,8 @@ echo "    verified platform tag: ${EXPECTED_PLAT_TAG}"
 # directly on the Mach-O we compile: extension modules and `_bin/*` must have
 # LC_BUILD_VERSION minos >= MACOSX_DEPLOYMENT_TARGET. Delocate also vendors
 # the admitted pip MLX runtime (`libmlx.dylib`, `libjaccl.dylib`) into
-# `ax_engine.dylibs/`; those currently ship minos 15.0 with NAX present and
-# must NOT be held to the product floor (same rationale as check-mlx-version).
+# `ax_engine.dylibs/`; the early check caps their minos at the product floor
+# but they may legitimately target an older release.
 #
 # is_ax_engine_product_macho REL_PATH — 0 if REL_PATH is an ax-engine binary
 # we built and must meet MACOSX_DEPLOYMENT_TARGET; 1 for vendored runtime.
