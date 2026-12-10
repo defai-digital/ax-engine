@@ -31,6 +31,7 @@ pub mod ngram_table;
 pub mod qwen3_vl;
 pub mod qwen4_exp_ngram;
 pub mod qwen4_exp_qsa;
+pub mod qwen4_moe;
 #[cfg(any(test, feature = "qwen-replay-diagnostics"))]
 #[doc(hidden)]
 #[path = "qwen_mtp_logit_probe_tests.rs"]

@@ -905,6 +905,31 @@ fn forward_with_verifier_policy_rows(
     )
 }
 
+/// Observe prepared attention inputs on the same text path as direct greedy decode.
+pub(crate) fn forward_observing_attention_inputs(
+    weights: &Qwen4ExpWeights,
+    tokens: &[u32],
+    state: &Qwen4ExpState,
+    owner: u64,
+    observe: impl FnMut(usize, &MlxArray) -> Result<(), String>,
+) -> Result<Qwen4ExpOutput, String> {
+    let hidden = prepare_text_hidden(weights, tokens, state, owner)?;
+    let forward = PreparedForward::new(
+        weights,
+        Cow::Borrowed(tokens),
+        hidden,
+        state,
+        owner,
+        ProjectionBatchPolicy::Shared,
+        ProjectionBatchPolicy::Shared,
+        LogitRows::Last,
+    )?;
+    match forward.advance_observing(weights, owner, None, observe)? {
+        ForwardAdvance::Complete(output) => Ok(output),
+        ForwardAdvance::Pending(_) => Err("incomplete Qwen4 tap capture".into()),
+    }
+}
+
 fn prepare_text_hidden(
     weights: &Qwen4ExpWeights,
     tokens: &[u32],
@@ -1141,6 +1166,16 @@ impl<'a> PreparedForward<'a> {
         owner: u64,
         layer_budget: Option<NonZeroUsize>,
     ) -> Result<ForwardAdvance<'a>, String> {
+        self.advance_observing(weights, owner, layer_budget, |_, _| Ok(()))
+    }
+
+    fn advance_observing(
+        self,
+        weights: &Qwen4ExpWeights,
+        owner: u64,
+        layer_budget: Option<NonZeroUsize>,
+        mut observe: impl FnMut(usize, &MlxArray) -> Result<(), String>,
+    ) -> Result<ForwardAdvance<'a>, String> {
         let Self {
             tokens,
             mut hidden,
@@ -1228,6 +1263,7 @@ impl<'a> PreparedForward<'a> {
                 .attention_hc
                 .read(&hidden, verifier_policy)
                 .map_err(|e| e.to_string())?;
+            observe(index, read.branch_input())?;
             #[cfg(test)]
             profiling::mark("attention_hc_read", &[read.branch_input()]);
             #[cfg(test)]

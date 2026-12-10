@@ -21,6 +21,8 @@
 // the draft-cost probe exercise it.
 #![allow(dead_code)]
 
+pub(crate) mod causal_qwen4;
+
 use std::path::Path;
 
 use mlx_sys::{
@@ -96,6 +98,24 @@ impl Dflash2Config {
             .map(|value| value.as_u64().map(|id| id as usize))
             .collect::<Option<Vec<_>>>()
             .ok_or("DFlash2 target_layer_ids must be non-negative integers")?;
+        // The Qwen4-35B SGLang artifact requires causal blocks and HC taps.
+        // Rewriting its causal flag cannot turn it into a supported selector.
+        if root
+            .pointer("/specforge_artifact/format")
+            .and_then(serde_json::Value::as_str)
+            == Some("sglang")
+            && root
+                .pointer("/specforge_artifact/version")
+                .and_then(serde_json::Value::as_u64)
+                == Some(1)
+            && target_layer_ids == [19, 23, 27, 31, 35]
+            && flash
+                .get("mask_token_id")
+                .and_then(serde_json::Value::as_u64)
+                == Some(248077)
+        {
+            return Err("Qwen4-35B SpecForge SGLang v1 DFlash2 requires a verified causal selector and target capture route".into());
+        }
         if root.get("is_causal").and_then(serde_json::Value::as_bool) == Some(true) {
             return Err("DFlash2 causal draft blocks are not supported".into());
         }
@@ -894,7 +914,17 @@ impl Dflash2Weights {
             .map_err(|error| format!("DFlash2 config.json: {error}"))?;
         let cfg = Dflash2Config::from_json(&config_text)?;
         let artifact = DrafterArtifact::read(dir)?;
-        let mut tensors = mlx_sys::load_safetensors(&dir.join("model.safetensors"), None)?;
+        let tensors = mlx_sys::load_safetensors(&dir.join("model.safetensors"), None)?;
+        Self::from_projections(tensors, cfg, artifact, precision)
+    }
+
+    // Only the tensor layout is shared between the two pinned decoder architectures.
+    fn from_projections(
+        mut tensors: std::collections::HashMap<String, MlxArray>,
+        cfg: Dflash2Config,
+        artifact: DrafterArtifact,
+        precision: DrafterPrecision,
+    ) -> Result<Self, String> {
         let projection = |tensors: &mut std::collections::HashMap<String, MlxArray>, name: &str| {
             Ok::<_, String>(Projection::new(&take_tensor(tensors, name)?, precision))
         };
@@ -2656,25 +2686,29 @@ struct DrafterArtifact {
 
 impl DrafterArtifact {
     fn read(dir: &Path) -> Result<Self, String> {
-        use sha2::{Digest, Sha256};
-        use std::io::Read;
-        let digest = |name: &str| -> Result<String, String> {
-            let mut file = std::fs::File::open(dir.join(name)).map_err(|e| e.to_string())?;
-            let mut hash = Sha256::new();
-            let mut buffer = vec![0u8; 1024 * 1024];
-            loop {
-                let count = file.read(&mut buffer).map_err(|e| e.to_string())?;
-                if count == 0 {
-                    break;
-                }
-                hash.update(&buffer[..count]);
-            }
-            Ok(crate::artifact_identity::hex_digest(&hash.finalize()))
+        let digest = |name: &str| {
+            let file = std::fs::File::open(dir.join(name)).map_err(|e| e.to_string())?;
+            Self::digest(&file)
         };
         Ok(Self {
             config_sha256: digest("config.json")?,
             weights_sha256: digest("model.safetensors")?,
         })
+    }
+
+    fn digest(mut file: &std::fs::File) -> Result<String, String> {
+        use sha2::{Digest, Sha256};
+        use std::io::Read;
+        let mut hash = Sha256::new();
+        let mut buffer = vec![0u8; 1024 * 1024];
+        loop {
+            let count = file.read(&mut buffer).map_err(|e| e.to_string())?;
+            if count == 0 {
+                break;
+            }
+            hash.update(&buffer[..count]);
+        }
+        Ok(crate::artifact_identity::hex_digest(&hash.finalize()))
     }
 
     /// The admitted drafter whose both digests this checkpoint matches.
@@ -3588,6 +3622,25 @@ mod tests {
             "\"is_causal\": false, \"rope_scaling\": null, \"partial_rotary_factor\": 1.0,",
         );
         assert!(Dflash2Config::from_json(&explicit_none).is_ok());
+    }
+
+    #[test]
+    fn qwen4_35b_radixark_v1_requires_its_own_capture_and_selector() {
+        let json =
+            include_str!("../../ax-engine-core/tests/fixtures/qwen4_35b/dflash2-config.json");
+        assert!(
+            Dflash2Config::from_json(json)
+                .unwrap_err()
+                .contains("SGLang v1")
+        );
+        let mut spoofed: serde_json::Value = serde_json::from_str(json).unwrap();
+        spoofed["is_causal"] = false.into();
+        assert!(Dflash2Config::from_json(&spoofed.to_string()).is_err());
+        assert!(
+            ADMITTED_DRAFTERS
+                .iter()
+                .all(|d| d.target != "qwen/qwen4-35b-a3b")
+        );
     }
 
     #[test]

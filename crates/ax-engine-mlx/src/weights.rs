@@ -1448,6 +1448,11 @@ pub(crate) fn load_weights_with_session_budget(
     artifacts: &NativeModelArtifacts,
     session_budget: Option<crate::expert_stream::SessionResidencyBudget>,
 ) -> Result<ModelWeights, WeightLoadError> {
+    if artifacts.manifest().model_family == "qwen4_moe" {
+        return Err(WeightLoadError::InvalidLayer(
+            "qwen4_moe requires Qwen4MoeSession".into(),
+        ));
+    }
     maybe_raise_metal_buffer_caps(artifacts);
     // New weights invalidate the address-keyed prefill dense-weight cache, so
     // a freshly loaded model cannot reuse a recycled weight address's entry.
