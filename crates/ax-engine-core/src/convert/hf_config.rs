@@ -151,6 +151,7 @@ pub(crate) fn uses_text_config(model_type: &str) -> bool {
             | "minimax_m3_vl"
             | "qwen4_exp"
             | "qwen4_exp_text"
+            | "qwen4_moe"
     )
 }
 
@@ -273,6 +274,7 @@ pub fn has_qwen38_flash_next_geometry(config: &serde_json::Value) -> bool {
 pub(crate) fn is_qwen_gated_delta_family(model_type: &str) -> bool {
     is_qwen3_5_family(model_type)
         || is_qwen4_exp_family(model_type)
+        || model_type == "qwen4_moe"
         || matches!(model_type, "qwen3_next" | "qwen3_6" | "qwen3.6")
 }
 
@@ -480,6 +482,7 @@ pub(crate) fn is_mla_family(model_type: &str) -> bool {
 pub(crate) fn defaults_attn_output_gate(model_type: &str) -> bool {
     is_qwen3_5_family(model_type)
         || is_qwen4_exp_family(model_type)
+        || model_type == "qwen4_moe"
         || matches!(model_type, "qwen3_next" | "qwen3_6" | "qwen3.6")
 }
 
@@ -492,12 +495,20 @@ pub(crate) fn default_moe_norm_topk_prob(model_type: &str) -> bool {
     // scores before `routed_scaling_factor`, even when config omits the field.
     is_qwen3_5_family(model_type)
         || is_qwen4_exp_family(model_type)
+        || model_type == "qwen4_moe"
         || matches!(model_type, "qwen3_next" | "qwen3_6" | "qwen3.6")
         || is_nemotron_h(model_type)
         || is_minimax_m3(model_type)
 }
 
 pub(crate) fn runtime_status_for_model_type(model_type: &str) -> NativeRuntimeStatus {
+    if model_type == "qwen4_moe" {
+        return NativeRuntimeStatus {
+            ready: false,
+            blockers: vec!["qwen4_moe_experimental_session_only".into()],
+            notes: vec!["Single-request greedy inference with external Qwen4 token IDs".into()],
+        };
+    }
     if is_qwen4_exp_family(model_type) {
         return NativeRuntimeStatus {
             ready: true,
@@ -632,7 +643,7 @@ pub(crate) fn qwen4_exp_config(
     config: &serde_json::Value,
     model_type: &str,
 ) -> Result<NativeQwen4ExpConfig, ConvertError> {
-    if !is_qwen4_exp_family(model_type) {
+    if !is_qwen4_exp_family(model_type) && model_type != "qwen4_moe" {
         return Ok(NativeQwen4ExpConfig::default());
     }
     let error = |field: &str| ConvertError::InvalidModelContract {
@@ -821,6 +832,7 @@ pub(crate) fn moe_config(config: &serde_json::Value, model_type: &str) -> Native
             | "qwen3-vl-moe"
             | "qwen4_exp"
             | "qwen4_exp_text"
+            | "qwen4_moe"
     ) || (is_qwen3_5_family(model_type)
         && config_has_moe_experts(config, model_type));
     let is_qwen3_next_moe = matches!(model_type, "qwen3_next" | "qwen3_6" | "qwen3.6");

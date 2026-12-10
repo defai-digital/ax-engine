@@ -311,7 +311,7 @@ fn load_with_schedule_admission(
     session_budget: Option<crate::expert_stream::SessionResidencyBudget>,
 ) -> Result<Qwen4ExpWeights, WeightLoadError> {
     let mut startup = StartupTrace::new();
-    if manifest.model_family != "qwen4_exp" {
+    if !matches!(manifest.model_family.as_str(), "qwen4_exp" | "qwen4_moe") {
         return Err(WeightLoadError::InvalidLayer(format!(
             "qwen4_exp loader requires model_family qwen4_exp, got {:?}",
             manifest.model_family
@@ -325,7 +325,11 @@ fn load_with_schedule_admission(
     // Metadata only, and before any safetensors read. Kill switch
     // `AX_FLASH_NEXT_NORM_CONTRACT=0` (process restart) restores the legacy
     // loader, which treated an omitted weight_sanitize as already folded.
-    let norm_contract = resolve_norm_gain_contract(root, manifest, norm_contract_enforced())?;
+    let norm_contract = resolve_norm_gain_contract(
+        root,
+        manifest,
+        manifest.model_family == "qwen4_moe" || norm_contract_enforced(),
+    )?;
     // The n-gram table is served by row gathers and never loaded, so
     // admission prices only what is resident (ADR-044; see the fastpath flag).
     let never_loaded_bytes = if crate::fastpath::expert_stream_discount_ngram_enabled() {
@@ -1141,6 +1145,12 @@ pub(crate) fn load_vision_tower(
     if !crate::fastpath::qwen4_exp_vision_enabled() {
         return Ok(None);
     }
+    load_indexed_vision_tower(root)
+}
+
+pub(crate) fn load_indexed_vision_tower(
+    root: &Path,
+) -> Result<Option<crate::qwen3_vl::Qwen3VlVisionWeights>, WeightLoadError> {
     let canonical_root = root.canonicalize().map_err(|e| {
         WeightLoadError::FileMissing(format!("cannot resolve root {}: {e}", root.display()))
     })?;

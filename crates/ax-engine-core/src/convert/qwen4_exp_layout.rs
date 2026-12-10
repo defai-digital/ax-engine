@@ -116,10 +116,14 @@ enum ExpertLayout {
 fn protected_projections_match(
     manifest: &NativeModelManifest,
     expert_layout: ExpertLayout,
+    allow_qwen4_bf16_floors: bool,
 ) -> bool {
     manifest.tensors.iter().all(|tensor| {
         let Some(quant) = &tensor.quantization else {
             return expert_layout != ExpertLayout::Mxfp8
+                || (allow_qwen4_bf16_floors
+                    && !tensor.source_quantized
+                    && tensor.dtype == NativeTensorDataType::Bf16)
                 || !matches!(
                     tensor.role,
                     NativeTensorRole::LmHead
@@ -222,6 +226,20 @@ fn inspect_expert_layout(manifest: &NativeModelManifest) -> Result<Option<Expert
     Ok(expert_layout)
 }
 
+/// Reuse the expert/protected-projection format checks without granting
+/// Flash Next product admission or selecting its MTP verifier.
+pub(super) fn validate_qwen4_moe_projections(manifest: &NativeModelManifest) -> Result<(), String> {
+    let layout = inspect_expert_layout(manifest)?;
+    if !matches!(
+        layout,
+        Some(ExpertLayout::Mxfp4 | ExpertLayout::Mxfp8 | ExpertLayout::Affine(6, 64))
+    ) || !layout.is_some_and(|layout| protected_projections_match(manifest, layout, true))
+    {
+        return Err("Qwen4 requires uniform AXQ MXFP4, MXFP8 or affine6/group64 experts and matching protection floors".into());
+    }
+    validate_conv_tensors(manifest).map_err(|e| e.to_string())
+}
+
 fn layout_apply_matches(model_dir: &Path, manifest: &NativeModelManifest) -> bool {
     let mut checked = manifest.clone();
     apply(model_dir, &mut checked).is_ok()
@@ -253,7 +271,7 @@ pub(crate) fn experimental_runtime_admission(
     let Ok(Some(expert_layout)) = inspect_expert_layout(manifest) else {
         return false;
     };
-    if !protected_projections_match(manifest, expert_layout) {
+    if !protected_projections_match(manifest, expert_layout, false) {
         return false;
     }
     if !layout_apply_matches(model_dir, manifest) {
@@ -313,7 +331,7 @@ pub(crate) fn validate_qwen4_exp_runtime_formats(
     let Some(expert_layout) = expert_layout else {
         return Ok(());
     };
-    if !protected_projections_match(manifest, expert_layout) {
+    if !protected_projections_match(manifest, expert_layout, false) {
         return Err(format!(
             "qwen4_exp protected-projection layout does not match expert format {expert_layout:?}"
         ));
@@ -1318,6 +1336,42 @@ mod tests {
             write_axquant_manifest(&dir, &audited_legacy_json());
         }
         std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn qwen4_moe_mxfp8_preserves_bf16_head_embedding_and_router_floors() {
+        for role in [
+            NativeTensorRole::LmHead,
+            NativeTensorRole::TokenEmbedding,
+            NativeTensorRole::NgramEmbedding,
+            NativeTensorRole::FfnGateInp,
+            NativeTensorRole::FfnSharedExpertGateInp,
+        ] {
+            let mut manifest = base_manifest();
+            manifest.tensors = vec![conv_tensor(
+                "floor",
+                role,
+                vec![16, 32],
+                NativeTensorDataType::Bf16,
+                false,
+            )];
+            assert!(protected_projections_match(
+                &manifest,
+                ExpertLayout::Mxfp8,
+                true
+            ));
+            assert!(!protected_projections_match(
+                &manifest,
+                ExpertLayout::Mxfp8,
+                false
+            ));
+            manifest.tensors[0].dtype = NativeTensorDataType::U32;
+            assert!(!protected_projections_match(
+                &manifest,
+                ExpertLayout::Mxfp8,
+                true
+            ));
+        }
     }
 
     #[test]
