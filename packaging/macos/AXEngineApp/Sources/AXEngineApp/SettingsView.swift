@@ -287,7 +287,8 @@ private struct OpenAtLoginToggle: View {
     @State private var status = SMAppService.mainApp.status
     @State private var failure: String?
     var body: some View {
-        Toggle("Open AX Engine at login", isOn: Binding(get: { status == .enabled || status == .requiresApproval }, set: update))
+        // A closure, not `set: update`: Swift 6.3 crashes emitting that conversion.
+        Toggle("Open AX Engine at login", isOn: Binding(get: { status == .enabled || status == .requiresApproval }, set: { update($0) }))
             .onAppear { status = SMAppService.mainApp.status }
             .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
                 status = SMAppService.mainApp.status
