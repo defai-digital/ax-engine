@@ -59,3 +59,21 @@ private func tempSettings() throws -> (URL, URL) {
     app.menuBarInsertion.wrappedValue = !original
     #expect(changes == 1 && app.showsMenuBarItem == !original)
 }
+
+@Test @MainActor func playgroundGenerationSavesAtOnceAndKeepsPendingEdits() throws {
+    let (root, file) = try tempSettings(); defer { try? FileManager.default.removeItem(at: root) }
+    let app = ApplicationModel(settingsURL: file)
+    app.settingsDraft.port = 32004
+    app.updateGeneration(maxTokens: 9000, useRuntimeSampling: false, temperature: 0.3)
+    let saved = try AppSettings.load(from: file)
+    #expect(saved.maxTokens == 9000 && !saved.useRuntimeSampling && saved.temperature == 0.3)
+    #expect(saved.port == AppSettings().port && app.settingsDraft.port == 32004)
+    // History sits beside this settings file, never in the user's own folder.
+    #expect(app.chat.storage.path.hasPrefix(root.path))
+}
+
+@Test @MainActor func latencyUsesSecondsWhenLong() {
+    #expect(Format.latency(0.312)?.value == "312" && Format.latency(0.312)?.unit == "ms")
+    #expect(Format.latency(14.24)?.value == "14.2" && Format.latency(14.24)?.unit == "s")
+    #expect(Format.latency(nil) == nil)
+}

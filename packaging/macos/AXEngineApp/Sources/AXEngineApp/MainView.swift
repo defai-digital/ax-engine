@@ -45,6 +45,7 @@ struct MainView: View {
     @FocusState private var searchFocused: Bool
     @State private var clientClipboard = SensitiveClipboard()
     @State private var clientCopyNotice = ""
+    @State private var detailWidth: CGFloat = 1000
 
     var body: some View {
         NavigationSplitView {
@@ -58,24 +59,26 @@ struct MainView: View {
                 case .chat: ChatView(chat: chat, runtime: runtime, model: model)
                 case .models: ModelsPage(model: model, runtime: runtime, models: models, storage: model.storageMonitor, searchFocused: $searchFocused)
                 case .api: ServerPage(model: model, runtime: runtime, models: models, chat: chat,
-                                      clientCopyNotice: $clientCopyNotice, clientClipboard: clientClipboard)
+                                      clientCopyNotice: $clientCopyNotice, clientClipboard: clientClipboard, searchFocused: $searchFocused)
                 case .system: SystemView(model: model, models: models, monitor: model.hostMonitor, storage: model.storageMonitor)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Brand.canvas)
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { detailWidth = $0 }
             .navigationTitle((model.page ?? .home).rawValue)
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     ServerCapsule(model: model, runtime: runtime, models: models)
                 }
                 .sharedBackgroundVisibility(.hidden)
+                // One item: macOS 27 drops a wide plain button that is a
+                // toolbar item of its own.
                 ToolbarItem(placement: .primaryAction) {
-                    PaletteField { model.showsPalette = true }
-                }
-                .sharedBackgroundVisibility(.hidden)
-                ToolbarItem(placement: .primaryAction) {
-                    DownloadsToolbarButton(model: model, models: models)
+                    HStack(spacing: 8) {
+                        PaletteField(compact: detailWidth < 940) { model.showsPalette = true }
+                        DownloadsToolbarButton(model: model, models: models)
+                    }
                 }
                 .sharedBackgroundVisibility(.hidden)
                 if model.page == .chat {
@@ -94,9 +97,15 @@ struct MainView: View {
             if !models.discoveryAttempted && !models.refreshing { await models.refresh(settings: model.settings) }
             model.offerOnboardingIfNeeded()
         }
-        .onChange(of: models.scanning) { _, scanning in if !scanning { model.offerOnboardingIfNeeded(); model.preselectModel() } }
-        .onChange(of: model.servableModels.map(\.path)) { _, _ in model.preselectModel() }
-        .onAppear { model.preselectModel() }
+        .onChange(of: models.scanning) { _, scanning in
+            if !scanning { model.offerOnboardingIfNeeded(); model.preselectModel(); model.startServerAtLaunchIfNeeded() }
+        }
+        .onChange(of: model.servableModels.map(\.path)) { _, _ in model.preselectModel(); model.startServerAtLaunchIfNeeded() }
+        .onAppear { model.preselectModel(); model.startServerAtLaunchIfNeeded() }
+        // A finished download is worth a glance when another app is in front.
+        .onChange(of: models.downloading) { wasDownloading, downloading in
+            if wasDownloading && !downloading && !NSApp.isActive { NSApp.requestUserAttention(.informationalRequest) }
+        }
         .onChange(of: model.settingsRequests) { _, _ in openSettings() }
         // `-AXOpenSettings YES` opens Settings at launch (QA screenshots).
         .task { if QALaunch.enabled && UserDefaults.standard.bool(forKey: "AXOpenSettings") { try? await Task.sleep(for: .seconds(1)); openSettings() } }
@@ -350,20 +359,24 @@ struct ServerCapsule: View {
 
 /// The toolbar's "Search or run a command ⌘K" field; it opens the palette.
 private struct PaletteField: View {
+    /// Icon and shortcut only, when the window is narrow.
+    var compact = false
     let open: () -> Void
     var body: some View {
         Button(action: open) {
             HStack(spacing: 7) {
                 Image(systemName: "magnifyingglass").font(.system(size: 12))
-                Text("Search or run a command").font(.system(size: 12.5))
-                Spacer(minLength: 12)
+                if !compact {
+                    Text("Search or run a command").font(.system(size: 12.5)).fixedSize()
+                    Spacer(minLength: 12)
+                }
                 Text("⌘K").font(.system(size: 10.5, weight: .semibold)).foregroundStyle(Brand.text2)
                     .padding(.horizontal, 5).padding(.vertical, 1.5)
                     .background(Brand.control, in: RoundedRectangle(cornerRadius: 4, style: .continuous))
             }
             .foregroundStyle(Brand.text3)
             .padding(.leading, 10).padding(.trailing, 6).padding(.vertical, 5.5)
-            .frame(width: 228)
+            .frame(width: compact ? nil : 246)
             .background(Brand.panel, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Brand.hairlineColor))
             .contentShape(Rectangle())
@@ -460,10 +473,18 @@ private struct DownloadsToolbarButton: View {
 
 struct ErrorBanner: View {
     let text: String
+    var dismiss: (() -> Void)? = nil
     var body: some View {
-        Label(text, systemImage: "exclamationmark.triangle")
-            .font(.callout).foregroundStyle(Brand.warn).textSelection(.enabled)
-            .frame(maxWidth: .infinity, alignment: .leading).padding(12)
+        HStack(alignment: .firstTextBaseline) {
+            Label(text, systemImage: "exclamationmark.triangle")
+                .font(.callout).foregroundStyle(Brand.warn).textSelection(.enabled)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if let dismiss {
+                Button(action: dismiss) { Image(systemName: "xmark").font(.system(size: 11, weight: .semibold)) }
+                    .buttonStyle(.plain).foregroundStyle(Brand.text3).help("Dismiss").accessibilityLabel("Dismiss message")
+            }
+        }
+        .padding(12)
             .background(Brand.warn.opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
     }
 }

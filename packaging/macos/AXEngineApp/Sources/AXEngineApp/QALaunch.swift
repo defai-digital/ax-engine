@@ -13,6 +13,8 @@ import AXEngineAppCore
 ///   -AXSimulatePressure <Warning|Critical>  show a memory pressure event (needs live activity on)
 ///   -AXModelsSection <library|catalog|transfers>  first Models segment; -AXCatalogSearch <text> prefills its search
 ///   -AXShowMenuPanel YES          also show the menu bar panel in a window for screenshots
+///   -AXWindowSize <width>x<height>  resize the main window
+///   -AXSendPrompt <text>          with -AXStartServer: send one Playground message once ready
 @MainActor
 enum QALaunch {
     nonisolated static var enabled: Bool { Bundle.main.object(forInfoDictionaryKey: "AXEngineDevelopmentRuntime") != nil }
@@ -21,6 +23,9 @@ enum QALaunch {
         guard enabled else { return }
         let defaults = UserDefaults.standard
         if defaults.bool(forKey: "AXShowMenuPanel") { showMenuPanel(model) }
+        if let size = defaults.string(forKey: "AXWindowSize")?.split(separator: "x").compactMap({ Double($0) }), size.count == 2 {
+            NSApp.windows.first { $0.identifier?.rawValue.hasPrefix("main") == true }?.setContentSize(NSSize(width: size[0], height: size[1]))
+        }
         if let level = defaults.string(forKey: "AXSimulatePressure") {
             try? await Task.sleep(for: .seconds(3))
             model.hostMonitor.simulatePressure(level)
@@ -33,6 +38,11 @@ enum QALaunch {
                       await wait(seconds: 600, { model.inferenceActive }) else { return }
                 model.stopWhenIdle()
             }
+        }
+        if let prompt = defaults.string(forKey: "AXSendPrompt") {
+            guard await wait(seconds: 900, { model.runtime.ready && model.runtime.models.first != nil }),
+                  let connection = model.runtime.connection, let id = model.runtime.models.first?.id else { return }
+            model.chat.send(prompt, model: id, connection: connection, settings: model.settings)
         }
         if let match = defaults.string(forKey: "AXCompareModelB"), let prompt = defaults.string(forKey: "AXComparePrompt") {
             // The library scan can finish after the server is ready; B may be in its tail.

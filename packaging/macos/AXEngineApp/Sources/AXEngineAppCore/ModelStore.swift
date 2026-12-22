@@ -43,6 +43,13 @@ public struct LocalModel: Codable, Identifiable, Sendable, Equatable {
     public var source = "Local folder"
     /// Bytes that removing this row frees (whole repository for a cache snapshot).
     public var sizeBytes: Int64?
+    /// Bytes of the model's own files, following links. A cache whose blobs are
+    /// linked to another volume frees almost nothing but is still a large model.
+    public var contentBytes: Int64?
+    /// Why the server cannot serve this folder by itself, or nil.
+    public var unservableReason: String?
+    /// The size to show for the model; `sizeBytes` is what removal frees.
+    public var displayBytes: Int64? { contentBytes ?? sizeBytes }
     /// Human title plus variant tags, e.g. "Tiel Coder 35B A3B" + [MXFP4, MTP].
     public var label: ModelLabel { ModelLabel(repositoryName: repositoryName) }
     /// One-line text form for alerts and accessibility: "Clef 27B · MXFP4".
@@ -232,7 +239,7 @@ public final class ModelStore: ObservableObject {
     /// Discovered models the current scope leaves out.
     public var hiddenCount: Int { library.count - productLibrary.count }
     public func canSelectInGUI(_ path: String) -> Bool {
-        productLibrary.contains { $0.path == path && $0.ready && checkedPaths.contains(path) }
+        productLibrary.contains { $0.path == path && $0.ready && $0.unservableReason == nil && checkedPaths.contains(path) }
     }
     /// A checked, complete library row for this catalog entry, if downloaded.
     public func installedModel(for item: CatalogModel) -> LocalModel? {
@@ -428,7 +435,9 @@ public final class ModelStore: ObservableObject {
             seen.insert(canonical)
             let item = LocalModel(path: canonical, ready: ready ?? modelReady(path),
                                   managed: canRemove(path: canonical, root: root), source: source,
-                                  sizeBytes: ModelFiles.allocatedSize(of: sizeOf ?? path))
+                                  sizeBytes: ModelFiles.allocatedSize(of: sizeOf ?? path),
+                                  contentBytes: ModelFiles.contentSize(of: path),
+                                  unservableReason: ModelServability.reason(folder: path))
             found.append(item); emit?(item)
         }
         func linked(_ url: URL) -> Bool { (try? fm.destinationOfSymbolicLink(atPath: url.path)) != nil || url.path.hasPrefix("/Volumes/") }
@@ -650,8 +659,12 @@ public final class ModelStore: ObservableObject {
         if downloads[index].phase != .transfer { downloads[index].bytesPerSecond = nil; downloads[index].stalledSeconds = nil }
     }
 
+    /// A long transfer must survive an unattended Mac.
+    let downloadPower = PowerActivity(reason: "Downloading models")
+
     private func runQueue(settings: AppSettings) async {
-        defer { queueTask = nil; downloading = false }
+        downloadPower.active = true
+        defer { queueTask = nil; downloading = false; downloadPower.active = false }
         while let index = downloads.firstIndex(where: { $0.state == "Queued" }) {
             let id = downloads[index].id, item = downloads[index]
             downloads[index].state = "Downloading"; downloads[index].startedAt = Date()

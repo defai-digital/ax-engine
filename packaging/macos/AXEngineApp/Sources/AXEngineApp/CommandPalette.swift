@@ -26,6 +26,9 @@ struct CommandPalette: View {
         } else if model.canStartServer {
             list.append(.init(id: "start", title: "Start Server", section: "Server", keywords: ["serve", "run"]))
         }
+        if !model.chat.generating {
+            list.append(.init(id: "new-chat", title: "New Conversation", section: "Playground", keywords: ["chat"]))
+        }
         if let url = runtime.connection?.apiURL.absoluteString {
             list.append(.init(id: "copy-url", title: "Copy API URL", section: "Server", keywords: [url, "endpoint"]))
         }
@@ -110,6 +113,7 @@ struct CommandPalette: View {
         case "start": return "play.fill"
         case "stop": return "stop.fill"
         case "copy-url": return "doc.on.doc"
+        case "new-chat": return "square.and.pencil"
         case "catalog": return "arrow.down.circle"
         default: return "circle"
         }
@@ -120,10 +124,11 @@ struct CommandPalette: View {
             return "⌘\(index + 1)"
         }
         if id.hasPrefix("serve:") {
-            return model.servableModels.first { "serve:" + $0.path == id }?.sizeBytes.map(TransferFormat.bytes)
+            return model.servableModels.first { "serve:" + $0.path == id }?.displayBytes.map(TransferFormat.bytes)
         }
         switch id {
         case "settings": return "⌘,"
+        case "new-chat": return "⌘N"
         case "restart", "start": return "⇧⌘R"
         case "stop": return "⇧⌘."
         default: return nil
@@ -148,6 +153,7 @@ struct CommandPalette: View {
         if id.hasPrefix("serve:") { model.serve(String(id.dropFirst(6))); return }
         switch id {
         case "settings": model.openSettings()
+        case "new-chat": model.chat.newConversation(); model.page = .chat
         case "restart", "start": model.requestStartOrRestart()
         case "stop": model.requestStopServer()
         case "copy-url": if let url = runtime.connection?.apiURL.absoluteString { copyText(url) }

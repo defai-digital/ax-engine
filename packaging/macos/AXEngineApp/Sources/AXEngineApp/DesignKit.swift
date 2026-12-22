@@ -180,6 +180,7 @@ struct AXSegmented<Value: Hashable>: View {
                 let selected = option.value == selection
                 Button { selection = option.value } label: {
                     Text(option.title).font(.system(size: compact ? 11.5 : 12.5, weight: selected ? .semibold : .medium))
+                        .lineLimit(1).fixedSize()
                         .foregroundStyle(selected ? Brand.text1 : Brand.text2)
                         .padding(.horizontal, compact ? 10 : 14).padding(.vertical, compact ? 4 : 5.5)
                         .frame(minWidth: compact ? 0 : 56)
@@ -190,7 +191,7 @@ struct AXSegmented<Value: Hashable>: View {
                 .accessibilityAddTraits(selected ? .isSelected : [])
             }
         }
-        .padding(2.5)
+        .padding(2.5).fixedSize()
         .background(Brand.control, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
     }
 }
@@ -285,6 +286,11 @@ enum Format {
     static func rate(_ value: Double?) -> String? {
         guard let value, value.isFinite, value >= 0 else { return nil }
         return value >= 100 ? value.formatted(.number.precision(.fractionLength(0))) : String(format: "%.1f", value)
+    }
+    /// "312 ms" under ten seconds, then "14.2 s".
+    static func latency(_ seconds: Double?) -> (value: String, unit: String)? {
+        guard let seconds, seconds.isFinite, seconds >= 0 else { return nil }
+        return seconds < 10 ? (String(format: "%.0f", seconds * 1000), "ms") : (String(format: "%.1f", seconds), "s")
     }
     static func uptime(since start: Date?, now: Date = Date()) -> String? {
         guard let start else { return nil }

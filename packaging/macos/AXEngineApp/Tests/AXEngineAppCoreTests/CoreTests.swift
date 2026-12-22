@@ -239,6 +239,8 @@ private func temporary() throws -> URL {
     await attached.attach(port: settings.port, apiKey: "wrong")
     #expect(!attached.ready)
     #expect(attached.error?.contains("API key") == true)
+    // Nothing was launched by this controller, so nothing "stopped".
+    #expect(attached.issueTitle == "Could not connect or start")
     #expect(runtime.job.running)
     // The generated runtime key reaches an independent client only through the copy action.
     let pasteboard = NSPasteboard.withUniqueName()
@@ -272,13 +274,20 @@ private func temporary() throws -> URL {
     #expect(chat.messages.last?.content.contains("redirect") == false)
     #expect(chat.messages.last?.content.contains("history") == true)
     let restored = ChatStore(storage: root.appendingPathComponent("chat.json"))
+    // A saved conversation continues with another model; each reply records its own.
+    #expect(restored.messages.last?.model == "fixture")
     let retainedCount = restored.messages.count
     restored.send("keep my history", model: "different", connection: client, settings: settings)
-    #expect(!restored.generating)
-    #expect(restored.messages.count == retainedCount)
-    #expect(restored.error?.contains("changing models") == true)
-    restored.retry(model: "different", connection: client, settings: settings, supportsTemperature: true)
-    #expect(restored.messages.count == retainedCount)
+    while restored.generating { try await Task.sleep(for: .milliseconds(30)) }
+    #expect(restored.messages.count == retainedCount + 2)
+    #expect(restored.messages.last?.model == "different" && restored.messages.last?.state == "Complete")
+    // Edit and resend replaces the chosen message and what follows it.
+    let edited = try #require(restored.messages.last { $0.role == "user" }?.id)
+    restored.send("edited prompt", model: "fixture", connection: client, settings: settings, replacing: edited)
+    while restored.generating { try await Task.sleep(for: .milliseconds(30)) }
+    #expect(restored.messages.count == retainedCount + 2)
+    #expect(restored.messages.contains { $0.content == "edited prompt" })
+    #expect(!restored.messages.contains { $0.content == "keep my history" })
     // Prove profile defaults reach the HTTP request, including omission semantics.
     for profile in [GenerationProfile.coding, .chatbot, .media] {
         var profiled = settings; profiled.apply(profile)

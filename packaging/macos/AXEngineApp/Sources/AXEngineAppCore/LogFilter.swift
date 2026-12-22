@@ -10,13 +10,29 @@ public enum LogFilter {
 
     /// Severity for colouring a line: errors and panics, then warnings.
     public static func level(_ line: Substring) -> Level {
+        if let explicit = explicitLevel(line) { return explicit }
         let lower = line.lowercased()
         if ["error", "panic", "fatal", "failed", "traceback", "exception"].contains(where: { lower.contains($0) }) { return .error }
         if lower.contains("warn") { return .warning }
         return .info
     }
 
+    /// The runtime's own level word ("2026-… INFO target: message"). It wins
+    /// over keywords, so "INFO … failed_requests=0" is not shown as a problem.
+    private static func explicitLevel(_ line: Substring) -> Level? {
+        for word in line.split(whereSeparator: \.isWhitespace).prefix(3) {
+            switch word {
+            case "ERROR": return .error
+            case "WARN": return .warning
+            case "INFO", "DEBUG", "TRACE": return .info
+            default: continue
+            }
+        }
+        return nil
+    }
+
     public static func isProblem(_ line: Substring) -> Bool {
+        if let explicit = explicitLevel(line) { return explicit != .info }
         let lower = line.lowercased()
         return problemMarkers.contains { lower.contains($0) }
     }

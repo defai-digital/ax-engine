@@ -156,4 +156,5 @@ public enum AppPaths {
         .appendingPathComponent("Library/Application Support/AX Engine", isDirectory: true)
     public static let settings = support.appendingPathComponent("settings.json")
     public static let conversation = support.appendingPathComponent("conversation.json")
+    public static let conversations = support.appendingPathComponent("Conversations", isDirectory: true)
 }

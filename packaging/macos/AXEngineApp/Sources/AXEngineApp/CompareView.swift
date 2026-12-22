@@ -70,6 +70,7 @@ struct CompareView: View {
                 .help("After B, restart the server on A so it serves what it served before.")
             if compare.running {
                 Button("Cancel", systemImage: "stop.fill") { compare.cancel() }.buttonStyle(.ax(.danger))
+                    .keyboardShortcut(.cancelAction).help("Cancel the comparison (Esc)")
             } else {
                 Button("Run Compare", systemImage: "play.fill") { model.runCompare(bPath: bPath) }
                     .buttonStyle(.ax(.primary)).disabled(reason != nil).help(reason ?? "Run A, then B")

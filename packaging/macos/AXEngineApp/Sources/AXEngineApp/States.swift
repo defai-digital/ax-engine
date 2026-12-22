@@ -29,7 +29,7 @@ struct RuntimeIssuePanel: View {
             HStack(alignment: .top, spacing: 10) {
                 Image(systemName: "exclamationmark.triangle").foregroundStyle(Brand.danger)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("The server stopped").font(.system(size: 14, weight: .semibold)).foregroundStyle(Brand.danger)
+                    Text(runtime.issueTitle).font(.system(size: 14, weight: .semibold)).foregroundStyle(Brand.danger)
                     Text(error).font(.system(size: 12)).foregroundStyle(Brand.text2).textSelection(.enabled)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -63,6 +63,9 @@ struct RuntimeIssuePanel: View {
                 .buttonStyle(.axSecondary)
                 .help("Copies the error and the bounded runtime output. It contains no API key.")
                 Button("Open Logs") { model.page = .api }.buttonStyle(.axLink)
+                if !runtime.owned && !runtime.busy && runtime.connection == nil {
+                    Button("Dismiss") { runtime.dismissError() }.buttonStyle(.axLink)
+                }
             }
             if let hint = memoryHint {
                 Text(hint).font(.system(size: 11.5)).foregroundStyle(Brand.text3)

@@ -20,6 +20,9 @@ struct ModelsPage: View {
     @State private var largerExpanded = false
     @State private var inspected: String?
     @State private var libraryWidth: CGFloat = 1000
+    @AppStorage("librarySort") private var sort = LibrarySort.status
+    @AppStorage("librarySortReversed") private var sortReversed = false
+    @FocusState private var tableFocused: Bool
 
     private static let spaceMargin: Int64 = 64 * 1024 * 1024
 
@@ -56,14 +59,17 @@ struct ModelsPage: View {
                     }
                 }
             }.padding(.horizontal, 24).padding(.top, 8).padding(.bottom, 14)
-            ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    switch model.modelsSection {
-                    case "catalog": catalog
-                    case "transfers": transfers
-                    default: library(filter: model.modelSearch)
-                    }
-                }.padding([.horizontal, .bottom], 24)
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 18) {
+                        switch model.modelsSection {
+                        case "catalog": catalog
+                        case "transfers": transfers
+                        default: library(filter: model.modelSearch)
+                        }
+                    }.padding([.horizontal, .bottom], 24)
+                }
+                .onChange(of: inspected) { _, path in if tableFocused, let path { proxy.scrollTo(path) } }
             }
         }
         .background(Brand.canvas)
@@ -144,7 +150,9 @@ struct ModelsPage: View {
     }
 
     private func removalMessage(_ item: LocalModel) -> String {
-        let size = item.sizeBytes.map { " This frees about " + bytes($0) + "." } ?? ""
+        let linked = (item.contentBytes ?? 0) > (item.sizeBytes ?? 0) * 2
+            ? " Some of its files are links to another location; only the links are removed there." : ""
+        let size = (item.sizeBytes.map { " This frees about " + bytes($0) + "." } ?? "") + linked
         switch models.removalTarget(for: item, settings: model.settings) {
         case .cacheRepository(let url):
             return "Deletes every cached revision of \(item.displayName) from the Hugging Face cache at \(url.path).\(size) Other apps that use this cache must download it again. This can't be undone."
@@ -191,10 +199,12 @@ struct ModelsPage: View {
     /// model on Home, where Restart switches to it.
     private func serveButton(path: String, ready: Bool, prominent: Bool = false) -> some View {
         let busy = runtime.owned
+        let unservable = models.library.first { $0.path == path }?.unservableReason
         let reason: String? = !ready ? "Weights are incomplete or not checked yet. Refresh, or download it again from Catalog."
             : model.attachedToService ? "Disconnect from the attached service on API & Logs to serve your own model."
             : model.connecting ? "Wait for the connection to the existing service to finish."
             : model.models.canSelectInGUI(path) ? nil
+            : unservable != nil ? unservable
             : models.scope == .automatosX && !models.productLibrary.contains(where: { $0.path == path })
                 && models.library.contains(where: { $0.path == path && $0.ready }) && models.checkedPaths.contains(path)
                 ? "Switch Your Models to All models to serve a model without official support."
@@ -214,13 +224,9 @@ struct ModelsPage: View {
     // MARK: - Local Library
 
     private func library(filter: String) -> some View {
-        let matches = models.productLibrary.filter {
+        let matches = sort.sorted(models.productLibrary.filter {
             filter.isEmpty || $0.path.localizedCaseInsensitiveContains(filter) || $0.name.localizedCaseInsensitiveContains(filter)
-        }.sorted { left, right in
-            let l = left.ready && models.checkedPaths.contains(left.path)
-            let r = right.ready && models.checkedPaths.contains(right.path)
-            return l == r ? left.path < right.path : l && !r
-        }
+        }, checked: models.checkedPaths, reversed: sortReversed)
         let selected = matches.first { $0.path == inspected } ?? matches.first
         // Width decides the layout: titles are long, so ideal-size fitting
         // would always fall back to the stacked form.
@@ -260,10 +266,10 @@ struct ModelsPage: View {
                 .padding(.horizontal, 20).padding(.top, 12)
                 .help("All models also lists models AutomatosX did not publish, and the Catalog adds community models. AX Engine removes only folders it downloaded and AutomatosX repositories in the Hugging Face cache.")
                 HStack(spacing: 0) {
-                    Text("Model").frame(maxWidth: .infinity, alignment: .leading)
+                    sortHeader("Model", .name).frame(maxWidth: .infinity, alignment: .leading)
                     if format { Text("Format").frame(width: 120, alignment: .leading) }
-                    Text("Size").frame(width: 80, alignment: .leading)
-                    Text("Status").frame(width: 116, alignment: .leading)
+                    sortHeader("Size", .size).frame(width: 80, alignment: .leading)
+                    sortHeader("Status", .status).frame(width: 116, alignment: .leading)
                 }
                 .font(.system(size: 11.5, weight: .semibold)).foregroundStyle(Brand.text3)
                 .padding(.horizontal, 20).padding(.vertical, 12)
@@ -286,8 +292,19 @@ struct ModelsPage: View {
                         Button("Clear search") { model.modelSearch = "" }.buttonStyle(.axLink)
                     }.padding(20)
                 }
-                ForEach(matches) { item in
-                    libraryRow(item, selected: item.path == selected?.path, format: format)
+                VStack(spacing: 0) {
+                    ForEach(matches) { item in
+                        libraryRow(item, selected: item.path == selected?.path, format: format).id(item.path)
+                    }
+                }
+                .focusable(!matches.isEmpty).focused($tableFocused).focusEffectDisabled()
+                .overlay { if tableFocused { Rectangle().strokeBorder(Brand.accent.opacity(0.5), lineWidth: 1).allowsHitTesting(false) } }
+                .onKeyPress(.downArrow) { inspectNeighbour(1, in: matches, from: selected); return .handled }
+                .onKeyPress(.upArrow) { inspectNeighbour(-1, in: matches, from: selected); return .handled }
+                .onKeyPress(.return) {
+                    // The same gate as the row's Serve button.
+                    guard let selected, models.canSelectInGUI(selected.path), !model.attachedToService, !model.connecting else { return .ignored }
+                    model.serve(selected.path); return .handled
                 }
                 Spacer(minLength: 0)
                 HStack {
@@ -314,8 +331,26 @@ struct ModelsPage: View {
         }
     }
 
+    private func inspectNeighbour(_ step: Int, in rows: [LocalModel], from selected: LocalModel?) {
+        guard let index = rows.firstIndex(where: { $0.path == selected?.path }) else { return }
+        inspected = rows[max(0, min(rows.count - 1, index + step))].path
+    }
+
+    private func sortHeader(_ title: String, _ key: LibrarySort) -> some View {
+        Button {
+            if sort == key { sortReversed.toggle() } else { sort = key; sortReversed = false }
+        } label: {
+            HStack(spacing: 3) {
+                Text(title)
+                if sort == key { Image(systemName: sortReversed ? "chevron.up" : "chevron.down").font(.system(size: 8, weight: .bold)) }
+            }.contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).help("Sort by " + title.lowercased())
+        .accessibilityLabel("Sort by " + title.lowercased() + (sort == key ? sortReversed ? ", reversed" : ", current" : ""))
+    }
+
     private var libraryFooter: String {
-        let total = models.productLibrary.compactMap(\.sizeBytes).reduce(0, +)
+        let total = models.productLibrary.compactMap(\.displayBytes).reduce(0, +)
         return "\(models.productLibrary.count) model\(models.productLibrary.count == 1 ? "" : "s") · \(model.servableModels.count) ready to serve"
             + (total > 0 ? " · " + bytes(total) : "")
             + (models.lastScanAt.map { " · checked " + $0.formatted(date: .omitted, time: .shortened) } ?? "")
@@ -327,11 +362,12 @@ struct ModelsPage: View {
         if running { return ("Serving", Brand.serve) }
         if runtime.owned && runtime.selectedModel == item.path { return (runtime.state, Brand.accent) }
         if !checked { return ("Not checked", Brand.text3) }
-        return item.ready ? (model.selectedPath == item.path ? "Selected" : "Ready", Brand.text2) : ("Incomplete", Brand.warn)
+        guard item.ready else { return ("Incomplete", Brand.warn) }
+        if item.unservableReason != nil { return ("Not servable", Brand.text3) }
+        return (model.selectedPath == item.path ? "Selected" : "Ready", Brand.text2)
     }
 
     private func libraryRow(_ item: LocalModel, selected: Bool, format: Bool) -> some View {
-        let checked = models.checkedPaths.contains(item.path)
         let status = libraryStatus(item)
         let running = status.0 == "Serving"
         let state = removalState(item)
@@ -355,10 +391,10 @@ struct ModelsPage: View {
                 Text(item.label.tags.isEmpty ? "—" : item.label.tags.joined(separator: " · "))
                     .font(.system(size: 12.5)).foregroundStyle(Brand.text2).lineLimit(1).frame(width: 120, alignment: .leading)
             }
-            Text(item.sizeBytes.map(bytes) ?? "—").font(.system(size: 12.5, weight: .semibold)).monospacedDigit()
+            Text(item.displayBytes.map(bytes) ?? "—").font(.system(size: 12.5, weight: .semibold)).monospacedDigit()
                 .lineLimit(1).frame(width: 80, alignment: .leading)
             HStack {
-                if selected && !(runtime.owned && runtime.selectedModel == item.path) && item.ready && checked {
+                if selected && !(runtime.owned && runtime.selectedModel == item.path) && models.canSelectInGUI(item.path) {
                     serveButton(path: item.path, ready: true, prominent: true).controlSize(.small)
                 } else {
                     StatusPill(text: status.0, tint: status.1,
@@ -370,13 +406,13 @@ struct ModelsPage: View {
         .padding(.horizontal, 20).padding(.vertical, 11)
         .background(selected ? Brand.accent.opacity(0.10) : .clear)
         .contentShape(Rectangle())
-        .onTapGesture { inspected = item.path }
+        .onTapGesture { inspected = item.path; tableFocused = true }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(item.label.title + (item.isAutomatosX ? "" : ", not officially supported") + ", " + status.0)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityAction(named: "Inspect") { inspected = item.path }
         .contextMenu {
-            Button("Serve") { model.serve(item.path) }.disabled(!item.ready || !checked || running)
+            Button("Serve") { model.serve(item.path) }.disabled(!models.canSelectInGUI(item.path) || running)
             Button(model.favoriteModels.contains(item.path) ? "Unpin" : "Pin to Sidebar") { model.toggleFavoriteModel(item.path) }
             Button("Show in Finder") { showInFinder(item.path) }
             Button("Copy Path") { copyText(item.path) }
@@ -410,16 +446,20 @@ struct ModelsPage: View {
                 }
             }
             HStack(spacing: 8) {
-                if status.0 != "Serving" { serveButton(path: item.path, ready: item.ready && checked, prominent: true) }
+                if status.0 != "Serving" && item.unservableReason == nil { serveButton(path: item.path, ready: item.ready && checked, prominent: true) }
                 Button(model.favoriteModels.contains(item.path) ? "Unpin" : "Pin", systemImage: model.favoriteModels.contains(item.path) ? "star.slash" : "star") {
                     model.toggleFavoriteModel(item.path)
                 }.buttonStyle(.ax(.secondary))
                 .help("Pinned models appear in the sidebar and serve in one click")
             }
+            if let reason = item.unservableReason {
+                Label(reason, systemImage: "info.circle").font(.system(size: 12)).foregroundStyle(Brand.text2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             SectionLabel("Size")
             VStack(alignment: .leading, spacing: 6) {
-                Text(item.sizeBytes.map { bytes($0) + " on disk" } ?? "Size unknown").font(.system(size: 13, weight: .semibold))
-                if let size = item.sizeBytes {
+                Text(item.displayBytes.map(bytes) ?? "Size unknown").font(.system(size: 13, weight: .semibold))
+                if let size = item.displayBytes {
                     StackedBar(segments: [.init(id: "size", value: Double(size), color: Brand.accent)],
                                total: Double(ProcessInfo.processInfo.physicalMemory), height: 6)
                     Text("Against " + HostInfo.memory + " unified memory · size comparison only, not a fit guarantee")

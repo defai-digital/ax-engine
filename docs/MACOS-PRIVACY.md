@@ -14,8 +14,9 @@ its own behavior; this statement describes the built-in app and bundled runtime.
 Settings and saved conversations are local JSON files in
 `~/Library/Application Support/AX Engine/`. Conversation files include prompts,
 responses, reasoning when returned by the model, and per-reply speed measurements.
-They remain until replaced or cleared. **Clear** in Playground removes the app's
-saved conversation; it does not manage copies you exported or system backups.
+They remain until you delete them. **Delete** in Playground's conversation list
+removes one conversation and **Delete All Conversations** removes every readable
+one; neither manages copies you exported or system backups.
 **Show local data folder** in **Settings → General → Privacy** opens the storage location.
 
 CPU, GPU, memory and inference counters are read locally for the dashboard and
