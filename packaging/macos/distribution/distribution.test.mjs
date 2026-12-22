@@ -11,7 +11,7 @@ import worker, {objectKey, byteRange} from './download-worker/worker.mjs';
 import {validateConfig, routeOwner} from './gateway.mjs';
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ax-gui-distribution-test-'));
 after(() => fs.rmSync(root, {recursive:true, force:true}));
-execFileSync('minisign', ['-G', '-W', '-p', path.join(root,'test.pub'), '-s', path.join(root,'test.sec')], {stdio:'pipe'});
+execFileSync('minisign', ['-G', '-E', '-W', '-p', path.join(root,'test.pub'), '-s', path.join(root,'test.sec')], {stdio:'pipe'});
 function sign(file) { execFileSync('minisign', ['-S', '-s', path.join(root,'test.sec'), '-m',file], {stdio:'pipe'}); }
 function verify(file) { execFileSync('minisign', ['-Vm',file, '-p',path.join(root,'test.pub')], {stdio:'pipe'}); }
 const sparkleKeys = crypto.generateKeyPairSync('ed25519');
