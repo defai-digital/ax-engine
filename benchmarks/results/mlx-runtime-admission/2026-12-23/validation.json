@@ -1,0 +1,179 @@
+{
+ "schema": "ax.mlx.runtime_admission_validation.v1",
+ "date": "2026-12-23",
+ "repository_base_commit": "a6f7d1f395b831cac024f028d5a2ef60204cee66",
+ "runtime_pin": "0.33.0",
+ "upstream_tag_commit": "e3bfb83227c593f289824ee011d1e13e1f44ceb7",
+ "rust": "1.99.1",
+ "python": "3.12",
+ "local_hardware": "Mac Studio M2 Ultra 192 GB",
+ "local_macos": "27.2.1",
+ "scope": "Published runtime dependency admission; no model or MTP certification",
+ "probe_sha256": "0f7b3498933f80409e07bc63dd947a2884cf91d8249871f491764e6b368a8bad",
+ "wheels_sha256": {
+  "mlx-0.32.5-cp312-cp312-macosx_26_0_arm64.whl": "6f0173bd5e58f71f8067d9784a9e9f0fcff797bc7820d698afc07482fd4674e1",
+  "mlx_metal-0.32.5-py3-none-macosx_26_0_arm64.whl": "b63657c86bcdce634536717b2415464da7b944ef09134cb96e90b3dc8ad043eb",
+  "mlx-0.33.0-cp312-cp312-macosx_26_0_arm64.whl": "ee09bb5d64c33fac8fbd19dbe3ce5af2f97eedd9bf1402ad0fda36cf6dc887f5",
+  "mlx_metal-0.33.0-py3-none-macosx_26_0_arm64.whl": "a9d7fdb8586e99280ab25e3d9b978a00951f8147e8f23e2cec54c85bbd299fb7"
+ },
+ "checks": [
+  {
+   "name": "fmt",
+   "command": "cargo fmt --all -- --check",
+   "exit_code": 0
+  },
+  {
+   "name": "version",
+   "command": "scripts/check-mlx-version.sh",
+   "exit_code": 0
+  },
+  {
+   "name": "qwen27-dry-run",
+   "command": "scripts/qualify_qwen38_27b.py --dry-run",
+   "exit_code": 0
+  },
+  {
+   "name": "flash-next-dry-run",
+   "command": "scripts/qualify_qwen38_flash_next.py --dry-run",
+   "exit_code": 0
+  },
+  {
+   "name": "primary-claims",
+   "command": "scripts/check_qwen38_primary_claims.py",
+   "exit_code": 0
+  },
+  {
+   "name": "probe-tests",
+   "command": "python -m unittest scripts.test_probe_mlx_runtime_upgrade -v",
+   "exit_code": 0
+  },
+  {
+   "name": "staging",
+   "command": "scripts/prepare-mlx-release-runtime.sh <macosx_26_0-wheel>/mlx/lib <tmp>",
+   "exit_code": 0
+  },
+  {
+   "name": "staging-macos27-wheel-refused",
+   "command": "scripts/prepare-mlx-release-runtime.sh <macosx_27_0-wheel>/mlx/lib <tmp>",
+   "exit_code": 1,
+   "expected_exit_code": 1
+  },
+  {
+   "name": "metal-contract",
+   "command": "scripts/check-metal-kernel-contract.sh",
+   "exit_code": 0
+  },
+  {
+   "name": "clippy",
+   "command": "cargo clippy --all-targets --all-features -- -D warnings --force-warn clippy::unwrap-used --force-warn clippy::expect-used",
+   "exit_code": 0
+  },
+  {
+   "name": "maturin",
+   "command": "maturin develop",
+   "exit_code": 0
+  },
+  {
+   "name": "python-tests",
+   "command": "python -m pytest python/tests -q",
+   "exit_code": 0,
+   "result": {
+    "passed": 352,
+    "skipped": 7
+   }
+  },
+  {
+   "name": "check-scripts",
+   "command": "scripts/check-scripts.sh",
+   "exit_code": 0
+  },
+  {
+   "name": "rust-tests",
+   "command": "cargo test --workspace --no-fail-fast",
+   "exit_code": 0,
+   "result": {
+    "passed": 4945,
+    "failed": 0,
+    "ignored": 120
+   }
+  }
+ ],
+ "logs": [
+  {
+   "path": "logs/fmt.log",
+   "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "logs/version.log",
+   "raw_sha256": "d538dadf3672790a42ede8dfdd71d9d319557ee712bed8dda3a3f735e0b689e0",
+   "sha256": "b389753618652bfa5aa7baa372f18d76f2c06c9bf2b8712adc87c0b9bb51e3b3"
+  },
+  {
+   "path": "logs/qwen27-dry-run.log",
+   "raw_sha256": "2580474f75573e939e1f454b822c85fcc7c078f36e18a51357485fb722115373",
+   "sha256": "2580474f75573e939e1f454b822c85fcc7c078f36e18a51357485fb722115373"
+  },
+  {
+   "path": "logs/flash-next-dry-run.log",
+   "raw_sha256": "51c5101dd46b5c2bfe5fd18c9b8b6eeb986e54f9fe8f57bfca396d9be7acb424",
+   "sha256": "51c5101dd46b5c2bfe5fd18c9b8b6eeb986e54f9fe8f57bfca396d9be7acb424"
+  },
+  {
+   "path": "logs/primary-claims.log",
+   "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "logs/probe-tests.log",
+   "raw_sha256": "df039096e0f1ef9e596ff8e261baedd5e654b52813e746a6e50f2e29afdfa55e",
+   "sha256": "df039096e0f1ef9e596ff8e261baedd5e654b52813e746a6e50f2e29afdfa55e"
+  },
+  {
+   "path": "logs/staging.log",
+   "raw_sha256": "f7fbf01a8cec1066a81aa5570472afda575cef0477bde3705c751ae0a6076fc5",
+   "sha256": "a776285d639e67a08fabf4f26849c2d6d7a583497b944355aecfe6f6ae7d7da1"
+  },
+  {
+   "path": "logs/staging-macos27-wheel-refused.log",
+   "raw_sha256": "0f6f97169ea090e3624584544596c70b40de636f4a75dd2e4340c2429edb60c6",
+   "sha256": "0f6f97169ea090e3624584544596c70b40de636f4a75dd2e4340c2429edb60c6"
+  },
+  {
+   "path": "logs/metal-contract.log",
+   "raw_sha256": "94932528f2f56aa863cb0f5323964aba790f67c3c4d2b5c7242c25c241c1da31",
+   "sha256": "f0add308cd8a2c01ee7665efa5ec1fefea10f88ff6ce9b332f14a69654f2c859"
+  },
+  {
+   "path": "logs/clippy.log",
+   "raw_sha256": "f560202da862871d11c6992e5762b53c6dfd4e3be9db866a92f214f408d465f6",
+   "sha256": "d84e095460364cef904d5ccc006ca37eea08702ee915a2622409bc1f727a1ece"
+  },
+  {
+   "path": "logs/maturin.log",
+   "raw_sha256": "1ee879607f01220dac1d2742e7d9a7688dbffbf5ff39c2c69709d7882ffdcd2f",
+   "sha256": "0c1be2f27b5c6e18c231414cc8c3d6c398b6a25c113a170bf35c0913aaa48010"
+  },
+  {
+   "path": "logs/python-tests.log",
+   "raw_sha256": "6d4f464ce51bf20f3cbb16e425c8eaaeab473eabaaaa8d7929ea4e5e3800791f",
+   "sha256": "6d4f464ce51bf20f3cbb16e425c8eaaeab473eabaaaa8d7929ea4e5e3800791f"
+  },
+  {
+   "path": "logs/check-scripts.log",
+   "raw_sha256": "ac73606154081e96aa853850859f86197ea98048e1fa13ff579cbc1024b40c6c",
+   "sha256": "18f25a06106f82278debc102d8c7105f5d3a502c78eb51764f65a77ad70c6665"
+  },
+  {
+   "path": "logs/rust-tests.log",
+   "raw_sha256": "bc8a7a2d693a466af265bd51d105122af4cd1d30ab092e1a242e6de302fb1779",
+   "sha256": "9bf06eb94cee10c17296c859bf2dc5c2ce2bba2ee0601b91d6be196351faceab"
+  }
+ ],
+ "log_redactions": "Local paths and host names replaced; clippy.log keeps only errors, per-crate summaries and the final status.",
+ "limitations": [
+  "No M5 host was reachable; no M5 path ran.",
+  "The Rust workspace was not run on the M4 Pro.",
+  "27B runs use six prompts of at most 256 tokens."
+ ]
+}

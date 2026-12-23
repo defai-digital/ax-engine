@@ -1,0 +1,14 @@
+Second SKU. Qualification and certification standard: MacBook Pro M5 Max 128 GB, single-stream resident (one request at a time, MTP off, contexts up to 32k). MXFP4 MTP target. The signed v7.9.0 release passed the direct-default gates on this standard. AX certification record: Candidate. Model MTP remains an experimental opt-in; MTP Tier 2 is pending.
+family: qwen4_exp
+alias:  qwen3.8-flash-next:mxfp4
+repo:   AutomatosX/AX-Qwen3.8-Flash-Next-MLX-AXQ-MXFP4-MTP
+host:   MacBook Pro M5 Max, 128 GB
+target admission: MXFP4/group32 loads without an env var; certification stays Candidate (v7.9.0 direct-default release gates passed; MTP gates open)
+release scope: Direct decoding is the default product path; model MTP stays an explicit, experimental opt-in (--mlx-mtp-policy required). MTP-S, MTP-P and MTP-D are not promoted and no MTP speedup is claimed.
+Affine 6-bit MTP has runtime support. This qualification record covers MXFP4. Other affine widths remain unsupported.
+MXFP8 is a revision-pinned local functional preview. Catalog admission and SKU qualification are pending. Set AX_ENGINE_FLASH_NEXT_EXPERIMENTAL=1 for local preview.
+fail-closed: convert must not remap onto qwen3_5
+MTP gates (metadata preflight assesses none):
+  MTP-S [not_assessed]: Shipping safety: every accepted draft equals the same-state verifier greedy decision, with zero invalid acceptances; not assessed by cross-route parity
+  MTP-P [not_assessed]: Scoped acceleration claims: weighted >= 1.20x and prompt-median >= 1.10x on two named authorizing workloads, a negative control, full source/build/pack/SKU/runtime evidence and divergence indices/logit-margin disclosures; passing does not change defaults
+  MTP-D [not_assessed]: Separate promotion decision and release tag after MTP-S/P; default-product-path greedy parity with shared deterministic tie-breaking, quality, endurance and long-context decode-at-depth; diagnostic arithmetic profiles do not qualify
