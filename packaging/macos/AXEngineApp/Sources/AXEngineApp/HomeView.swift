@@ -193,7 +193,7 @@ private struct HeroPanel: View {
         WrapLayout(spacing: 6) {
             if let shown {
                 ForEach(shown.label.tags, id: \.self) { tag in Tag(tag, tint: tag == "MTP" ? Brand.boost : nil) }
-                if let size = shown.sizeBytes { Tag(TransferFormat.bytes(size)) }
+                if let size = shown.displayBytes { Tag(TransferFormat.bytes(size)) }
             }
             if let context = runtime.models.first?.contextLength { Tag(context >= 1024 ? "\(context / 1024)k context" : "\(context) context") }
             if runtime.owned { Tag(runtime.servingMode.badge) }
@@ -292,7 +292,7 @@ private struct HeroPanel: View {
                 .accessibilityLabel("Token speed, last five minutes")
             // Wraps instead of widening the page when the column is narrow.
             WrapLayout(spacing: 18) {
-                StatReading(title: "Reply TTFT", value: chat.firstTokenSeconds.map { String(format: "%.0f", $0 * 1000) }, unit: "ms",
+                StatReading(title: "Reply TTFT", value: Format.latency(chat.firstTokenSeconds)?.value, unit: Format.latency(chat.firstTokenSeconds)?.unit,
                             help: "Last Playground reply: time from Send to the first visible text.")
                 StatReading(title: "Reply prefill", value: last.flatMap { $0.promptFullyCached ? "Cached" : Format.rate($0.prefillTokensPerSecond) },
                             unit: last?.promptFullyCached == true ? nil : "tok/s",

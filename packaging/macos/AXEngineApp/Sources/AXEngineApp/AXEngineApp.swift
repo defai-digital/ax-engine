@@ -72,6 +72,33 @@ final class ApplicationModel: ObservableObject {
         }
     }
     private var servedModelSync: AnyCancellable?
+    /// Clients on this Mac lose a running server when it sleeps; opt-in,
+    /// because it costs battery.
+    @Published var keepAwakeWhileServing = UserDefaults.standard.bool(forKey: "keepAwakeWhileServing") {
+        didSet { UserDefaults.standard.set(keepAwakeWhileServing, forKey: "keepAwakeWhileServing") }
+    }
+    private let servingPower = PowerActivity(reason: "Serving a model")
+    private var powerSync: AnyCancellable?
+
+    /// Start the last served model once per app launch, after the scan has
+    /// confirmed it is still complete. Never picks a model the user did not
+    /// serve before.
+    @Published var startsServerAtLaunch = UserDefaults.standard.bool(forKey: "startsServerAtLaunch") {
+        didSet { UserDefaults.standard.set(startsServerAtLaunch, forKey: "startsServerAtLaunch") }
+    }
+    private var launchStartHandled = false
+    func startServerAtLaunchIfNeeded() {
+        guard !launchStartHandled else { return }
+        guard startsServerAtLaunch, let path = recentModels.first else { launchStartHandled = true; return }
+        guard models.canSelectInGUI(path) else {
+            // Keep waiting while the scan runs; a missing model is not replaced.
+            if models.discoveryAttempted && !models.scanning { launchStartHandled = true }
+            return
+        }
+        launchStartHandled = true
+        selectedPath = path
+        startServer()
+    }
     func toggleFavoriteModel(_ path: String) { favoriteModels = ModelPicker.toggling(path, in: favoriteModels) }
     func recordRecentModel(_ path: String) { recentModels = ModelPicker.recording(path, in: recentModels) }
     let updates = AppUpdateController()
@@ -79,11 +106,16 @@ final class ApplicationModel: ObservableObject {
     let storageMonitor = StorageMonitor()
     let runtime = RuntimeController()
     let models = ModelStore()
-    let chat = ChatStore()
+    let chat: ChatStore
     let compare = CompareStore()
     private let settingsURL: URL
     init(settingsURL: URL = AppPaths.settings) {
         self.settingsURL = settingsURL
+        // Conversations live beside the settings, so a test's temporary
+        // settings file never reaches the user's history.
+        let support = settingsURL.deletingLastPathComponent()
+        chat = ChatStore(folder: support.appendingPathComponent(AppPaths.conversations.lastPathComponent, isDirectory: true),
+                         legacy: support.appendingPathComponent(AppPaths.conversation.lastPathComponent))
         do { settings = try AppSettings.load(from: settingsURL) }
         catch { settingsError = error.localizedDescription }
         settingsDraft = settings
@@ -92,6 +124,9 @@ final class ApplicationModel: ObservableObject {
         servedModelSync = runtime.$selectedModel.combineLatest(runtime.$owned).sink { [models] path, owned in
             let served = owned ? path : ""
             if models.servedPath != served { models.servedPath = served }
+        }
+        powerSync = runtime.$owned.combineLatest($keepAwakeWhileServing).sink { [servingPower] owned, enabled in
+            servingPower.active = owned && enabled
         }
     }
     var hasSettingsChanges: Bool { settingsDraft != settings }
@@ -134,6 +169,15 @@ final class ApplicationModel: ObservableObject {
             settingsError = error.localizedDescription
         }
     }
+    /// Playground sampling and length save at once, like the server options,
+    /// and apply to the next message.
+    func updateGeneration(maxTokens: Int, useRuntimeSampling: Bool, temperature: Double) {
+        applyServerOption {
+            $0.maxTokens = maxTokens; $0.useRuntimeSampling = useRuntimeSampling; $0.temperature = temperature
+            // A preset keeps its name only while its own values hold.
+            $0.generationProfile = $0.effectiveProfile
+        }
+    }
     /// Server options (serving mode, request cap, API key requirement) save
     /// at once from every page, Settings included. Only that field changes:
     /// other saved values stay, and unsaved Settings edits stay pending.
@@ -166,7 +210,7 @@ final class ApplicationModel: ObservableObject {
     // MARK: - Serving
 
     /// Downloaded models the scan has checked; the only ones Start accepts.
-    var servableModels: [LocalModel] { models.productLibrary.filter { $0.ready && models.checkedPaths.contains($0.path) } }
+    var servableModels: [LocalModel] { models.productLibrary.filter { models.canSelectInGUI($0.path) } }
     var attachedToService: Bool { runtime.connection != nil && !runtime.owned }
     var inferenceActive: Bool {
         chat.generating || (runtime.metrics["ax_engine_generation_active_streams"] ?? 0) > 0
@@ -563,9 +607,8 @@ struct AXEngineApplication: App {
             ThirdPartyNoticeCommands()
             NavigationCommands(model: model)
             ServerCommands(model: model, runtime: model.runtime)
-            CommandGroup(replacing: .help) {
-                Button("Getting Started") { model.showsOnboarding = true }
-            }
+            HelpCommands(model: model)
+            ConversationCommands(model: model, chat: model.chat)
         }
         MenuBarExtra(isInserted: model.menuBarInsertion) {
             MenuBarContent(model: model, runtime: model.runtime)
@@ -598,6 +641,32 @@ struct ThirdPartyNoticeCommands: Commands {
     }
 }
 
+/// The guide is a sheet of the main window, so a closed window opens first.
+struct HelpCommands: Commands {
+    @Environment(\.openWindow) private var openWindow
+    let model: ApplicationModel
+    var body: some Commands {
+        CommandGroup(replacing: .help) {
+            Button("Getting Started") { openWindow(id: "main"); NSApp.activate(); model.showsOnboarding = true }
+        }
+    }
+}
+
+/// File › New Conversation, from any page.
+struct ConversationCommands: Commands {
+    @Environment(\.openWindow) private var openWindow
+    let model: ApplicationModel
+    @ObservedObject var chat: ChatStore
+    var body: some Commands {
+        CommandGroup(replacing: .newItem) {
+            Button("New Conversation") {
+                chat.newConversation(); model.page = .chat; openWindow(id: "main")
+            }
+            .keyboardShortcut("n", modifiers: .command).disabled(chat.generating)
+        }
+    }
+}
+
 struct NavigationCommands: Commands {
     @Environment(\.openWindow) private var openWindow
     @ObservedObject var model: ApplicationModel
@@ -612,9 +681,12 @@ struct NavigationCommands: Commands {
                 .keyboardShortcut("k", modifiers: .command)
             Button(model.showsTelemetry ? "Hide Telemetry" : "Show Telemetry") { model.showsTelemetry.toggle() }
                 .keyboardShortcut("i", modifiers: [.command, .option])
-            Button("Search Models") {
-                model.page = .models
-                if model.modelsSection == "transfers" { model.modelsSection = "library" }
+            // ⌘F searches what is on screen: logs on API & Logs, models elsewhere.
+            Button(model.page == .api ? "Filter Logs" : "Search Models") {
+                if model.page != .api {
+                    model.page = .models
+                    if model.modelsSection == "transfers" { model.modelsSection = "library" }
+                }
                 model.searchFocusRequest += 1
                 openWindow(id: "main")
             }.keyboardShortcut("f", modifiers: .command)
@@ -733,7 +805,7 @@ struct MenuBarContent: View {
                                 Circle().strokeBorder(Brand.text3, lineWidth: 1.2).frame(width: 7, height: 7)
                                 Text(item.label.title).font(.system(size: 12.5, weight: .medium)).lineLimit(1)
                                 Spacer()
-                                Text(item.sizeBytes.map(TransferFormat.bytes) ?? "").font(.system(size: 11)).foregroundStyle(Brand.text3)
+                                Text(item.displayBytes.map(TransferFormat.bytes) ?? "").font(.system(size: 11)).foregroundStyle(Brand.text3)
                             }
                             .padding(.horizontal, 8).padding(.vertical, 6).contentShape(Rectangle())
                         }

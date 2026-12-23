@@ -75,6 +75,9 @@ struct OnboardingView: View {
                 Text("The catalog comes from your AX Engine runtime. Check Settings › Advanced, then try again.")
                     .font(.callout).foregroundStyle(.secondary)
             }
+            if let chosen, installed == nil, active == nil {
+                OnboardingSpaceNote(storage: model.storageMonitor, item: chosen, folder: model.settings.modelsDirectory)
+            }
             HStack {
                 Button("Back") { step = 0 }
                 Spacer()
@@ -161,5 +164,24 @@ struct OnboardingView: View {
                 .help(runtime.owned ? "A server is already running; Home's Restart switches it to this model." : "Start serving this model")
             }
         }
+    }
+}
+
+/// Warns before the first download when the catalog estimate exceeds the free
+/// space. The downloader still checks the exact size and stops if it must.
+private struct OnboardingSpaceNote: View {
+    @ObservedObject var storage: StorageMonitor
+    let item: CatalogModel
+    let folder: String
+    var body: some View {
+        Group {
+            if let snapshot = storage.snapshot, snapshot.requestedPath == folder, let needed = item.approxSizeBytes,
+               needed > snapshot.availableBytes {
+                Label("About \(TransferFormat.bytes(needed)) to download; \(snapshot.volumeName) has \(TransferFormat.bytes(snapshot.availableBytes)) free. Choose a smaller model or free up space first.",
+                      systemImage: "externaldrive.badge.exclamationmark")
+                    .font(.callout).foregroundStyle(Brand.warn).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .task(id: folder) { await storage.refresh(path: folder) }
     }
 }

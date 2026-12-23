@@ -39,7 +39,6 @@ public final class RuntimeController: ObservableObject {
         self.portAvailable = portAvailable
     }
 
-    /// The last meaningful runtime diagnostic line, for an exit message.
     /// The Home error line for a runtime that exited on its own.
     public nonisolated static func exitMessage(status: Int32, signaled: Bool, stderr: String) -> String {
         let head: String
@@ -58,6 +57,7 @@ public final class RuntimeController: ObservableObject {
         return head + (signaled ? ", without an error message. Another process or macOS stopped it." : ". Check the runtime output.")
     }
 
+    /// The last meaningful runtime diagnostic line, for an exit message.
     public nonisolated static func lastDiagnostic(_ stderr: String) -> String? {
         let lines = stderr.split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }
         guard let line = lines.last(where: { !$0.isEmpty }) else { return nil }
@@ -96,7 +96,7 @@ public final class RuntimeController: ObservableObject {
             let key = settings.requireAPIKey ? UUID().uuidString + UUID().uuidString : ""
             let redact: (String) -> String = { key.isEmpty ? $0 : $0.replacingOccurrences(of: key, with: "[redacted]") }
             let candidate = EngineConnection(port: settings.port, apiKey: key)
-            busy = true; owned = true; state = "Starting"; error = nil; logs = ""
+            busy = true; owned = true; state = "Starting"; error = nil; logs = ""; issueFollowsLaunch = true
             selectedModel = model; servingMode = settings.servingMode; concurrentRequests = settings.concurrentRequests
             requiresAPIKey = settings.requireAPIKey
             startedAt = Date(); lastSuccessfulCheck = nil
@@ -142,7 +142,7 @@ public final class RuntimeController: ObservableObject {
                     try? await Task.sleep(for: .seconds(1))
                 }
             }
-        } catch { self.error = error.localizedDescription; state = "Failed" }
+        } catch { issueFollowsLaunch = false; self.error = error.localizedDescription; state = "Failed" }
     }
 
     public func attach(port: Int, apiKey: String) async {
@@ -150,7 +150,7 @@ public final class RuntimeController: ObservableObject {
         guard (1024...65535).contains(port) else { error = "Choose a port between 1024 and 65535."; return }
         let identity = UUID(); generation = identity
         history = MetricHistory(); mtpWindow.reset(); tokenRate.reset()
-        busy = true; state = "Connecting"; error = nil
+        busy = true; state = "Connecting"; error = nil; issueFollowsLaunch = false
         startedAt = Date(); lastSuccessfulCheck = nil; selectedModel = ""
         let candidate = EngineConnection(port: port, apiKey: apiKey)
         do {
@@ -164,7 +164,27 @@ public final class RuntimeController: ObservableObject {
         }
     }
 
+    /// Misses in a row before the connection counts as degraded. One slow
+    /// probe is routine while a long prompt is being processed.
+    nonisolated static func toleratedMisses(_ error: any Error) -> Int {
+        (error as? URLError)?.code == .timedOut ? 4 : 1
+    }
+
+    /// Heading for `error`: only a runtime that was launched and exited has
+    /// "stopped"; a probe, attach or launch failure says so.
+    public nonisolated static func issueTitle(state: String, launched: Bool) -> String {
+        switch state {
+        case "Connection degraded": return "The server is not responding"
+        case "Not ready": return "The model is taking too long to load"
+        default: return launched ? "The server stopped" : "Could not connect or start"
+        }
+    }
+    /// Whether the current error follows a runtime this app launched.
+    @Published public private(set) var issueFollowsLaunch = false
+    public var issueTitle: String { Self.issueTitle(state: state, launched: issueFollowsLaunch) }
+
     private func monitor(_ client: EngineConnection, identity: UUID) async {
+        var misses = 0
         while !Task.isCancelled && generation == identity {
             do {
                 let latest = try await client.metrics()
@@ -174,6 +194,7 @@ public final class RuntimeController: ObservableObject {
                 if modelsChanged && models.map(\.id).sorted() != discovered.map(\.id).sorted() {
                     history = MetricHistory(); mtpWindow.reset(); tokenRate.reset()
                 }
+                misses = 0
                 let checked = Date()
                 var plotted = latest
                 plotted["mtpAcceptedPercent"] = mtpWindow.observe(latest, at: checked)
@@ -191,8 +212,12 @@ public final class RuntimeController: ObservableObject {
                 guard !Task.isCancelled, generation == identity else { return }
                 // A busy, unauthorized or changed-schema service is not dead.
                 // Never auto-kill a serving model on a probe failure.
-                metrics = [:]; history.append([:]); mtpWindow.reset(); tokenRate.reset()
-                state = "Connection degraded"; self.error = error.localizedDescription
+                misses += 1
+                history.append([:]); mtpWindow.reset(); tokenRate.reset()
+                if misses > Self.toleratedMisses(error) {
+                    metrics = [:]
+                    state = "Connection degraded"; self.error = error.localizedDescription
+                }
             }
             try? await Task.sleep(for: .seconds(2))
         }
@@ -217,6 +242,12 @@ public final class RuntimeController: ObservableObject {
         let target = model ?? selectedModel
         await stop()
         start(model: target, settings: settings)
+    }
+
+    /// Clear a reported problem once nothing is running.
+    public func dismissError() {
+        guard !owned, !busy, connection == nil else { return }
+        error = nil; state = "Stopped"
     }
 
     public func detach() {

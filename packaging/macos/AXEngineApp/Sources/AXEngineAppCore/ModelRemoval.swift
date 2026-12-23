@@ -100,6 +100,27 @@ public enum ModelFiles {
         return total
     }
 
+    /// Logical bytes of the files directly in a model folder and its immediate
+    /// subfolders, following file links. Nil when unreadable or empty.
+    public static func contentSize(of url: URL) -> Int64? {
+        let fm = FileManager.default
+        func files(_ folder: URL, depth: Int) -> Int64 {
+            let entries = (try? fm.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
+            return entries.reduce(0) { total, entry in
+                // attributesOfItem does not follow links; resolve first.
+                let target = entry.resolvingSymlinksInPath()
+                guard let attributes = try? fm.attributesOfItem(atPath: target.path) else { return total }
+                if attributes[.type] as? FileAttributeType == .typeDirectory {
+                    // Linked folders could point anywhere, including upward.
+                    return depth > 0 && !isLink(entry) ? total + files(entry, depth: depth - 1) : total
+                }
+                return total + ((attributes[.size] as? NSNumber)?.int64Value ?? 0)
+            }
+        }
+        let total = files(url, depth: 1)
+        return total > 0 ? total : nil
+    }
+
     static func isStageName(_ name: String) -> Bool {
         name.hasPrefix(".") && name.hasSuffix(stageSuffix) && name.count > 1 + stageSuffix.count
     }

@@ -1,6 +1,7 @@
 import SwiftUI
 import AppKit
 import AXEngineAppCore
+import ServiceManagement
 
 /// Tabs follow `.internal/ui/13-settings.svg`.
 private enum SettingsPane: String, Hashable {
@@ -36,6 +37,15 @@ struct SettingsView: View {
                         Section("Running in the background") {
                             Toggle("Show AX Engine in the menu bar", isOn: $model.showsMenuBarItem)
                             Text("The menu bar shows live speed and lets you start, stop, switch models and copy the URL without the window. Quit offers to keep serving there.")
+                                .font(.caption).foregroundStyle(Brand.text3)
+                            Toggle("Keep this Mac awake while serving", isOn: $model.keepAwakeWhileServing)
+                            Text("Prevents idle sleep while this app's server runs, so agents keep their connection. The display can still sleep. Downloads always keep the Mac awake.")
+                                .font(.caption).foregroundStyle(Brand.text3)
+                        }
+                        Section("At launch") {
+                            OpenAtLoginToggle()
+                            Toggle("Start the server when AX Engine opens", isOn: $model.startsServerAtLaunch)
+                            Text("Serves the model you served last, once the library check confirms it is complete.")
                                 .font(.caption).foregroundStyle(Brand.text3)
                         }
                         AppUpdatesSettings(updates: model.updates)
@@ -221,7 +231,7 @@ struct SettingsView: View {
             Label("No analytics or telemetry uploads", systemImage: "hand.raised.fill")
                 .font(.headline)
             Text("This app does not upload your conversations or usage analytics to AutomatosX. Playground sends requests to the AX Engine service on this Mac.")
-            Text("Settings and conversations are saved locally. Use Clear in Playground to remove the saved conversation. Activity history stays in memory and resets when the app quits.")
+            Text("Settings and conversations are saved locally. Delete conversations from the list in Playground. Activity history stays in memory and resets when the app quits.")
                 .foregroundStyle(.secondary)
             Text("Optional update checks connect to the AX Engine release service. Update downloads include version and platform requests, but no conversations or model data.")
                 .foregroundStyle(.secondary)
@@ -268,5 +278,33 @@ struct SettingsView: View {
             if directory { model.settingsDraft.modelsDirectory = url.path }
             else { model.settingsDraft.executable = url.path }
         }
+    }
+}
+
+/// macOS owns this setting (System Settings › General › Login Items), so the
+/// toggle always shows its answer instead of a saved copy.
+private struct OpenAtLoginToggle: View {
+    @State private var status = SMAppService.mainApp.status
+    @State private var failure: String?
+    var body: some View {
+        // A closure, not `set: update`: Swift 6.3 crashes emitting that conversion.
+        Toggle("Open AX Engine at login", isOn: Binding(get: { status == .enabled || status == .requiresApproval }, set: { update($0) }))
+            .onAppear { status = SMAppService.mainApp.status }
+            .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+                status = SMAppService.mainApp.status
+            }
+        if status == .requiresApproval {
+            HStack {
+                Text("Allow AX Engine under Login Items to finish.").font(.caption).foregroundStyle(Brand.warn)
+                Button("Open Login Items") { SMAppService.openSystemSettingsLoginItems() }.controlSize(.small)
+            }
+        }
+        if let failure { Text(failure).font(.caption).foregroundStyle(Brand.warn) }
+    }
+    private func update(_ enabled: Bool) {
+        failure = nil
+        do { if enabled { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() } }
+        catch { failure = "macOS did not change the login item: " + error.localizedDescription }
+        status = SMAppService.mainApp.status
     }
 }

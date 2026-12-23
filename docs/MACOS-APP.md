@@ -125,7 +125,8 @@ Getting Started**.
    **Env vars**; when a key is required they reference `$AX_ENGINE_API_KEY`
    and never contain the key. **Logs** shows the runtime output with
    errors and warnings coloured, **All** or **Problems**, a text filter,
-   **Follow** to stay at the newest line and **Copy**. **Require an API key**
+   **Follow** to stay at the newest line, **Copy** and **Save…**. A line's
+   own level (INFO, WARN, ERROR) decides its colour. **Require an API key**
    gives each later launch a fresh in-memory key, copied with **Copy API
    Key**; while a server is running the toggle shows **Restart required** and
    **Restart Now**. **Serving mode** (Automatic, Coding, Agentic, Chatbot)
@@ -190,9 +191,15 @@ Getting Started**.
    served listed; a hidden selection falls back to an AutomatosX model and
    pinned models return with the wider scope. The table footer says how many
    models the narrow scope leaves out. The same control is on the Catalog. Each row shows name and source, format, size and status:
-   **Ready**, **Incomplete** or **Not checked**, plus **Selected** and
-   **Serving**), ready models first. Selecting a row opens an inspector with
-   its tags, **Serve** and **Pin**, size on disk against unified memory (a
+   **Ready**, **Not servable**, **Incomplete** or **Not checked**, plus
+   **Selected** and **Serving**. **Not servable** covers complete folders the
+   server cannot run by themselves (packs for NVIDIA GPUs, draft models and
+   folders whose config names no model type); the inspector says why, and
+   choosers skip them. Click a column title to sort by name, size or status
+   (servable first, the default). With the table focused, the arrow keys move
+   the selection and Return serves it. Size counts the model's files through
+   links; the Remove confirmation states what removal frees. Selecting a row opens an inspector with
+   its tags, **Serve** and **Pin**, size against unified memory (a
    size comparison, not a fit claim), repository, revision, source, file
    completeness and location, **Show in Finder**, **Copy Path** and
    **Remove…** under the same gates as before. In narrow windows the Format
@@ -243,22 +250,33 @@ Getting Started**.
    **Discard**, which refuses while the runtime still holds the download lock.
    Your Models links to them.
 4. **Playground:** select a running model, send text, inspect reasoning when supplied,
-   set the generation profile, a **System prompt** and see the sampling and
-   maximum-token settings from chips under the composer,
+   set the generation profile, a **System prompt**, and the temperature and
+   maximum output from chips under the composer (saved at once, applied to the
+   next message),
    copy replies or code blocks, retry or stop (Command-Period). Return or
    Command-Return sends; Shift-Return enters a new line. You can type the next
    message while a reply streams. Without a server, Playground shows one state
    with the next step: **Start Server** on the selected model, **Download a
    Model** when nothing is downloaded, or **Review Server** after an error.
-   Streaming text is coalesced; settled replies receive basic Markdown/code-block
-   rendering. Generated HTML and tool calls are never executed.
-   History is bounded to 200 messages and 4 MiB of combined prompt, answer, and
+   Conversations are saved automatically and listed beside the chat, newest
+   first; in narrow windows the clock button opens the list. Search it, or
+   right-click a row to rename, show or delete it. **New** (Command-N) starts
+   another conversation and keeps the current one. A conversation can continue
+   with a different model, and replies then name the model that wrote them.
+   The pencil beside a message edits and resends it; sending replaces that
+   message and everything after it. Scrolling up pauses following a reply;
+   **Jump to Latest** resumes it. Reasoning is shown while it is the only
+   output and folds away when the answer starts. A reply that stops at the
+   output limit says so.
+   Streaming text is coalesced; settled replies receive Markdown rendering
+   (headings, lists, tables, quotes and code blocks). Generated HTML and tool calls are never executed.
+   Each conversation is bounded to 200 messages and 4 MiB of combined prompt, answer, and
    reasoning text. Each reply is also bounded to 2 MiB; the saved JSON remains
    at most 8 MiB, including escaped text. Reaching a limit preserves the existing
-   conversation: use **Export**, then **Clear** to continue. **Export** writes
-   a local JSON archive. Oversized or unreadable saved files are preserved and
-   block new sends; **Reveal Saved Conversation** opens their location before
-   an explicit **Clear** replaces them. These are storage/display limits, not
+   conversation: use **New** to continue in another one. **Export** writes
+   a local JSON archive. Oversized or unreadable saved files are preserved,
+   marked in the list and cannot be continued; **Reveal Saved** opens their
+   location. These are storage/display limits, not
    a model token-context limit; the server still validates the model context.
    Markdown headings render as headings and code blocks show their language.
    The **Telemetry** inspector (toolbar button or Option-Command-I) shows the
@@ -304,7 +322,8 @@ Source builds (`scripts/build-macos-app.sh` without `--distribution`) accept
 QA launch arguments for screenshots and end-to-end checks:
 `-AXOpenPage home|chat|models|api|system`, `-AXOpenSettings YES`,
 `-AXSettingsPane <tab>`, `-AXStartServer YES`, `-AXShowMenuPanel YES`,
-`-AXFinishThenStop YES` (chooses Finish Reply, Then Stop once a request
+`-AXWindowSize <width>x<height>`, `-AXSendPrompt <text>` (with
+`-AXStartServer`), `-AXFinishThenStop YES` (chooses Finish Reply, Then Stop once a request
 streams), `-AXSimulatePressure Warning|Critical` (a real trigger needs root),
 and `-AXCompareModelB <path substring>` with `-AXComparePrompt <text>`.
 Distribution builds ignore them.
@@ -312,8 +331,9 @@ Distribution builds ignore them.
 ## Settings navigation
 
 Settings is a standard window (Command-Comma, the AX Engine menu or the
-sidebar's Settings row). Its tabs are **General** (menu bar, updates,
-privacy), **Server** (port, loopback listen address, serving mode, request
+sidebar's Settings row). Its tabs are **General** (menu bar, keeping the Mac awake while
+serving, opening at login, starting the last served model at launch, updates,
+privacy; the launch and awake options are off by default), **Server** (port, loopback listen address, serving mode, request
 cap, API key), **Models** (download folder), **Playground** (request
 profiles) and **Advanced** (runtime executable, version and open-source
 licenses). Draft edits survive tab switches. Save validates and persists
@@ -357,8 +377,10 @@ global defaults. Only supported request parameters should be used by that client
 
 ## Local data
 
-Settings and the current conversation live in
-`~/Library/Application Support/AX Engine/`. Downloaded model folders default to
+Settings and conversations live in
+`~/Library/Application Support/AX Engine/`, one JSON file per conversation in
+its `Conversations/` subdirectory. The single `conversation.json` of earlier
+versions moves there on first launch. Downloaded model folders default to
 its `Models/` subdirectory. The library also discovers Hugging Face snapshots and
 explicitly imported folders. Complete weight files are not proof that a model will load; the runtime performs admission and compatibility validation.
 
@@ -379,7 +401,7 @@ repository; other apps sharing that cache must download it again. Removal is
 blocked for the model the app is currently serving, while attached to an
 external service, and during downloads. Non-AutomatosX cache entries and
 imported directories are never deleted. Each row offers Show in Finder. Chat
-text stays on disk locally; Clear removes the saved conversation. Diagnostic
+text stays on disk locally until you delete the conversation. Diagnostic
 output is bounded in memory. The app sends no telemetry.
 
 ## Scope and credits
@@ -474,9 +496,9 @@ model. Models from other tools are not silently deleted or hidden.
 
 Use Command-1 through Command-5 to navigate Home, Playground, Models, API & Logs
 and System; Command-K opens the command palette, Command-F focuses model
-search, Command-R refreshes models, Shift-Command-R starts or restarts the
+search (the log filter on API & Logs), Command-N starts a conversation, Command-R refreshes models, Shift-Command-R starts or restarts the
 server, Shift-Command-Period stops it and Command-Period stops a reply.
 Command-Comma opens the Settings window. Search, selection and chat drafts
 survive page switches and main-window reopening for the current app session.
 API credentials remain in memory, and starting/connecting never happens merely
-because a page was opened. Attached services retain Disconnect-only ownership.
+because a page was opened; only the opt-in launch setting starts a server. Attached services retain Disconnect-only ownership.

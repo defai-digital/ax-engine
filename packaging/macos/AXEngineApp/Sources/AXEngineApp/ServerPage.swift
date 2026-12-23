@@ -12,6 +12,7 @@ struct ServerPage: View {
     @ObservedObject var chat: ChatStore
     @Binding var clientCopyNotice: String
     let clientClipboard: SensitiveClipboard
+    @FocusState.Binding var searchFocused: Bool
     @State private var apiKey = ""
     @State private var connectExpanded = false
     @State private var followLogs = true
@@ -107,6 +108,15 @@ struct ServerPage: View {
         }
     }
 
+    private func saveLogs() {
+        let panel = NSSavePanel()
+        panel.nameFieldStringValue = "ax-engine-log.txt"
+        let text = runtime.logs
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do { try Data(text.utf8).write(to: url, options: .atomic) }
+        catch { NSAlert(error: error).runModal() }
+    }
+
     private func fieldLabel(_ text: String) -> some View {
         Text(text).font(.system(size: 12.5)).foregroundStyle(Brand.text2).frame(width: 72, alignment: .leading)
     }
@@ -123,9 +133,11 @@ struct ServerPage: View {
                 Spacer()
                 Button("Copy", systemImage: "doc.on.doc") { copyText(runtime.logs) }.buttonStyle(.axLink)
                     .disabled(runtime.logs.isEmpty)
+                Button("Save…", systemImage: "square.and.arrow.down", action: saveLogs).buttonStyle(.axLink)
+                    .disabled(runtime.logs.isEmpty).help("Save the runtime output kept in this view as a text file")
                 HStack(spacing: 6) {
                     Image(systemName: "magnifyingglass").font(.system(size: 11)).foregroundStyle(Brand.text3)
-                    TextField("Filter logs", text: $logQuery).textFieldStyle(.plain).font(.system(size: 12.5))
+                    TextField("Filter logs", text: $logQuery).textFieldStyle(.plain).font(.system(size: 12.5)).focused($searchFocused)
                 }
                 .padding(.horizontal, 9).padding(.vertical, 5).frame(maxWidth: 220)
                 .background(Brand.inset, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
