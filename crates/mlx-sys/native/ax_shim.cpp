@@ -717,7 +717,14 @@ extern "C" int mlx_dequantize(mlx_array* r, const mlx_array w, const mlx_array s
 
 extern "C" int mlx_quantized_matmul(mlx_array* r, const mlx_array x, const mlx_array w, const mlx_array scales,
     const mlx_array biases, bool tr, mlx_optional_int gs, mlx_optional_int bits, const char* mode, const mlx_stream s) {
-  AX_TRY { aset(r, mx::quantized_matmul(aref(x), aref(w), aref(scales), opt_arr(biases), tr, opt_int(gs), opt_int(bits), safe_str(mode), sd(s))); return 0; } AX_CATCH }
+  AX_TRY {
+    aset(r, mx::quantized_matmul(aref(x), aref(w), aref(scales), opt_arr(biases), tr, opt_int(gs), opt_int(bits), safe_str(mode),
+#if MLX_VERSION_NUMERIC >= 33000
+        /* global_scale */ std::nullopt,
+#endif
+        sd(s)));
+    return 0;
+  } AX_CATCH }
 
 extern "C" int mlx_gather_mm(mlx_array* r, const mlx_array a, const mlx_array b,
     const mlx_array li, const mlx_array ri, bool sorted, const mlx_stream s) {
@@ -787,7 +794,11 @@ extern "C" int mlx_fast_gated_delta_update(mlx_vector_array* res,
   AX_TRY {
     auto result = mx::fast::gated_delta_update(
         aref(queries), aref(keys), aref(values), aref(gates), aref(beta_),
-        opt_arr(initial_state), opt_arr(mask), sd(s));
+        opt_arr(initial_state), opt_arr(mask),
+#if MLX_VERSION_NUMERIC >= 33000
+        /* state_at */ std::nullopt, /* intermediate_states */ false,
+#endif
+        sd(s));
     if (result.size() != 2) {
       throw std::runtime_error("gated_delta_update must return output and state");
     }

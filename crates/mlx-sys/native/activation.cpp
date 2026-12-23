@@ -13,6 +13,7 @@
 #include "mlx/compile.h"
 #include "mlx/fast.h"
 #include "mlx/ops.h"
+#include "mlx/version.h"
 
 namespace {
 
@@ -164,6 +165,9 @@ mx::array quantized_matmul_affine_impl(
       std::make_optional<int>(group_size),
       std::make_optional<int>(bits),
       mode,
+#if MLX_VERSION_NUMERIC >= 33000
+      /* global_scale */ std::nullopt,
+#endif
       stream);
 }
 

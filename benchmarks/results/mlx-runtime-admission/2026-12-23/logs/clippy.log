@@ -1,0 +1,54 @@
+warning: `mlx-sys` (build script) generated 4 warnings
+warning: mlx-sys@8.2.0: mlx-sys: linking MLX 0.33.0 from <build>/venv-0.33.0/lib/python3.12/site-packages/mlx/lib (Explicit)
+warning: `ax-engine-core` (lib) generated 1 warning
+warning: `mlx-sys` (lib) generated 19 warnings
+warning: `ax-engine-download` (lib test) generated 85 warnings
+warning: `ax-engine-core` (test "kv_rollback_after_eviction_repro") generated 7 warnings
+warning: `ax-engine-core` (bin "generate-manifest" test) generated 5 warnings
+warning: `ax-engine-core` (test "media_prefix_identity") generated 2 warnings
+warning: `ax-engine-core` (lib test) generated 1839 warnings
+warning: `ax-engine-core` (test "engine_step_err_after_shared_prefix_eviction") generated 3 warnings
+warning: `ax-engine-core` (test "ncm_lifecycle") generated 7 warnings
+warning: `mlx-sys` (test "build_pin") generated 11 warnings
+warning: `mlx-sys` (test "dual_stream_threads") generated 5 warnings
+warning: `mlx-sys` (bin "direct-mlx-hotpath-probe") generated 17 warnings
+warning: `mlx-sys` (bin "direct-mlx-hotpath-probe" test) generated 17 warnings (17 duplicates)
+warning: `mlx-sys` (lib test) generated 244 warnings (18 duplicates)
+warning: `ax-engine-mlx` (lib) generated 302 warnings
+warning: `ax-engine-microbench` (bin "residual-rmsnorm-fused-probe" test) generated 2 warnings
+warning: `ax-engine-microbench` (bin "moe-downproj-fusion-probe") generated 2 warnings
+warning: `ax-engine-microbench` (bin "async-eval-overlap-probe" test) generated 4 warnings
+warning: `ax-engine-mlx` (bin "linear_mtp_state_oracle_probe" test) generated 13 warnings
+warning: `ax-engine-microbench` (bin "moe-fused-gather-qmm-probe" test) generated 2 warnings
+warning: `ax-engine-mlx` (bin "unlimited_ocr_smoke" test) generated 3 warnings
+warning: `ax-engine-mlx` (bin "ncm_generator_probe" test) generated 2 warnings
+warning: `ax-engine-microbench` (bin "kernel-chain-batching-probe" test) generated 1 warning
+warning: `ax-engine-microbench` (bin "rmsnorm-fused-probe") generated 1 warning
+warning: `ax-engine-microbench` (bin "moe-downproj-fusion-probe" test) generated 2 warnings (2 duplicates)
+warning: `ax-engine-mlx` (test "flash_next_gdn_extreme") generated 2 warnings
+warning: `ax-engine-mlx` (bin "gemma_mt_identity_probe") generated 2 warnings
+warning: `ax-engine-microbench` (bin "residual-rmsnorm-fused-probe") generated 2 warnings (2 duplicates)
+warning: `ax-engine-microbench` (bin "async-eval-overlap-probe") generated 4 warnings (4 duplicates)
+warning: `ax-engine-microbench` (bin "rmsnorm-fused-probe" test) generated 1 warning (1 duplicate)
+warning: `ax-engine-microbench` (bin "mlx-gated-delta-prefill-probe" test) generated 8 warnings
+warning: `ax-engine-sdk` (test "ncm_native") generated 32 warnings
+warning: `ax-engine-mlx` (bin "gemma_mt_identity_probe" test) generated 2 warnings (2 duplicates)
+warning: `ax-engine-sdk` (test "qwen38_mtp_replay") generated 9 warnings
+warning: `ax-engine-bench` (bin "ax-engine" test) generated 106 warnings
+warning: `ax-engine-microbench` (bin "moe-fused-gather-qmm-probe") generated 2 warnings (2 duplicates)
+warning: `ax-engine-py` (lib test) generated 165 warnings
+warning: `ax-engine-pipeline` (lib test) generated 61 warnings
+warning: `ax-engine-microbench` (bin "kernel-chain-batching-probe") generated 1 warning (1 duplicate)
+warning: `ax-engine-bench` (bin "ax-engine-bench") generated 44 warnings
+warning: `ax-engine-pipeline` (bin "ax-engine-pipeline-gateway") generated 1 warning
+warning: `ax-engine-pipeline` (bin "ax-engine-pipeline-gateway" test) generated 1 warning (1 duplicate)
+warning: `ax-engine-pipeline` (bin "ax-engine-pipeline-generate") generated 1 warning
+warning: `ax-engine-pipeline` (bin "ax-engine-pipeline-generate" test) generated 2 warnings (1 duplicate)
+warning: `ax-engine-pipeline` (bin "ax-engine-pipeline-rank" test) generated 1 warning
+warning: `ax-engine-pipeline` (bin "ax-engine-pipeline-rank") generated 1 warning (1 duplicate)
+warning: `ax-engine-bench` (bin "ax-engine-bench" test) generated 513 warnings (43 duplicates)
+warning: `ax-engine-sdk` (lib test) generated 443 warnings
+warning: `ax-engine-server` (bin "ax-engine-server") generated 5 warnings (1 duplicate)
+warning: `ax-engine-mlx` (lib test) generated 4016 warnings (301 duplicates)
+warning: `ax-engine-server` (bin "ax-engine-server" test) generated 2119 warnings (4 duplicates)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.14s

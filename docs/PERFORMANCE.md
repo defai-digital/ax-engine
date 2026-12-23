@@ -31,9 +31,9 @@ The shared host for the current headline local benchmark rows is:
 - 128 GB memory
 - macOS 26.x
 - Admitted MLX builds: the local MLX 0.31.2 build (behind the published v6.9.0
-  rows), the historical PyPI MLX 0.32.0, 0.32.1, 0.32.2, 0.32.3 and 0.32.4
-  wheels, and the current PyPI MLX 0.32.5 wheel. Runtime admission is recorded in the
-  [MLX 0.32.5 record](performance/mlx-0.32.5-admission-2026-12-03.md); existing
+  rows), the historical PyPI MLX 0.32.0, 0.32.1, 0.32.2, 0.32.3, 0.32.4
+  and 0.32.5 wheels, and the current PyPI MLX 0.33.0 wheel. Runtime admission is recorded in the
+  [MLX 0.33.0 record](performance/mlx-0.33.0-admission-2026-12-23.md); existing
   benchmark rows retain their original MLX versions. The 0.32.2 factory admission
   measured 16.12 TFLOP/s at the
   M=2048 qmm shape on an M2 Ultra; see the

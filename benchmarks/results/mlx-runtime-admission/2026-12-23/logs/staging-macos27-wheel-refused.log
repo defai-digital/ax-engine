@@ -1,0 +1,1 @@
+error: libmlx.dylib targets macOS 27.0, above the release macOS floor 26.2; stage the pinned macosx_26_0 wheel instead (set AX_RELEASE_MACOS_FLOOR only to retarget the release)

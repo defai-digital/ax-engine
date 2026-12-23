@@ -60,7 +60,7 @@ costs no extra drafter work.
 
 `AX_MLX_DFLASH2_TREE_ROWS` sets the row count, anchor included (4 to 16;
 `0` keeps the chain). Unset, it is 8 rows where a NAX kernel serves the
-verify projections (M5 or later: stock `qmv_nax` on the pinned MLX 0.32.5 wheel,
+verify projections (M5 or later: stock `qmv_nax` on the pinned MLX 0.33.0 wheel,
 or AX's `qmv_nax` port on 0.32.4) and the chain elsewhere. The tree covers solo
 greedy rounds that verify the whole drafter block on the dense Qwen
 gated-delta stack. A cut window, a routed-expert model and a cohort keep

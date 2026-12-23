@@ -18,7 +18,7 @@
 //!
 //! `AX_MLX_FLASH_NEXT_QSA_TILED_SCORES` (default off) scores a long prefill
 //! chunk as query tiles and keeps only the selected indices. A tile runs
-//! only for an MLX 0.32.4 `applegpu_g14d` (M2) or `applegpu_g17s` (M5)
+//! only on a GPU and MLX pair in `QSA_TILED_PROVEN_RUNTIMES`, for a
 //! GEMM shape whose tests match the monolithic score bits: the proven head
 //! counts, and query widths 1024, 512, or 256 plus a folded tail of at least
 //! two queries. The production indexer is 4 heads of dim 128. Every other
@@ -1728,12 +1728,19 @@ const QSA_SMALLEST_PROVEN_TILE_WIDTH: i32 = {
 const QSA_TILE_WORKSPACE_BUDGET: usize = 128 * 1024 * 1024;
 /// Monolithic score-workspace ceiling. Each issued tile is checked against it.
 const QSA_SCORE_WORKSPACE_LIMIT: usize = 256 * 1024 * 1024;
-/// GPU architectures whose tiled f32 GEMM matched the monolithic score bits.
-const QSA_TILED_SCORE_ARCHES: &[&str] = &["applegpu_g14d", "applegpu_g17s"];
-/// MLX runtimes whose tiled f32 score GEMM was proven bit-identical to the
-/// monolithic scores by `qsa_tiled_score_bits_match_monolithic` on the
-/// architectures above. 0.32.5 is the `914732419` NAX pin (M5 Max proof).
-const QSA_TILED_MLX_VERSIONS: &[&str] = &["0.32.4", "0.32.5"];
+/// (GPU architecture, MLX runtime) pairs whose tiled f32 score GEMM was proven
+/// bit-identical to the monolithic scores by
+/// `qsa_tiled_score_bits_match_monolithic` on that pair. A runtime proven on
+/// one architecture says nothing about another, so add a pair only after the
+/// test ran there. 0.32.5 ran on the published wheel on M2 and on the
+/// `914732419` source build on M5; 0.33.0 has not run on M5 yet.
+const QSA_TILED_PROVEN_RUNTIMES: &[(&str, &str)] = &[
+    ("applegpu_g14d", "0.32.4"),
+    ("applegpu_g17s", "0.32.4"),
+    ("applegpu_g14d", "0.32.5"),
+    ("applegpu_g17s", "0.32.5"),
+    ("applegpu_g14d", "0.33.0"),
+];
 
 /// Query tiles for one score. `query_rows` sums to the chunk length.
 /// `workspace_bytes` is the largest tile's scratch estimate.
@@ -1845,23 +1852,19 @@ fn tiled_score_runtime_matches() -> bool {
     if let Some(forced) = TILED_RUNTIME_OVERRIDE.with(std::cell::Cell::get) {
         return forced;
     }
-    static ARCH: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    static VERSION: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    let arch_ok = if let Some(matches) = ARCH.get() {
-        *matches
-    } else if let Ok(arch) = gpu_device_architecture() {
-        *ARCH.get_or_init(|| QSA_TILED_SCORE_ARCHES.contains(&arch.as_str()))
-    } else {
-        false
+    static MATCHES: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    if let Some(matches) = MATCHES.get() {
+        return *matches;
+    }
+    // A failed probe is not cached, so a later call can still succeed.
+    let (Ok(arch), Ok(version)) = (gpu_device_architecture(), mlx_sys::runtime_version()) else {
+        return false;
     };
-    let version_ok = if let Some(matches) = VERSION.get() {
-        *matches
-    } else if let Ok(version) = mlx_sys::runtime_version() {
-        *VERSION.get_or_init(|| QSA_TILED_MLX_VERSIONS.contains(&version.as_str()))
-    } else {
-        false
-    };
-    arch_ok && version_ok
+    *MATCHES.get_or_init(|| tiled_score_runtime_proven(&arch, &version))
+}
+
+fn tiled_score_runtime_proven(arch: &str, version: &str) -> bool {
+    QSA_TILED_PROVEN_RUNTIMES.contains(&(arch, version))
 }
 
 fn score_workspace_limit() -> usize {
@@ -7613,17 +7616,23 @@ mod tests {
         }
     }
 
+    /// `AX_QSA_TILED_PROOF=1` runs the proof on a pair that is not in
+    /// `QSA_TILED_PROVEN_RUNTIMES` yet; the pair is added only if it passes.
     #[test]
     fn qsa_tiled_score_bits_match_monolithic() {
         let arch = gpu_device_architecture().unwrap();
         let version = mlx_sys::runtime_version().unwrap();
-        if !QSA_TILED_SCORE_ARCHES.contains(&arch.as_str())
-            || !QSA_TILED_MLX_VERSIONS.contains(&version.as_str())
-        {
+        let forced = std::env::var("AX_QSA_TILED_PROOF").is_ok_and(|value| value == "1");
+        if !forced && !tiled_score_runtime_proven(&arch, &version) {
             eprintln!("skipping: {arch} / MLX {version} is not a proven tiled-score target");
             return;
         }
+        // Open the runtime gate, or an unproven pair never plans a tile.
+        with_tiled_score_runtime(true, assert_tiled_score_bits_match_monolithic);
+        eprintln!("tiled-score proof passed: {arch} / MLX {version}");
+    }
 
+    fn assert_tiled_score_bits_match_monolithic() {
         let cases = [
             (1, 1025, 4, 128, 129, MlxDtype::Float32, None),
             (
@@ -8029,6 +8038,14 @@ mod tests {
                 "device oracle query {query}"
             );
         }
+    }
+
+    #[test]
+    fn qsa_tiled_runtime_proof_is_per_architecture() {
+        assert!(tiled_score_runtime_proven("applegpu_g17s", "0.32.5"));
+        assert!(tiled_score_runtime_proven("applegpu_g14d", "0.33.0"));
+        assert!(!tiled_score_runtime_proven("applegpu_g17s", "0.33.0"));
+        assert!(!tiled_score_runtime_proven("applegpu_g16s", "0.32.5"));
     }
 
     #[test]
