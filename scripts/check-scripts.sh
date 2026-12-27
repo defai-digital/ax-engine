@@ -66,7 +66,9 @@ bash scripts/check-qa.sh
 "$PYTHON_BIN" -m py_compile \
   scripts/download_model.py \
   scripts/test_download_model.py \
+  scripts/check_tendem_parity.py \
   scripts/simulate_dflash2_tree.py \
+  scripts/test_check_tendem_parity.py \
   scripts/test_simulate_dflash2_tree.py \
   scripts/simulate_mtp_verify_prefix.py \
   scripts/test_simulate_mtp_verify_prefix.py \
@@ -336,6 +338,7 @@ bash scripts/check-qa.sh
 "$PYTHON_BIN" -m unittest \
   scripts/test_download_model.py \
   scripts/test_bench_omlx_prompt_suites.py \
+  scripts/test_check_tendem_parity.py \
   scripts/test_simulate_dflash2_tree.py \
   scripts/test_simulate_mtp_verify_prefix.py \
   scripts/test_probe_hybrid_prefix_reuse.py \
