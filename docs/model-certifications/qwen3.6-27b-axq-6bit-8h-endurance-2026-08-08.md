@@ -110,7 +110,7 @@ hit. Future checkpoints must show both layers explicitly.
 
 | Item | Locked value |
 | --- | --- |
-| Host | `df-macmini-03`; Mac mini `Mac16,11`; Apple M4 Pro; 64 GB unified memory |
+| Host | Mac mini M4 Pro 64 GB |
 | OS | macOS 26.6, build 25G72 |
 | Server | `ax-engine-server 6.13.5` |
 | Server SHA-256 | `aa2ae3beae66f47e5b776481d743c0f1a338eefceed5bf6333b1ee706fd6f308` |

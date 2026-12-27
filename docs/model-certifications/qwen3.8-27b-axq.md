@@ -509,7 +509,7 @@ Not claimed:
 
 Operator procedure for the current primary pack: [Testing](../TESTING.md) and
 `python3 scripts/qualify_qwen38_27b.py --dry-run`. Use a clean checkout on
-MacBook Pro M5 Max 128 GB for the current live qualification.
+Mac Mini M5 Pro 64G RAM for the current live qualification.
 
 ## Related
 

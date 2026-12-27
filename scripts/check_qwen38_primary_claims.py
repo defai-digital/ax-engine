@@ -49,7 +49,7 @@ FLASH_NEXT_STATUS_FILES = (
     "docs/model-certifications/qwen3.8-flash-next.md",
 )
 HOST_ALIAS_RE = re.compile(
-    r"\b(?:df-macbookpro-m5|df-macbookpro-m3|tn-macstudio-m3|df-macstudio-m2)\b"
+    r"\b[a-z]{2}-mac(?:mini|bookpro|studio)-(?:m\d+|\d+)\b", re.IGNORECASE
 )
 UNEARNED_TIER2_RE = re.compile(
     r"qwen\s*3\.8[\s\S]{0,160}(?:mtp\s+)?tier\s*2\s+certified"

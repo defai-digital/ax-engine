@@ -30,9 +30,18 @@ on Apple Silicon with MLX. Choose how you want to start.
 
 ## Install AX Engine for macOS
 
-The prebuilt app requires **Apple Silicon and macOS 26.2 or later**. M5 and
-later are the primary target, M3 and M4 are supported, and M2 is best-effort.
-M1 is unsupported.
+The prebuilt app requires **Apple Silicon and macOS 26.2 or later**.
+AX Engine 8.x targets M5 and later, supports M3 and M4, and runs on M2
+on a best-effort basis.
+
+**Starting with AX Engine 9.0.0**, official GPU support and tuning focus on
+**M5 and later**. On M1–M4, the app shows a dismissible notice and lets
+you continue. Performance and model compatibility may vary. The primary
+27B test machine is **Mac Mini M5 Pro 64G RAM**.
+
+The [9.0 roadmap](docs/ROADMAP.md#ax-engine-900) prioritizes Qwen 3.8 27B
+AXQ MXFP4 with AX Tendem, followed by DFlash2 MLX. It tracks serving
+capabilities against AX Engine for SGLang.
 
 1. Quit AX Engine if it is open. Run the installer in Terminal.
 

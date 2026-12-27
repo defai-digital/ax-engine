@@ -64,13 +64,17 @@ class LiveGateTest(unittest.TestCase):
             validate_default_route(cell, {**response, 'output_tokens': []})
 
     def test_only_designated_hardware_is_admitted(self):
-        host = dict(system="Darwin", arch="arm64", chip="Apple M5 Max",
-                    memory_bytes=128 * 1024**3, model="Mac17,6")
+        host = dict(system="Darwin", arch="arm64", chip="Apple M5 Pro",
+                    memory_bytes=64 * 1024**3, model="Mac17,16")
         validate_host(host)
         for changes in (
             {"chip": "Apple M4 Pro", "memory_bytes": 64 * 1024**3, "model": "Mac16,11"},
-            {"memory_bytes": 64 * 1024**3},
+            {"chip": "Apple M5 Max", "memory_bytes": 128 * 1024**3, "model": "Mac17,6"},
+            {"memory_bytes": 48 * 1024**3},
+            {"chip": "Apple M5"},
+            {"arch": "x86_64"},
             {"model": "MacBookPro"},
+            {"model": "Mac17,6"},
             {"system": "Linux"},
         ):
             with self.assertRaises(ValueError):
@@ -140,7 +144,7 @@ class LiveGateTest(unittest.TestCase):
             self.assertEqual(result["schema"], 4)
             self.assertEqual(result["status"], "failed")
             self.assertEqual(result["cells"], [])
-            self.assertIn("requires MacBook Pro M5 Max", result["error"])
+            self.assertIn("requires Mac Mini M5 Pro 64G RAM", result["error"])
 
     def test_live_report_preserves_diagnostic_split_but_rejects_invalid_or_fallback(self):
         # Fixture orchestration only: no hardware, installed wheel or model qualification.
@@ -223,7 +227,7 @@ class LiveGateTest(unittest.TestCase):
                      patch("qwen38_live_gate.platform.system", return_value="Darwin"), \
                      patch("qwen38_live_gate.platform.machine", return_value="arm64"), \
                      patch("qwen38_live_gate.subprocess.check_output", side_effect=[
-                         "Apple M5 Max", "Mac17,6", str(128 * 1024**3), "27.2.1", "fixture-commit", ""]), \
+                         "Apple M5 Pro", "Mac17,16", str(64 * 1024**3), "27.2.1", "fixture-commit", ""]), \
                      patch("qwen38_live_gate.subprocess.run", side_effect=doctor), \
                      patch.object(matrix, "run_cell", side_effect=run_cell):
                     code = run_live(args, contract, ROOT)
@@ -231,6 +235,7 @@ class LiveGateTest(unittest.TestCase):
                 self.assertEqual(result["schema"], 4)
                 self.assertEqual(result["mtp_certification"],
                                  {gate: "not_assessed" for gate in ("MTP-S", "MTP-P", "MTP-D")})
+                self.assertEqual(result["host"], {"class": mod.HOST_CLASS, "os": "27.2.1"})
                 self.assertEqual(result['default_route']['mode'], 'ngram')
                 self.assertEqual(len(result['default_route_artifacts']), 2)
                 if failure == 'default_mtp':
@@ -271,7 +276,7 @@ class QualifyQwen38Test(unittest.TestCase):
             "b2c5354f779e430d0c1733143db848a72b71c16e",
         )
         self.assertIn("27B weights", payload["ci"])
-        self.assertEqual(payload["host_class"], "MacBook Pro M5 Max, 128 GB")
+        self.assertEqual(payload["host_class"], "Mac Mini M5 Pro 64G RAM")
 
     def test_contract_binds_the_verified_release_inventory(self):
         path = (ROOT / "benchmarks/results/qualification"

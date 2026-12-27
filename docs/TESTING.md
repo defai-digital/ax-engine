@@ -21,8 +21,17 @@ Primary optimization target. Checkpoint Tier 1. MTP Tier 2 pending. AX certifica
 | --- | --- | --- |
 | Always-on | Format, unit tests, Clippy, script gates, alias/revision pin, public-claim contract | Every release |
 | Small-pack CI smoke | Tiny Certified/Compatible checkpoints load and generate | Every release that runs model-smoke |
-| Primary 27B qualification | Pinned `qwen3.8-27b:axq` on MacBook Pro M5 Max, 128 GB | Minor/major, and patches that touch runtime, model, kernel, cache, scheduler, or serving |
+| Primary 27B qualification | Pinned `qwen3.8-27b:axq` on Mac Mini M5 Pro 64G RAM | Minor/major, and patches that touch runtime, model, kernel, cache, scheduler, or serving |
 | Secondary family regression | One representative checkpoint per other Certified family | Minor/major, and patches that touch that family |
+
+## GPU support from 9.0.0
+
+Use M5 and later for tuning and release performance decisions. Run routine
+benchmarks on Mac Mini M5 Pro 64G RAM. For compatibility checks on M1–M4,
+verify that the app shows the optimization notice, that Dismiss persists
+after relaunch, and that the user can start a compatible model without an
+override. The macOS and backend checks still apply. Keep the measured device
+on every historical record.
 
 ## Always-on
 
@@ -57,9 +66,9 @@ Live-model QA when artifacts are mounted uses `scripts/check-qa-model.sh`
 (default `QA_MODEL_ID=qwen3_5_9b_q4`). That is a Qwen 3.5 hybrid proxy, not
 the hero pack.
 
-## Primary qualification (MacBook Pro M5 Max, 128 GB)
+## Primary qualification (Mac Mini M5 Pro 64G RAM)
 
-New 27B qualification runs on MacBook Pro M5 Max, 128 GB. The commands below
+New 27B qualification runs on Mac Mini M5 Pro 64G RAM. The commands below
 are the live contract. The 2026-09-18 receipts later in this section are the
 retired 6-bit publication on Mac mini M4 Pro 64 GB. The 2026-11-18 MXFP4
 product-health receipt is on the M5 Max host. See the
@@ -144,12 +153,11 @@ Silent direct-fallback on the MTP path is a fail.
 Campaign-only (does not block unrelated patches): MTP-P performance certification,
 MTP-D default promotion, 8h/72h
 endurance, long-context decode-at-depth, peer ranking, multi-model residency,
-multimodal quality, MXFP4/MXFP8 format-specific qualification. 27B campaign runs belong on the
-M5-class primary host (M5 and later are the primary hardware target); the
-Mac mini M4 Pro 64 GB is the supported-tier check, and its existing 27B record
-keeps its provenance. Qwen 3.8 Flash Next MXFP4 MTP is a
-second SKU whose qualification and certification standard is MacBook Pro M5 Max 128 GB
-(`python3 scripts/qualify_qwen38_flash_next.py --dry-run`).
+multimodal quality, MXFP4/MXFP8 format-specific qualification. Run 27B campaigns on
+Mac Mini M5 Pro 64G RAM. Keep the original hardware labels on earlier records.
+
+Print the separate Flash Next contract with
+`python3 scripts/qualify_qwen38_flash_next.py --dry-run`.
 Second SKU. Qualification and certification standard: MacBook Pro M5 Max 128 GB, single-stream resident (one request at a time, MTP off, contexts up to 32k). MXFP4 MTP target. The signed v7.9.0 release passed the direct-default gates on this standard. AX certification record: Candidate. Model MTP remains an experimental opt-in; MTP Tier 2 is pending.
 The MXFP4 selectors are `qwen3.8-flash-next:axq` and `qwen3.8-flash-next:mxfp4`.
 The audited affine 6-bit/group64 MTP pack (`qwen3.8-flash-next:axq-6bit`) loads

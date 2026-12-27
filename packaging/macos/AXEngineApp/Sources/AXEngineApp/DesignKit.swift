@@ -310,6 +310,15 @@ enum HostInfo {
         guard sysctlbyname("machdep.cpu.brand_string", &bytes, &size, nil, 0) == 0 else { return "Mac" }
         return String(decoding: bytes.prefix { $0 != 0 }.map(UInt8.init(bitPattern:)), as: UTF8.self)
     }()
+    static func needsGPUNotice(version: String?, chip: String) -> Bool {
+        guard let major = version?.split(separator: ".", omittingEmptySubsequences: false).first.flatMap({ Int($0) }),
+              major >= 9 else { return false }
+        let words = chip.split(whereSeparator: \.isWhitespace)
+        guard words.count >= 2, words[0] == "Apple", words[1].first == "M",
+              let generation = Int(words[1].dropFirst()) else { return false }
+        return (1...4).contains(generation)
+    }
+
     static let memory = ByteCountFormatter.string(fromByteCount: Int64(ProcessInfo.processInfo.physicalMemory), countStyle: .memory)
     static let macOS: String = {
         let version = ProcessInfo.processInfo.operatingSystemVersion

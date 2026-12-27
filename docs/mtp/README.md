@@ -146,6 +146,9 @@ and MoE experts are unchanged.
 
 ## DFlash2
 
+The [9.0 primary pairing](tendem.md) uses AX Tendem for the pinned
+27B AXQ MXFP4 pack and keeps the public MLX drafter as second choice.
+
 DFlash2 block drafting is on by default for greedy text requests on the Qwen 3.8
 27B target (the pack's recorded source model must be `Qwen/Qwen3.8-27B`: Qwen 3.6
 27B has the same shapes but other weights) whenever the Apache-2.0 `z-lab/Qwen3.8-27B-DFlash2`

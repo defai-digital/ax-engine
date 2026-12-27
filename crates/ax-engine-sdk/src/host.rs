@@ -9,6 +9,29 @@ use crate::backend::{HostReport, MetalToolchainReport, ToolStatusReport};
 pub(crate) const UNSUPPORTED_HOST_OVERRIDE_ENV: &str = "AX_ALLOW_UNSUPPORTED_HOST";
 const MIN_SUPPORTED_MACOS_MAJOR: u32 = 26;
 
+// Earlier chips can still run MLX when the OS and backend are compatible.
+fn engine_major() -> u32 {
+    env!("CARGO_PKG_VERSION_MAJOR").parse().unwrap_or_default()
+}
+
+fn runtime_admits_generation(engine_major: u32, generation: u32) -> bool {
+    generation >= 2 || (engine_major >= 9 && generation == 1)
+}
+
+impl HostReport {
+    /// Compatibility does not imply that this GPU is a supported tuning target.
+    pub fn is_compatibility_gpu(&self) -> bool {
+        engine_major() >= 9
+            && self.supported_mlx_runtime
+            && matches!(
+                self.detected_soc
+                    .as_deref()
+                    .and_then(parse_apple_m_series_generation),
+                Some(1..=4)
+            )
+    }
+}
+
 static SOC_DETECTION: OnceLock<SocDetection> = OnceLock::new();
 static MACOS_VERSION_DETECTION: OnceLock<MacosVersionDetection> = OnceLock::new();
 static METAL_TOOL_STATUS: OnceLock<ToolStatusReport> = OnceLock::new();
@@ -114,7 +137,7 @@ fn classify_host(
         };
     };
 
-    if generation >= 2 {
+    if runtime_admits_generation(engine_major(), generation) {
         let Some(version) = macos_version
             .map(str::trim)
             .filter(|version| !version.is_empty())
@@ -480,13 +503,56 @@ mod tests {
     }
 
     #[test]
-    fn classifies_m1_host_as_unsupported() {
-        assert_eq!(
-            classify_host("macos", "aarch64", Some("Apple M1 Pro"), Some("26.0")),
-            HostSupport::Unsupported {
-                detected_host: "Apple M1 Pro".to_string(),
+    fn pre_m5_compatibility_keeps_the_platform_requirements() {
+        assert!(!super::runtime_admits_generation(8, 1));
+        for major in [8, 9, 10] {
+            assert!(!super::runtime_admits_generation(major, 0));
+            for generation in 2..=6 {
+                assert!(super::runtime_admits_generation(major, generation));
             }
-        );
+        }
+        assert!(super::runtime_admits_generation(9, 1));
+        assert!(super::runtime_admits_generation(10, 1));
+        let major = super::engine_major();
+        for (os, arch, version, allowed) in [
+            ("macos", "aarch64", "26.2", major >= 9),
+            ("macos", "aarch64", "15.0", false),
+            ("macos", "x86_64", "26.2", false),
+            ("linux", "aarch64", "26.2", false),
+        ] {
+            let host = classify_host(os, arch, Some("Apple M1 Pro"), Some(version));
+            assert_eq!(matches!(host, HostSupport::Supported { .. }), allowed);
+        }
+    }
+
+    #[test]
+    fn compatibility_notice_does_not_change_runtime_admission() {
+        for name in [
+            "Apple M1",
+            "Apple M2 Max",
+            "Apple M3 Ultra",
+            "Apple M4 Pro",
+            "Apple M5",
+            "Apple M5 Pro",
+            "Apple M10 Max",
+            "unknown",
+        ] {
+            let mut report = super::HostReport {
+                supported_mlx_runtime: true,
+                detected_soc: Some(name.to_owned()),
+                ..Default::default()
+            };
+            let older = matches!(
+                name,
+                "Apple M1" | "Apple M2 Max" | "Apple M3 Ultra" | "Apple M4 Pro"
+            );
+            assert_eq!(
+                report.is_compatibility_gpu(),
+                super::engine_major() >= 9 && older
+            );
+            report.supported_mlx_runtime = false;
+            assert!(!report.is_compatibility_gpu());
+        }
     }
 
     #[test]

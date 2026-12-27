@@ -5,6 +5,11 @@ streaming chat and runtime metrics. The CLI remains available; the TUI is retire
 The app targets Apple Silicon and macOS 26.2 or later. Inference stays in the
 AX Engine runtime; the GUI does not change model support or certification.
 
+Starting with AX Engine 9.0.0, the app shows a notice on M1 through M4
+Macs that AX Engine is optimized for M5 or later. You can keep using the app
+while the notice is visible. Choose **Dismiss** to hide it on future launches.
+Official GPU support and performance tuning cover M5 and later.
+
 ## Install and update
 
 Install the signed app and its bundled runtime with:

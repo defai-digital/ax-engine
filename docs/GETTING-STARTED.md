@@ -1,8 +1,9 @@
 # Getting Started
 
 AX Engine runs models locally on Apple Silicon. Prebuilt packages require
-macOS 26.2 or later. M5 and later are the primary target, M3 and M4 are
-supported, and M2 is best-effort.
+macOS 26.2 or later. From version 9.0.0, AX Engine officially supports and
+tunes for M5 and later GPUs. M1–M4 users can dismiss the optimization
+notice and continue using the app.
 
 ## Installation
 
@@ -253,7 +254,7 @@ channel in each shell to avoid running mismatched versions.
 #### Python installation troubleshooting
 
 The wheel requires **Python 3.12+**, macOS 26.2 or later, and Apple Silicon
-(M5 or later recommended, M3–M4 supported, M2 best-effort).
+(M2 or later for 8.x, M5 or later for official GPU support starting in 9.0.0).
 A generic `python3` command may select an older interpreter, including Python
 3.9.6. Check the interpreter in the active environment:
 
@@ -369,15 +370,16 @@ python -m pytest python/tests
 
 - macOS 26 (Tahoe) or later for runtime admission. Prebuilt app, Homebrew,
   wheel, and standalone binaries require **macOS 26.2 or later**
-- Apple Silicon: **M5 or later** is the primary target; M3–M4 are supported;
-  M2 is best-effort (it runs, and it is not tuned or qualified)
+- Apple Silicon: **M5 or later** for GPU tuning. AX Engine 8.x also supports
+  M3–M4, with M2 on a best-effort basis. From 9.0.0, M1–M4 can run on a
+  best-effort basis without a hardware override.
   - **Light host (16 GB):** base Mac mini M4 and similar — one compact Qwen
     3.5 9B pack (4-bit preferred; 6-bit works with less free RAM), short
     context only
   - **Full local server (32 GB+):** multi-model serving, longer contexts, and
-    larger packs (27B/35B class). **Mac mini M4 Pro 64 GB** is the supported
-    27B check. **MacBook Pro M5 Max 128 GB** is the primary 27B host and the
-    Flash Next qualification standard
+    larger packs (27B/35B class). **Mac Mini M5 Pro 64G RAM** is the primary
+    27B host. **MacBook Pro M5 Max 128 GB** is the Flash Next qualification
+    standard
 - Rust pinned by `rust-toolchain.toml` (**1.99.1**) for source builds.
   `Cargo.toml` records 1.88 as the minimum language version. Use the pin so
   another Rust install earlier on `PATH` does not replace it
@@ -386,8 +388,7 @@ python -m pytest python/tests
 - a running `mlx_lm.server` for `mlx_lm_delegated`
 - a llama.cpp server or CLI target for `llama_cpp`
 
-Published performance is measured on M5-class Macs. Correctness coverage
-includes M3–M4, and M2 results are signal only. A base Mac mini M4 with 16 GB
+Published performance is measured on M5-class Macs. A base Mac mini M4 with 16 GB
 is a light single-model host. Multi-model and large-pack evidence still comes
 from **32 GB+** hosts. Flash Next qualification stays on MacBook Pro M5 Max
 128 GB.

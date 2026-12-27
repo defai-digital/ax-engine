@@ -2,7 +2,7 @@
 """Qwen 3.8 27B primary qualification contract.
 
 `--dry-run` prints the pinned pack and required commands (CI-safe, no weights).
-A live `--run` belongs on MacBook Pro M5 Max 128 GB with a clean checkout.
+Run the live gate on Mac Mini M5 Pro 64G RAM with a clean checkout.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ PRIMARY_ALIAS = "qwen3.8-27b:axq"
 PRIMARY_REPO = "AutomatosX/AX-Qwen3.8-27B-MLX-AXQ-MXFP4-MTP"
 PRIMARY_REVISION = "b2c5354f779e430d0c1733143db848a72b71c16e"
 MXFP4_INVENTORY_SHA256 = "635763473e39744a32478b9b7a5dfd5f137f778557ff26aec9112f9d9ac28122"
-HOST_CLASS = "MacBook Pro M5 Max, 128 GB"
+HOST_CLASS = "Mac Mini M5 Pro 64G RAM"
 STATUS_SENTENCE = (
     "Primary optimization target. Checkpoint Tier 1. MTP Tier 2 pending. "
     "AX certification record: Candidate (gates open)."

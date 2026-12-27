@@ -17,12 +17,18 @@ boundaries.
 
 Prebuilt AX Engine packages require Apple Silicon and macOS 26.2 or later.
 
+Starting with AX Engine 9.0.0, official GPU support and tuning cover M5 and later.
+The app lets you continue on M1–M4 and shows a dismissible optimization
+notice. Model memory and OS requirements still apply.
+
+For AX Engine **8.x**, the following tiers apply.
+
 | Chip tier | Chips | What to expect |
 | --- | --- | --- |
 | Primary | M5 and later | Defaults, tuning and published performance are measured here. |
 | Supported | M3, M4 | Tested for correctness every release; may be slower. |
 | Best-effort | M2 | Runs, but is not tuned or qualified. |
-| Not supported | M1 | Startup fails closed. |
+| Not supported | M1 | Native MLX startup fails closed. |
 
 Memory decides what you can run. There are
 two practical memory tiers: a **light host** for one compact model, and a **full local
@@ -70,17 +76,16 @@ unless you upgrade memory.
 | Mac Studio | M3 Ultra as a larger-memory host | Ultra-class, 192 GB+ |
 
 Use **32 GB+** for multi-model serving, longer contexts, and larger packs
-(Gemma 26B/31B, Qwen 3.6 27B/35B, coder stacks). M2 runs as best-effort and
-is not a tuning or qualification host. M1 hosts remain outside the
-repo-owned MLX runtime contract.
+(Gemma 26B/31B, Qwen 3.6 27B/35B, coder stacks). For 8.x, M2 runs on a best-effort basis and M1 cannot start native MLX.
 
 For a typical multi-role local stack, start with one of these higher-memory
 configurations:
 
 | Hardware | Recommended memory | Best fit |
 | --- | ---: | --- |
-| Mac mini M4 Pro | 64 GB RAM | Supported-tier host for Qwen 3.8 27B AXQ (`qwen3.8-27b:axq`). The historical 6-bit qualification record was measured here. |
-| MacBook Pro M5 Max | 128 GB RAM | Primary host for Qwen 3.8 27B AXQ, and the Flash Next standard. Qwen 3.8 Flash Next MXFP4 MTP (125B-A6B, `qwen3.8-flash-next:axq`). Second SKU. Qualification and certification standard: MacBook Pro M5 Max 128 GB, single-stream resident (one request at a time, MTP off, contexts up to 32k). MXFP4 MTP target. The signed v7.9.0 release passed the direct-default gates on this standard. AX certification record: Candidate. Model MTP remains an experimental opt-in; MTP Tier 2 is pending. Start with `--max-concurrent-requests 1`. See the [certification record](model-certifications/qwen3.8-flash-next.md) for dated operating evidence. |
+| Mac Mini M5 Pro | 64G RAM | Primary host for tuning and qualifying Qwen 3.8 27B AXQ (`qwen3.8-27b:axq`). |
+| Mac mini M4 Pro | 64 GB RAM | Compatibility checks and historical 6-bit qualification. |
+| MacBook Pro M5 Max | 128 GB RAM | Qwen 3.8 Flash Next MXFP4 MTP (125B-A6B, `qwen3.8-flash-next:axq`). Second SKU. Qualification and certification standard: MacBook Pro M5 Max 128 GB, single-stream resident (one request at a time, MTP off, contexts up to 32k). MXFP4 MTP target. The signed v7.9.0 release passed the direct-default gates on this standard. AX certification record: Candidate. Model MTP remains an experimental opt-in; MTP Tier 2 is pending. Start with `--max-concurrent-requests 1`. See the [certification record](model-certifications/qwen3.8-flash-next.md) for dated operating evidence. |
 | Mac Studio (Ultra-class, M3 Ultra or newer; M2 Ultra is best-effort) | 192 GB+ RAM | Larger-memory host for the same Flash Next pack. The 2026-10-05 direct-default release gates were measured on an Ultra-class 192 GB+ host and stay bound to that host. |
 
 ## What model stack should I run on high-memory Apple Silicon?
@@ -90,7 +95,7 @@ but the better local setup is to match the model to the workflow.
 
 | Role | Recommended model | Setup | App | Why |
 | --- | --- | --- | --- | --- |
-| Default chatbot | Qwen 3.8 27B AXQ (`qwen3.8-27b:axq`) | MXFP4 MTP pack, 16K-32K. M5 Max 128 GB (primary), M4 Pro 64 GB (supported) | [AX Engine for macOS](MACOS-APP.md) | Primary optimization target with MXFP4 SKU qualification pending |
+| Default chatbot | Qwen 3.8 27B AXQ (`qwen3.8-27b:axq`) | MXFP4 MTP pack, 16K-32K. Mac Mini M5 Pro 64G RAM (primary) | [AX Engine for macOS](MACOS-APP.md) | Primary optimization target with MXFP4 SKU qualification pending |
 | Secondary dense / MoE | Qwen 3.6 27B or 35B-A3B | 27B 4/6-bit; 35B A3B 4-bit, 16K-32K | AX server / SDK | Certified secondary families; 3.6 holds the published 8h soak |
 | Coding specialist | Tiel Coder 35B A3B MXFP4 MTP | AX Code managed default; Cyber-Tiel alternate | [ax-code](https://github.com/defai-digital/ax-code) | MoE coding packs; **194.88** completion tok/s on M5 Max. Not the Engine 27B table. |
 | Embedding / RAG ingest | Qwen3-Embedding or EmbeddingGemma | 0.6B / 4B / 8B (Qwen3); 300M (EmbeddingGemma) | AX server `/v1/embeddings` | Sustained ingest-scale throughput; AX last-token pooling (Qwen3) or mean pooling + Dense head (EmbeddingGemma) |
@@ -168,14 +173,14 @@ started in v7 continue in [Roadmap](ROADMAP.md).
 
 ## Why does the repo-owned MLX runtime require recent Apple Silicon?
 
-The repo-owned MLX runtime is a supported performance contract, not only a
-best-effort code path. AX fails closed on **M1** Apple Silicon. Runtime host
-checks accept **Apple M2 or newer** on macOS 26 (Tahoe)+. **M5 and later** are
-the primary target, M3–M4 are supported and M2 is best-effort (it runs but is
-not tuned or qualified); published throughput
-and multi-model claims are still scoped to **higher-memory** hosts (**32 GB+**).
-Primary measurements use M5-class Macs. Mac mini M4 Pro 64 GB remains the
-supported 27B check. **16 GB** machines (for example base Mac mini M4)
+M5 introduced GPU neural accelerators that change how AX Engine runs
+matrix operations and attention. Starting with 9.0.0, the team tunes GPU
+kernels and qualifies performance on M5 and later. Earlier M-series Macs
+can continue using the compatible paths. In 8.x the native MLX runtime
+requires M2 or later.
+
+Primary 27B measurements use Mac Mini M5 Pro 64G RAM.
+**16 GB** machines (for example base Mac mini M4)
 are intentional for **compact single-model** use — see [What hardware does AX
 Engine support?](#what-hardware-does-ax-engine-support).
 `AX_ALLOW_UNSUPPORTED_HOST=1` is only for internal development or CI bring-up;

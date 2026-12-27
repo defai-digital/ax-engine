@@ -17,8 +17,9 @@ The current preview server is intentionally narrow:
 
 - single-process local server
 - built entirely on the Rust SDK contract
-- native MLX builds fail closed outside supported Apple Silicon (M2 or newer
-  on macOS 26+; M5 or later recommended, M3–M4 supported, M2 best-effort); 16 GB is fine for compact single models, 32 GB+ for
+- native MLX builds require Apple Silicon and macOS 26+. AX Engine 8.x
+  requires M2 or later. From 9.0.0, M5 and later receive official GPU support
+  and M1–M4 may run on a best-effort basis. Use 16 GB for compact single models, 32 GB+ for
   multi-model / larger packs. AX Engine is Mac-only; NVIDIA/CUDA fleet
   serving uses [AX Serving](AX-SERVING.md)
 - explicit backend and support-tier reporting
@@ -720,11 +721,10 @@ generate the manifest first with:
 cargo run -p ax-engine-core --bin generate-manifest -- /absolute/path/to/model
 ```
 
-The preview server requires a local Apple Silicon host (M5 or later recommended; M3–M4 supported; M2 best-effort) running
-macOS 26 (Tahoe) or later. Compact single models work on 16 GB (for example
+The preview server requires Apple Silicon and macOS 26 (Tahoe) or later. Compact single models work on 16 GB (for example
 Mac mini M4); plan on 32 GB+ for multi-model serving and larger packs.
-On M1 Macs or unsupported configurations, startup fails closed instead of
-exposing an unsupported partial runtime.
+With AX Engine 9.0.0 and later, earlier M-series Macs can start the server
+without an override. The OS and MLX runtime checks still apply.
 
 Use the llama.cpp delegated path against a local GGUF model:
 

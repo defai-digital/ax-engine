@@ -46,6 +46,7 @@ struct MainView: View {
     @State private var clientClipboard = SensitiveClipboard()
     @State private var clientCopyNotice = ""
     @State private var detailWidth: CGFloat = 1000
+    @AppStorage("m5OptimizationNoticeDismissed") private var dismissedGPUNotice = false
 
     var body: some View {
         NavigationSplitView {
@@ -64,6 +65,21 @@ struct MainView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if !dismissedGPUNotice && HostInfo.needsGPUNotice(version: HostInfo.version, chip: HostInfo.chip) {
+                    HStack(spacing: 10) {
+                        Image(systemName: "info.circle").foregroundStyle(Brand.accent)
+                        Text("AX Engine is optimized for M5 or later. You can keep using this Mac, but performance may vary.")
+                            .font(.callout)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Button("Dismiss") { dismissedGPUNotice = true }
+                            .accessibilityLabel("Dismiss GPU optimization notice")
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
+                    .background(Brand.accent.opacity(0.08))
+                }
+            }
             .background(Brand.canvas)
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { detailWidth = $0 }
             .navigationTitle((model.page ?? .home).rawValue)

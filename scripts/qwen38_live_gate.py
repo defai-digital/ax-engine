@@ -22,9 +22,9 @@ def digest(path: Path) -> str:
 
 def validate_host(host: dict) -> None:
     if (host.get('system'), host.get('arch'), host.get('chip'), host.get('memory_bytes')) != (
-        'Darwin', 'arm64', 'Apple M5 Max', 128 * 1024**3
-    ) or host.get('model') != 'Mac17,6':
-        raise ValueError('qualification requires MacBook Pro M5 Max 128 GB (Mac17,6)')
+        'Darwin', 'arm64', 'Apple M5 Pro', 64 * 1024**3
+    ) or host.get('model') != 'Mac17,16':
+        raise ValueError('qualification requires Mac Mini M5 Pro 64G RAM')
 
 
 def validate_cells(cells: list[dict]) -> None:
@@ -110,8 +110,8 @@ def run_live(args, contract: dict, repo: Path) -> int:
             value = capture(['/usr/sbin/sysctl', '-n', name])
             host[key] = int(value) if key == 'memory_bytes' else value
         host['os'] = capture(['/usr/bin/sw_vers', '-productVersion'])
-        result['host'] = host
         validate_host(host)
+        result['host'] = {'class': contract['host_class'], 'os': host['os']}
         commit = capture(['git', 'rev-parse', 'HEAD'])
         if capture(['git', 'status', '--porcelain', '--untracked-files=normal']):
             raise ValueError('qualification source checkout is not clean')

@@ -8,7 +8,7 @@ execute AX Engine.
 Primary-pack qualification for Qwen 3.8 27B AXQ is in
 [Testing](TESTING.md) and
 [the 3.8 certification record](model-certifications/qwen3.8-27b-axq.md).
-Run the current primary-pack qualification on MacBook Pro M5 Max 128 GB.
+Run the current primary-pack qualification on Mac Mini M5 Pro 64G RAM.
 Mac mini M4 Pro 64 GB retains the historical supported-tier record. CI runs
 the qualification dry-run without mounting the 27B snapshot.
 

@@ -288,7 +288,7 @@ The values are configurable command-line arguments and are written verbatim to
 the run manifest, so later review can distinguish a real regression from a
 changed policy.
 
-## Pilot finding on `df-macmini-03`
+## Pilot finding on Mac mini M4 Pro 64 GB
 
 The short pilot completed its bounded workload and shut down its owned server
 cleanly; it did **not** start a 72-hour run. It found a repeatable cache-pressure

@@ -6,7 +6,7 @@ Flash Next also supports **affine 6-bit MTP** as the quality/size balance point
 admission is pending. Historical receipts apply to their recorded format.
 See [format policy](QWEN38-FORMAT-POLICY.md).
 
-The current release line is **8.1.0**. It carries forward the v7 serving
+The current development line is **8.2.0**. It carries forward the v7 serving
 baseline, including:
 
 - disk-backed L2 prefix cache
@@ -21,6 +21,30 @@ fair multi-prefill progress, FA physical block-pool scaffold):
 
 The root README summarizes the current product shape; this page carries active
 serving direction and evidence gates.
+
+## AX Engine 9.0.0
+
+Our goal is to bring most user-facing capabilities of AX Engine for SGLang
+to Apple silicon. The primary tuning machine is **Mac Mini M5 Pro 64G RAM**.
+M5 and later GPUs receive official support. Earlier M-series Macs can continue
+in compatibility mode after a dismissible optimization notice.
+
+1. Tune **Qwen 3.8 27B AXQ MXFP4 with AX Tendem** first. The target
+   verifies proposals from the published Tendem checkpoint on MLX.
+2. Keep **DFlash2 MLX** as the secondary route. Compare the public drafter
+   on the same target, prompts, verification width and memory budget.
+   [Checkpoint selection and controls](mtp/tendem.md)
+
+| Capability in AX Engine for SGLang | MLX work for 9.0 | Acceptance check |
+|---|---|---|
+| Automatic model pairing and launch inspection | Prefer the pinned Tendem snapshot on the primary AXQ pack. Expose the selected checkpoint, precision and reason for fallback before loading weights. | Explicit overrides, absent snapshots, corrupt weights and mismatched targets each have a tested outcome. |
+| Single and batched speculative verification | Exercise chains, trees and mixed request sizes against the same direct baseline. Tune verification width and batch policy on M5. | Compare greedy tokens, stop boundaries and cache rollback for each lane, both alone and grouped. |
+| Route selection and recovery | Measure when to switch between drafting, MTP and direct decoding. Preserve per-request controls and cancellation. | Check route counters, TTFT, decode rate, peak memory and recovery after rejection or cancellation. |
+| Operator diagnostics and repeatable benchmarks | Use the shared speculation contract and matched serving workloads. | Record the model and drafter digests, actual route, runtime and reproducible comparisons for each supported profile. |
+
+The GPU backend stays MLX and Metal. Each profile needs its own correctness
+and performance evidence before promotion. Flash Next has a separate
+128 GB resident qualification profile.
 
 ## Serving Runtime Tracks
 
@@ -53,7 +77,7 @@ experimental, candidate, or non-production surfaces until their evidence lands.
 | AXQuant | Ongoing claim gate | Per-layer KV-cache quantization engages on the batched serving path (Gate 2 writeback wired into the runner) or is documented as single-sequence-only |
 | AXQuant | Ongoing claim gate | KV-cache quantization has runtime telemetry and a generation-quality gate on a real artifact (current evidence is synthetic-tensor error bounds only) |
 | AXQuant | Ongoing claim gate | AXQuant metadata integrity is verified at model load, or doctor-only verification is recorded as the explicit contract; MTP sidecar gains provenance parity with the vision sidecar |
-| Primary pack | Ongoing claim gate | New Qwen 3.8 27B AXQ (`qwen3.8-27b:axq`) qualification runs on MacBook Pro M5 Max 128 GB. The [certification record](model-certifications/qwen3.8-27b-axq.md) retains the prior Mac mini M4 Pro 64 GB evidence. Status remains Candidate with MTP Tier 2 pending. |
+| Primary pack | Ongoing claim gate | New Qwen 3.8 27B AXQ (`qwen3.8-27b:axq`) qualification runs on Mac Mini M5 Pro 64G RAM. The [certification record](model-certifications/qwen3.8-27b-axq.md) retains the prior Mac mini M4 Pro 64 GB evidence. Status remains Candidate with MTP Tier 2 pending. |
 | AXQuant | Ongoing claim gate | The pinned Qwen 3.6 27B AXQ 6-bit **secondary** candidate clears the [checkpoint certification record](model-certifications/qwen3.6-27b-axq.md); architecture-prior evidence alone cannot promote it |
 | Flash Next | Candidate | Qwen 3.8 Flash Next MXFP4 MTP (`qwen4_exp`, `qwen3.8-flash-next:axq`, ADR-049). Second SKU. Qualification and certification standard: MacBook Pro M5 Max 128 GB, single-stream resident (one request at a time, MTP off, contexts up to 32k). MXFP4 MTP target. The signed v7.9.0 release passed the direct-default gates on this standard. AX certification record: Candidate. Model MTP remains an experimental opt-in; MTP Tier 2 is pending. Record: [qwen3.8-flash-next.md](model-certifications/qwen3.8-flash-next.md) |
 | Performance | Ongoing claim gate | The cross-family MTP prefill regression and the steady-state eval-wall drift are resolved or explicitly accepted in `PERFORMANCE-RESULTS.md` |

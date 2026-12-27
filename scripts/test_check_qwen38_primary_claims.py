@@ -91,6 +91,15 @@ class CheckQwen38PrimaryClaimsTest(unittest.TestCase):
         ):
             checker.check_qwen38_primary_claims(self.root)
 
+    def test_mini_alias_is_private_but_hardware_label_is_public(self) -> None:
+        self.seed_required()
+        self.write("docs/PERFORMANCE.md", BODY + "Mac Mini M5 Pro 64G RAM.\n")
+        checker.check_qwen38_primary_claims(self.root)
+        alias = "-".join(("zz", "macmini", "99"))
+        self.write("docs/PERFORMANCE.md", BODY + f"Test host {alias}.\n")
+        with self.assertRaisesRegex(checker.PrimaryClaimError, "SSH host alias"):
+            checker.check_qwen38_primary_claims(self.root)
+
     def test_historical_benchmark_path_is_allowed(self) -> None:
         self.seed_required()
         self.write(

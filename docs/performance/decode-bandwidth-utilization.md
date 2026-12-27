@@ -2,7 +2,7 @@
 
 Historical record for the retired affine 6-bit pack. At the time, Mac mini
 M4 Pro 64 GB was that pack's qualification host. The current MXFP4 selector
-and new 27B qualification use MacBook Pro M5 Max 128 GB. These bandwidth
+and new 27B qualification use Mac Mini M5 Pro 64G RAM. These bandwidth
 ratios do not transfer to MXFP4.
 
 Why that 6-bit pack decoded about 2.5x faster on the M5 Max campaign laptop
