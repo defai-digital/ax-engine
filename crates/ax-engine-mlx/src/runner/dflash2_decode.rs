@@ -4247,7 +4247,7 @@ mod tests {
             .map(|drafter| drafter.handoff)
             .collect();
         // Qwen 3.8 27B (dense) stays on DFlash2; Qwen 3.6 35B-A3B hands off.
-        assert_eq!(costs, vec![None, Some(MOE_COSTS)]);
+        assert_eq!(costs, vec![None, None, Some(MOE_COSTS)]);
     }
 
     /// Rounds that each verify `window` rows and accept `accepted(round)` drafts.

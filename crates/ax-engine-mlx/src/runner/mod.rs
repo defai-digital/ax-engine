@@ -1935,7 +1935,6 @@ fn load_dflash2_drafter(
         ?precision,
         artifact_identity = %drafter.identity(),
         block = drafter.config().block_size,
-        dir = %dir.display(),
         "DFlash2 drafter loaded (greedy text requests)"
     );
     Some(drafter)
@@ -2444,26 +2443,15 @@ impl MlxRunner {
             return false;
         }
         let explicit = crate::fastpath::dflash2_dir();
-        // An explicit directory is the user's choice; discovery only serves the
-        // target an admitted drafter was trained for.
-        let admitted = crate::dflash2::admitted_drafter_for(model_dir);
-        if explicit.is_none() && admitted.is_none() {
-            tracing::debug!(
-                target: "ax_engine_mlx::runner",
-                "no admitted DFlash2 drafter for this model's source checkpoint"
-            );
-            return false;
-        }
-        let Some(dir) = crate::dflash2::locate_drafter(
+        let Some((dir, required)) = crate::dflash2::select_drafter(
             explicit,
             model_dir,
-            admitted,
             crate::fastpath::hf_hub_cache_roots(),
+            crate::dflash2::engine_major(),
         ) else {
-            if let Some(dir) = explicit {
+            if explicit.is_some() {
                 tracing::warn!(
                     target: "ax_engine_mlx::runner",
-                    dir = %dir.display(),
                     "AX_MLX_DFLASH2_DIR does not hold a DFlash2 drafter (config.json and model.safetensors); decoding without it"
                 );
             } else {
@@ -2474,7 +2462,6 @@ impl MlxRunner {
             }
             return false;
         };
-        let required = if explicit.is_none() { admitted } else { None };
         self.dflash2 = load_dflash2_drafter(&self.cfg, &self.weights, &dir, required);
         self.dflash2.is_some()
     }

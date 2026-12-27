@@ -293,7 +293,25 @@ mod tests {
     }
 
     #[test]
+    fn chunk_eight_keeps_extreme_gate_parity_without_a_tf32_override() {
+        crate::test_support::with_isolated_test(
+            "AX_TEST_GDN_CHUNK_ONLY",
+            |command| {
+                command
+                    .env_remove("MLX_ENABLE_TF32")
+                    .env_remove("GATED_DELTA_CHUNK")
+                    .env("MLX_GATED_DELTA_CHUNK", "8");
+            },
+            check_extreme_gates,
+        );
+    }
+
+    #[test]
     fn supported_head_pairs_and_extreme_gates_match_ax() {
+        check_extreme_gates();
+    }
+
+    fn check_extreme_gates() {
         for (hk, hv) in [(24, 24), (32, 32), (16, 32), (16, 48), (16, 16), (16, 64)] {
             let q = input(&[1, 33, hk, 128], 1, 0.12, MlxDtype::Float32);
             let k = input(&[1, 33, hk, 128], 7, 0.10, MlxDtype::Float32);

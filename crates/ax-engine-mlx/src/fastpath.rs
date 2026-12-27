@@ -1851,10 +1851,10 @@ env_flag_default_on!(
     "AX_MLX_MTP_DENSE_HEAD_DRAFT_Q4"
 );
 
-/// `AX_MLX_DFLASH2_DIR`: explicit directory of a z-lab DFlash2 drafter
+/// `AX_MLX_DFLASH2_DIR`: explicit directory of a DFlash2 drafter
 /// checkpoint (`config.json` + `model.safetensors`). When unset the runner looks
-/// for `dflash2/` inside the model directory and for the `z-lab/Qwen3.8-27B-DFlash2`
-/// snapshot in the Hugging Face cache. Read once per process.
+/// for `dflash2/` inside the model directory and pinned model-specific snapshots
+/// in the Hugging Face cache. Read once per process.
 pub(crate) fn dflash2_dir() -> Option<&'static std::path::Path> {
     static CACHED: OnceLock<Option<std::path::PathBuf>> = OnceLock::new();
     CACHED
@@ -6533,8 +6533,8 @@ pub(crate) fn indexed_prefill_enabled_for(
 env_flag!(
     /// `AX_MLX_FLASH_NEXT_QSA_TILED_SCORES` — score Flash Next QSA blocks in
     /// query tiles so a long prefill chunk is not rejected by the monolithic
-    /// 256 MiB score workspace. Default OFF. Tiling runs only for the MLX
-    /// 0.32.4 GEMM shapes whose tests match the monolithic score bits; every
+    /// 256 MiB score workspace. Default OFF. Tiling runs only on proven GPU
+    /// and MLX pairs for GEMM shapes that match monolithic score bits. Every
     /// other shape keeps the monolithic scores and the 256 MiB check. Set
     /// `=1` to opt in. This does not by itself change the outer prefill chunk.
     flash_next_qsa_tiled_scores_enabled,
@@ -8253,6 +8253,7 @@ pub(crate) struct NumericsTierSwitches {
     pub(crate) flash_gdn_prefill_mlx: bool,
     pub(crate) flash_gdn_prefill_mlx_min_seq: Option<i32>,
     pub(crate) qwen_gdn_prefill_mlx: Option<bool>,
+    pub(crate) mlx_gated_delta_chunk: Option<usize>,
     pub(crate) dequant_dense: Option<&'static str>,
     pub(crate) dequant_dense_min_seq: Option<i32>,
     pub(crate) ffn_gs64: bool,
@@ -8412,6 +8413,7 @@ impl Default for NumericsTierSwitches {
             flash_gdn_prefill_mlx: true,
             flash_gdn_prefill_mlx_min_seq: None,
             qwen_gdn_prefill_mlx: None,
+            mlx_gated_delta_chunk: None,
             dequant_dense: None,
             dequant_dense_min_seq: None,
             ffn_gs64: false,
@@ -8598,6 +8600,8 @@ impl NumericsTierSwitches {
                 qwen_gated_delta_prefill_mlx_enabled(),
                 crate::hardware::neural_accelerator_active(),
             ),
+            // An explicit MLX chunk can change recurrent state even with stock TF32.
+            mlx_gated_delta_chunk: parse_positive_usize_env("MLX_GATED_DELTA_CHUNK"),
             dequant_dense: dequant_dense_tier_token(
                 qwen_prefill_dequant_dense_mode(),
                 prefill_dequant_dense_mode_for(None, || mlx_sys::gpu_device_architecture().ok()),
@@ -8967,6 +8971,9 @@ pub(crate) fn numerics_tier_suffix(switches: &NumericsTierSwitches) -> String {
         Some(true) => tokens.push("qwen_gdn_mlx".to_string()),
         Some(false) => tokens.push("qwen_gdn_mlx=0".to_string()),
         None => {}
+    }
+    if let Some(chunk) = switches.mlx_gated_delta_chunk {
+        tokens.push(format!("mlx_gdn_chunk={chunk}"));
     }
     if let Some(dequant) = switches.dequant_dense {
         tokens.push(dequant.to_string());

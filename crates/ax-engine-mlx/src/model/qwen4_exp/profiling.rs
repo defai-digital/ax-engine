@@ -3629,7 +3629,10 @@ fn flash_next_long_context_arms_match_baseline_on_real_pack() {
 #[ignore = "requires AX_FLASH_NEXT_PROFILE_PACK and AX_FLASH_NEXT_PROMPT_IDS; 8192-token prompt at the original outer chunk"]
 fn flash_next_qsa_tiled_matches_monolithic_on_real_pack() {
     use crate::model::ModelConfig;
-    use crate::qwen4_exp_qsa::{capture_host_selections, with_tiled_scores};
+    use crate::qwen4_exp_qsa::{
+        capture_host_selections, tiled_selection_count, with_prefill_device_select,
+        with_tiled_scores,
+    };
     use ax_engine_core::NativeModelArtifacts;
     use std::path::PathBuf;
 
@@ -3653,11 +3656,23 @@ fn flash_next_qsa_tiled_matches_monolithic_on_real_pack() {
     let chunk = cap.min(crate::fastpath::long_prompt_prefill_chunk()).max(1);
     let owner = cfg.compile_cache_identity;
     let run = |tiled: bool| {
-        capture_host_selections(|| {
-            with_tiled_scores(tiled, || {
-                run_chunked_prefill(trunk, &tokens, owner, chunk, false)
+        // Device selection can keep a single score tensor in both arms.
+        let before = tiled_selection_count();
+        let result = capture_host_selections(|| {
+            with_prefill_device_select(false, || {
+                with_tiled_scores(tiled, || {
+                    run_chunked_prefill(trunk, &tokens, owner, chunk, false)
+                })
             })
-        })
+        });
+        let tiles = tiled_selection_count() - before;
+        eprintln!("real-pack QSA tiled={tiled} calls={tiles} chunk={chunk}");
+        assert_eq!(
+            tiles > 0,
+            tiled,
+            "expected a distinct QSA route in each arm"
+        );
+        result
     };
     let ((off, off_indices), (on, on_indices)) = (run(false), run(true));
     assert!(!off_indices.is_empty(), "host selections were not recorded");

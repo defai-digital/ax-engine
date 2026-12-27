@@ -5,11 +5,10 @@ wheels through `mlx.version`. This admits a runtime dependency. Model
 certificates, MTP-S/P/D, pack admission and default-path promotion remain
 separate decisions. Historical benchmark rows retain their recorded runtimes.
 
-**Status: M5 evidence pending.** The M5 Max was unreachable on 2026-12-23.
-This record covers the M2 Ultra and the M4 Pro. The checks under
-[M5 checks before the pin ships](#m5-checks-before-the-pin-ships) must pass
-first. The 0.32.5 pin was also admitted without them, so no published wheel
-after 0.32.4 has M5 evidence yet.
+**Follow-up on 2026-12-27.** Mac Mini M5 Pro 64G RAM completed the
+[27B comparisons and GPU checks](#m5-checks-before-the-pin-ships).
+The original review used the M2 Ultra and M4 Pro. The follow-up includes
+streamed multi-token Flash Next comparisons.
 
 ## Compatibility and scope
 
@@ -61,10 +60,14 @@ The opt-in `AX_MLX_FLASH_NEXT_QSA_TILED_SCORES` path runs only where tiled and
 monolithic scores were proven bit-identical. The gate used to hold separate
 lists of architectures and MLX versions, so admitting a version for one GPU
 admitted it for all. It now holds (architecture, version) pairs. The proof
-passes with 0.33.0 on the M2 Ultra, and only that pair is added. On M5 the
-option therefore has no effect with this pin, and a prefill chunk over the
-256 MiB score workspace is rejected as it is with the option off, until the
-proof runs there:
+passed on M2 Ultra. On Mac Mini M5 Pro 64G RAM, MLX 0.33.0 changed
+the f32 dot products when two queries with four heads ran separately
+from a four-query reference. Dispatching four queries for a short tile
+and discarding overlap restored exact bits. The planner accounts for the
+extra rows in both workspace checks. The expanded proof includes 1,026
+and 1,027 queries, which leave two and three rows in the final tile.
+It passed with the repository test settings and with the MLX defaults.
+The opt-in now admits `applegpu_g17s` with 0.33.0. To test a new pair:
 
 ```bash
 AX_QSA_TILED_PROOF=1 cargo test -p ax-engine-mlx --lib \
@@ -103,6 +106,111 @@ one prompt with identical text (32.3 to 31.9 tok/s) and one with changed text
 first was not isolated.
 
 ## M5 checks before the pin ships
+
+**Follow-up, 2026-12-27.** Mac Mini M5 Pro 64G RAM reproduced two failures
+in the workspace suite on 0.33.0. The forced tiled-score proof also failed on
+both repeats with the repository test settings. The same controls passed
+on 0.32.5. After the short-tile correction, the forced score proof
+and both regressions passed on 0.33.0. The bitwise requirement still applies.
+
+The corrected workspace ran on Mac Mini M5 Pro 64G RAM with the repository
+settings. Across 72 Rust test executables, 4,948 passed, none failed and
+116 were ignored. The nine tiled-score checks including the forced proof
+passed with both configured and stock arithmetic. The workspace run disabled
+TF32. The old `GATED_DELTA_CHUNK` key had no effect on the 0.33.0 extreme-gate
+check. With the corrected settings the MLX library rerun passed 2,388 tests
+with 107 ignored. All five gated-delta tests passed with only the chunk set.
+
+Fresh processes on Mac Mini M5 Pro 64G RAM isolated the two controls.
+With stock settings or just the old name set to eight, the maximum absolute
+error reached 0.000060407445 against a 0.00005 limit. Either
+`MLX_ENABLE_TF32=0` alone or `MLX_GATED_DELTA_CHUNK=8` alone passed. Cargo
+now uses the prefixed key and tests it separately with stock TF32.
+
+A 27B Tendem prefill comparison generated eight greedy tokens after 128,
+256, 512 and 1,024 synthetic input tokens. Stock runs before and after the
+experiment matched at every length. The eight-row override first differed
+at output token three for the 128-token input. Disabling TF32 alone matched
+stock on all four inputs. The server keeps MLX's automatic chunk selection
+and records explicit positive overrides in its cache identity.
+
+The 27B direct, MTP and DFlash2 greedy A-B-A runs matched their respective
+first runs on all six prompts. The runtime admission gate remains open.
+
+| Greedy 27B route | A1 | B1 | A2 | B1 text matches vs A1 |
+|---|---:|---:|---:|---:|
+| Direct | 17.79 | 17.91 | 17.86 | 6/6 |
+| MTP | 36.40 | 36.21 | 36.09 | 6/6 |
+| Public DFlash2 | 51.53 | 50.89 | 51.54 | 6/6 |
+
+A is 0.32.5 and B is 0.33.0. Values are median decode tokens per second
+for six greedy requests after warmup using the 27B protocol above.
+The two controls and B build use the same server sources. The M5 kernel
+check reported active NAX verification and native SDPA on both builds.
+The runtime probe passed all 23 checks on all three versions. All 33
+shape digests matched across 0.32.5 and 0.33.0. Sixteen matched 0.32.4.
+
+A separate B-only comparison measured the pinned
+[AX Tendem and public MLX checkpoints](../mtp/tendem.md) in alternating
+order on the same target. The two eight-row Tendem runs reached 53.63 and
+54.06 tokens/s around the public checkpoint's 52.53 tokens/s. Both Tendem
+runs produced the same text for all six prompts. Four matched the public
+checkpoint. Each drafter matched direct decoding on three prompts.
+The 16-row Tendem trial reached 53.34 tokens/s. The small sample leaves
+exact-output and default-promotion gates open.
+
+A separate synthetic check on Mac Mini M5 Pro 64G RAM used six input lengths
+(16, 32, 127, 128, 129, 256), with 128 greedy outputs per case. Two direct
+runs matched on all six inputs. Two Tendem runs and one public DFlash2 run
+agreed with one another on all six but differed from direct at output token
+66 for the 127-token input. Median request latencies across these inputs
+were 7.41 and 7.66 seconds for direct, 2.74 and 2.99 seconds for Tendem and
+2.94 seconds for public DFlash2. These include prefill and response transport.
+
+A separate four-input replay disabled native verifier SDPA
+(`AX_MLX_NAX_VERIFY_NATIVE_SDPA=0`) for both drafters. The 127-token case
+still split at output token 66. Reducing the Tendem verification window from
+eight to four or three preserved that split and added one at output token 32
+for the 256-token input. These probes leave the source of the first divergence
+open.
+
+The [seven-input parity check](../mtp/tendem.md#greedy-parity-check) added a
+512-token input. Both direct runs agreed on 7/7. Both Tendem runs and public
+DFlash2 each matched direct on 6/7, with the same first difference at token
+66. Median full-request latency was 7.33 and 7.41 seconds for direct, 2.86
+and 2.87 seconds for Tendem and 2.92 seconds for public DFlash2. All draft
+runs reported the expected checkpoint identity, MXFP4 precision and DFlash2
+draft counts. The check returned status 1 for token divergence.
+
+The live 27B development server passed the default, direct and explicit
+MTP surface checks and all 32 QA cases on each route. The direct and MTP
+raw probes matched for 64 output tokens on one shared input. The signed
+release qualification and MTP certification gates remain separate.
+
+Flash Next MXFP4 used streamed experts with selected decode and prefill on
+Mac Mini M5 Pro 64G RAM. Four inputs repeated a word 32, 128, 256 and 512 times
+and ended with the same instruction. Each request generated one token.
+A1, B1, A2 and all three B controls produced matching first-token text
+hashes at every length. The controls disabled the MLX gated delta path,
+both gather padding and the port, then just the port. B1 first-token
+latencies were 46.97, 59.56, 71.07 and 71.75 seconds.
+
+A separate A-B-A run used eight output tokens per input, selected experts
+for prefill and decode, one request at a time and direct greedy sampling.
+The three clean launches repeated the same four input lengths. All four
+text digests matched A1 in both B1 and A2. Median decode rates were 6.21,
+6.30 and 6.09 tokens/s for A1, B1 and A2. Median first-token latency ranged
+from 65.45 to 65.85 seconds.
+
+The 8,192-token real-pack test compared monolithic and tiled host selection
+on 0.33.0. The probe forced host selection in both arms and counted actual
+tiled dispatches to prevent a false pass through device selection. The
+1,026-query outer chunk exercised a two-query tail. The monolithic arm
+used zero tiled calls and the tiled arm used 84. Every recorded block
+index matched in order, and all final logits matched bit for bit. Both
+arms used expert streaming. The 128 GB resident qualification remains open.
+
+The original checklist follows.
 
 AX's M5 gates accept any MLX at or above 0.32.5, so stock NAX verify kernels
 and native `sdpa_split` attention are on with this pin and have not been run

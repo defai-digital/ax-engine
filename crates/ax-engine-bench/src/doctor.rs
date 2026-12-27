@@ -186,6 +186,9 @@ pub(crate) struct DoctorModelArtifactsReport {
     pub(crate) quantization: Option<DoctorQuantizationHint>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(crate) axquant: Option<DoctorAxquantReport>,
+    /// Local discovery only. Hash and shape validation run when the engine attaches it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) drafter_candidate: Option<ax_engine_mlx::DrafterPreview>,
     /// Load-time expert paging decision from the pack manifest or native roles.
     /// Doctor reads metadata only; it does not load weights or measure residency.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -250,6 +253,7 @@ impl DoctorModelArtifactsReport {
             model_type: None,
             quantization: None,
             axquant: None,
+            drafter_candidate: None,
             expert_stream: None,
             issues: Vec::new(),
         }
@@ -966,7 +970,7 @@ fn doctor_issues(
                 .unwrap_or_else(|| "unknown Apple Silicon".to_string())
         };
         issues.push(format!(
-            "AX Engine MLX Metal runtime requires macOS 26 or later on Apple M2 or newer; detected {detected_host}"
+            "AX Engine MLX Metal runtime requires Apple Silicon and macOS 26 or later; detected {detected_host}"
         ));
     }
 
@@ -1001,6 +1005,9 @@ fn doctor_notes(
     runtime_assets: &DoctorRuntimeAssetsReport,
 ) -> Vec<String> {
     let mut notes = vec!["llama.cpp backends do not widen supported host scope".to_string()];
+    if host.is_compatibility_gpu() {
+        notes.push("AX Engine is optimized for M5 or later. Earlier Apple GPUs run on a best-effort basis.".to_string());
+    }
     if host.unsupported_host_override_active {
         notes.push(
             "AX_ALLOW_UNSUPPORTED_HOST only unlocks development or CI bring-up and does not make benchmark or runtime results supported"
@@ -1119,6 +1126,7 @@ fn doctor_model_artifacts_report(
         model_type,
         quantization,
         axquant,
+        drafter_candidate: ax_engine_mlx::drafter_preview(path),
         expert_stream,
         issues,
     }
@@ -2332,6 +2340,17 @@ pub(crate) fn render_doctor_report(report: &DoctorReport) -> String {
         ),
     ];
 
+    if let Some(draft) = &report.model_artifacts.drafter_candidate {
+        lines.push(format!(
+            "  - Draft candidate: {} ({}, {}, pending validation)",
+            draft
+                .expected_snapshot
+                .as_deref()
+                .unwrap_or("local override"),
+            draft.source,
+            draft.precision,
+        ));
+    }
     if let Some(stream) = &report.model_artifacts.expert_stream {
         lines.push(format!(
             "  - Expert paging: {} (mode={}, reason={}, source={})",

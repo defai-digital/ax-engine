@@ -3787,6 +3787,10 @@ fn numerics_tier_suffix_differs_per_non_exact_switch() {
     qwen_gdn_off.qwen_gdn_prefill_mlx = Some(false);
     push("qwen_gdn_mlx=0", qwen_gdn_off);
 
+    let mut mlx_chunk = base;
+    mlx_chunk.mlx_gated_delta_chunk = Some(8);
+    push("mlx_gdn_chunk=8", mlx_chunk);
+
     let mut dequant = base;
     dequant.dequant_dense = Some("dequant_dense=cached");
     push("dequant_dense=cached", dequant);

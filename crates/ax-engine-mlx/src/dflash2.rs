@@ -2648,21 +2648,30 @@ impl AdmittedDrafter {
     }
 }
 
-/// Every drafter discovery may load, each bound to its target's source model.
-/// The drafters' shapes also fit other checkpoints (Qwen 3.6 27B and 3.8
-/// fine-tunes match the 27B drafter), whose weights they never saw.
+const PUBLIC_27B: AdmittedDrafter = AdmittedDrafter {
+    target: "qwen/qwen3.8-27b",
+    repo: "z-lab/Qwen3.8-27B-DFlash2",
+    revision: "50307d4c4cde6860d4eee73e2547cd786fe8e8a4",
+    config_sha256: "873e3556509b0da06e29654ba00d4944888d4b5e8a33afde25f7eb27d321e980",
+    weights_sha256: "67fc76d68dc5a9415511a4f394ef744d67510cd20e93b37cc2cc7d28e4bab65c",
+    // DFlash2 beats direct decode on every measured prompt (dense: a direct
+    // step costs 0.71 of a four-row round on the M5 Max) and ties MTP on
+    // prose, so requests stay on DFlash2.
+    handoff: None,
+};
+const TENDEM_27B: AdmittedDrafter = AdmittedDrafter {
+    repo: "AutomatosX/AX-Qwen3.8-27B-Tendem-DFlash2",
+    revision: "b5e582a9f6ed344f71398deb2aa2a9bd6bc709e4",
+    weights_sha256: "d6d670c849e63e2fc95391fe6051df55e0a6ff61af2163aff6f910adcf5bb6ef",
+    // Both checkpoints use the same verifier interface and config digest.
+    ..PUBLIC_27B
+};
+
+/// Source matching uses the public checkpoint as the baseline. Tendem
+/// additionally requires the primary AXQ pack for automatic selection.
 pub(crate) const ADMITTED_DRAFTERS: &[AdmittedDrafter] = &[
-    AdmittedDrafter {
-        target: "qwen/qwen3.8-27b",
-        repo: "z-lab/Qwen3.8-27B-DFlash2",
-        revision: "50307d4c4cde6860d4eee73e2547cd786fe8e8a4",
-        config_sha256: "873e3556509b0da06e29654ba00d4944888d4b5e8a33afde25f7eb27d321e980",
-        weights_sha256: "67fc76d68dc5a9415511a4f394ef744d67510cd20e93b37cc2cc7d28e4bab65c",
-        // DFlash2 beats direct decode on every measured prompt (dense: a direct
-        // step costs 0.71 of a four-row round on the M5 Max) and ties MTP on
-        // prose, so requests stay on DFlash2.
-        handoff: None,
-    },
+    PUBLIC_27B,
+    TENDEM_27B,
     AdmittedDrafter {
         target: "qwen/qwen3.6-35b-a3b",
         repo: "incoai/Qwen3.6-35B-A3B-DFlash2",
@@ -2769,24 +2778,99 @@ pub(crate) fn admitted_drafter_for(model_dir: &Path) -> Option<&'static Admitted
         .find(|drafter| drafter.target.rsplit('/').next() == Some(repo.as_str()))
 }
 
-/// Finds the drafter checkpoint to load: the explicit directory (which is never
-/// substituted when it is wrong), else `dflash2/` inside the model directory,
-/// else the pinned snapshot of the target's admitted drafter in the first
-/// Hugging Face cache root that has one.
-pub(crate) fn locate_drafter(
+/// Metadata-only discovery for doctor. The loader verifies the actual weights
+/// and request eligibility before enabling speculative decoding.
+#[derive(Clone, Debug, PartialEq, serde::Deserialize, serde::Serialize)]
+pub struct DrafterPreview {
+    pub source: String,
+    pub precision: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expected_snapshot: Option<String>,
+}
+
+pub(crate) fn engine_major() -> u32 {
+    env!("CARGO_PKG_VERSION_MAJOR").parse().unwrap_or_default()
+}
+
+/// Report the same candidate the runner would try, without exposing cache paths.
+pub fn drafter_preview(model_dir: &Path) -> Option<DrafterPreview> {
+    if !crate::fastpath::dflash2_enabled() || crate::fastpath::ngram_acceleration_disabled() {
+        return None;
+    }
+    let explicit = crate::fastpath::dflash2_dir();
+    let (path, required) = select_drafter(
+        explicit,
+        model_dir,
+        crate::fastpath::hf_hub_cache_roots(),
+        engine_major(),
+    )?;
+    let source = if explicit.is_some() {
+        "explicit"
+    } else if path == model_dir.join("dflash2") {
+        "bundled"
+    } else {
+        "cache"
+    };
+    Some(DrafterPreview {
+        source: source.into(),
+        precision: if crate::fastpath::dflash2_bf16_enabled() {
+            "bf16"
+        } else {
+            "mxfp4"
+        }
+        .into(),
+        expected_snapshot: required.map(|d| format!("{}@{}", d.repo, d.revision)),
+    })
+}
+
+/// Prefer Tendem across all hub roots before trying the public MLX
+/// checkpoint. Keep the expected artifact bound to the selected directory
+/// so that a corrupt or substituted snapshot fails closed at load time.
+pub(crate) fn select_drafter(
     explicit: Option<&Path>,
     model_dir: &Path,
-    admitted: Option<&AdmittedDrafter>,
-    hf_cache_roots: &[std::path::PathBuf],
-) -> Option<std::path::PathBuf> {
+    roots: &[std::path::PathBuf],
+    major: u32,
+) -> Option<(std::path::PathBuf, Option<&'static AdmittedDrafter>)> {
     if let Some(dir) = explicit {
-        return is_drafter_dir(dir).then(|| dir.to_path_buf());
+        return is_drafter_dir(dir).then(|| (dir.to_path_buf(), None));
     }
+    let baseline = admitted_drafter_for(model_dir)?;
     let bundled = model_dir.join("dflash2");
     if is_drafter_dir(&bundled) {
-        return Some(bundled);
+        return Some((bundled, Some(baseline)));
     }
-    let admitted = admitted?;
+    select_cached(
+        baseline,
+        roots,
+        major >= 9 && baseline == &PUBLIC_27B && primary_axq_manifest(model_dir),
+    )
+}
+
+fn select_cached(
+    baseline: &'static AdmittedDrafter,
+    roots: &[std::path::PathBuf],
+    prefer_tendem: bool,
+) -> Option<(std::path::PathBuf, Option<&'static AdmittedDrafter>)> {
+    if prefer_tendem && let Some(path) = cached_drafter(&TENDEM_27B, roots) {
+        return Some((path, Some(&TENDEM_27B)));
+    }
+    cached_drafter(baseline, roots).map(|path| (path, Some(baseline)))
+}
+
+fn primary_axq_manifest(model_dir: &Path) -> bool {
+    // AX-Qwen3.8-27B-MLX-AXQ-MXFP4-MTP @ b2c5354f779e430d0c1733143db848a72b71c16e.
+    const MANIFEST: &str = "ee704531cca3bbe083f8acb3e65d34c972d24b95b076aa51b77f21b01cd62bb1";
+    std::fs::File::open(model_dir.join("axquant_manifest.json"))
+        .ok()
+        .and_then(|file| DrafterArtifact::digest(&file).ok())
+        .is_some_and(|digest| digest == MANIFEST)
+}
+
+fn cached_drafter(
+    admitted: &AdmittedDrafter,
+    hf_cache_roots: &[std::path::PathBuf],
+) -> Option<std::path::PathBuf> {
     for root in hf_cache_roots {
         let snapshot = root
             .join(admitted.hf_entry())
@@ -4138,7 +4222,7 @@ mod tests {
         // One drafter's config with another's weights is not admitted.
         let crossed = DrafterArtifact {
             config_sha256: ADMITTED_DRAFTERS[0].config_sha256.into(),
-            weights_sha256: ADMITTED_DRAFTERS[1].weights_sha256.into(),
+            weights_sha256: ADMITTED_DRAFTERS[2].weights_sha256.into(),
         };
         assert!(crossed.admitted().is_none());
         std::fs::remove_file(root.join("model.safetensors")).unwrap();
@@ -4155,9 +4239,12 @@ mod tests {
         make_drafter(&good);
         let bad = root.join("bad");
         std::fs::create_dir_all(&bad).unwrap();
-        assert_eq!(locate_drafter(Some(&good), &model, None, &[]), Some(good));
+        assert_eq!(
+            select_drafter(Some(&good), &model, &[], 9),
+            Some((good, None))
+        );
         // A wrong explicit directory is not replaced by the bundled one.
-        assert_eq!(locate_drafter(Some(&bad), &model, None, &[]), None);
+        assert_eq!(select_drafter(Some(&bad), &model, &[], 9), None);
         let _ = std::fs::remove_dir_all(&root);
     }
 
@@ -4167,15 +4254,20 @@ mod tests {
         let model = root.join("model");
         make_drafter(&model.join("dflash2"));
         let hub = root.join("hub");
-        let admitted = &ADMITTED_DRAFTERS[0];
+        std::fs::write(
+            model.join("config.json"),
+            r#"{"_name_or_path":"Qwen/Qwen3.8-27B"}"#,
+        )
+        .unwrap();
+        let admitted = &PUBLIC_27B;
         make_drafter(
             &hub.join(admitted.hf_entry())
                 .join("snapshots")
                 .join(admitted.revision),
         );
         assert_eq!(
-            locate_drafter(None, &model, Some(admitted), std::slice::from_ref(&hub)),
-            Some(model.join("dflash2"))
+            select_drafter(None, &model, std::slice::from_ref(&hub), 9),
+            Some((model.join("dflash2"), Some(admitted)))
         );
         let _ = std::fs::remove_dir_all(&root);
     }
@@ -4191,8 +4283,7 @@ mod tests {
             // A snapshot without weights is not a drafter.
             std::fs::create_dir_all(snapshots.join("partial")).unwrap();
             std::fs::write(snapshots.join("partial").join("config.json"), "{}").unwrap();
-            let find =
-                |roots: &[std::path::PathBuf]| locate_drafter(None, &model, Some(admitted), roots);
+            let find = |roots: &[std::path::PathBuf]| cached_drafter(admitted, roots);
             assert_eq!(find(std::slice::from_ref(&hub)), None);
             make_drafter(&snapshots.join("unrelated-newer"));
             assert_eq!(find(std::slice::from_ref(&hub)), None);
@@ -4204,22 +4295,44 @@ mod tests {
         }
         // Without an admitted drafter for the target, the cache is not searched.
         assert_eq!(
-            locate_drafter(None, &model, None, std::slice::from_ref(&hub)),
+            select_drafter(None, &model, std::slice::from_ref(&hub), 9),
             None
         );
-        // The 27B drafter is never offered to the 35B-A3B target, or the reverse.
+        std::fs::write(
+            model.join("config.json"),
+            r#"{"_name_or_path":"Qwen/Qwen3.6-35B-A3B"}"#,
+        )
+        .unwrap();
+        let (_, required) = select_drafter(None, &model, &[hub], 9).unwrap();
+        assert_eq!(required.unwrap().target, "qwen/qwen3.6-35b-a3b");
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn primary_pack_prefers_tendem_across_roots_and_falls_back_when_absent() {
+        let root = scratch_dir("tendem");
+        let roots = [root.join("first"), root.join("second")];
+        let snapshot = |i: usize, d: &AdmittedDrafter| {
+            roots[i]
+                .join(d.hf_entry())
+                .join("snapshots")
+                .join(d.revision)
+        };
+        let secondary = snapshot(0, &PUBLIC_27B);
+        let primary = snapshot(1, &TENDEM_27B);
+        make_drafter(&secondary);
         assert_eq!(
-            locate_drafter(
-                None,
-                &model,
-                Some(&ADMITTED_DRAFTERS[1]),
-                std::slice::from_ref(&hub)
-            ),
-            Some(
-                hub.join(ADMITTED_DRAFTERS[1].hf_entry())
-                    .join("snapshots")
-                    .join(ADMITTED_DRAFTERS[1].revision)
-            )
+            select_cached(&PUBLIC_27B, &roots, true),
+            Some((secondary.clone(), Some(&PUBLIC_27B)))
+        );
+        make_drafter(&primary);
+        assert_eq!(
+            select_cached(&PUBLIC_27B, &roots, true),
+            Some((primary, Some(&TENDEM_27B)))
+        );
+        assert_eq!(
+            select_cached(&PUBLIC_27B, &roots, false),
+            Some((secondary, Some(&PUBLIC_27B)))
         );
         let _ = std::fs::remove_dir_all(&root);
     }

@@ -1733,13 +1733,14 @@ const QSA_SCORE_WORKSPACE_LIMIT: usize = 256 * 1024 * 1024;
 /// `qsa_tiled_score_bits_match_monolithic` on that pair. A runtime proven on
 /// one architecture says nothing about another, so add a pair only after the
 /// test ran there. 0.32.5 ran on the published wheel on M2 and on the
-/// `914732419` source build on M5; 0.33.0 has not run on M5 yet.
+/// `914732419` source build on M5. The M5 Pro passed 0.33.0 with the short-tail GEMM fix.
 const QSA_TILED_PROVEN_RUNTIMES: &[(&str, &str)] = &[
     ("applegpu_g14d", "0.32.4"),
     ("applegpu_g17s", "0.32.4"),
     ("applegpu_g14d", "0.32.5"),
     ("applegpu_g17s", "0.32.5"),
     ("applegpu_g14d", "0.33.0"),
+    ("applegpu_g17s", "0.33.0"),
 ];
 
 /// Query tiles for one score. `query_rows` sums to the chunk length.
@@ -1783,7 +1784,13 @@ impl ScoreTilePlan {
         let query_rows = choose_query_tiles(batch, seq, heads, dim, n_blocks, max_rows, budget)?;
         let mut workspace_bytes = 0usize;
         for &rows in &query_rows {
-            let bytes = estimate_tile_workspace(batch, rows, heads, dim, n_blocks)?;
+            let bytes = estimate_tile_workspace(
+                batch,
+                tile_score_rows(rows, seq, heads),
+                heads,
+                dim,
+                n_blocks,
+            )?;
             workspace_bytes = workspace_bytes.max(bytes);
         }
         Some(Self {
@@ -1981,7 +1988,14 @@ fn choose_query_tiles(
             continue;
         }
         if let Some(rows) = split_query_tiles(seq, width, heads, |rows| {
-            tile_within_budget(batch, rows, heads, dim, n_blocks, budget)
+            tile_within_budget(
+                batch,
+                tile_score_rows(rows, seq, heads),
+                heads,
+                dim,
+                n_blocks,
+                budget,
+            )
         }) {
             return Some(rows);
         }
@@ -2044,6 +2058,44 @@ fn score_dispatch_identity(
         id = mix(id, u64::try_from(row).unwrap_or(0));
     }
     id
+}
+
+// On M5 with MLX 0.33 a short four-head tail can dispatch a different
+// f32 matmul below 16 flattened rows. Keep it in the full query's GEMM
+// regime. These extra rows share the same keys and never enter selection.
+fn tile_score_rows(rows: i32, seq: i32, heads: i32) -> i32 {
+    if heads == 4 {
+        rows.max(seq.min(4))
+    } else {
+        rows
+    }
+}
+
+fn query_tile_scores(queries: &MlxArray, blocks: &MlxArray, cursor: i32, rows: i32) -> MlxArray {
+    let shape = queries.shape();
+    let (batch, seq, heads, dim) = (shape[0], shape[1], shape[2], shape[3]);
+    let width = tile_score_rows(rows, seq, heads);
+    let start = cursor.min(seq - width);
+    let tile = slice(
+        queries,
+        &[0, start, 0, 0],
+        &[batch, start + width, heads, dim],
+        &[1, 1, 1, 1],
+        None,
+    );
+    let scores = block_scores(&tile, blocks);
+    if rows == width {
+        return scores;
+    }
+    let offset = cursor - start;
+    let live = slice(
+        &scores,
+        &[0, offset, 0],
+        &[batch, offset + rows, blocks.shape()[1]],
+        &[1, 1, 1],
+        None,
+    );
+    contiguous(&live, None)
 }
 
 fn block_scores(queries: &MlxArray, blocks: &MlxArray) -> MlxArray {
@@ -2161,7 +2213,7 @@ fn select_tokens_tiled(
     if q_shape.len() != 4 {
         return Err(QsaError::InvalidScalar("tiled query rank"));
     }
-    let (heads, dim) = (q_shape[2], q_shape[3]);
+    let heads = q_shape[2];
     let batch_u = batch as usize;
     let mut tokens = Vec::new();
     tokens
@@ -2171,16 +2223,16 @@ fn select_tokens_tiled(
         tokens.push(Vec::new());
     }
     let mut cursor = 0i32;
+    #[cfg(test)]
+    TILED_SELECTIONS.with(|count| count.set(count.get() + 1));
     for &rows in &plan.query_rows {
-        ensure_score_workspace(batch, rows, heads, n_complete as usize)?;
-        let tile = slice(
-            queries,
-            &[0, cursor, 0, 0],
-            &[batch, cursor + rows, heads, dim],
-            &[1, 1, 1, 1],
-            None,
-        );
-        let scores = block_scores(&tile, blocks);
+        ensure_score_workspace(
+            batch,
+            tile_score_rows(rows, q_shape[1], heads),
+            heads,
+            n_complete as usize,
+        )?;
+        let scores = query_tile_scores(queries, blocks, cursor, rows);
         let summed_bytes = scores
             .shape()
             .iter()
@@ -2205,7 +2257,6 @@ fn select_tokens_tiled(
         })?;
         let data = scores.data_f32().to_vec();
         drop(scores);
-        drop(tile);
         let chosen = tokens_from_score_data(
             cfg,
             batch,
@@ -2266,6 +2317,7 @@ thread_local! {
         const { std::cell::Cell::new(None) };
     static PREFILL_DEVICE_SELECT_OVERRIDE: std::cell::Cell<Option<bool>> =
         const { std::cell::Cell::new(None) };
+    static TILED_SELECTIONS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
     static TILED_SCORES_OVERRIDE: std::cell::Cell<Option<bool>> =
         const { std::cell::Cell::new(None) };
     static TILE_LIMITS_OVERRIDE: std::cell::Cell<Option<(i32, usize)>> =
@@ -2339,6 +2391,12 @@ pub(crate) fn with_tiled_scores<T>(enabled: bool, action: impl FnOnce() -> T) ->
     }
     let _restore = Restore(TILED_SCORES_OVERRIDE.with(|value| value.replace(Some(enabled))));
     action()
+}
+
+/// Count tiled dispatches for the calling test thread.
+#[cfg(test)]
+pub(crate) fn tiled_selection_count() -> usize {
+    TILED_SELECTIONS.with(std::cell::Cell::get)
 }
 
 /// Run `action` with a smaller query-tile cap and scratch budget.
@@ -7461,19 +7519,12 @@ mod tests {
     /// Host-only assembly. Production never concatenates score tiles.
     fn tiled_score_bits(queries: &MlxArray, blocks: &MlxArray, rows: &[i32]) -> Vec<u32> {
         let shape = queries.shape();
-        let (batch, seq, heads, dim) = (shape[0], shape[1], shape[2], shape[3]);
+        let (batch, seq) = (shape[0], shape[1]);
         let n_blocks = blocks.shape()[1] as usize;
         let mut bits = vec![0u32; batch as usize * seq as usize * n_blocks];
         let mut cursor = 0i32;
         for &width in rows {
-            let tile = slice(
-                queries,
-                &[0, cursor, 0, 0],
-                &[batch, cursor + width, heads, dim],
-                &[1, 1, 1, 1],
-                None,
-            );
-            let scores = block_scores(&tile, blocks);
+            let scores = query_tile_scores(queries, blocks, cursor, width);
             eval(&[&scores]);
             let data = scores.data_f32();
             for b in 0..batch as usize {
@@ -7788,6 +7839,8 @@ mod tests {
     fn assert_production_tiled_score_sweep() {
         let shapes = [
             (1025, 129),
+            (1026, 129),
+            (1027, 129),
             (1025, 512),
             (1025, 2048),
             (1025, 8193),
@@ -8041,10 +8094,27 @@ mod tests {
     }
 
     #[test]
+    fn qsa_short_tail_keeps_the_gemm_width_within_budget() {
+        assert_eq!(tile_score_rows(2, 1026, 4), 4);
+        assert_eq!(tile_score_rows(3, 1027, 4), 4);
+        assert_eq!(tile_score_rows(2, 3, 4), 3);
+        assert_eq!(tile_score_rows(2, 1026, 2), 2);
+        let bytes = estimate_tile_workspace(1, 4, 4, 128, 129).unwrap();
+        let plan = |budget| {
+            with_tiled_score_runtime(true, || {
+                with_tile_limits(2, budget, || planned(1, 5, 4, 128, 129, MlxDtype::Float32))
+            })
+        };
+        assert!(plan(bytes - 1).is_none());
+        assert_eq!(plan(bytes).unwrap().workspace_bytes, bytes);
+    }
+
+    #[test]
     fn qsa_tiled_runtime_proof_is_per_architecture() {
         assert!(tiled_score_runtime_proven("applegpu_g17s", "0.32.5"));
         assert!(tiled_score_runtime_proven("applegpu_g14d", "0.33.0"));
-        assert!(!tiled_score_runtime_proven("applegpu_g17s", "0.33.0"));
+        assert!(tiled_score_runtime_proven("applegpu_g17s", "0.33.0"));
+        assert!(!tiled_score_runtime_proven("applegpu_g17s", "0.33.1"));
         assert!(!tiled_score_runtime_proven("applegpu_g16s", "0.32.5"));
     }
 
