@@ -1050,7 +1050,7 @@ def create_app(
         except OpenAiShimError:
             return openai_error(400, COMPLETION_REQUEST_ERROR)
 
-        if bool(payload.get("stream", False)):
+        if payload.get("stream") is True:
             events = serialized_stream(
                 stream_completion_chunks(
                     session,
@@ -1124,7 +1124,7 @@ def create_app(
         parse_tool_calls = openai_tools_are_enabled(
             payload.get("tools"), payload.get("tool_choice")
         )
-        if bool(payload.get("stream", False)):
+        if payload.get("stream") is True:
             if parse_tool_calls:
 
                 def _blocking_tool_chat() -> Any:
@@ -1258,6 +1258,17 @@ def validate_model(payload: dict[str, Any], model_id: str) -> tuple[int, str] | 
 def validate_payload_object(payload: Any) -> tuple[int, str] | None:
     if not isinstance(payload, dict):
         return 400, "OpenAI-compatible MLX shim request body must be a JSON object"
+    # Reject malformed flags before selecting the response type or starting generation.
+    stream = payload.get("stream")
+    if stream is not None and not isinstance(stream, bool):
+        return 400, "stream must be a boolean"
+    options = payload.get("stream_options")
+    if options is not None:
+        if not isinstance(options, dict):
+            return 400, "stream_options must be an object"
+        include_usage = options.get("include_usage")
+        if include_usage is not None and not isinstance(include_usage, bool):
+            return 400, "stream_options.include_usage must be a boolean"
     return None
 
 
@@ -1399,7 +1410,12 @@ def validate_choice_params(payload: dict[str, Any], endpoint: str) -> tuple[int,
     for sequence in stops:
         if not sequence:
             return 400, "stop sequences must not be empty"
-        if len(sequence.encode("utf-8")) > MAX_CLIENT_STOP_SEQUENCE_BYTES:
+        try:
+            byte_length = len(sequence.encode("utf-8"))
+        except UnicodeEncodeError:
+            # JSON escapes can carry unpaired surrogates into Python strings.
+            return 400, "stop sequences must be valid UTF-8"
+        if byte_length > MAX_CLIENT_STOP_SEQUENCE_BYTES:
             return (
                 400,
                 f"stop sequences must be at most {MAX_CLIENT_STOP_SEQUENCE_BYTES} bytes",
@@ -1448,7 +1464,7 @@ def stream_include_usage(payload: dict[str, Any]) -> bool:
     server's ``stream_usage_chunk`` (docs/API-COMPATIBILITY.md).
     """
     options = payload.get("stream_options")
-    return isinstance(options, dict) and bool(options.get("include_usage"))
+    return isinstance(options, dict) and options.get("include_usage") is True
 
 
 def stream_completion_chunks(

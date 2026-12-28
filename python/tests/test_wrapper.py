@@ -3666,6 +3666,43 @@ class WrapperContractTests(unittest.TestCase):
         self.assertFalse(any("tool_calls" in choice["delta"] for choice in streamed_choices))
         self.assertEqual(streamed_choices[-1]["finish_reason"], "stop")
 
+    def test_openai_mlx_shim_rejects_invalid_stream_options_before_generation(self) -> None:
+        client, session = self._make_openai_shim_client()
+        for path, inputs in (
+            ("/v1/completions", {"prompt": "x"}),
+            ("/v1/chat/completions", {"messages": [{"role": "user", "content": "x"}]}),
+        ):
+            for options in (
+                {"stream": "false"},
+                {"stream": 1},
+                {"stream": True, "stream_options": []},
+                {"stream": True, "stream_options": {"include_usage": "false"}},
+                {"stream": True, "stream_options": {"include_usage": 0}},
+            ):
+                with self.subTest(path=path, options=options):
+                    response = client.post(path, json={**inputs, "max_tokens": 4, **options})
+                    self.assertEqual(response.status_code, 400)
+                    self.assertEqual(response.json()["error"]["type"], "invalid_request_error")
+        self.assertEqual(session.generate_kwargs, [])
+        self.assertEqual(session.stream_kwargs, [])
+
+    def test_openai_mlx_shim_validates_unicode_stops_before_streaming(self) -> None:
+        client, session = self._make_openai_shim_client(raise_server_exceptions=False)
+        for path, inputs in (
+            ("/v1/completions", {"prompt": "x"}),
+            ("/v1/chat/completions", {"messages": [{"role": "user", "content": "x"}]}),
+        ):
+            for stop, status in (("\ud800", 400), (["ok", "\udfff"], 400), ("\U0001f31f", 200)):
+                with self.subTest(path=path, stop=stop):
+                    payload = {**inputs, "max_tokens": 4, "stream": True, "stop": stop}
+                    response = client.post(
+                        path, content=json.dumps(payload), headers={"Content-Type": "application/json"}
+                    )
+                    self.assertEqual(response.status_code, status)
+                    if status == 400:
+                        self.assertEqual(response.json()["error"]["type"], "invalid_request_error")
+        self.assertEqual(len(session.stream_kwargs), 2)
+
     def test_openai_mlx_shim_rejects_choice_options_it_cannot_honor(self) -> None:
         client, _session = self._make_openai_shim_client()
         base = {"model": "qwen3_dense", "max_tokens": 4}
