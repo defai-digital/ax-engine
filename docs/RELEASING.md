@@ -57,12 +57,15 @@ The publisher performs this sequence:
    clean-environment `ax-engine doctor` must report ready on the release host.
    Real publishes notarize the complete payload; dry-runs use ad-hoc signatures
    and skip notarization.
-5. Create and push the tag, create the GitHub release as a **draft**, upload assets, then
-   independently re-download and verify checksum / minisign / runtime digests /
-   rpaths / clean-environment startup / codesign / notarization on the uploaded
-   bytes before flipping draft → published.
+5. Create and push the tag, create the GitHub release as a **draft**, upload assets and
+   compare all three downloaded assets byte for byte with the local files.
+   Verify checksums, runtime digests, rpaths, startup in a clean environment,
+   code signatures and notarization before publishing the draft.
 6. Dispatch `brew-release.yml` only after the release is published and verified.
-   Homebrew refuses draft tags. That workflow updates formula metadata only and
+   The publisher passes the SHA-256 of its local archive as a required workflow
+   input. For a manual retry, supply `sha256` from the original local build.
+   Homebrew checks the downloaded archive and checksum file against this input
+   before updating the formula. It refuses draft and prerelease tags and
    installs the same signed runtime to the formula's private `libexec/`
    directory. It must not rewrite or ad-hoc re-sign the binaries. See
    `packaging/homebrew/README.md`.
@@ -89,9 +92,21 @@ wheel pin, the release manifest records both the upstream pinned-wheel digests
 and the final packaged digests. The dylibs are therefore private signed
 derivations of the upstream files, not byte-for-byte claims after signing.
 
+## Standalone verification from v8.3.0
+
+GitHub publishes the archive, its SHA-256 checksum and a JSON manifest.
+Developer ID signs the three executables and both bundled dylibs. Apple
+notarization covers the submitted payload. The archive, Python helpers,
+checksum and manifest have no detached signature. For direct downloads,
+a checksum from the same release detects corruption. Use the tap formula
+as an independent archive digest after the Homebrew update.
+
+Keep the original files in `target/release-artifacts/<tag>/` for downstream
+retries. See [legacy verification](MINISIGN.md) for older releases.
+
 ## Operator options
 
-- `--dry-run` runs local gates, build, packaging, and minisign without changing
+- `--dry-run` runs local gates, build, packaging, and local code signing without changing
   GitHub or submitting notarization.
 - `--full-local-checks` repeats all local gates in addition to requiring green
   GitHub CI for a real publish.
@@ -180,7 +195,7 @@ downloads the corresponding notarization log. Publication fails unless the log
 reports `Accepted`, has no issues, and its `ticketContents` contains the exact
 arm64 CDHash for every signed release Mach-O. The same check is repeated against
 the independently downloaded GitHub archive, and the submission ID is recorded
-in the signed release manifest.
+in the release manifest.
 
 This is intentionally independent of Gatekeeper's ticket CDN. Standalone
 command-line binaries cannot carry a stapled ticket, and a newly accepted ticket

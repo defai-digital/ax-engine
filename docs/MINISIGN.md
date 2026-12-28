@@ -1,15 +1,10 @@
-# Minisign release signing
+# Minisign for older releases and macOS app distribution
 
-AX Engine publishes detached minisign signatures for GitHub Release and Homebrew
-assets. The canonical `scripts/publish-github-release.sh` signs artifacts before
-upload via `scripts/minisign-artifact.sh`; the shared AX product signing key lives
-outside the repository in `~/signkey` by default. The legacy
-`scripts/brew-release.sh` is dry-run-only and cannot mutate a release.
-
-The secret key must never be committed, logged, or uploaded as a release asset.
-The public key is safe to publish so users can verify downloaded artifacts. The
-canonical public key is committed as `docs/ax-minisign.pub` and uploaded as
-`ax-minisign.pub` with every signed GitHub release.
+Starting with v8.3.0, standalone GitHub and Homebrew releases use
+[Developer ID, Apple notarization and SHA-256](RELEASING.md#standalone-verification-from-v830).
+For an older release with `.minisig` files, use the public key from a trusted
+checkout and follow the verification steps below. The separate
+[macOS app distribution](MACOS-DISTRIBUTION.md) still uses Minisign.
 
 ## Key files
 
@@ -44,10 +39,7 @@ Do **not** use an unencrypted key for releases. Use `--dry-run` to preview.
 
 ## Pinned release public key
 
-The canonical key ID for v6.9.0 and later is `CF42FC69BEEF0EA5`. The publisher
-pins `docs/ax-minisign.pub` and refuses to sign when the local public key differs,
-so a rotated, wrong, or planted key cannot silently produce valid-looking
-signatures.
+The repository key for legacy standalone releases is `docs/ax-minisign.pub`.
 
 `scripts/minisign-artifact.sh` also supports an explicit environment pin for
 manual and CI signing:
@@ -70,7 +62,7 @@ scripts/minisign-artifact.sh --pinned-public-key 'RWS...' artifact.tar.gz
 
 ## Sign release artifacts
 
-The release scripts sign by default. To sign manually:
+To sign an individual artifact manually, run the helper directly.
 
 ```bash
 scripts/minisign-artifact.sh path/to/artifact.tar.gz
@@ -102,11 +94,11 @@ ax-engine artifact ax-engine-v6.4.5-macos-arm64.tar.gz sha256=<digest> signed=20
 
 ## Verify an artifact
 
-Download `ax-minisign.pub` beside the release artifact, then verify it:
+Run this example from a trusted checkout with the legacy archive and signature in the current directory.
 
 ```bash
 minisign -V \
-  -p ax-minisign.pub \
+  -p docs/ax-minisign.pub \
   -m ax-engine-v6.4.5-macos-arm64.tar.gz \
   -x ax-engine-v6.4.5-macos-arm64.tar.gz.minisig
 ```
@@ -139,7 +131,7 @@ automation must provide `AX_MINISIGN_PASSWORD`; neither `security` nor
 ## CI secrets
 
 When signing in CI, provide the key and passphrase as repository secrets (names
-match the `AX_MINISIGN_*` env contract consumed by the release scripts):
+match the `AX_MINISIGN_*` environment variables used by the helper):
 
 ```text
 AX_MINISIGN_SECRET_KEY          path or contents of the minisign secret key

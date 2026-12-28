@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
+import hashlib
+import os
 import pathlib
+import subprocess
+import tempfile
+import textwrap
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -320,18 +325,45 @@ class CiWorkflowPolicyTests(unittest.TestCase):
         self.assertIn("--json isDraft,isPrerelease", brew)
         self.assertIn("is a prerelease; refusing to update Homebrew", brew)
 
-    def test_homebrew_verifies_minisign_before_trusting_checksum(self) -> None:
+    def test_homebrew_pins_the_publishers_archive_before_formula_update(self) -> None:
         brew = (WORKFLOWS_DIR / "brew-release.yml").read_text()
-
-        self.assertIn("sudo apt-get install -y minisign", brew)
-        self.assertIn("cmp docs/ax-minisign.pub /tmp/ax-minisign.pub", brew)
-        self.assertIn("minisign -V", brew)
+        self.assertNotIn("minisign", brew.lower())
+        self.assertIn("PUBLISHER_SHA256: ${{ inputs.sha256 }}", brew)
         self.assertIn("Homebrew release requires Developer ID signing and Apple notarization", brew)
-        self.assertLess(brew.index("minisign -V"), brew.index('SHA256="$(awk'))
+        self.assertIn('SHA256="$PUBLISHER_SHA256"', brew)
+        self.assertLess(brew.index('== "$SHA256  $ARCHIVE"'), brew.index("ACTUAL_SHA256="))
         self.assertLess(
-            brew.index("ACTUAL_SHA256="),
+            brew.index('[[ "$ACTUAL_SHA256" == "$SHA256" ]]'),
             brew.rindex("      - name: Update Homebrew tap formula"),
         )
+
+    def test_homebrew_rejects_replaced_archive_even_with_matching_sidecar(self) -> None:
+        brew = (WORKFLOWS_DIR / "brew-release.yml").read_text()
+        start = brew.index('          if [[ ! "$PUBLISHER_SHA256"')
+        end = brew.index("          read -r -a runtime_payloads", start)
+        check = textwrap.dedent(brew[start:end]).replace("/tmp/", "./")
+        original = hashlib.sha256(b"original").hexdigest()
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = pathlib.Path(tmp) / "payload.tar.gz"
+            checksum = archive.with_suffix(".gz.sha256")
+            for data, digest, pin, accepted in (
+                (b"original", original, original, True),
+                (b"original", original, "", False),
+                (b"original", original, "invalid", False),
+                (b"other", original, original, False),
+                (b"other", hashlib.sha256(b"other").hexdigest(), original, False),
+            ):
+                with self.subTest(data=data, digest=digest, pin=pin):
+                    archive.write_bytes(data)
+                    checksum.write_text(f"{digest}  {archive.name}\n")
+                    result = subprocess.run(
+                        ["bash", "-euc", check],
+                        cwd=tmp,
+                        env={**os.environ, "ARCHIVE": archive.name, "PUBLISHER_SHA256": pin},
+                        capture_output=True,
+                        check=False,
+                    )
+                    self.assertEqual(result.returncode == 0, accepted, result.stderr)
 
     def test_publisher_reuses_exact_sha_ci_by_default(self) -> None:
         publisher = PUBLISH_SCRIPT.read_text()

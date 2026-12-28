@@ -33,7 +33,7 @@ class ReleaseSigningTests(unittest.TestCase):
         with open(PUBLISH_SCRIPT, encoding="utf-8") as fh:
             text = fh.read()
 
-        self.assertIn("published releases require Minisign", text)
+        self.assertNotIn("minisign", text.lower())
         self.assertIn("published releases require --sign-identity", text)
         self.assertIn("published releases must be notarized", text)
         self.assertIn("TeamIdentifier=$EXPECTED_APPLE_TEAM_ID", text)
@@ -56,8 +56,9 @@ class ReleaseSigningTests(unittest.TestCase):
             "release $TAG is already published; refusing to replace verified assets", text
         )
         self.assertIn("release $TAG is no longer a draft; refusing to publish or mutate it", text)
-        self.assertIn('cmp "$REPOSITORY_MINISIGN_PUBLIC_KEY"', text)
-        self.assertIn("minisign -V", text)
+        self.assertIn('assets=("$ARCHIVE_PATH" "$SHA256_PATH" "$MANIFEST_PATH")', text)
+        self.assertIn('cmp "$asset" "$verify_dir/$(basename "$asset")"', text)
+        self.assertIn('-f sha256="$SHA256"', text)
         self.assertIn("prepare-mlx-release-runtime.sh", text)
         self.assertIn("prepare-standalone-release.sh", text)
         self.assertIn("validate-standalone.sh", text)
@@ -70,6 +71,38 @@ class ReleaseSigningTests(unittest.TestCase):
         # Server ships with panic=unwind so catch_unwind containment works.
         self.assertIn("--profile release-server", text)
         self.assertIn("target/release-server/ax-engine-server", text)
+
+    def test_uploaded_bytes_must_match_before_extraction(self):
+        script = Path(PUBLISH_SCRIPT).read_text()
+        start = script.index("        for asset in", script.index("verify_uploaded_release()"))
+        end = script.index('        (cd "$verify_dir"', start)
+        self.assertLess(end, script.index('tar -xzf "$verify_dir/'))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            uploaded = root / "uploaded"
+            uploaded.mkdir()
+            names = ["archive", "checksum", "manifest"]
+            for name in names:
+                (root / name).write_text(name)
+                (uploaded / name).write_text(name)
+
+            def verify():
+                return subprocess.run(
+                    [
+                        "bash",
+                        "-ec",
+                        'die() { exit 1; }\nverify_dir=uploaded\n'
+                        'assets=(archive checksum manifest)\n' + script[start:end],
+                    ],
+                    cwd=root, capture_output=True, check=False,
+                )
+
+            self.assertEqual(verify().returncode, 0)
+            for name in names:
+                with self.subTest(name=name):
+                    (uploaded / name).write_text("changed")
+                    self.assertNotEqual(verify().returncode, 0)
+                    (uploaded / name).write_text(name)
 
     def test_publisher_redacts_notary_credentials_and_honors_team_override(self):
         with open(PUBLISH_SCRIPT, encoding="utf-8") as fh:
@@ -119,7 +152,7 @@ class ReleaseSigningTests(unittest.TestCase):
             env["TMPDIR"] = tmp_dir
             env["AX_TEST_PUBLISH_CALLS"] = str(calls)
             base_cmd = [
-                PUBLISH_SCRIPT, "v8.1.0", "--draft", "--no-minisign",
+                PUBLISH_SCRIPT, "v8.1.0", "--draft",
                 "--skip-notarization", "--skip-checks", "--skip-build",
             ]
             for notes, message in (
@@ -206,7 +239,7 @@ class ReleaseSigningTests(unittest.TestCase):
             env["AX_TEST_DISPATCH_ARGS"] = str(dispatched)
             env["AX_TEST_LOCAL_TAG"] = str(local_tag)
             cmd = [
-                PUBLISH_SCRIPT, "v8.1.0", "--draft", "--no-minisign",
+                PUBLISH_SCRIPT, "v8.1.0", "--draft",
                 "--skip-notarization", "--skip-checks", "--notes-file", str(notes),
             ]
             for refs, expected in (("qa/release", "qa/release"), ("qa/release\nmain", "main"), ("", None)):
@@ -271,7 +304,6 @@ class ReleaseSigningTests(unittest.TestCase):
                     "--skip-checks",
                     "--skip-build",
                     "--allow-dirty",
-                    "--no-minisign",
                     "--sign-identity",
                     "TEST-CERTIFICATE",
                     "--notary-profile",

@@ -150,12 +150,12 @@ brew test defai-digital/tap/ax-engine
 
 Current standalone and Homebrew releases use signed and notarized binaries.
 If macOS blocks an older build, install the current release and verify the
-download. [Release signatures](MINISIGN.md)
+download. [Release verification](RELEASING.md#standalone-verification-from-v830)
 
 ### Standalone download (no Homebrew)
 
-Each GitHub release ships a signed and notarized `arm64` tarball containing
-`ax-engine`, `ax-engine-server`, `ax-engine-bench`, the pinned MLX runtime
+The standalone `arm64` archive contains the signed and notarized executables
+`ax-engine`, `ax-engine-server` and `ax-engine-bench`, the pinned MLX runtime
 (`libmlx.dylib`, `libjaccl.dylib`, `mlx.metallib`), and the model helper
 scripts. It needs no Python, Xcode, or Metal Toolchain to serve a ready local
 model directory. Download the release and check the published SHA-256 digest before
@@ -188,7 +188,7 @@ ax-engine doctor
 
 To keep the command available in new terminals, add the `export` line to
 `~/.zprofile`. Keep the binaries and runtime files together. To upgrade,
-repeat the download and verification steps. [Minisign verification](MINISIGN.md)
+repeat the download and verification steps. [Older releases with Minisign](MINISIGN.md)
 
 ### Python wheel (SDK, no Homebrew needed)
 

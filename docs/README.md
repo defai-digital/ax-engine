@@ -12,7 +12,7 @@ model ID from `GET /v1/models`. [API compatibility](API-COMPATIBILITY.md)
 | Download a model and chat in the desktop app | [macOS app](MACOS-APP.md) · [Updates](MACOS-UPDATES.md) · [Privacy](MACOS-PRIVACY.md) |
 | Run a local server from Terminal | [Installation](GETTING-STARTED.md#installation) · [CLI commands](CLI.md) · [Ports](PORTS.md) |
 | Choose a pack for your hardware | [Supported models](SUPPORTED-MODELS.md) · [Memory usage](MEMORY-USAGE.md) · [FAQ](FAQ.md) |
-| Check a downloaded release | [Release signatures](MINISIGN.md) |
+| Check a downloaded release | [Release verification](RELEASING.md#standalone-verification-from-v830) |
 
 ## Connect a client
 

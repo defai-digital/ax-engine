@@ -7,6 +7,10 @@ on:
         description: "Release tag to update the tap for (e.g. v6.0.1). The signed release must already exist."
         required: true
         type: string
+      sha256:
+        description: "SHA-256 of the local Developer ID signed and notarized archive from the publisher."
+        required: true
+        type: string
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -57,9 +61,6 @@ jobs:
       - name: Verify tag matches all SDK versions
         run: python3 scripts/check_version_sync.py --expected "${{ steps.tag.outputs.tag }}"
 
-      - name: Install Minisign
-        run: sudo apt-get update && sudo apt-get install -y minisign
-
       - name: Download and verify signed release asset
         id: asset
         run: |
@@ -89,45 +90,24 @@ jobs:
           # trusting their checksum in the Homebrew formula.
           gh release download "$TAG" --repo "$MAIN_REPO" \
             --pattern "$ARCHIVE" \
-            --pattern "${ARCHIVE}.minisig" \
             --pattern "${ARCHIVE}.sha256" \
-            --pattern "${ARCHIVE}.sha256.minisig" \
             --pattern "$MANIFEST" \
-            --pattern "${MANIFEST}.minisig" \
-            --pattern "ax-minisign.pub" \
             --dir /tmp \
             --clobber
 
-          for asset in \
-            "$ARCHIVE" \
-            "${ARCHIVE}.minisig" \
-            "${ARCHIVE}.sha256" \
-            "${ARCHIVE}.sha256.minisig" \
-            "$MANIFEST" \
-            "${MANIFEST}.minisig" \
-            "ax-minisign.pub"; do
-            [[ -f "/tmp/$asset" ]] || {
-              echo "error: $asset not found on release $TAG." >&2
-              exit 1
-            }
-          done
-
-          cmp docs/ax-minisign.pub /tmp/ax-minisign.pub
-          for asset in "$ARCHIVE" "${ARCHIVE}.sha256" "$MANIFEST"; do
-            minisign -V \
-              -p docs/ax-minisign.pub \
-              -m "/tmp/$asset" \
-              -x "/tmp/${asset}.minisig"
-          done
-
-          SHA256="$(awk '{print $1}' "/tmp/${ARCHIVE}.sha256")"
-          if [[ ! "$SHA256" =~ ^[0-9a-f]{64}$ ]]; then
-            echo "error: could not parse a sha256 from the sidecar: '${SHA256}'" >&2
+          # The trusted publisher supplies this pin independently of the release assets.
+          if [[ ! "$PUBLISHER_SHA256" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "error: expected a lowercase SHA-256 from the publisher" >&2
             exit 1
           fi
+          SHA256="$PUBLISHER_SHA256"
+          [[ "$(cat "/tmp/${ARCHIVE}.sha256")" == "$SHA256  $ARCHIVE" ]] || {
+            echo "error: release checksum differs from the publisher digest" >&2
+            exit 1
+          }
           ACTUAL_SHA256="$(sha256sum "/tmp/$ARCHIVE" | awk '{print $1}')"
           [[ "$ACTUAL_SHA256" == "$SHA256" ]] || {
-            echo "error: signed SHA256 sidecar does not match $ARCHIVE" >&2
+            echo "error: SHA256 sidecar does not match $ARCHIVE" >&2
             exit 1
           }
 
@@ -166,8 +146,8 @@ jobs:
           runtime_source_assets = runtime_source.get("assets") or {}
           runtime_derivation = runtime.get("derivation") or {}
           licenses = manifest.get("third_party_licenses") or {}
-          apple_signed = bool(code_signing.get("apple_developer_id"))
-          apple_notarized = bool(code_signing.get("notarized"))
+          apple_signed = code_signing.get("apple_developer_id") is True
+          apple_notarized = code_signing.get("notarized") is True
           if manifest.get("schema_version") != "ax.github_release_manifest.v3":
               raise SystemExit("Homebrew requires the standalone v3 release manifest")
           if archive.get("name") != expected_archive or archive.get("sha256") != expected_sha256:
@@ -211,12 +191,14 @@ jobs:
               raise SystemExit("release MLX license is missing")
 
           with tarfile.open(archive_path, "r:gz") as release:
+              entries = release.getmembers()
+              if any(not entry.isfile() for entry in entries):
+                  raise SystemExit("release archive contains non-file members")
               members = {
                   member.name.removeprefix("./"): member
-                  for member in release.getmembers()
-                  if member.isfile()
+                  for member in entries
               }
-              if set(members) != set(manifest.get("payload") or []):
+              if len(members) != len(entries) or set(members) != set(manifest.get("payload") or []):
                   raise SystemExit("release archive members do not match its manifest")
               for name, record in {**runtime_assets, **licenses}.items():
                   member = members.get(name)
@@ -239,6 +221,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           echo "Resolved checksum from signed release asset: $SHA256"
         env:
+          PUBLISHER_SHA256: ${{ inputs.sha256 }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Update Homebrew tap formula

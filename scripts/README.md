@@ -132,16 +132,15 @@ throughput baselines.
   is disabled; only `--dry-run` is accepted. It delegates artifact assembly to
   `publish-github-release.sh` so MLX staging and rpath logic cannot drift. Use
   the canonical publisher directly for current releases so Developer ID
-  signing, notarization, Minisign,
-  independent draft verification, GitHub publication, PyPI tag promotion, and
-  the publisher-dispatched Homebrew update stay on the same release source.
-- `minisign-keygen.sh`: generates the minisign keypair for signing release
+  signing, notarization, independent draft verification, GitHub publication,
+  PyPI tag promotion, and the Homebrew update use the same release source.
+- `minisign-keygen.sh`: generates a Minisign keypair for separate distribution
   artifacts. Defaults to the shared AX key paths (`~/signkey/ax.sec`
   / `~/signkey/ax.pub`), sets a private `700` directory and `600` secret
   key, and refuses to overwrite an existing keypair unless passed `--force`.
   Supports `--allow-unencrypted-test-key` (short-lived tests only) and
   `--dry-run`.
-- `minisign-artifact.sh`: signs one or more release artifacts with minisign.
+- `minisign-artifact.sh`: signs artifacts for the separate macOS app distribution.
   The default key is the shared AX product signing key at `~/signkey/ax.sec`
   / `~/signkey/ax.pub` (Keychain service `ax-minisign`, account
   `ax-release`). An interactive terminal can read the shared AX Keychain entry
@@ -164,11 +163,10 @@ throughput baselines.
   The local publisher verifies every binary and pinned MLX runtime digest,
   rewrites builder rpaths to relocatable `@loader_path` entries, signs the
   dylibs before the three binaries, and notarizes the complete standalone
-  payload with `--sign-identity`. It writes a tarball, SHA256 file, and v2
-  manifest under `target/release-artifacts/<tag>/`, signs those artifacts with
-  minisign, pushes the tag, publishes and verifies the GitHub assets (including
-  the repository-pinned `ax-minisign.pub`), then dispatches the Homebrew
-  formula update. The tag-triggered PyPI
+  payload with `--sign-identity`. It writes a tarball, SHA256 file, and v3
+  manifest under `target/release-artifacts/<tag>/`. It pushes the tag, compares
+  the uploaded assets with the local files before publication, then passes the
+  archive SHA-256 to the Homebrew formula update. The tag-triggered PyPI
   workflow promotes the matching wheel instead of rebuilding it.
   Notarization can use the local
   `AX_NOTARY_PROFILE` / `--notary-profile` Keychain profile or the same

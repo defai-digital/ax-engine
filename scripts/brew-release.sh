@@ -22,10 +22,6 @@ Options:
   --skip-upload              Accepted for compatibility; dry-run never uploads.
   --skip-tap                 Accepted for compatibility; dry-run never updates the tap.
   --skip-test                Accepted for compatibility; legacy previews skip release gates.
-  --minisign                 Minisign the preview artifacts.
-  --minisign-key <path>      Override the Minisign secret key.
-  --minisign-pubkey <path>   Override the Minisign public key.
-  --minisign-public-key <k>  Override the Minisign public key material.
   --sign-identity <id>       Developer ID-sign the preview payload.
   -h, --help                 Show this help.
 EOF
@@ -39,10 +35,6 @@ die() {
 TAG=""
 DRY_RUN=false
 SKIP_BUILD=false
-MINISIGN=false
-MINISIGN_SECRET_KEY=""
-MINISIGN_PUBLIC_KEY=""
-MINISIGN_PUBLIC_KEY_STRING=""
 SIGN_IDENTITY=""
 
 while [[ $# -gt 0 ]]; do
@@ -55,24 +47,6 @@ while [[ $# -gt 0 ]]; do
             ;;
         --skip-upload|--skip-tap|--skip-test)
             # All are inherent in the delegated legacy preview.
-            ;;
-        --minisign)
-            MINISIGN=true
-            ;;
-        --minisign-key)
-            shift
-            [[ -n "${1:-}" ]] || die "--minisign-key requires an argument"
-            MINISIGN_SECRET_KEY="$1"
-            ;;
-        --minisign-pubkey)
-            shift
-            [[ -n "${1:-}" ]] || die "--minisign-pubkey requires an argument"
-            MINISIGN_PUBLIC_KEY="$1"
-            ;;
-        --minisign-public-key)
-            shift
-            [[ -n "${1:-}" ]] || die "--minisign-public-key requires an argument"
-            MINISIGN_PUBLIC_KEY_STRING="$1"
             ;;
         --sign-identity)
             shift
@@ -109,19 +83,6 @@ canonical_args=(
     --allow-dirty
 )
 [[ "$SKIP_BUILD" = false ]] || canonical_args+=(--skip-build)
-if [[ "$MINISIGN" = false ]]; then
-    canonical_args+=(--no-minisign)
-else
-    [[ -z "$MINISIGN_SECRET_KEY" ]] || {
-        canonical_args+=(--minisign-key "$MINISIGN_SECRET_KEY")
-    }
-    [[ -z "$MINISIGN_PUBLIC_KEY" ]] || {
-        canonical_args+=(--minisign-pubkey "$MINISIGN_PUBLIC_KEY")
-    }
-    [[ -z "$MINISIGN_PUBLIC_KEY_STRING" ]] || {
-        canonical_args+=(--minisign-public-key "$MINISIGN_PUBLIC_KEY_STRING")
-    }
-fi
 [[ -z "$SIGN_IDENTITY" ]] || canonical_args+=(--sign-identity "$SIGN_IDENTITY")
 
 echo "Delegating standalone Homebrew preview to the canonical release publisher."

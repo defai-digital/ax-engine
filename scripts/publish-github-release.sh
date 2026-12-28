@@ -4,7 +4,7 @@
 set -euo pipefail
 
 # macOS bsdtar emits AppleDouble ._* members for files carrying extended
-# attributes (e.g. com.apple.provenance), which breaks the signed-manifest
+# attributes (e.g. com.apple.provenance), which breaks the manifest
 # archive-member verification. Disable them for every tar in this script.
 export COPYFILE_DISABLE=1
 
@@ -16,7 +16,6 @@ MAIN_REPO="${AX_RELEASE_REPO:-defai-digital/ax-engine}"
 RELEASE_BINS=(ax-engine ax-engine-server ax-engine-bench)
 MLX_RUNTIME_FILES=(libmlx.dylib libjaccl.dylib mlx.metallib)
 MLX_LICENSE_FILES=(MLX-LICENSE.txt)
-REPOSITORY_MINISIGN_PUBLIC_KEY="$ROOT_DIR/docs/ax-minisign.pub"
 RELEASE_HELPER_SOURCES=(
     "scripts/download_model.py:ax-engine-download-model.py"
     "scripts/prepare_mtp_sidecar.py:ax-engine-prepare-mtp-sidecar.py"
@@ -35,10 +34,6 @@ LOCAL_BUILD=false
 SKIP_TAG_PUSH=false
 SKIP_BREW_DISPATCH=false
 ALLOW_DIRTY=false
-MINISIGN=true
-MINISIGN_SECRET_KEY="${AX_MINISIGN_SECRET_KEY:-$HOME/signkey/ax.sec}"
-MINISIGN_PUBLIC_KEY="${AX_MINISIGN_PUBLIC_KEY:-$HOME/signkey/ax.pub}"
-MINISIGN_PUBLIC_KEY_STRING="${AX_MINISIGN_PUBLIC_KEY_STRING:-}"
 SIGN_IDENTITY="${AX_CODESIGN_IDENTITY:-}"
 EXPECTED_APPLE_TEAM_ID="${AX_APPLE_TEAM_ID:-N5ZUZDUJS6}"
 NOTARY_PROFILE="${AX_NOTARY_PROFILE:-ax-notary}"
@@ -84,8 +79,7 @@ Publishes the macOS arm64 GitHub release assets for AX Engine:
   4. bundle pinned MLX dylibs/metallib and rewrite relocatable Mach-O rpaths
   5. Apple Developer ID sign and notarize the complete standalone payload
   6. package tarball, sha256, and release manifest
-  7. minisign artifacts
-  8. upload to a draft, independently verify, publish, then dispatch Homebrew
+  7. upload to a draft, independently verify, publish, then dispatch Homebrew
 
 Options:
   --dry-run                  Run local checks/build/package/sign, but do not push or upload.
@@ -109,10 +103,6 @@ Options:
   --clobber-assets           Overwrite existing release assets when uploading.
                              Required when continuing a prior draft (or after a
                              failed post-upload verify that already uploaded assets).
-  --no-minisign              Do not sign release artifacts (dry-run/draft only).
-  --minisign-key <path>      Secret key path. Default: ~/signkey/ax.sec
-  --minisign-pubkey <path>   Public key file path. Default: ~/signkey/ax.pub
-  --minisign-public-key <k>  Public key string for verification.
   --sign-identity <id>       Developer ID Application identity for codesign.
                              Can also be set with AX_CODESIGN_IDENTITY.
   --notary-profile <name>    notarytool Keychain profile. Default: ax-notary.
@@ -615,6 +605,7 @@ PY
 }
 
 verify_uploaded_release() {
+    local asset
     local entitlement_details
     local image
     local signature_details
@@ -642,22 +633,12 @@ verify_uploaded_release() {
             --dir "$verify_dir" \
             --clobber
 
-        for asset in "$ARCHIVE" "$(basename "$SHA256_PATH")" "$(basename "$MANIFEST_PATH")"; do
-            [[ -f "$verify_dir/$asset" ]] || die "uploaded release asset is missing: $asset"
-        done
-        if [[ "$MINISIGN" = true ]]; then
-            cmp "$REPOSITORY_MINISIGN_PUBLIC_KEY" "$verify_dir/ax-minisign.pub" || {
-                die "uploaded ax-minisign.pub does not match the repository key"
+        # Check the complete upload against the local build before extraction.
+        for asset in "${assets[@]}"; do
+            cmp "$asset" "$verify_dir/$(basename "$asset")" || {
+                die "uploaded release asset differs from local file: $(basename "$asset")"
             }
-            for asset in "$ARCHIVE" "$(basename "$SHA256_PATH")" "$(basename "$MANIFEST_PATH")"; do
-                [[ -f "$verify_dir/$asset.minisig" ]] || die "uploaded Minisign signature is missing: $asset.minisig"
-                run minisign -V \
-                    -p "$REPOSITORY_MINISIGN_PUBLIC_KEY" \
-                    -m "$verify_dir/$asset" \
-                    -x "$verify_dir/$asset.minisig"
-            done
-        fi
-
+        done
         (cd "$verify_dir" && shasum -a 256 -c "$(basename "$SHA256_PATH")")
         mkdir "$verify_dir/payload"
         tar -xzf "$verify_dir/$ARCHIVE" -C "$verify_dir/payload"
@@ -766,7 +747,7 @@ with tarfile.open(archive_path, "r:gz") as archive_file:
     archive_members = [member for member in archive_file.getmembers() if member.isfile()]
     archive_names = [member.name.removeprefix("./") for member in archive_members]
 if archive_names != expected_payload:
-    raise SystemExit("release archive members do not match the signed manifest payload")
+    raise SystemExit("release archive members do not match the manifest payload")
 
 payload_root = Path(payload_dir)
 for name, record in {**runtime_assets, **license_assets}.items():
@@ -845,22 +826,6 @@ while [[ $# -gt 0 ]]; do
         --draft) DRAFT=true ;;
         --prerelease) PRERELEASE=true ;;
         --clobber-assets) CLOBBER_ASSETS=true ;;
-        --no-minisign) MINISIGN=false ;;
-        --minisign-key)
-            shift
-            [[ -n "${1:-}" ]] || die "--minisign-key requires an argument"
-            MINISIGN_SECRET_KEY="$1"
-            ;;
-        --minisign-pubkey)
-            shift
-            [[ -n "${1:-}" ]] || die "--minisign-pubkey requires an argument"
-            MINISIGN_PUBLIC_KEY="$1"
-            ;;
-        --minisign-public-key)
-            shift
-            [[ -n "${1:-}" ]] || die "--minisign-public-key requires an argument"
-            MINISIGN_PUBLIC_KEY_STRING="$1"
-            ;;
         --sign-identity)
             shift
             [[ -n "${1:-}" ]] || die "--sign-identity requires an argument"
@@ -916,7 +881,6 @@ if [[ "$SKIP_BUILD" = true && "$LOCAL_BUILD" = true ]]; then
     die "--skip-build and --local-build cannot be used together"
 fi
 if [[ "$DRY_RUN" = false && "$DRAFT" = false ]]; then
-    [[ "$MINISIGN" = true ]] || die "published releases require Minisign; --no-minisign is allowed only with --dry-run or --draft"
     [[ -n "$SIGN_IDENTITY" ]] || die "published releases require --sign-identity or AX_CODESIGN_IDENTITY"
     [[ "$SKIP_NOTARIZATION" = false ]] || die "published releases must be notarized; --skip-notarization is allowed only with --dry-run or --draft"
 fi
@@ -952,16 +916,6 @@ check_cmd otool "otool is required for Mach-O dependency validation"
 check_cmd install_name_tool "install_name_tool is required for relocatable release rpaths"
 check_cmd codesign "codesign is required after Mach-O release rewrites"
 
-if [[ "$MINISIGN" = true ]]; then
-    check_cmd minisign "install minisign: brew install minisign"
-    [[ -f "$REPOSITORY_MINISIGN_PUBLIC_KEY" ]] || {
-        die "repository Minisign public key is missing: $REPOSITORY_MINISIGN_PUBLIC_KEY"
-    }
-    PINNED_MINISIGN_PUBLIC_KEY="$(awk 'NR == 2 { print; exit }' "$REPOSITORY_MINISIGN_PUBLIC_KEY")"
-    [[ -n "$PINNED_MINISIGN_PUBLIC_KEY" ]] || {
-        die "repository Minisign public key has no key material"
-    }
-fi
 if [[ -n "$SIGN_IDENTITY" ]]; then
     if [[ "$SKIP_NOTARIZATION" = false ]]; then
         check_cmd xcrun "xcrun notarytool is required for notarization"
@@ -1247,30 +1201,6 @@ PY
 
 assets=("$ARCHIVE_PATH" "$SHA256_PATH" "$MANIFEST_PATH")
 
-if [[ "$MINISIGN" = true ]]; then
-    PUBLISHED_MINISIGN_PUBLIC_KEY="$ARTIFACT_DIR/ax-minisign.pub"
-    cp "$REPOSITORY_MINISIGN_PUBLIC_KEY" "$PUBLISHED_MINISIGN_PUBLIC_KEY"
-    minisign_args=(
-        --secret-key "$MINISIGN_SECRET_KEY"
-        --public-key "$MINISIGN_PUBLIC_KEY"
-        --pinned-public-key "$PINNED_MINISIGN_PUBLIC_KEY"
-        --signature-dir "$ARTIFACT_DIR"
-        --force
-    )
-    if [[ -n "$MINISIGN_PUBLIC_KEY_STRING" ]]; then
-        minisign_args+=(--public-key-string "$MINISIGN_PUBLIC_KEY_STRING")
-    fi
-    run "$SCRIPT_DIR/minisign-artifact.sh" "${minisign_args[@]}" "${assets[@]}"
-    assets+=(
-        "$PUBLISHED_MINISIGN_PUBLIC_KEY"
-        "$ARCHIVE_PATH.minisig"
-        "$SHA256_PATH.minisig"
-        "$MANIFEST_PATH.minisig"
-    )
-else
-    echo "warning: minisign disabled (--no-minisign)" >&2
-fi
-
 echo
 echo "Release assets:"
 for asset in "${assets[@]}"; do
@@ -1306,7 +1236,6 @@ fi
 
 release_args=("$TAG" --repo "$MAIN_REPO" --title "$TITLE" --notes-file "$RELEASE_NOTES_TEMP")
 # Assemble every release as a draft. It is published only after the uploaded
-# bytes pass independent Minisign, checksum, Developer ID, and notarization checks.
 release_args+=(--draft)
 if [[ "$PRERELEASE" = true ]]; then
     release_args+=(--prerelease)
@@ -1347,7 +1276,8 @@ else
     run gh workflow run brew-release.yml \
         --repo "$MAIN_REPO" \
         --ref main \
-        -f tag="$TAG"
+        -f tag="$TAG" \
+        -f sha256="$SHA256"
     echo "Dispatched Homebrew formula update after release publication and verification."
 fi
 
