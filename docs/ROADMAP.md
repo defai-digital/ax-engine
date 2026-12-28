@@ -6,7 +6,7 @@ Flash Next also supports **affine 6-bit MTP** as the quality/size balance point
 admission is pending. Historical receipts apply to their recorded format.
 See [format policy](QWEN38-FORMAT-POLICY.md).
 
-The current development line is **8.2.0**. It carries forward the v7 serving
+The current development line is **8.3.0**. It carries forward the v7 serving
 baseline, including:
 
 - disk-backed L2 prefix cache
