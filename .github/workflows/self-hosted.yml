@@ -43,8 +43,8 @@ jobs:
         run: |
           python3 scripts/check_version_sync.py
           python3 scripts/smoke_compatible_models.py --dry-run
-      - name: Test version, model selection and download logic offline
+      - name: Test version, compatibility and serving metadata offline
         run: >-
           python3 -m unittest scripts.test_check_version_sync
-          scripts.test_smoke_compatible_models scripts.test_download_model
-          scripts.test_check_direct_model_compat_smoke
+          scripts.test_smoke_compatible_models scripts.test_check_direct_model_compat_smoke
+          scripts.test_check_direct_model_io scripts.test_check_ax_multimodel_serving_artifact
