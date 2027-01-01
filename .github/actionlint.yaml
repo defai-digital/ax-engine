@@ -1,0 +1,4 @@
+self-hosted-runner:
+  labels:
+    - defai-linux-arm64
+    - defai-linux-x64-01

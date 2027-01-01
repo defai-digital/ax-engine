@@ -1,0 +1,50 @@
+name: AX Engine offline checks
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ax-engine-trusted-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    if: >-
+      github.repository == 'defai-digital/ax-engine' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    name: AX Engine offline checks (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: Linux-arm64, worker: defai-linux-arm64 }
+          - { platform: Linux-x64, worker: defai-linux-x64-01 }
+    runs-on:
+      group: defai-private
+      labels: ${{ matrix.worker }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify the checked-out revision
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Verify package and model registry metadata
+        run: |
+          python3 scripts/check_version_sync.py
+          python3 scripts/smoke_compatible_models.py --dry-run
+      - name: Test version, model selection and download logic offline
+        run: >-
+          python3 -m unittest scripts.test_check_version_sync
+          scripts.test_smoke_compatible_models scripts.test_download_model
+          scripts.test_check_direct_model_compat_smoke
