@@ -4,17 +4,23 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      python-package:
+        type: boolean
+        required: true
 
 permissions:
   contents: read
 
 concurrency:
-  group: ax-engine-trusted-${{ github.ref }}
+  group: ax-engine-trusted-${{ inputs.python-package && github.run_id || github.ref }}
   cancel-in-progress: false
 
 jobs:
   test:
     if: >-
+      inputs.python-package != true &&
       github.repository == 'defai-digital/ax-engine' &&
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
@@ -25,6 +31,8 @@ jobs:
         include:
           - { platform: Linux-arm64, worker: defai-linux-arm64 }
           - { platform: Linux-x64, worker: defai-linux-x64-01 }
+          - { platform: macOS-arm64, worker: defai-macos-arm64 }
+          - { platform: macOS-arm64-02, worker: defai-macos-arm64-02 }
     runs-on:
       group: defai-private
       labels: ${{ matrix.worker }}
@@ -39,6 +47,16 @@ jobs:
           persist-credentials: false
       - name: Verify the checked-out revision
         run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Set up Python 3.12 on Apple Silicon
+        if: runner.os == 'macOS'
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          checksum: 9f29a3f22aff771cb5695eb5e3f77e359177e6d09ea0278b0aa3928ec6b63fb1
+          python-version: "3.12"
+          activate-environment: true
+          no-project: true
+          enable-cache: false
       - name: Verify package and model registry metadata
         run: |
           python3 scripts/check_version_sync.py
@@ -48,3 +66,89 @@ jobs:
           python3 -m unittest scripts.test_check_version_sync
           scripts.test_smoke_compatible_models scripts.test_check_direct_model_compat_smoke
           scripts.test_check_direct_model_io scripts.test_check_ax_multimodel_serving_artifact
+
+  python-package:
+    name: Python Package
+    if: inputs.python-package
+    # Only the approved main workflow may execute on a persistent Mac.
+    runs-on: >-
+      ${{ github.repository == 'defai-digital/ax-engine' &&
+          github.ref == 'refs/heads/main' &&
+          (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+          (vars.AX_ENGINE_M3_ENABLED == 'true' && 'defai-macos-arm64-03' || 'defai-macos-arm64-02') ||
+          'macos-26' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    timeout-minutes: 20
+    env:
+      AX_ALLOW_UNSUPPORTED_HOST: "1"
+      CARGO_BUILD_JOBS: "6"
+      AX_CI_LOG_DIR: ${{ github.workspace }}/ax-ci-logs
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify the checked-out revision
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Set up isolated Python on the self-hosted Mac
+        if: runner.environment == 'self-hosted'
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          checksum: 9f29a3f22aff771cb5695eb5e3f77e359177e6d09ea0278b0aa3928ec6b63fb1
+          python-version: ${{ matrix.python-version }}
+          activate-environment: true
+          no-project: true
+          enable-cache: false
+      - name: Prepare the self-hosted Rust toolchain
+        if: runner.environment == 'self-hosted'
+        run: |
+          test "$(uname -m)" = arm64
+          test "$(sw_vers -productVersion | cut -d. -f1)" -ge 26
+          if [ ! -x "$HOME/.cargo/bin/rustup" ]; then
+            curl -fsSL --retry 3 https://static.rust-lang.org/rustup/archive/1.29.4/aarch64-apple-darwin/rustup-init -o "$RUNNER_TEMP/rustup-init"
+            echo "217d1f3386b158fa54c14e234bf59b060abfb955d511e2603e94ace0467796f8  $RUNNER_TEMP/rustup-init" | shasum -a 256 -c -
+            chmod +x "$RUNNER_TEMP/rustup-init"
+            "$RUNNER_TEMP/rustup-init" -y --no-modify-path --default-toolchain none --profile minimal
+          fi
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          # rust-toolchain.toml selects the compiler. The preview script installs
+          # the pinned MLX wheel in its own venv and does not build the gRPC server.
+          "$HOME/.cargo/bin/cargo" --version
+
+      - name: Set up Python
+        if: runner.environment == 'github-hosted'
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Cache Rust build artifacts
+        if: runner.environment == 'github-hosted'
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          cache-on-failure: true
+
+      - name: Install native build dependencies
+        if: runner.environment == 'github-hosted'
+        run: bash scripts/install-native-build-deps.sh
+
+      - name: Prepare CI log directory
+        run: mkdir -p "$AX_CI_LOG_DIR"
+
+      - name: Run Python packaging smoke check
+        run: |
+          set -o pipefail
+          bash scripts/check-python-preview.sh 2>&1 | tee "$AX_CI_LOG_DIR/check-python-package.log"
+
+      - name: Upload Python package smoke logs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ci-python-package-${{ matrix.python-version }}-logs
+          path: ${{ github.workspace }}/ax-ci-logs
+          if-no-files-found: ignore

@@ -30,9 +30,12 @@ class CiWorkflowPolicyTests(unittest.TestCase):
         workflows = {path.name: path.read_text() for path in WORKFLOWS_DIR.glob("*.yml")}
         ci = workflows["ci.yml"]
 
-        self.assertIn('python-version: ["3.12", "3.13"]', ci)
-        self.assertIn("python-version: ${{ matrix.python-version }}", ci)
-        self.assertIn("ci-python-package-${{ matrix.python-version }}-logs", ci)
+        self.assertIn("  python-package:\n    uses: ./.github/workflows/self-hosted.yml\n    with:\n      python-package: true", ci)
+        package = workflows["self-hosted.yml"].split("\n  python-package:\n", 1)[1]
+        self.assertIn('python-version: ["3.12", "3.13"]', package)
+        self.assertIn("python-version: ${{ matrix.python-version }}", package)
+        self.assertIn("ci-python-package-${{ matrix.python-version }}-logs", package)
+        self.assertIn("bash scripts/check-python-preview.sh", package)
 
         for workflow in ("coverage.yml", "pypi.yml", "release-candidate.yml"):
             self.assertIn(
@@ -45,6 +48,24 @@ class CiWorkflowPolicyTests(unittest.TestCase):
                 workflows[workflow],
                 f"{workflow} must not build releases only on Python 3.13",
             )
+
+    def test_private_mac_routing_is_restricted_to_trusted_main(self) -> None:
+        flow = (WORKFLOWS_DIR / "self-hosted.yml").read_text()
+        offline, package = flow.split("\n  python-package:\n", 1)
+        for job in (offline, package):
+            self.assertIn("github.repository == 'defai-digital/ax-engine' &&", job)
+            self.assertIn("github.ref == 'refs/heads/main' &&", job)
+            self.assertIn(
+                "(github.event_name == 'push' || github.event_name == 'workflow_dispatch')",
+                job,
+            )
+            self.assertIn("ref: ${{ github.sha }}", job)
+            self.assertIn("persist-credentials: false", job)
+        self.assertIn("inputs.python-package != true", offline)
+        self.assertIn("if: inputs.python-package", package)
+        self.assertIn("vars.AX_ENGINE_M3_ENABLED == 'true' && 'defai-macos-arm64-03'", package)
+        self.assertIn("|| 'defai-macos-arm64-02') ||\n          'macos-26'", package)
+        self.assertIn('test "$(sw_vers -productVersion | cut -d. -f1)" -ge 26', package)
 
     def test_model_smoke_is_required_on_release_and_explicit_runs(self) -> None:
         workflow = CI_WORKFLOW.read_text()
@@ -207,7 +228,6 @@ class CiWorkflowPolicyTests(unittest.TestCase):
         for job_name in (
             "Rust",
             "Scripts and Bench Smoke",
-            "Python Package",
             "SDK Clients",
             "Model Smoke",
         ):

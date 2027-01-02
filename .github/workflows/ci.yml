@@ -167,49 +167,9 @@ jobs:
           if-no-files-found: ignore
 
   python-package:
-    name: Python Package
-    runs-on: macos-26
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: ["3.12", "3.13"]
-    timeout-minutes: 20
-    env:
-      AX_CI_LOG_DIR: ${{ github.workspace }}/ax-ci-logs
-
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v5
-
-      - name: Set up Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: ${{ matrix.python-version }}
-          cache: pip
-
-      - name: Cache Rust build artifacts
-        uses: Swatinem/rust-cache@v2
-        with:
-          cache-on-failure: true
-
-      - name: Install native build dependencies
-        run: bash scripts/install-native-build-deps.sh
-
-      - name: Prepare CI log directory
-        run: mkdir -p "$AX_CI_LOG_DIR"
-
-      - name: Run Python packaging smoke check
-        run: |
-          set -o pipefail
-          bash scripts/check-python-preview.sh 2>&1 | tee "$AX_CI_LOG_DIR/check-python-package.log"
-
-      - name: Upload Python package smoke logs
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: ci-python-package-${{ matrix.python-version }}-logs
-          path: ${{ github.workspace }}/ax-ci-logs
-          if-no-files-found: ignore
+    uses: ./.github/workflows/self-hosted.yml
+    with:
+      python-package: true
 
   sdk-clients:
     name: SDK Clients

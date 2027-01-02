@@ -2,3 +2,6 @@ self-hosted-runner:
   labels:
     - defai-linux-arm64
     - defai-linux-x64-01
+    - defai-macos-arm64
+    - defai-macos-arm64-02
+    - defai-macos-arm64-03
